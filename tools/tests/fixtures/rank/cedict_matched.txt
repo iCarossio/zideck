@@ -1,0 +1,506 @@
+# CC-CEDICT
+# Community maintained free Chinese-English dictionary.
+# 
+# Published by MDBG
+# 
+# License:
+# Creative Commons Attribution-ShareAlike 4.0 International License
+# https://creativecommons.org/licenses/by-sa/4.0/
+# 
+# Referenced works:
+# CEDICT - Copyright (C) 1997, 1998 Paul Andrew Denisowski
+# 
+# CC-CEDICT can be downloaded from:
+# https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+# 
+# Additions and corrections can be sent through:
+# https://cc-cedict.org/editor/editor.php
+# 
+# For more information about CC-CEDICT see:
+# https://cc-cedict.org/wiki/
+# 
+#! version=1
+#! subversion=0
+#! format=ts
+#! charset=UTF-8
+#! entries=125397
+#! publisher=MDBG
+#! license=https://creativecommons.org/licenses/by-sa/4.0/
+#! date=2026-11-09T04:23:50Z
+#! time=1794198230
+㕁 却 [que4] /old variant of 卻|却[que4]/
+㕥 以 [yi3] /old variant of 以[yi3]/
+㝡 最 [zui4] /variant of 最[zui4]/
+㠯 以 [yi3] /old variant of 以[yi3]/
+㧱 拿 [na2] /old variant of 拿[na2]/
+一 一 [yi1] /one/single/a (article)/as soon as/entire; whole; all; throughout/"one" radical in Chinese characters (Kangxi radical 1)/also pr. [yao1] for greater clarity when spelling out numbers digit by digit/
+一下 一下 [yi1 xia4] /(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try)/all at once; suddenly/
+一些 一些 [yi1 xie1] /some; a few; a little; (following an adjective) slightly ...er/
+一個 一个 [yi1 ge5] /a; an; one/the whole (afternoon, summer vacation etc)/
+一切 一切 [yi1 qie4] /everything/every/all/
+一定 一定 [yi1 ding4] /surely; certainly; definitely/fixed; settled/a certain ...; a given .../
+一樣 一样 [yi1 yang4] /same/like/equal to/the same as/just like/
+一直 一直 [yi1 zhi2] /straight (in a straight line)/continuously; always; all the way through/
+一起 一起 [yi1 qi3] /(in) the same place/together; in company (with)/altogether; in total/an instance of; a case of (murder, accident, dispute etc)/
+一點 一点 [yi1 dian3] /a bit; a little bit/(used in negative expressions) (not) the least bit/(after an adjective, used to form the comparative) a bit more, -er/a point (in a discussion etc)/(calligraphy) dot stroke (、)/one o'clock (abbr. for 一點鍾|一点钟[yi1 dian3 zhong1])/
+三 三 [San1] /surname San/
+三 三 [san1] /three/3/
+上 上 [shang3] /used in 上聲|上声[shang3 sheng1]/
+上 上 [shang4] /(bound form) up; upper; above; previous/first (of multiple parts)/to climb; to get onto; to go up/to attend (class or university)/(directional complement) up/(noun suffix) on; above/
+上帝 上帝 [Shang4 di4] /God/
+下 下 [xia4] /down/downwards/below/lower/later/next (week etc)/second (of two parts)/to decline/to go down/to arrive at (a decision, conclusion etc)/measure word to show the frequency of an action/
+下來 下来 [xia4 lai5] /to come down/(completed action marker)/(after verb of motion, indicates motion down and towards us, also fig.)/(indicates continuation from the past towards us)/to be harvested (of crops)/to be over (of a period of time)/to go among the masses (said of leaders)/
+不 不 [bu4] /no; not so/(bound form) not; un-/
+不要 不要 [bu4 yao4] /don't!; must not/
+不過 不过 [bu4 guo4] /only/merely/no more than/but/however/anyway (to get back to a previous topic)/cannot be more (after adjectival)/
+不錯 不错 [bu4 cuo4] /correct/right/not bad/pretty good/
+並 并 [bing4] /and/furthermore/also/together with/(not) at all/simultaneously/to combine/to join/to merge/
+中 中 [Zhong1] /(bound form) China; Chinese/surname Zhong/
+中 中 [zhong1] /within; among; in/middle; center/while (doing sth); during/(dialect) OK; all right/
+中 中 [zhong4] /to hit (a target)/to be struck by (a bullet, illness etc)/to win (a prize or lottery)/
+之 之 [zhi1] /(possessive particle, literary equivalent of 的[de5])/him/her/it/
+之前 之前 [zhi1 qian2] /before/prior to/ago/previously/beforehand/
+也 也 [Ye3] /surname Ye/
+也 也 [ye3] /also; too; as well; (not ...) either/(used after a verbal or nominal expression X to indicate that X is an extreme or unexpected case) even (X)/(literary) particle having functions similar to 啊[a5]/
+也許 也许 [ye3 xu3] /perhaps; maybe/
+乹 干 [gan1] /old variant of 乾|干[gan1]/
+乾 干 [Gan1] /surname Gan/
+乾 干 [gan1] /dry/dried food/empty; hollow/taken in to nominal kinship; adoptive; foster/futile; in vain/(dialect) rude; blunt/(dialect) to cold-shoulder/
+亁 干 [gan1] /variant of 乾|干[gan1]/
+了 了 [le5] /(completed action marker)/(modal particle indicating change of state, situation now)/(modal particle intensifying preceding clause)/
+了 了 [liao3] /to finish/(used with 得[de2] or 不[bu4] after a verb to express (im)possibility, as in 忘不了[wang4 bu5 liao3] "cannot forget")/(literary) (usually followed by a negative such as 無|无[wu2] or 不[bu4]) completely (not); entirely (not); (not) in the least/variant of 瞭|了[liao3]/
+事 事 [shi4] /matter/thing/item/work/affair/CL:件[jian4],樁|桩[zhuang1],回[hui2]/
+事情 事情 [shi4 qing5] /affair; matter; thing; business/CL:件[jian4],樁|桩[zhuang1]/
+些 些 [xie1] /classifier indicating a small amount or small number greater than 1: some, a few, several/
+人 人 [ren2] /person; people/CL:個|个[ge4],位[wei4],名[ming2]/
+什麼 什么 [shen2 me5] /what?/something; anything/
+今天 今天 [jin1 tian1] /today/the present time; now/
+今晚 今晚 [jin1 wan3] /tonight/
+从 从 [cong2] /variant of 從|从[cong2]/
+他 他 [ta1] /(third-person singular) (since the early 20th century, usu. male) he; him; his/(bound form) other; another; some other (as in 他日[ta1 ri4] and 他人[ta1 ren2])/
+他們 他们 [ta1 men5] /they; them/
+以 以 [Yi3] /abbr. for Israel 以色列[Yi3 se4 lie4]/
+以 以 [yi3] /to use/by means of/according to/in order to/because of/at (a certain date or place)/
+以前 以前 [yi3 qian2] /before/formerly/previous/ago/
+以為 以为 [yi3 wei2] /to think; to believe (often with the implication that the belief is mistaken – unless referring to one's own current belief)/
+件 件 [jian4] /item/component/classifier for events, things, clothes etc/
+任何 任何 [ren4 he2] /any; whatever; whichever/
+伙計 伙计 [huo3 ji5] /partner/fellow/mate/waiter/servant/shop assistant/
+但 但 [dan4] /but; yet; however; still/merely; only; just/
+但是 但是 [dan4 shi4] /but; however/
+位 位 [wei4] /position/location/place/seat/classifier for people (honorific)/classifier for binary bits (e.g. 十六位 16-bit or 2 bytes)/(physics) potential/
+住 住 [zhu4] /to live; to reside; to stay/to stop; to cease/(result complement indicating firmness or a stable achieved state)/
+你 你 [ni3] /you (informal, as opposed to courteous 您[nin2])/
+你們 你们 [ni3 men5] /you (plural)/
+併 并 [bing4] /to combine/to amalgamate/
+來 来 [lai2] /to come/(used as a substitute for a more specific verb)/hither (directional complement for motion toward the speaker, as in 回來|回来[hui2 lai5])/ever since (as in 自古以來|自古以来[zi4 gu3 yi3 lai2])/for the past (amount of time)/(prefix) the coming ...; the next ... (as in 來世|来世[lai2 shi4])/(between two verbs) in order to/(after a round number) approximately/(used after 得[de2] to indicate possibility, as in 談得來|谈得来[tan2 de5 lai2], or after 不[bu4] to indicate impossibility, as in 吃不來|吃不来[chi1 bu5 lai2])/
+個 个 [ge3] /used in 自個兒|自个儿[zi4 ge3 r5]/
+個 个 [ge4] /(classifier used before a noun that has no specific classifier)/(bound form) individual/
+們 们 [men5] /plural marker for pronouns, and nouns referring to individuals/
+做 做 [zuo4] /to make; to produce/to write; to compose/to do; to engage in; to hold (a party etc)/(of a person) to be (an intermediary, a good student etc); to become (husband and wife, friends etc)/(of a thing) to serve as; to be used for/to assume (an air or manner)/
+傢 家 [jia1] /used in 傢伙|家伙[jia1 huo5] and 傢俱|家俱[jia1 ju4]/
+傢伙 家伙 [jia1 huo5] /variant of 家伙[jia1 huo5]/
+像 像 [xiang4] /to resemble/to be like/to look as if/such as/appearance/image/portrait/image under a mapping (math.)/
+先 先 [xian1] /beforehand; first; earlier/at first; originally/for the time being; for now/(prefix) my late (in referring to deceased relatives older than oneself)/
+先生 先生 [xian1 sheng5] /teacher/gentleman; sir; mister (Mr.)/husband/(dialect) doctor/CL:位[wei4]/
+兩 两 [liang3] /two/both/some/a few/tael, unit of weight equal to 50 grams (modern) or 1⁄16 of a catty 斤[jin1] (old)/
+其他 其他 [qi2 ta1] /other/(sth or sb) else/the rest/
+再 再 [zai4] /again; once more; re-/further; beyond this point of time/(before an adjective) more/then (after sth, and not until then)/no matter how ... (followed by an adjective or verb, and then (usually) 也[ye3] or 都[dou1] for emphasis)/(used to introduce additional information, as in 再則|再则[zai4 ze2], 再就是[zai4 jiu4 shi4] etc)/(literary) to reappear; to reoccur/
+冣 最 [zui4] /old variant of 最[zui4]/
+几 几 [ji1] /small table/
+出 出 [chu1] /to go out; to come out/to arise; to occur/to produce; to yield/to go beyond; to exceed/(used after a verb to indicate an outward direction or a positive result)/classifier for dramas, plays, operas etc/
+出來 出来 [chu1 lai2] /to come out/to appear/to arise/
+出來 出来 [chu5 lai5] /(after a verb, indicates coming out, completion of an action, or ability to discern or detect)/
+別 别 [Bie2] /surname Bie/
+別 别 [bie2] /to leave; to part (from)/(literary) to differentiate; to distinguish/(dialect) to turn away; to turn aside; to avert (one's face, gaze etc)/(bound form) other; another; different/don't ...!/to fasten with a pin or clip/to stick in; to insert (in order to hinder movement)/(noun suffix) category (as in 性別|性别[xing4 bie2], 派別|派别[pai4 bie2])/
+到 到 [dao4] /to reach; to arrive/to leave for; to go to/to (a place); until (a time); up to (a point)/(verb complement indicating arriving at a place or reaching a point)/considerate; thoughtful; thorough/
+前 前 [qian2] /front/forward/ahead/first/top (followed by a number)/future/ago/before/BC (e.g. 前293年)/former/formerly/
+卻 却 [que4] /but/yet/however/while/to go back/to decline/to retreat/nevertheless/even though/
+去 去 [qu4] /to go/to go to (a place)/(of a time etc) last/just passed/to send/to remove/to get rid of/to reduce/to be apart from in space or time/to die (euphemism)/to play (a part)/(when used either before or after a verb) to go in order to do sth/(after a verb of motion indicates movement away from the speaker)/(used after certain verbs to indicate detachment or separation)/
+又 又 [you4] /(once) again/also/both... and.../and yet/(used for emphasis) anyway/
+只 只 [zhi1] /variant of 隻|只[zhi1]/
+只 只 [zhi3] /only; merely; just/
+只是 只是 [zhi3 shi4] /merely; only; just; nothing but/simply/but; however/
+叫 叫 [jiao4] /to shout/to call/to order/to ask/to be called/by (indicates agent in the passive mood)/
+可 可 [ke3] /(prefix) can; may; able to; -able/to approve; to permit/to suit/(particle used for emphasis) certainly; very/but; however/
+可 可 [ke4] /used in 可汗[ke4 han2]/
+可以 可以 [ke3 yi3] /can; may; to be able to/possible; permissible/not bad; pretty good/
+可能 可能 [ke3 neng2] /might (happen)/possible/probable/possibility/probability/maybe/perhaps/CL:個|个[ge4]/
+吃 吃 [chi1] /to eat; to consume/to eat at (a cafeteria etc)/to eradicate; to destroy/to absorb/to suffer (shock, injury, defeat etc)/
+名字 名字 [ming2 zi5] /name (of a person or thing)/
+后 后 [Hou4] /surname Hou/
+后 后 [hou4] /empress/queen/(archaic) monarch/ruler/
+向 向 [Xiang4] /surname Xiang/
+向 向 [xiang4] /towards/to face/to turn towards/direction/to support/to side with/shortly before/formerly/always/all along/(suffix) suitable for .../oriented to .../
+吧 吧 [ba1] /bar (loanword) (serving drinks, or providing Internet access etc)/to puff (on a pipe etc)/(onom.) bang/abbr. for 貼吧|贴吧[tie1 ba1]/
+吧 吧 [ba5] /(modal particle indicating suggestion or surmise)/...right?/...OK?/...I presume./
+吧 吧 [bia1] /(onom.) smack!/
+听 听 [yin3] /smile (archaic)/
+呃 呃 [e4] /(exclamation)/to hiccup/
+告訴 告诉 [gao4 su4] /to press charges; to file a complaint/
+告訴 告诉 [gao4 su5] /to tell; to inform; to let know/
+呌 叫 [jiao4] /variant of 叫[jiao4]/
+呢 呢 [ne5] /(sentence-final particle) used in questions to link back to prior discourse or context ("what about...?", "and...?")/(sentence-final particle) indicating that a state or situation still holds/(discourse particle) used to mark a slight pause or emphasis in speech/
+呢 呢 [ni2] /dense wool fabric (used for coats and jackets)/
+咊 和 [he2] /old variant of 和[he2]/
+和 和 [He2] /surname He/
+和 和 [he2] /(joining two nouns) and; together with; with (Taiwan pr. [han4])/(math.) sum/to make peace/(sports) to draw; to tie/(bound form) harmonious/(bound form) Japan; Japanese/
+和 和 [he4] /to compose a poem in reply (to sb's poem) using the same rhyme sequence/to join in the singing/to chime in with others/
+和 和 [hu2] /to complete a set in mahjong or playing cards/
+和 和 [huo2] /to combine a powdery substance (flour, plaster etc) with water/Taiwan pr. [huo4]/
+和 和 [huo4] /to mix (ingredients) together/to blend/classifier for rinses of clothes/classifier for boilings of medicinal herbs/
+哦 哦 [e2] /to chant/
+哦 哦 [o2] /oh (interjection indicating doubt or surprise)/
+哦 哦 [o4] /oh (interjection indicating that one has just learned sth)/
+哦 哦 [o5] /sentence-final particle that conveys informality, warmth, friendliness or intimacy/may also indicate that one is stating a fact that the other person is not aware of/
+哪 哪 [na3] /how/which/
+哪 哪 [na5] /(emphatic sentence-final particle, used instead of 啊[a5] after a word ending in "n")/
+哪 哪 [ne2] /used in 哪吒[Ne2 zha1]/Taiwan pr. [nuo2]/
+哪 哪 [nei3] /which? (interrogative, followed by classifier or numeral-classifier)/
+哪兒 哪儿 [na3 r5] /where?/wherever; anywhere; somewhere/(used in rhetorical questions) how can ...?; how could ...?/
+哪裏 哪里 [na3 li3] /where?/somewhere/anywhere/wherever/nowhere (negative answer to question)/humble expression denying compliment/also written 哪裡|哪里/
+哪裡 哪里 [na3 li3] /where?/somewhere/anywhere/wherever/nowhere (negative answer to question)/humble expression denying compliment/
+啊 啊 [a1] /interjection of surprise/Ah!/Oh!/
+啊 啊 [a2] /interjection expressing doubt or requiring answer/Eh?/what?/
+啊 啊 [a3] /interjection of surprise or doubt/Eh?/My!/what's up?/
+啊 啊 [a4] /interjection or grunt of agreement/uhm/Ah, OK/expression of recognition/Oh, it's you!/
+啊 啊 [a5] /modal particle ending sentence, showing affirmation, approval, or consent/
+問 问 [wen4] /to ask; to inquire/
+問題 问题 [wen4 ti2] /question/problem/issue/topic/CL:個|个[ge4]/
+啦 啦 [la1] /(onom.) sound of singing, cheering etc/(phonetic)/(dialect) to chat/
+啦 啦 [la5] /sentence-final particle, contraction of 了啊, indicating exclamation/particle placed after each item in a list of examples/
+喜歡 喜欢 [xi3 huan5] /to like; to be fond of/to be happy; to be pleased/to tend to/
+喝 喝 [he1] /to drink/variant of 嗬[he1]/
+喝 喝 [he4] /to shout/
+喫 吃 [chi1] /variant of 吃[chi1]/
+嗎 吗 [ma2] /(coll.) what?/
+嗎 吗 [ma3] /used in 嗎啡|吗啡[ma3 fei1]/
+嗎 吗 [ma5] /(question particle for "yes-no" questions)/
+嗨 嗨 [hai1] /oh alas/hey!/hi! (loanword)/a high (natural or drug-induced) (loanword)/
+嗯 嗯 [en1] /(a groaning sound)/
+嗯 嗯 [en4] /(nonverbal grunt as interjection)/OK, yeah/what?/
+嗯 嗯 [en5] /interjection indicating approval, appreciation or agreement/
+嘛 嘛 [ma2] /used in 唵嘛呢叭咪吽[an3 ma2 ni2 ba1 mi1 hong1]/(Tw) (coll.) what?/
+嘛 嘛 [ma5] /modal particle indicating that sth is obvious/particle indicating a pause for emphasis/
+嘿 嘿 [hei1] /hey/
+噢 噢 [o1] /oh; ah (used to indicate realization)/also pr. [ou4]/
+噹 当 [dang1] /(onom.) dong/ding dong (bell)/
+嚮 向 [xiang4] /to tend toward/to guide/variant of 向[xiang4]/
+回 回 [Hui2] /Hui ethnic group (Chinese Muslims)/
+回 回 [hui2] /to go back; to return; to turn back; to turn around/to reply; to answer/classifier for literary divisions (acts of a play, sections or chapters of a classic book)/classifier for occurrences or times/
+回來 回来 [hui2 lai5] /to return; to come back/
+因為 因为 [yin1 wei4] /because; owing to; on account of/
+在 在 [zai4] /to exist; to be alive/(of sb or sth) to be (located) at/(used before a verb to indicate an action in progress)/
+地 地 [de5] /-ly/structural particle: used before a verb or adjective, linking it to preceding modifying adverbial adjunct/
+地 地 [di4] /earth/ground/field/place/land/CL:片[pian4]/
+地方 地方 [di4 fang1] /region/regional (away from the central administration)/local/
+地方 地方 [di4 fang5] /place; location; area; space; territory/aspect; part/CL:處|处[chu4]/
+坐 坐 [Zuo4] /surname Zuo/
+坐 坐 [zuo4] /to sit/to take a seat/to take (a bus, airplane etc)/to bear fruit/variant of 座[zuo4]/
+多 多 [duo1] /many; much; more; a lot of/too many; in excess/(after a numeral) ... odd/how (to what extent) (Taiwan pr. [duo2])/(bound form) multi-; poly-/
+夠 够 [gou4] /enough (sufficient)/enough (too much)/(coll.) (before adj.) really/(coll.) to reach by stretching out/
+大 大 [da4] /big; large; great/older (than another person)/eldest (as in 大姐[da4 jie3])/greatly; freely; fully/(dialect) father/(dialect) uncle (father's brother)/
+大 大 [dai4] /see 大夫[dai4 fu5]/
+大家 大家 [da4 jia1] /everyone/influential family/great expert/
+天 天 [tian1] /day/sky/heaven/
+太 太 [tai4] /highest/greatest/too (much)/very/extremely/
+女人 女人 [nu:3 ren2] /woman/
+女人 女人 [nu:3 ren5] /wife/
+女孩 女孩 [nu:3 hai2] /girl; lass/
+她 她 [ta1] /she/
+好 好 [hao3] /good/appropriate; proper/all right!/(before a verb) easy to/(before a verb) good to/(before an adjective for exclamatory effect) so/(verb complement indicating completion)/(of two people) close; on intimate terms/(after a form of address) hello/
+好 好 [hao4] /to be fond of; to have a tendency to; to be prone to/
+如果 如果 [ru2 guo3] /if; in case; in the event that/
+妳 你 [ni3] /you (Note: In Taiwan, 妳 is used to address females, but in mainland China, it is not commonly used. Instead, 你 is used to address both males and females.)/
+媽 妈 [ma1] /ma/mom/mother/
+媽媽 妈妈 [ma1 ma5] /mama/mommy/mother/CL:個|个[ge4],位[wei4]/
+孩子 孩子 [hai2 zi5] /child/
+它 它 [ta1] /it/
+完全 完全 [wan2 quan2] /complete; whole/totally; entirely/
+家 家 [jia1] /home/family/(polite) my (sister, uncle etc)/classifier for families or businesses/refers to the philosophical schools of pre-Han China/noun suffix for a specialist in some activity, such as a musician or revolutionary, corresponding to English -ist, -er, -ary or -ian/CL:個|个[ge4]/
+家伙 家伙 [jia1 huo5] /household dish, implement or furniture/domestic animal/(coll.) guy/chap/weapon/
+寫 写 [xie3] /to write/
+寫 写 [xie4] /used in 寫意|写意[xie4 yi4]/
+寶貝 宝贝 [bao3 bei4] /treasured object/treasure/darling/baby/cowry/good-for-nothing or queer character/
+將 将 [jiang1] /will/shall/to use/to take/to checkmate/just a short while ago/(introduces object of main verb, used in the same way as 把[ba3])/
+將 将 [jiang4] /(bound form) a general/(literary) to command; to lead/(Chinese chess) general (on the black side, equivalent to a king in Western chess)/
+將 将 [qiang1] /to desire/to invite/to request/
+對 对 [dui4] /right; correct/towards; at; for/concerning; regarding/to treat (sb a certain way)/to face/(bound form) opposite; facing; matching/to match together; to adjust/to fit; to suit/to answer; to reply/to add; to pour in (a fluid)/to check; to compare/classifier: couple; pair/
+對不起 对不起 [dui4 bu5 qi3] /I'm sorry; excuse me; I beg your pardon/to let (sb) down; to disappoint/
+小 小 [xiao3] /small/tiny/few/young/
+就 就 [jiu4] /(after a suppositional clause) in that case; then/(after a clause of action) as soon as; immediately after/(same as 就是[jiu4 shi4]) merely; nothing else but; simply; just; precisely; exactly/only; as little as/as much as; as many as/to approach; to move towards/to undertake; to engage in/(often followed by 著|着[zhe5]) taking advantage of/(of food) to go with/with regard to; concerning/(bound form) to reach; to attain (as in 一蹴而就[yi1 cu4 er2 jiu4])/(pattern: 就[jiu4] ... 也[ye3] ...) even if ... still .../(pattern: 不[bu4] ... 就[jiu4] ...) if not ... then must be .../
+就是 就是 [jiu4 shi4] /exactly; precisely/only; simply; just/(used correlatively with 也[ye3]) even; even if/
+工作 工作 [gong1 zuo4] /to work/(of a machine) to operate/job/work/task/CL:個|个[ge4],份[fen4],項|项[xiang4]/
+已經 已经 [yi3 jing1] /already/
+希望 希望 [xi1 wang4] /to hope/a hope; a wish/
+帶 带 [dai4] /band/belt/girdle/ribbon/tire/area/zone/region/CL:條|条[tiao2]/to wear/to carry/to take along/to bear (i.e. to have)/to lead/to bring/to look after/to raise/
+幇 帮 [bang1] /old variant of 幫|帮[bang1]/
+幚 帮 [bang1] /old variant of 幫|帮[bang1]/
+幫 帮 [bang1] /to help/to assist/to support/for sb (i.e. as a help)/hired (as worker)/side (of pail, boat etc)/outer layer/upper (of a shoe)/group/gang/clique/party/secret society/
+干 干 [Gan1] /surname Gan/
+干 干 [gan1] /(bound form) to have to do with; to concern oneself with/one of the ten heavenly stems 天干[tian1 gan1]/(archaic) shield/
+年 年 [Nian2] /surname Nian/
+年 年 [nian2] /year/CL:個|个[ge4]/
+并 并 [Bing1] /short name for Taiyuan 太原[Tai4 yuan2]/
+幹 干 [gan4] /tree trunk/main part of sth/to manage/to work/to do/capable/cadre/to kill (slang)/to fuck (vulgar)/(coll.) pissed off/annoyed/
+幾 几 [ji1] /(literary) almost/
+幾 几 [ji3] /how many; how much/several; a few/
+弄 弄 [long4] /lane/alley/
+弄 弄 [nong4] /to do/to manage/to handle/to play with/to fool with/to mess with/to fix/to toy with/
+彆 别 [bie4] /to make sb change their ways, opinions etc/
+很 很 [hen3] /very; quite/(also, often used before an adjective without intensifying its meaning, i.e. as a meaningless syntactic element)/
+後 后 [hou4] /back/behind/rear/afterwards/after/later/post-/
+得 得 [de2] /to obtain/to get/to gain/to catch (a disease)/proper/suitable/proud/contented/to allow/to permit/ready/finished/
+得 得 [de4] /used in 得瑟[de4 se5]/
+得 得 [de5] /structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc/
+得 得 [dei3] /to have to/must/ought to/to need to/
+從 从 [Cong2] /surname Cong/
+從 从 [cong2] /from; through; via/(bound form) to follow/(bound form) to obey/(bound form) to engage in (an activity)/(used before a negative) ever/(bound form) (Taiwan pr. [zong4]) retainer; attendant/(bound form) (Taiwan pr. [zong4]) assistant; auxiliary; subordinate/(bound form) (Taiwan pr. [zong4]) related by common paternal grandfather or earlier ancestor/
+必須 必须 [bi4 xu1] /must; to have to/
+快 快 [kuai4] /rapid/quick/speed/rate/soon/almost/to make haste/clever/sharp (of knives or wits)/forthright/plainspoken/gratified/pleased/pleasant/
+怎麼 怎么 [zen3 me5] /how?/what?/why?/
+怎麼樣 怎么样 [zen3 me5 yang4] /how?/how about?/how was it?/how are things?/
+怎麽 怎么 [zen3 me5] /variant of 怎麼|怎么[zen3 me5]/
+您 您 [nin2] /you (courteous, as opposed to informal 你[ni3])/
+想 想 [xiang3] /to think (about)/to think of; to devise/to think (that); to believe (that)/to desire; to want (to)/to miss (feel wistful about the absence of)/
+意思 意思 [yi4 si5] /idea/opinion/meaning/wish/desire/interest/fun/token of appreciation, affection etc/CL:個|个[ge4]/to give as a small token/to do sth as a gesture of goodwill etc/
+愛 爱 [ai4] /to love; to be fond of; to like/affection/to be inclined (to do sth); to tend to (happen)/
+感覺 感觉 [gan3 jue2] /feeling; impression; sensation/to feel; to perceive/
+應該 应该 [ying1 gai1] /ought to; should; must/
+成 成 [Cheng2] /surname Cheng/short name for Chengdu 成都[Cheng2 du1]/
+成 成 [cheng2] /to succeed/to finish/to complete/to accomplish/to become/to turn into/to be all right/OK!/one tenth/
+我 我 [wo3] /I; me; my/
+我們 我们 [wo3 men5] /we; us; ourselves/
+或者 或者 [huo4 zhe3] /or/possibly; maybe; perhaps/
+所 所 [suo3] /actually/place/classifier for houses, small buildings, institutions etc/that which/particle introducing a relative clause or passive/CL:個|个[ge4]/
+所以 所以 [suo3 yi3] /therefore/as a result/so/the reason why/
+所有 所有 [suo3 you3] /all/to have; to possess; to own/
+手 手 [shou3] /hand/(formal) to hold/person engaged in certain types of work/person skilled in certain types of work/personal(ly)/convenient/classifier for skill/CL:雙|双[shuang1],隻|只[zhi1]/
+才 才 [cai2] /ability; talent/sb of a certain type/a capable individual/then and only then/just now/(before an expression of quantity) only/(emphatic, esp. in contrast or correction) really; actually/
+打 打 [da2] /(loanword) dozen/Taiwan pr. [da3]/
+打 打 [da3] /to hit; to strike/to fight/(in many expressions) a semantically light transitive verb used with various objects to form expressions with a wide range of meanings, e.g. 打傘|打伞[da3 san3] "to hold an umbrella", 打電話|打电话[da3 dian4 hua4] "to make a phone call", 打針|打针[da3 zhen1] "to get an injection"/(coll.) from; since/
+找 找 [zhao3] /to try to find/to look for/to call on sb/to find/to seek/to return/to give change/
+找到 找到 [zhao3 dao4] /to find/
+把 把 [ba3] /to hold; to grasp/to hold a baby in position to help it urinate or defecate/handlebar/classifier: handful, bundle, bunch/classifier for things with handles/(used to put the object before the verb: 把[ba3] + {noun} + {verb})/
+把 把 [ba4] /handle/
+抱歉 抱歉 [bao4 qian4] /to be sorry/to feel apologetic/sorry!/
+拏 拿 [na2] /variant of 拿[na2]/
+拿 拿 [na2] /to hold/to seize/to catch/to apprehend/to take/(used in the same way as 把[ba3]: to mark the following noun as a direct object)/
+挵 弄 [nong4] /old variant of 弄[nong4]/
+掉 掉 [diao4] /to fall/to drop/to lag behind/to lose/to go missing/to reduce/fall (in prices)/to lose (value, weight etc)/to wag/to swing/to turn/to change/to exchange/to swap/to show off/to shed (hair)/(used after certain verbs to express completion, fulfillment, removal etc)/
+搞 搞 [gao3] /to do/to make/to go in for/to set up/to get hold of/to take care of/
+擔心 担心 [dan1 xin1] /anxious/worried/uneasy/to worry/to be anxious/
+放 放 [fang4] /to put/to place/to release/to free/to let go/to let out/to set off (fireworks)/
+新 新 [Xin1] /abbr. for Xinjiang 新疆[Xin1 jiang1]/abbr. for Singapore 新加坡[Xin1 jia1 po1]/surname Xin/
+新 新 [xin1] /new/newly/meso- (chemistry)/
+早 早 [zao3] /early/morning/Good morning!/long ago/prematurely/
+旹 时 [shi2] /old variant of 時|时[shi2]/
+明白 明白 [ming2 bai5] /clear; obvious; unequivocal/sensible; reasonable/to understand; to realize/
+是 是 [shi4] /to be (followed by substantives only)/correct; right; true/(respectful acknowledgement of a command) very well/(adverb for emphatic assertion)/
+是的 是的 [shi4 de5] /yes, that's right/variant of 似的[shi4 de5]/
+昰 是 [shi4] /variant of 是[shi4]/
+時 时 [Shi2] /surname Shi/
+時 时 [shi2] /(bound form) time; hour; period; season/(after a numeral) o'clock; hour(s)/(after a verb phrase or clause) when; while/
+時候 时候 [shi2 hou5] /time/length of time/moment/period/
+時間 时间 [shi2 jian1] /(concept of) time/(duration of) time/(point in) time/
+曏 向 [xiang4] /variant of 向[xiang4]/direction/orientation/to face/to turn toward/to/towards/shortly before/formerly/
+更 更 [geng1] /to change or replace/to experience/one of the five two-hour periods into which the night was formerly divided/watch (e.g. of a sentry or guard)/
+更 更 [geng4] /more/even more/further/still/still more/
+最 最 [zui4] /(before an adjective or verb) to the highest degree; (the) most ...; -est/(after 之[zhi1]) best or most extreme example (e.g. 世界之最[shi4 jie4 zhi1 zui4] "the greatest in the world")/
+最後 最后 [zui4 hou4] /final; last; ultimate/finally; in the end/
+會 会 [hui4] /can; to have the skill; to know how to/to be likely to; to be sure to/to meet; to get together/meeting; gathering/(suffix) union; group; association/(bound form) a moment (Taiwan pr. [hui3])/
+會 会 [kuai4] /(bound form) to reckon accounts/
+月 月 [yue4] /moon/month/monthly/CL:個|个[ge4],輪|轮[lun2]/
+有 有 [you3] /to have; there is/(bound form) having; with; -ful; -ed; -al (as in 有意[you3 yi4] intentional)/
+朋友 朋友 [peng2 you5] /friend/CL:個|个[ge4],位[wei4]/
+東西 东西 [dong1 xi1] /east and west/
+東西 东西 [dong1 xi5] /thing/stuff/person/CL:個|个[ge4],件[jian4]/
+條 条 [tiao2] /strip/item/article/clause (of law or treaty)/classifier for long thin things (ribbon, river, road, trousers etc)/
+棒 棒 [bang4] /stick/club/cudgel/smart/capable/strong/wonderful/classifier for legs of a relay race/
+次 次 [ci4] /next in sequence/second/the second (day, time etc)/secondary/vice-/sub-/infra-/inferior quality/substandard/order/sequence/hypo- (chemistry)/classifier for enumerated events: time/
+正 正 [zheng1] /first month of the lunar year/
+正 正 [zheng4] /straight/upright/proper/main/principal/to correct/to rectify/exactly/just (at that time)/right (in that place)/(math.) positive/
+死 死 [si3] /to die/impassable/uncrossable/inflexible/rigid/extremely/damned/
+殺 杀 [sha1] /to kill; to slay; to murder; to attack/to weaken; to reduce/(dialect) to smart/(used after a verb) extremely/
+比 比 [Bi3] /Belgium/Belgian/abbr. for 比利時|比利时[Bi3 li4 shi2]/
+比 比 [bi1] /euphemistic variant of 屄[bi1]/
+比 比 [bi3] /to compare/(followed by a noun and adjective) more {adj.} than {noun}/ratio/to gesture/(Taiwan pr. [bi4] in some compounds derived from Classical Chinese)/
+沒 没 [mei2] /(negative prefix for verbs) have not; not/
+沒 没 [mo4] /drowned/to end/to die/to inundate/
+沒有 没有 [mei2 you3] /haven't/hasn't/doesn't exist/to not have/to not be/
+準備 准备 [zhun3 bei4] /preparation/to prepare/to intend/to be about to/reserve (fund)/
+為 为 [wei2] /as (in the capacity of)/to take sth as/to act as/to serve as/to behave as/to become/to be/to do/by (in the passive voice)/
+為 为 [wei4] /because of/for/to/
+為了 为了 [wei4 le5] /for; for the purpose of; in order to/
+為什麼 为什么 [wei4 shen2 me5] /why?/for what reason?/
+然後 然后 [ran2 hou4] /then; after that; afterwards/
+爲 为 [wei2] /variant of 為|为[wei2]/
+爲 为 [wei4] /variant of 為|为[wei4]/
+父親 父亲 [fu4 qin1] /father/also pr. [fu4 qin5]/CL:個|个[ge4]/
+爸爸 爸爸 [ba4 ba5] /(coll.) father; dad/CL:位[wei4]/
+牠 它 [ta1] /it (pronoun for an animal)/
+玩 玩 [wan2] /to play/to have fun/to trifle with/toy/sth used for amusement/curio or antique (Taiwan pr. [wan4])/to keep sth for entertainment/
+現在 现在 [xian4 zai4] /now; at present; currently/
+生活 生活 [sheng1 huo2] /to live/life/livelihood/
+用 用 [yong4] /to use; to make use of; to employ/(coverb) with; using/to need; to have to (usu. used in the negative or in questions)/usefulness; utility/(bound form) expense; outlay/(courteous) to eat; to drink/(literary) hence; therefore/
+當 当 [dang1] /to be/to act as/manage/withstand/when/during/ought/should/match equally/equal/same/obstruct/just at (a time or place)/on the spot/right/just at/
+當 当 [dang4] /at or in the very same.../suitable/adequate/fitting/proper/to replace/to regard as/to think/to pawn/(coll.) to fail (a student)/
+當然 当然 [dang1 ran2] /only natural/as it should be/certainly/of course/without doubt/
+發現 发现 [fa1 xian4] /to notice; to become aware of/to discover; to find; to detect/a discovery/
+發生 发生 [fa1 sheng1] /to happen; to occur; to take place; to arise (e.g. 發生問題|发生问题[fa1 sheng1 wen4 ti2] "a problem arises")/
+的 的 [de5] /of; ~'s (possessive particle)/(used after an attribute when it modifies a noun)/(used at the end of a declarative sentence for emphasis)/(used after a noun, verb or adjective to form a nominal expression, as in 皮革的[pi2 ge2 de5] "one made of leather" or 跑堂兒的|跑堂儿的[pao3 tang2 r5 de5] "a waiter (literally, one who runs back and forth in a restaurant)" or 新的[xin1 de5] "new one")/also pr. [di4] or [di5] in poetry and songs/
+的 的 [di1] /(bound form) a taxi; a cab (abbr. for 的士[di1 shi4])/
+的 的 [di2] /really and truly/
+的 的 [di4] /(bound form) bull's-eye; target/
+相信 相信 [xiang1 xin4] /to believe; to be convinced; to accept as true/
+看 看 [kan1] /to look after/to take care of/to watch/to guard/
+看 看 [kan4] /to see; to look at/to read/to watch/to visit; to call on/to consider; to regard as/to look after/to treat (a patient or illness)/to depend on/to feel (that)/(after a verb) to give it a try/to watch out for/
+看到 看到 [kan4 dao4] /to see/
+看看 看看 [kan4 kan5] /to take a look at/to examine/to survey/(coll.) pretty soon/
+真 真 [zhen1] /really/truly/indeed/real/true/genuine/
+着 着 [zhao1] /variant of 著|着[zhao1]/
+着 着 [zhao2] /variant of 著|着[zhao2]/
+着 着 [zhe5] /variant of 著|着[zhe5]/
+着 着 [zhuo2] /variant of 著|着[zhuo2]/
+瞭 了 [liao3] /(bound form) clear in one's mind; to understand clearly/
+瞭 了 [liao4] /unofficial variant of 瞭[liao4]/
+知道 知道 [zhi1 dao4] /to know; to become aware of/also pr. [zhi1dao5]/
+祇 只 [zhi3] /variant of 只[zhi3]/
+秊 年 [nian2] /grain/harvest (old)/variant of 年[nian2]/
+秖 只 [zhi1] /grain that has begun to ripen/
+種 种 [zhong3] /seed/species/kind/type/classifier for types, kinds, sorts/
+種 种 [zhong4] /to plant/to grow/to cultivate/
+穿 穿 [chuan1] /to bore through; to pierce; to perforate/to go through (e.g. a tunnel); to cross (e.g. a street)/to thread; to string together/to wear; to put on (clothes, shoes etc.)/verb complement indicating thoroughness or completion/
+竝 并 [bing4] /variant of 並|并[bing4]/
+第一 第一 [di4 yi1] /first/most important; primary; foremost/
+等 等 [deng3] /to wait for; to await/by the time; when; till/and so on; etc.; et al./(bound form) class; rank; grade/(bound form) equal to; same as/(used to end an enumeration)/(literary) (plural suffix attached to a personal pronoun or noun)/
+等等 等等 [deng3 deng3] /et cetera/and so on .../wait a minute!/hold on!/
+箇 个 [ge4] /variant of 個|个[ge4]/
+算 算 [suan4] /to calculate; to figure out/to include; to count in/to count; to be valid; to carry weight/to regard as; to consider (to be ...)/
+給 给 [gei3] /to/for/for the benefit of/to give/to allow/to do sth (for sb)/(grammatical equivalent of 被)/(grammatical equivalent of 把)/(sentence intensifier)/
+給 给 [ji3] /(bound form) to supply; to provide/(literary) sufficient; abundant/
+繼續 继续 [ji4 xu4] /to continue; to proceed with; to go on with/
+纔 才 [cai2] /(variant of 才[cai2]) just now/(variant of 才[cai2]) (before an expression of quantity) only/
+美國 美国 [Mei3 guo2] /United States; USA; US/
+翫 玩 [wan2] /variant of 玩[wan2]/Taiwan pr. [wan4]/
+老 老 [lao3] /prefix used before the surname of a person or a numeral indicating the order of birth of the children in a family or to indicate affection or familiarity/old (of people)/venerable (person)/experienced/of long standing/always/all the time/of the past/very/outdated/(of meat etc) tough/
+而 而 [er2] /and/as well as/and so/but (not)/yet (not)/(indicates causal relation)/(indicates change of state)/(indicates contrast)/
+而且 而且 [er2 qie3] /(not only ...) but also/moreover; in addition; furthermore/
+聽 听 [ting1] /to listen to; to hear/to heed; to obey/a can (loanword from English "tin")/classifier for canned beverages/to let be; to allow (Taiwan pr. [ting4])/(literary) to administer; to deal with (Taiwan pr. [ting4])/
+肯定 肯定 [ken3 ding4] /to be certain; to be positive/assuredly; definitely/to give recognition; to affirm/affirmative (answer)/
+能 能 [Neng2] /surname Neng/
+能 能 [neng2] /can/to be able to/might possibly/ability/(physics) energy/
+自己 自己 [zi4 ji3] /oneself; (attributive) one's own/
+與 与 [yu2] /variant of 歟|欤[yu2]/
+與 与 [yu3] /(formal) and; together with (linking parallel nouns, verbs, or phrases)/(formal) with; from (marking the other participant in an interaction, comparison, or contrast, e.g. 與他握手|与他握手[yu3 ta1 wo4 shou3] "shake hands with him", 與去年不同|与去年不同[yu3 qu4 nian2 bu4 tong2] "different from last year")/(literary) to give; to grant; to bestow/
+與 与 [yu4] /to take part in/
+著 着 [zhao1] /a move in chess (Taiwan pr. [zhuo2])/trick; tactic/(dialect) okay; all right/(dialect) to put in; to add/
+著 着 [zhao2] /to touch/to come in contact with/to feel/to be affected by/to catch fire/to burn/(coll.) to fall asleep/(after a verb) hitting the mark/succeeding in/
+著 着 [zhe5] /aspect particle indicating action in progress or ongoing state/
+著 着 [zhuo2] /to wear (clothes)/to contact/to use/to apply/
+號 号 [hao2] /(bound form) to wail; to howl/
+號 号 [hao4] /(literary) to call out; to command/(bound form) bugle; trumpet/(bound form) signal; bugle call (e.g. 起床號|起床号[qi3 chuang2 hao4])/(bound form) mark; sign/to mark; to label; to assign a number/(bound form) name; appellation (e.g. 國號|国号[guo2 hao4], 年號|年号[nian2 hao4], 遼寧號|辽宁号[Liao2 ning2 Hao4])/(after a numeral) number designation (e.g. 237號房間|237号房间[er4 san1 qi1 hao4 fang2 jian1] "Room 237")/day of the month (e.g. 七號|七号[qi1 hao4] "the 7th")/(bound form) size; type; category (e.g. 五號電池|五号电池[wu3 hao4 dian4 chi2])/(TCM) to feel (the pulse) (used in 號脈|号脉[hao4 mai4])/classifier for numbered people or items/
+行 行 [hang2] /(bound form) row; line/(bound form) line of business; trade; profession/(bound form) commercial firm/(bound form) to rank (first, second etc) among one's siblings (by age)/(in data tables) row; (Tw) column/classifier for rows or lines/
+行 行 [heng2] /used in 道行[dao4 heng2]/
+行 行 [xing2] /(bound form) to walk; to go; to travel/(literary) trip; journey; visit/(bound form) temporary; makeshift/(bound form) current; in circulation/(bound form) to do; to perform/capable; competent/all right; OK!; will do/behavior; conduct (Taiwan pr. [xing4])/(literary) about to; soon/
+衖 弄 [long4] /variant of 弄[long4]/
+衹 只 [zhi3] /variant of 只[zhi3]/
+被 被 [bei4] /quilt/to cover (with)/(literary) to suffer (a misfortune)/used to indicate passive voice (placed before the doer of the action like "by" in English passive-voice sentences, or, if the doer is not mentioned, before the verb)/(since c. 2009) (sarcastic or jocular) used to indicate that the following word should be regarded as being in air quotes (as in 被旅遊|被旅游[bei4 lu : 3 you2] to "go on a trip")/
+裏 里 [li3] /variant of 裡|里[li3]/
+裡 里 [li3] /lining/interior/inside/internal/also written 裏|里[li3]/
+要 要 [yao1] /(bound form) to demand; to coerce/
+要 要 [yao4] /to want; to need; to ask for/will; shall; about to/need to; should/if (same as 要是[yao4 shi5])/(bound form) important/
+見 见 [jian4] /to see/to meet/to appear (to be sth)/to interview/opinion/view/
+見 见 [xian4] /to appear/also written 現|现[xian4]/
+親愛 亲爱 [qin1 ai4] /dear/beloved/darling/
+覺得 觉得 [jue2 de5] /to think that ...; to feel that .../to feel (uncomfortable etc)/
+記得 记得 [ji4 de5] /to remember/
+話 话 [hua4] /dialect/language/spoken words/speech/talk/words/conversation/what sb said/CL:種|种[zhong3],席[xi2],句[ju4],口[kou3],番[fan1]/
+該 该 [gai1] /should/ought to/probably/must be/to deserve/to owe/to be sb's turn to do sth/that/the above-mentioned/
+認為 认为 [ren4 wei2] /to believe; to think; to consider; to feel/
+認識 认识 [ren4 shi5] /to know/to recognize/to be familiar with/to get acquainted with sb/knowledge/understanding/awareness/cognition/
+說 说 [shui4] /to persuade/
+說 说 [shuo1] /to speak; to talk; to say/to explain; to comment/to scold; to tell off/(bound form) theory; doctrine/
+説 说 [shuo1] /variant of 說|说[shuo1]/
+誰 谁 [shei2] /who/also pr. [shui2]/
+請 请 [qing3] /to ask/to invite/please (do sth)/to treat (to a meal etc)/to request/
+諙 话 [hua4] /old variant of 話|话[hua4]/
+謝謝 谢谢 [xie4 xie5] /to thank/thanks/thank you/
+讓 让 [rang4] /to yield/to permit/to let sb do sth/to have sb do sth/to make sb (feel sad etc)/by (indicates the agent in a passive clause, like 被[bei4])/
+買 买 [mai3] /to buy/to purchase/
+走 走 [zou3] /to walk/to go/to run/to move (of vehicle)/to visit/to leave/to go away/to die (euph.)/from/through/away (in compound verbs, such as 撤走[che4 zou3])/to change (shape, form, meaning)/
+起 起 [qi3] /to rise/to raise/to get up/to set out/to start/to appear/to launch/to initiate (action)/to draft/to establish/to get (from a depot or counter)/verb suffix, to start/starting from (a time, place, price etc)/classifier for occurrences or unpredictable events: case, instance/classifier for groups: batch, group/
+起來 起来 [qi3 lai5] /to stand up; to get up/also pr. [qi3lai2]/
+起來 起来 [qi5 lai5] /(after a verb) indicating the beginning and continuation of an action or a state/indicating an upward movement (e.g. after 站[zhan4])/indicating completion/(after a perception verb, e.g. 看[kan4]) expressing preliminary judgment/also pr. [qi3lai5]/
+跑 跑 [pao2] /(of an animal) to paw (the ground)/
+跑 跑 [pao3] /to run/to run away/to escape/to run around (on errands etc)/(of a gas or liquid) to leak or evaporate/(verb complement) away/off/
+跟 跟 [gen1] /heel/to follow closely/to go with/(of a woman) to marry sb/with/compared with/to/towards/and (joining two nouns)/
+車 车 [Che1] /surname Che/
+車 车 [che1] /car/vehicle/CL:輛|辆[liang4]/machine/to shape with a lathe/Kangxi radical 159/
+車 车 [ju1] /war chariot (archaic)/rook (in Chinese chess)/rook (in chess)/
+迴 回 [hui2] /to curve/to return/to revolve/
+送 送 [song4] /to send; to deliver; to transmit/to give (as a present)/to see (sb) off/to accompany; to go along with/
+這 这 [zhe4] /(pronoun) this; these/(bound form) this; the (followed by a noun)/(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhei4], esp. in Beijing)/
+這 这 [zhei4] /(coll.) this/
+這些 这些 [zhe4 xie1] /these/
+這個 这个 [zhe4 ge5] /(pronoun) this/(adjective) this/
+這兒 这儿 [zhe4 r5] /here/
+這樣 这样 [zhe4 yang4] /this way; like this; so/(before a noun) this kind of; such/
+這種 这种 [zhe4 zhong3] /this kind of/
+這裏 这里 [zhe4 li3] /variant of 這裡|这里[zhe4 li3]/
+這裡 这里 [zhe4 li3] /here/
+這麼 这么 [zhe4 me5] /so much/this much/how much?/this way/like this/
+這麽 这么 [zhe4 me5] /variant of 這麼|这么[zhe4 me5]/
+逥 回 [hui2] /variant of 迴|回[hui2]/
+進 进 [jin4] /to go forward/to advance/to go in/to enter/to put in/to submit/to take in/to admit/(math.) base of a number system/classifier for sections in a building or residential compound/
+過 过 [Guo1] /surname Guo/
+過 过 [guo4] /to cross/to go over/to pass (time)/to celebrate (a holiday)/to live/to get along/excessively/too-/
+過 过 [guo5] /(experienced action marker)/
+過來 过来 [guo4 lai2] /to come over/to manage/to handle/to be able to take care of/
+過來 过来 [guo4 lai5] /see 過來|过来[guo4 lai2]/
+過去 过去 [guo4 qu4] /(in the) past; former; previous/to go over; to pass by/
+過去 过去 [guo4 qu5] /(verb suffix)/
+還 还 [Huan2] /surname Huan/
+還 还 [hai2] /still/still in progress/still more/yet/even more/in addition/fairly/passably (good)/as early as/even/also/else/
+還 还 [huan2] /to pay back/to return/
+還是 还是 [hai2 shi5] /still (as before)/had better/unexpectedly/or/
+還有 还有 [hai2 you3] /there still remain(s); there is (or are) still/in addition/
+那 那 [Na1] /surname Na/
+那 那 [Nuo2] /surname Nuo/
+那 那 [na3] /variant of 哪[na3]/
+那 那 [na4] /(specifier) that; the; those (colloquial pr. [nei4])/(pronoun) that (referring to persons, things or situations)/then (in that case)/
+那 那 [nuo2] /(archaic) many/beautiful/how/old variant of 挪[nuo2]/
+那些 那些 [na4 xie1] /those/
+那個 那个 [na4 ge5] /that one/that thing/that (as opposed to this)/(used before a verb or adjective for emphasis)/(used to humorously or indirectly refer to sth embarrassing, funny etc, or when one can't think of the right word)/(used in speech as a filler, similar to "umm", "you know" etc)/(euph.) menstruation/sex/also pr. [nei4 ge5]/
+那樣 那样 [na4 yang4] /that kind/that sort/
+那裏 那里 [na4 li5] /there; that place/
+那裡 那里 [na4 li5] /there; that place/
+那麼 那么 [na4 me5] /like that; in that way; to that extent/(before a number) ... or so; about .../then; in that case/
+那麽 那么 [na4 me5] /variant of 那麼|那么[na4 me5]/
+都 都 [Du1] /surname Du/
+都 都 [dou1] /all; both; entirely/(used for emphasis) even/already/(not) at all/
+都 都 [du1] /capital city/metropolis/
+醫生 医生 [yi1 sheng1] /doctor; medical practitioner/
+里 里 [Li3] /surname Li/
+里 里 [li3] /li, ancient measure of length, approx. 500 m/neighborhood/ancient administrative unit of 25 families/(Tw) borough, administrative unit between the township 鎮|镇[zhen4] and neighborhood 鄰|邻[lin2] levels/
+錢 钱 [Qian2] /surname Qian/
+錢 钱 [qian2] /coin/money/CL:筆|笔[bi3]/unit of weight, one tenth of a tael 兩|两[liang3]/
+錯 错 [Cuo4] /surname Cuo/
+錯 错 [cuo4] /mistake/wrong/bad/interlocking/complex/to grind/to polish/to alternate/to stagger/to miss/to let slip/to evade/to inlay with gold or silver/
+長 长 [chang2] /long/(bound form) length/(bound form) strong point; forte/(bound form) to be good at/(literary) surplus; spare (Taiwan pr. [zhang4])/
+長 长 [zhang3] /chief/head/elder/to grow/to develop/to increase/to enhance/
+開 开 [kai1] /to open (transitive or intransitive)/(of ships, vehicles, troops etc) to start/to turn on; to put in operation; to operate; to run/to boil/to write out (a prescription, check, invoice etc)/(directional complement) away; off/carat (gold)/abbr. for Kelvin, 開爾文|开尔文[Kai1 er3 wen2]/abbr. for 開本|开本[kai1 ben3], book format/
+開始 开始 [kai1 shi3] /to begin; to start/beginning; start/
+隻 只 [zhi1] /classifier for birds and certain animals, one of a pair, some utensils, vessels etc/
+離開 离开 [li2 kai1] /to depart; to leave/
+電話 电话 [dian4 hua4] /telephone/CL:部[bu4]/phone call/CL:通[tong1]/phone number/
+需要 需要 [xu1 yao4] /to need; to want; to demand; to require/needs/
+非常 非常 [fei1 chang2] /very; really/unusual; extraordinary/
+高興 高兴 [gao1 xing4] /happy/glad/willing (to do sth)/in a cheerful mood/
+麼 么 [ma2] /exclamatory final particle/
+麼 么 [ma5] /interrogative final particle/
+麼 么 [me5] /suffix, used to form interrogative 什麼|什么[shen2 me5], what?, indefinite 這麼|这么[zhe4 me5] thus, etc/
+麽 么 [me5] /variant of 麼|么[me5]/
+點 点 [dian3] /to touch briefly; to tap/to mark with a dot; to check off (on a list)/to order (food etc); to select/to mention; to bring up (a topic or person)/to hint at; to imply/to administer (eye medicine etc) in drops/to light (a fire, a lamp etc); to ignite/to nod (one's head) in agreement; to beckon by moving (one's hand) up and down/point; dot; spot; speck/dot stroke in Chinese characters/(math.) decimal point/point in time or space/(after a number) o'clock/a small amount; a bit; (after a verb or adjective) a bit more/classifier for small amounts/
+齣 出 [chu1] /variant of 出[chu1] (classifier for plays or chapters of classical novels)/
+龢 和 [he2] /(literary) harmonious (variant of 和[he2])/

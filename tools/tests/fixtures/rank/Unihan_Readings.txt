@@ -1,0 +1,300 @@
+# Unihan_Readings.txt
+# Date: 2026-07-31 00:00:00 GMT [KL]
+# Unicode Version 18.0.0
+#
+# Unicode Character Database
+# © 2026 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see https://www.unicode.org/reports/tr38/
+#
+# This file contains data on the following fields from the Unihan database:
+#	kCantonese
+#	kDefinition
+#	kFanqie
+#	kHangul
+#	kHanyuPinlu
+#	kHanyuPinyin
+#	kJapanese
+#	kJapaneseKun
+#	kJapaneseOn
+#	kKorean
+#	kMandarin
+#	kSMSZD2003Readings
+#	kTang
+#	kTGHZ2013
+#	kVietnamese
+#	kXHC1983
+#	kZhuang
+#
+U+3400	kCantonese	jau1
+U+3400	kDefinition	(same as 丘) hillock or mound
+U+3400	kJapanese	キュウ おか
+U+3400	kMandarin	qiū
+U+3401	kDefinition	to lick; to taste, a mat, bamboo bark
+U+3401	kFanqie	他紺 他念
+U+3401	kHanyuPinyin	10019.020:tiàn
+U+3401	kJapanese	テン
+U+3401	kMandarin	tiàn
+U+3402	kDefinition	(non-standard Japanese variant of 喜), to like, love, enjoy; a joyful thing
+U+3402	kJapanese	キ よろこぶ
+U+3403	kCantonese	zim1
+U+3404	kCantonese	kwaa1
+U+3404	kJapanese	カ ケ
+U+3404	kMandarin	kuà
+U+3405	kCantonese	ng5
+U+3405	kDefinition	(ancient form of 五) five
+U+3405	kJapanese	ゴ
+U+3405	kMandarin	wǔ
+U+3406	kDefinition	(corrupted form) to follow, to trust to; to put confidence in; to depend on, to turn around; to turn the body, (interchangeable 隱)
+U+3406	kFanqie	於希 於謹
+U+3406	kHanyuPinyin	10038.080:yǐn
+U+3406	kMandarin	yǐn
+U+3407	kCantonese	gau2
+U+3408	kCantonese	jap6
+U+3409	kCantonese	ding1
+U+340A	kCantonese	si6
+U+340B	kCantonese	tou2
+U+340C	kCantonese	ji4
+U+340C	kDefinition	a tribe of savages in South China
+U+340C	kHanyuPinyin	10036.020:yí
+U+340C	kJapanese	イ
+U+340C	kMandarin	yí
+U+340D	kCantonese	zaau2
+U+340E	kCantonese	man4
+U+340F	kCantonese	ng5
+U+3410	kCantonese	nou4
+U+3411	kCantonese	dung1
+U+3412	kCantonese	ziu6
+U+3413	kCantonese	ho2
+U+3414	kCantonese	hang1
+U+3415	kCantonese	jau4
+U+3416	kDefinition	㐖毒, an old name for India
+U+3416	kHanyuPinyin	10053.130:xié
+U+3416	kJapanese	ケツ ゲチ
+U+3416	kMandarin	xié
+U+3417	kCantonese	lou5
+U+3418	kCantonese	mai5
+U+3419	kCantonese	dau6
+U+341A	kCantonese	ng4
+U+341B	kCantonese	jau6
+U+341C	kDefinition	(same as 仇) an enemy, enmity, hatred, to hate, a rival, a match
+U+341C	kJapanese	キュウ グ
+U+341C	kMandarin	chóu
+U+341D	kCantonese	keoi1
+U+341E	kCantonese	kei4
+U+341F	kCantonese	fei1
+U+3420	kCantonese	jyu5
+U+3421	kCantonese	no6
+U+3421	kDefinition	(same as 懦) weak; timid; imbecile
+U+3421	kJapanese	ジュ
+U+3421	kMandarin	nuò
+U+3422	kCantonese	fau4
+U+3423	kCantonese	fu3
+U+3424	kDefinition	to implore; to beseech, to seek after, to beg; to pray
+U+3424	kHanyuPinyin	10263.070:dān,qiú
+U+3424	kJapanese	タン キュウ
+U+3424	kMandarin	dān
+U+3425	kCantonese	co4
+U+3426	kCantonese	geoi2
+U+3427	kDefinition	(non-standard Japanese variant of 第) sequence, number; grade, degree
+U+3427	kJapanese	ダイ テイ ただ ついで やしき
+U+3428	kCantonese	zeoi6
+U+3428	kDefinition	a kind of fish in legend (a record in old books)
+U+3428	kHanyuPinyin	10055.060:xù
+U+3428	kJapanese	ショ ジョ
+U+3428	kMandarin	xù
+U+3429	kDefinition	wine cups
+U+3429	kHanyuPinyin	10023.010:xíng
+U+3429	kJapanese	キョウ ゴ
+U+3429	kMandarin	xíng
+U+342A	kCantonese	si2
+U+342A	kJapanese	ガイ い
+U+342B	kCantonese	hung1
+U+342B	kDefinition	(same as 凶) cruel, unfortunate, sad
+U+342B	kJapanese	キョウ ク わるい
+U+342B	kMandarin	xiōng
+U+342C	kCantonese	lau4
+U+342C	kDefinition	(same as 旒; corrupted form of 荒) a cup with pendants, a pennant, wild, barren, uncultivated
+U+342C	kJapanese	リュウ ル コウ トツ
+U+342C	kMandarin	liú
+U+342D	kCantonese	lam5
+U+342D	kDefinition	(same as 廩) a granary, to supply (foodstuff), to stockpile
+U+342D	kFanqie	力稔
+U+342D	kJapanese	リン くら
+U+342D	kMandarin	lǐn
+U+342E	kCantonese	soeng1
+U+342E	kDefinition	(same as 襄) to help; to assist, to achieve, to rise; to raise
+U+342E	kJapanese	ジョウ ショウ ソウ
+U+342E	kMandarin	xiāng
+U+342F	kCantonese	jung4
+U+342F	kDefinition	(ancient form of 庸) to employ; to use, to manifest
+U+342F	kJapanese	ヨウ あげる
+U+342F	kMandarin	yōng
+U+3430	kCantonese	seon3
+U+3430	kDefinition	(ancient form of 信) to believe in; to trust, truth, sincerity, confidence, a pledge or token
+U+3430	kJapanese	シン
+U+3430	kMandarin	xìn
+U+3431	kCantonese	can2
+U+3431	kDefinition	(same as 鬒) bushy, black hair
+U+3431	kFanqie	章忍
+U+3431	kJapanese	シン
+U+3431	kMandarin	zhěn
+U+3432	kCantonese	daai6
+U+3432	kDefinition	name of an island
+U+3432	kFanqie	徒蓋
+U+3432	kHanyuPinyin	10113.010:dài
+U+3432	kJapanese	フク タイ ダイ ふせる ふす
+U+3432	kMandarin	dài
+U+3433	kCantonese	ngat6
+U+3433	kDefinition	high and level on the top
+U+3433	kHanyuPinyin	10113.030:wù
+U+3433	kJapanese	ゴツ
+U+3433	kMandarin	wù
+U+3434	kCantonese	paan1
+U+3434	kDefinition	(non-classical of 攀) to drag down; to seize, to pull, to hold to
+U+3434	kJapanese	ハン
+U+3434	kMandarin	pān
+U+3435	kCantonese	jyu4
+U+3435	kDefinition	Confucianism; scholar
+U+3435	kMandarin	rú
+U+3436	kCantonese	ci5
+U+3437	kCantonese	maa6
+U+3437	kDefinition	a kind of punishment in Han Dynasty, name of chessmen in Chinese chess game (simplified form, a variant 罵) to curse; to revile; to abuse, to scold
+U+3437	kMandarin	mǎ
+U+3438	kCantonese	him3
+U+3438	kDefinition	(non-classical form of 欠) to owe money, deficient, to yawn, last name
+U+3438	kFanqie	去劔
+U+3438	kHanyuPinyin	10125.020:qiàn,cì
+U+3438	kJapanese	ケン
+U+3438	kMandarin	qiàn
+U+3439	kCantonese	hei3
+U+3439	kDefinition	(standard form of 仡) strong; valiant, a minority ethnic group in China
+U+3439	kJapanese	キツ
+U+3439	kMandarin	yì
+U+343A	kDefinition	(standard form of 眾) all; the whole of; a multitude, a crowd (three or more)
+U+343A	kHanyuPinyin	10124.030:yín,zhòng
+U+343A	kJapanese	ギン シュウ
+U+343A	kMandarin	yín
+U+343B	kCantonese	noi6
+U+343B	kDefinition	name of a person
+U+343B	kHanyuPinyin	10122.010:nèi
+U+343B	kJapanese	ダイ ネ
+U+343B	kMandarin	nèi
+U+343C	kCantonese	cing2
+U+343C	kDefinition	(corrupted form of 拯) to save; to lift up
+U+343C	kJapanese	ショウ
+U+343C	kMandarin	chèng
+U+343D	kCantonese	fung1
+U+343D	kDefinition	(simplified form of 偑) name of a place, last name
+U+343D	kMandarin	fēng
+U+343E	kCantonese	wun6
+U+343F	kCantonese	sau2
+U+3440	kCantonese	taai3
+U+3441	kDefinition	(same as 𠭴) short; of short stature
+U+3441	kFanqie	竹律
+U+3441	kJapanese	チュツ
+U+3441	kMandarin	zhuō
+U+3442	kCantonese	fong2
+U+3442	kDefinition	(same as 仿) to imitate, like; resembling, according to
+U+3442	kJapanese	ホウ さまよう にる
+U+3442	kMandarin	fǎng
+U+3443	kDefinition	(same as 拗) to pull; to drag, to break off, to pluck, as a flower
+U+3443	kFanqie	於敎
+U+3443	kJapanese	オウ
+U+3443	kMandarin	ǎo
+U+3444	kCantonese	mou5
+U+3444	kDefinition	(ancient form of 侮) to insult, to ridicule
+U+3444	kJapanese	ブ
+U+3444	kMandarin	wǔ
+U+3445	kCantonese	zok3
+U+3445	kDefinition	(same as 作) to make; to do; to act, to write; to compose; to rise, work
+U+3445	kJapanese	サク
+U+3445	kMandarin	zuò
+U+3446	kCantonese	hing1
+U+3447	kCantonese	zau3
+U+3447	kDefinition	clever, ingenious; cute; pretty
+U+3447	kMandarin	zhòu
+U+3447	kTGHZ2013	482.140:zhòu
+U+3447	kXHC1983	1506.160:zhòu
+U+3448	kCantonese	dung1
+U+3448	kDefinition	(simplified form) rude; barbarous, stupid; dull, last name
+U+3448	kMandarin	dòng
+U+3449	kDefinition	cannot straighten up
+U+3449	kFanqie	息逐
+U+3449	kHanyuPinyin	10151.010:sù
+U+3449	kJapanese	シュク
+U+3449	kMandarin	sù
+U+344A	kDefinition	a kind of disease
+U+344A	kHanyuPinyin	10152.030:yì
+U+344A	kJapanese	エキ ヤク
+U+344A	kMandarin	yì
+U+344A	kTGHZ2013	434.140:yì
+U+344B	kDefinition	small, poor, submit to the dominion of; slow; late
+U+344B	kHanyuPinyin	10147.110:qióng
+U+344B	kJapanese	キュウ ク
+U+344B	kMandarin	qióng
+U+344C	kCantonese	hong1
+U+344C	kDefinition	(same as 尪) weak; a rickety person; emaciated
+U+344C	kHanyuPinyin	10143.120:wāng,kuāng
+U+344C	kJapanese	オウ
+U+344C	kMandarin	kuāng
+U+344C	kXHC1983	0659.100:kuāng
+U+344D	kDefinition	inferior; secondary, ugly
+U+344D	kHanyuPinyin	10149.010:lèi
+U+344D	kJapanese	ライ レ
+U+344D	kMandarin	lèi
+U+344E	kCantonese	nou5
+U+344E	kDefinition	last name
+U+344E	kHanyuPinyin	10155.010:nǎo
+U+344E	kJapanese	ドウ ノウ
+U+344E	kMandarin	nǎo
+U+344F	kCantonese	cyu5
+U+344F	kDefinition	(corrupted form of 佇) to stand and wait; to hope for
+U+344F	kMandarin	zhù
+U+3450	kCantonese	suk1
+U+3450	kDefinition	to move; to start; to shake, name of a person
+U+3450	kHanyuPinyin	10147.050:shū
+U+3450	kJapanese	シュク
+U+3450	kMandarin	shū
+U+3451	kCantonese	zat6
+U+3451	kJapanese	サン
+U+3452	kCantonese	cim1
+U+3452	kJapanese	セン みな
+U+3453	kCantonese	zeon3
+U+3453	kJapanese	シュン すぐれる
+U+3454	kCantonese	seoi2
+U+3454	kDefinition	(a simplified form) (corrupted form of 偦) all together, mutually, last name
+U+3454	kMandarin	xǔ
+U+3455	kCantonese	seoi3
+U+3456	kCantonese	zung6
+U+3457	kDefinition	a god, pregnant
+U+3457	kFanqie	失人
+U+3457	kHanyuPinyin	10163.040:shēn
+U+3457	kJapanese	シン
+U+3457	kMandarin	shēn
+U+3458	kCantonese	gaai3
+U+3458	kDefinition	(same as 价) a servant, a middle-man, good, great; (a simplified form) price; value
+U+3458	kJapanese	カイ
+U+3458	kMandarin	jiè
+U+3459	kDefinition	frivolous; flippant; capricious; playful
+U+3459	kFanqie	丁愜
+U+3459	kHanyuPinyin	10156.150:dié
+U+3459	kJapanese	チョウ
+U+3459	kMandarin	dié
+U+345A	kDefinition	(non-classical form of 那) that, there
+U+345A	kHanyuPinyin	10154.070:nuó
+U+345A	kJapanese	ダ
+U+345A	kMandarin	nuó
+U+345B	kDefinition	to shake one's head
+U+345B	kFanqie	桑谷 書玉
+U+345B	kHanyuPinyin	10157.040:sù
+U+345B	kJapanese	ソク ショク
+U+345B	kMandarin	sù
+U+345C	kDefinition	(a dialect) to engrave
+U+345C	kFanqie	餘制 丑例
+U+345C	kHanyuPinyin	10156.130:yì,chì
+U+345C	kJapanese	テイ エイ セツ セチ
+U+345C	kMandarin	yì
+U+345D	kCantonese	lung6

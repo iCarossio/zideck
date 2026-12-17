@@ -1,0 +1,16 @@
+{
+  "name": "Whisper large-v3-turbo (MLX conversion)",
+  "url": "https://huggingface.co/mlx-community/whisper-large-v3-turbo",
+  "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "licence": "MIT",
+  "licence_url": "https://github.com/openai/whisper/blob/v20250625/LICENSE",
+  "licence_evidence": {
+    "quote": "license: mit",
+    "where": "https://huggingface.co/openai/whisper-large-v3-turbo/blob/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/README.md",
+    "conversion": "https://huggingface.co/mlx-community/whisper-large-v3-turbo/blob/a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb/README.md"
+  },
+  "credit": "Whisper by OpenAI, converted by the Hugging Face MLX Community. mlx-whisper by Apple.",
+  "shipped": false,
+  "non_commercial": false,
+  "role": "Analysis only. Used for offline audio quality checks."
+}

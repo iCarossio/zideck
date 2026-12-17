@@ -1,0 +1,6524 @@
+{
+  "reference_package": "fsrs",
+  "reference_version": "6.3.4",
+  "algorithm": "FSRS-6",
+  "parameters": [
+    0.212,
+    1.2931,
+    2.3065,
+    8.2956,
+    6.4133,
+    0.8334,
+    3.0194,
+    0.001,
+    1.8722,
+    0.1666,
+    0.796,
+    1.4835,
+    0.0614,
+    0.2629,
+    1.6483,
+    0.6014,
+    1.8729,
+    0.5425,
+    0.0912,
+    0.0658,
+    0.1542
+  ],
+  "desired_retention": 0.9,
+  "maximum_interval": 36500,
+  "enable_fuzzing": false,
+  "learning_steps_seconds": [],
+  "relearning_steps_seconds": [],
+  "seed": 20261215,
+  "sequences": [
+    {
+      "name": "all_again_daily",
+      "kind": "all_again",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7661957302284143,
+          "stability": 0.10088578982099844,
+          "difficulty": 8.806304468856837,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.6936817601938027,
+          "stability": 0.05503453011833104,
+          "difficulty": 9.592868765339693,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.6360298619300166,
+          "stability": 0.033369187408475304,
+          "difficulty": 9.85140710095639,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.5907280913280574,
+          "stability": 0.021934476251248988,
+          "difficulty": 9.936386893812918,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.554688607615003,
+          "stability": 0.015355708866801014,
+          "difficulty": 9.964319173862265,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.5255466231425656,
+          "stability": 0.01130411521790723,
+          "difficulty": 9.973500324374982,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.5016150647712347,
+          "stability": 0.00866865701231436,
+          "difficulty": 9.976518106116687,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.48169470957527627,
+          "stability": 0.006876025323825099,
+          "difficulty": 9.977510030454273,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.4649204357998848,
+          "stability": 0.0056106537242907074,
+          "difficulty": 9.97783606923895,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.4506558018896013,
+          "stability": 0.004689228959161181,
+          "difficulty": 9.97794323597041,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.4384232189111878,
+          "stability": 0.004000301039754203,
+          "difficulty": 9.977978460946307,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "all_again_mixed_gaps",
+      "kind": "all_again",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 0.08335671711031604,
+          "difficulty": 8.806304468856837,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.6752635759821058,
+          "stability": 0.047157110934051234,
+          "difficulty": 9.592868765339693,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.527415493121358,
+          "stability": 0.03429422871139513,
+          "difficulty": 9.85140710095639,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 0.015201314225330732,
+          "difficulty": 9.936386893812918,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 864000,
+          "retrievability_before": 0.3686986742383388,
+          "stability": 0.014467516374926824,
+          "difficulty": 9.964319173862265,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 2592000,
+          "retrievability_before": 0.30892779562362027,
+          "stability": 0.013769140414846065,
+          "difficulty": 9.973500324374982,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.5169096767190845,
+          "stability": 0.01028685871584889,
+          "difficulty": 9.976518106116687,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "all_hard_on_time",
+      "kind": "all_hard",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9166697187203525,
+          "stability": 3.2494117658571677,
+          "difficulty": 6.7404595108297,
+          "interval_days": 3
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.9053921242774386,
+          "stability": 6.728346299675288,
+          "difficulty": 7.821393497998797,
+          "interval_days": 7
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 604800,
+          "retrievability_before": 0.8972577583229556,
+          "stability": 11.916432357612775,
+          "difficulty": 8.538967850205447,
+          "interval_days": 12
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1036800,
+          "retrievability_before": 0.8995191734957616,
+          "stability": 18.23628830824098,
+          "difficulty": 9.015327144165033,
+          "interval_days": 18
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1555200,
+          "retrievability_before": 0.9008934765015372,
+          "stability": 25.398733708842258,
+          "difficulty": 9.331556641838505,
+          "interval_days": 25
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 2160000,
+          "retrievability_before": 0.9010834042162532,
+          "stability": 33.31870229761995,
+          "difficulty": 9.541484518688746,
+          "interval_days": 33
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 2851200,
+          "retrievability_before": 0.9006589487195773,
+          "stability": 42.0382674282107,
+          "difficulty": 9.680844425980998,
+          "interval_days": 42
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3628800,
+          "retrievability_before": 0.9000625551012724,
+          "stability": 51.67036953056894,
+          "difficulty": 9.773358026613275,
+          "interval_days": 52
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 4492800,
+          "retrievability_before": 0.8995625175489205,
+          "stability": 62.3625917735587,
+          "difficulty": 9.83477286584677,
+          "interval_days": 62
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 5356800,
+          "retrievability_before": 0.9004001118087955,
+          "stability": 74.14004393225447,
+          "difficulty": 9.875542898061472,
+          "interval_days": 74
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 6393600,
+          "retrievability_before": 0.9001298408088323,
+          "stability": 87.30502142687386,
+          "difficulty": 9.902607945329093,
+          "interval_days": 87
+        }
+      ]
+    },
+    {
+      "name": "all_good_on_time",
+      "kind": "all_good",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 10.964332335820698,
+          "difficulty": 2.111214235785395,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 950400,
+          "retrievability_before": 0.8997767176252718,
+          "stability": 46.28021728755693,
+          "difficulty": 2.1043313908464483,
+          "interval_days": 46
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3974400,
+          "retrievability_before": 0.9004166937961716,
+          "stability": 162.86220163874916,
+          "difficulty": 2.0974554287524403,
+          "interval_days": 163
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14083200,
+          "retrievability_before": 0.8999418855553695,
+          "stability": 497.4471936002745,
+          "difficulty": 2.0905863426205262,
+          "interval_days": 497
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 42940800,
+          "retrievability_before": 0.9000617768063983,
+          "stability": 1345.52877754259,
+          "difficulty": 2.083724125574744,
+          "interval_days": 1346
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 116294400,
+          "retrievability_before": 0.8999759422592774,
+          "stability": 3292.2795956995105,
+          "difficulty": 2.0768687707460076,
+          "interval_days": 3292
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 284428800,
+          "retrievability_before": 0.9000058345801907,
+          "stability": 7397.830529065618,
+          "difficulty": 2.0700202712721,
+          "interval_days": 7398
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 639187200,
+          "retrievability_before": 0.8999984261863673,
+          "stability": 15465.868623106442,
+          "difficulty": 2.0631786202976663,
+          "interval_days": 15466
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1336262400,
+          "retrievability_before": 0.8999994164085542,
+          "stability": 30394.12337483417,
+          "difficulty": 2.056343810974207,
+          "interval_days": 30394
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2626041600,
+          "retrievability_before": 0.9000002788706205,
+          "stability": 56628.42300851843,
+          "difficulty": 2.049515836460071,
+          "interval_days": 36500
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9272637333829303,
+          "stability": 88353.94090464058,
+          "difficulty": 2.0426946899204492,
+          "interval_days": 36500
+        }
+      ]
+    },
+    {
+      "name": "all_easy_on_time_to_cap",
+      "kind": "all_easy",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.9024733005284542,
+          "stability": 65.62422616189994,
+          "difficulty": 1.0,
+          "interval_days": 66
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5702400,
+          "retrievability_before": 0.899607248317662,
+          "stability": 396.7750233497581,
+          "difficulty": 1.0,
+          "interval_days": 397
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 34300800,
+          "retrievability_before": 0.899961051738456,
+          "stability": 1874.9169554074524,
+          "difficulty": 1.0,
+          "interval_days": 1875
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 162000000,
+          "retrievability_before": 0.8999969570898693,
+          "stability": 7265.432894791257,
+          "difficulty": 1.0,
+          "interval_days": 7265
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 627696000,
+          "retrievability_before": 0.9000040934883285,
+          "stability": 23932.922499822544,
+          "difficulty": 1.0,
+          "interval_days": 23933
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 2067811200,
+          "retrievability_before": 0.8999997775297924,
+          "stability": 68949.18220077343,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9375729227681329,
+          "stability": 135806.9865065576,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9645795946710545,
+          "stability": 201827.87661845866,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9751459176449742,
+          "stability": 266005.83566347085,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9807268538342964,
+          "stability": 328509.618840721,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9841836208726343,
+          "stability": 389582.5477718447,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9865414771584111,
+          "stability": 449429.93181150936,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.98825667640468,
+          "stability": 508214.6884867676,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        }
+      ]
+    },
+    {
+      "name": "same_day_all_grades",
+      "kind": "same_day",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 0.7750839828558984,
+          "difficulty": 7.394502741279718,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 0.7750839828558984,
+          "difficulty": 8.25557787278606,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 0.8281648000472626,
+          "difficulty": 8.24255066421011,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 1.5156418705173513,
+          "difficulty": 7.640521362625016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 1.5495317960333221,
+          "difficulty": 7.628109210559229,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9271947272619784,
+          "stability": 2.6828637941421025,
+          "difficulty": 8.410656733155266,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 4.544527599868573,
+          "difficulty": 7.864800646068829,
+          "interval_days": 5
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 1.4605069461321798,
+          "difficulty": 9.283402861015269,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8769930293968374,
+          "stability": 3.0349601367822676,
+          "difficulty": 9.26934782745109,
+          "interval_days": 3
+        }
+      ]
+    },
+    {
+      "name": "same_day_boundary_23h59m59s_vs_24h",
+      "kind": "same_day",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 2.3065,
+          "difficulty": 2.111214235785395,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9468474993825461,
+          "stability": 7.319186097840142,
+          "difficulty": 2.1043313908464483,
+          "interval_days": 7
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172799,
+          "retrievability_before": 0.9808036913594662,
+          "stability": 10.133188869598646,
+          "difficulty": 4.743715608383524,
+          "interval_days": 10
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9730931605253496,
+          "stability": 21.49744239714562,
+          "difficulty": 2.9725386768547852,
+          "interval_days": 21
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 6.237253333556978,
+          "difficulty": 7.6753496191160036,
+          "interval_days": 6
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9777409619652286,
+          "stability": 0.9269269323074529,
+          "difficulty": 9.221131596722858,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "long_gaps_and_recovery",
+      "kind": "long_gaps",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2592000,
+          "retrievability_before": 0.6675263338730357,
+          "stability": 37.42063838925624,
+          "difficulty": 2.111214235785395,
+          "interval_days": 37
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 15552000,
+          "retrievability_before": 0.7642941987376786,
+          "stability": 281.55063709144804,
+          "difficulty": 2.1043313908464483,
+          "interval_days": 282
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 31536000,
+          "retrievability_before": 0.8811987499179029,
+          "stability": 1463.694425499923,
+          "difficulty": 1.0,
+          "interval_days": 1464
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 63072000,
+          "retrievability_before": 0.9404647338892417,
+          "stability": 9.485480630844963,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 9
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9849483749823834,
+          "stability": 11.515909624739988,
+          "difficulty": 7.0151909490243805,
+          "interval_days": 12
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 432000,
+          "retrievability_before": 0.9467847781078964,
+          "stability": 20.109194841130126,
+          "difficulty": 7.003404127372194,
+          "interval_days": 20
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 10368000,
+          "retrievability_before": 0.7432504104815878,
+          "stability": 63.33531554571764,
+          "difficulty": 7.995948387678838,
+          "interval_days": 63
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86400000,
+          "retrievability_before": 0.6491582794317575,
+          "stability": 437.34016832831895,
+          "difficulty": 7.311516096943078,
+          "interval_days": 437
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 157680000,
+          "retrievability_before": 0.7780576063682045,
+          "stability": 1173.3327139235257,
+          "difficulty": 7.299432950142973,
+          "interval_days": 1173
+        }
+      ]
+    },
+    {
+      "name": "early_reviews_all_grades",
+      "kind": "early_reviews",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.9420554595048913,
+          "stability": 26.194800905837976,
+          "difficulty": 1.0,
+          "interval_days": 26
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1123200,
+          "retrievability_before": 0.940699489510516,
+          "stability": 54.9324927392874,
+          "difficulty": 4.010608969296839,
+          "interval_days": 55
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2332800,
+          "retrievability_before": 0.9411565639167333,
+          "stability": 116.35408139041311,
+          "difficulty": 4.00182672962438,
+          "interval_days": 116
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5011200,
+          "retrievability_before": 0.940489518973201,
+          "stability": 334.14576188881176,
+          "difficulty": 1.9827451068360853,
+          "interval_days": 334
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14428800,
+          "retrievability_before": 0.9403650967857633,
+          "stability": 695.8644180658811,
+          "difficulty": 1.9759907310260874,
+          "interval_days": 696
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 30067200,
+          "retrievability_before": 0.9403349961218268,
+          "stability": 1097.2813780109195,
+          "difficulty": 4.658517097720021,
+          "interval_days": 1097
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 47347200,
+          "retrievability_before": 0.940399999726272,
+          "stability": 7.893552235197438,
+          "difficulty": 8.229519261401144,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.9397027270655028,
+          "stability": 12.849228350252675,
+          "difficulty": 8.21651811143658,
+          "interval_days": 13
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.9435367957949043,
+          "stability": 25.93508053763568,
+          "difficulty": 7.605789943831531,
+          "interval_days": 26
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1123200,
+          "retrievability_before": 0.9402249546371696,
+          "stability": 42.151866671328456,
+          "difficulty": 7.593412523184538,
+          "interval_days": 42
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1814400,
+          "retrievability_before": 0.9405162486988209,
+          "stability": 56.75093474765196,
+          "difficulty": 8.387623455210313,
+          "interval_days": 57
+        }
+      ]
+    },
+    {
+      "name": "late_reviews_all_grades",
+      "kind": "late_reviews",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.8225279534224971,
+          "stability": 19.89210120412423,
+          "difficulty": 2.111214235785395,
+          "interval_days": 20
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5184000,
+          "retrievability_before": 0.8088840758377498,
+          "stability": 234.88618233829902,
+          "difficulty": 1.0,
+          "interval_days": 235
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 60912000,
+          "retrievability_before": 0.8093429811065516,
+          "stability": 841.1472018477065,
+          "difficulty": 4.010608969296839,
+          "interval_days": 841
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 217987200,
+          "retrievability_before": 0.8094044042354549,
+          "stability": 2880.5379800161813,
+          "difficulty": 4.00182672962438,
+          "interval_days": 2881
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 746755200,
+          "retrievability_before": 0.8093731657120817,
+          "stability": 13.28082147342487,
+          "difficulty": 8.013669602902612,
+          "interval_days": 13
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3369600,
+          "retrievability_before": 0.8113756558397658,
+          "stability": 40.43532631699672,
+          "difficulty": 8.000884302596546,
+          "interval_days": 40
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 10368000,
+          "retrievability_before": 0.810395512608824,
+          "stability": 170.33716284027508,
+          "difficulty": 7.318101364612649,
+          "interval_days": 170
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 44064000,
+          "retrievability_before": 0.809572618712532,
+          "stability": 340.89356324043484,
+          "difficulty": 8.204859078650305,
+          "interval_days": 341
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 88387200,
+          "retrievability_before": 0.809359026833339,
+          "stability": 725.1953719878697,
+          "difficulty": 8.191882588868491,
+          "interval_days": 725
+        }
+      ]
+    },
+    {
+      "name": "high_stability_lapses",
+      "kind": "lapses",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.9024733005284542,
+          "stability": 65.62422616189994,
+          "difficulty": 1.0,
+          "interval_days": 66
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3456000,
+          "retrievability_before": 0.930309072475856,
+          "stability": 292.68025507208415,
+          "difficulty": 1.0,
+          "interval_days": 293
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 12960000,
+          "retrievability_before": 0.9391570665573352,
+          "stability": 659.3378773683629,
+          "difficulty": 1.0,
+          "interval_days": 659
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 25920000,
+          "retrievability_before": 0.9447116955416995,
+          "stability": 7.332356848984115,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 7
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9808357845256036,
+          "stability": 9.42175250730583,
+          "difficulty": 7.0151909490243805,
+          "interval_days": 9
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.9477555237894996,
+          "stability": 16.55603257715515,
+          "difficulty": 7.003404127372194,
+          "interval_days": 17
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1209600,
+          "retrievability_before": 0.9111017230393341,
+          "stability": 36.321975537184045,
+          "difficulty": 6.99162909254166,
+          "interval_days": 36
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3456000,
+          "retrievability_before": 0.8932374699882432,
+          "stability": 2.495766568311358,
+          "difficulty": 8.996397308937453,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9144808128323695,
+          "stability": 3.678626575889921,
+          "difficulty": 9.318990135084116,
+          "interval_days": 4
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 864000,
+          "retrievability_before": 0.8185027905155432,
+          "stability": 13.10068389674299,
+          "difficulty": 9.07665674258577,
+          "interval_days": 13
+        }
+      ]
+    },
+    {
+      "name": "difficulty_extremes",
+      "kind": "difficulty_clamping",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7661957302284143,
+          "stability": 0.10088578982099844,
+          "difficulty": 8.806304468856837,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.6936817601938027,
+          "stability": 0.05503453011833104,
+          "difficulty": 9.592868765339693,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.6360298619300166,
+          "stability": 0.033369187408475304,
+          "difficulty": 9.85140710095639,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.5907280913280574,
+          "stability": 0.021934476251248988,
+          "difficulty": 9.936386893812918,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.554688607615003,
+          "stability": 0.2503363953944075,
+          "difficulty": 9.900358727392781,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.7146870714109718,
+          "stability": 1.3269632870406132,
+          "difficulty": 9.85229162666759,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 432000,
+          "retrievability_before": 0.7878595576761126,
+          "stability": 4.58190787696365,
+          "difficulty": 9.788162740806934,
+          "interval_days": 5
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 1296000,
+          "retrievability_before": 0.8012077994266776,
+          "stability": 13.578697030942275,
+          "difficulty": 9.702604969697727,
+          "interval_days": 14
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3888000,
+          "retrievability_before": 0.8000553555852905,
+          "stability": 37.547054881242566,
+          "difficulty": 9.588457778475957,
+          "interval_days": 38
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 10368000,
+          "retrievability_before": 0.8034687721792836,
+          "stability": 97.29236159131896,
+          "difficulty": 9.436167915206983,
+          "interval_days": 97
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 25920000,
+          "retrievability_before": 0.8068266656708413,
+          "stability": 240.95159108138765,
+          "difficulty": 9.232989876341145,
+          "interval_days": 241
+        }
+      ]
+    },
+    {
+      "name": "random_01",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7661957302284143,
+          "stability": 1.219217274379578,
+          "difficulty": 7.604209769076838,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.913030760926778,
+          "stability": 2.342084543898678,
+          "difficulty": 8.39479117018528,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 122372,
+          "retrievability_before": 0.9475108779279533,
+          "stability": 0.5298842283594122,
+          "difficulty": 9.457607142356784,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.8508641627693061,
+          "stability": 0.977705869009588,
+          "difficulty": 9.625162714886104,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 215726,
+          "retrievability_before": 0.843931953522661,
+          "stability": 0.32784935099373813,
+          "difficulty": 9.862021902573439,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 290757,
+          "retrievability_before": 0.701449609896155,
+          "stability": 1.1115305110759155,
+          "difficulty": 9.847388249967702,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 1.1598101759395592,
+          "difficulty": 9.832769231014572,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 1.206805857995057,
+          "difficulty": 9.818164831080395,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9123871103386687,
+          "stability": 1.8560268490743677,
+          "difficulty": 9.803575035546153,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8947857323414259,
+          "stability": 2.540370057384333,
+          "difficulty": 9.854832324489031,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.8881737428707198,
+          "stability": 4.048107303730148,
+          "difficulty": 9.84020586146138,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 986814,
+          "retrievability_before": 0.8185394802931623,
+          "stability": 7.806385011025194,
+          "difficulty": 9.825594024896755,
+          "interval_days": 8
+        }
+      ]
+    },
+    {
+      "name": "random_02",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 2.3065,
+          "difficulty": 2.111214235785395,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 10.971048263078135,
+          "difficulty": 2.1043313908464483,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 950400,
+          "retrievability_before": 0.8998188390602377,
+          "stability": 46.316858440073425,
+          "difficulty": 2.0974554287524403,
+          "interval_days": 46
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 65.04671555951936,
+          "difficulty": 1.0,
+          "interval_days": 65
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5616000,
+          "retrievability_before": 0.9000493503914782,
+          "stability": 392.26107991740344,
+          "difficulty": 1.0,
+          "interval_days": 392
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 478.6409815065644,
+          "difficulty": 1.0,
+          "interval_days": 479
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3974400,
+          "retrievability_before": 0.9862119705355501,
+          "stability": 552.5283989834062,
+          "difficulty": 4.010608969296839,
+          "interval_days": 553
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 552.5283989834062,
+          "difficulty": 4.00182672962438,
+          "interval_days": 553
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 47779200,
+          "retrievability_before": 0.8999413754466613,
+          "stability": 1915.9845405295007,
+          "difficulty": 1.9827451068360853,
+          "interval_days": 1916
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 77951299,
+          "retrievability_before": 0.9431633790849496,
+          "stability": 3392.059759036211,
+          "difficulty": 1.9759907310260874,
+          "interval_days": 3392
+        }
+      ]
+    },
+    {
+      "name": "random_03",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 214538,
+          "retrievability_before": 0.8673675017566826,
+          "stability": 0.4071751592047922,
+          "difficulty": 8.378632117467106,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 0.45388394480618327,
+          "difficulty": 8.365481854646477,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.837433348537306,
+          "stability": 1.6791549383769016,
+          "difficulty": 8.352344742088668,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 1.7051671292605666,
+          "difficulty": 8.339220766643416,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 1.7051671292605666,
+          "difficulty": 8.882725721882464,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8886741386154527,
+          "stability": 3.6954354786105776,
+          "difficulty": 8.869071365457419,
+          "interval_days": 4
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 722002,
+          "retrievability_before": 0.838981349923631,
+          "stability": 7.0825463542916545,
+          "difficulty": 9.234465240413103,
+          "interval_days": 7
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 548749,
+          "retrievability_before": 0.9109858305791178,
+          "stability": 11.391376288186747,
+          "difficulty": 9.220459144469528,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 11.391376288186747,
+          "difficulty": 9.206467054621896,
+          "interval_days": 11
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 11.391376288186747,
+          "difficulty": 9.4584442215196,
+          "interval_days": 11
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 299095,
+          "retrievability_before": 0.9652050789830066,
+          "stability": 12.67730377089587,
+          "difficulty": 9.625718407042271,
+          "interval_days": 13
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3498194,
+          "retrievability_before": 0.8046728417632446,
+          "stability": 20.1842464447956,
+          "difficulty": 9.736762806369265,
+          "interval_days": 20
+        }
+      ]
+    },
+    {
+      "name": "random_04",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 7.513320366762569,
+          "difficulty": 4.752858488532557,
+          "interval_days": 8
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.895630333458037,
+          "stability": 1.2104688803635977,
+          "difficulty": 8.260528635039767,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 0.4243976015985741,
+          "difficulty": 9.41347596003969,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 290575,
+          "retrievability_before": 0.7266625671611543,
+          "stability": 0.19769894950476985,
+          "difficulty": 9.792441905725354,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 0.0780917068982841,
+          "difficulty": 9.917005435103802,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 103257,
+          "retrievability_before": 0.6690156188663814,
+          "stability": 0.3316020265063235,
+          "difficulty": 9.902316798965535,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 5788800,
+          "retrievability_before": 0.4420694068394487,
+          "stability": 1.2881423580563889,
+          "difficulty": 9.920381708412991,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9164353564139422,
+          "stability": 2.404940318614203,
+          "difficulty": 9.879005354873838,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9121599439447788,
+          "stability": 0.5661366221996156,
+          "difficulty": 9.945458252207453,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 107268,
+          "retrievability_before": 0.8564527918911227,
+          "stability": 0.8768457211996805,
+          "difficulty": 9.949021015466698,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 111668,
+          "retrievability_before": 0.8907196400443905,
+          "stability": 1.2116237078455856,
+          "difficulty": 9.951386143742953,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 2.162589420292786,
+          "difficulty": 9.920370027684388,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 703859,
+          "retrievability_before": 0.7896181232444621,
+          "stability": 4.596594866180928,
+          "difficulty": 9.905678026953542,
+          "interval_days": 5
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 174585,
+          "retrievability_before": 0.9466921743460063,
+          "stability": 0.8057157562230485,
+          "difficulty": 9.954225378145884,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "random_05",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 0.42437996387663374,
+          "difficulty": 5.200020369516838,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 107896,
+          "retrievability_before": 0.8314595988143026,
+          "stability": 0.172502454829171,
+          "difficulty": 8.40750770461851,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 31881600,
+          "retrievability_before": 0.3074508551905315,
+          "stability": 1.89622673072742,
+          "difficulty": 8.92805777348164,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8962978989372037,
+          "stability": 3.8723146446641046,
+          "difficulty": 8.914358085004997,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 5961600,
+          "retrievability_before": 0.6378460758696172,
+          "stability": 17.876170456704045,
+          "difficulty": 8.90067209621683,
+          "interval_days": 18
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1555200,
+          "retrievability_before": 0.8995250401587372,
+          "stability": 1.783225426828268,
+          "difficulty": 9.623886762753054,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 116546,
+          "retrievability_before": 0.9346762565186116,
+          "stability": 2.5566532713203305,
+          "difficulty": 9.609491245287138,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 31708800,
+          "retrievability_before": 0.46585049467041134,
+          "stability": 13.032356762728634,
+          "difficulty": 9.595110123338689,
+          "interval_days": 13
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 1123200,
+          "retrievability_before": 0.9001706929610729,
+          "stability": 25.056217482638694,
+          "difficulty": 9.445043163723568,
+          "interval_days": 25
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1942615,
+          "retrievability_before": 0.908685109524991,
+          "stability": 31.772950012928547,
+          "difficulty": 9.61682216038797,
+          "interval_days": 32
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 10138204,
+          "retrievability_before": 0.7900548260317845,
+          "stability": 60.987014178677185,
+          "difficulty": 9.60243370752442,
+          "interval_days": 61
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 84.11252351487168,
+          "difficulty": 9.454813948465148,
+          "interval_days": 84
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 4608793,
+          "retrievability_before": 0.9285107100889439,
+          "stability": 98.33511455138395,
+          "difficulty": 9.623308462618,
+          "interval_days": 98
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 12709710,
+          "retrievability_before": 0.870097699200276,
+          "stability": 142.98527501751673,
+          "difficulty": 9.60891352345222,
+          "interval_days": 143
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 2282130,
+          "retrievability_before": 0.975022048659239,
+          "stability": 164.26515060862275,
+          "difficulty": 9.463459016916596,
+          "interval_days": 164
+        }
+      ]
+    },
+    {
+      "name": "random_06",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 0.08335671711031604,
+          "difficulty": 8.806304468856837,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 381179,
+          "retrievability_before": 0.5504172482499377,
+          "stability": 1.532918470488119,
+          "difficulty": 8.39265541785738,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 25833600,
+          "retrievability_before": 0.44446595716793313,
+          "stability": 14.993885692537567,
+          "difficulty": 8.37949113173636,
+          "interval_days": 15
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2691091,
+          "retrievability_before": 0.8430059434201916,
+          "stability": 36.65564815706746,
+          "difficulty": 8.366340009901462,
+          "interval_days": 37
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 8411854,
+          "retrievability_before": 0.8209663531704385,
+          "stability": 135.4828388278665,
+          "difficulty": 7.8056753390629074,
+          "interval_days": 135
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 19025683,
+          "retrievability_before": 0.8634155337527333,
+          "stability": 402.6781956871757,
+          "difficulty": 7.05766266220377,
+          "interval_days": 403
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 37531686,
+          "retrievability_before": 0.8947717165074456,
+          "stability": 6.014408966969622,
+          "difficulty": 9.018102094257113,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.9001647034078987,
+          "stability": 10.769017026309557,
+          "difficulty": 9.004312361459693,
+          "interval_days": 11
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 950400,
+          "retrievability_before": 0.89853539652158,
+          "stability": 25.587118239652153,
+          "difficulty": 8.656828321000315,
+          "interval_days": 26
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 701310,
+          "retrievability_before": 0.9596111530083801,
+          "stability": 39.48742066994815,
+          "difficulty": 8.193231306975699,
+          "interval_days": 39
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 10381045,
+          "retrievability_before": 0.8081857955602617,
+          "stability": 78.24132370169325,
+          "difficulty": 8.785811115446212,
+          "interval_days": 78
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 6739200,
+          "retrievability_before": 0.9002120860097901,
+          "stability": 162.60559180154615,
+          "difficulty": 8.365314140727193,
+          "interval_days": 163
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 6393600,
+          "retrievability_before": 0.9447031056918549,
+          "stability": 216.28184171304312,
+          "difficulty": 8.352177195883304,
+          "interval_days": 216
+        }
+      ]
+    },
+    {
+      "name": "random_07",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 36460800,
+          "retrievability_before": 0.5455855537351852,
+          "stability": 107.67415592493568,
+          "difficulty": 4.010608969296839,
+          "interval_days": 108
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 12470948,
+          "retrievability_before": 0.8788193397186571,
+          "stability": 4.04211349717982,
+          "difficulty": 8.016556265363716,
+          "interval_days": 4
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 174849,
+          "retrievability_before": 0.9408422060764245,
+          "stability": 9.653324989555683,
+          "difficulty": 7.339010167023143,
+          "interval_days": 10
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 263045,
+          "retrievability_before": 0.9598204599958661,
+          "stability": 12.731968241552035,
+          "difficulty": 8.218739316040583,
+          "interval_days": 13
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 899431,
+          "retrievability_before": 0.915720569859635,
+          "stability": 32.317983669686406,
+          "difficulty": 7.608753371506057,
+          "interval_days": 32
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 8467200,
+          "retrievability_before": 0.8083878577196166,
+          "stability": 2.7188033141735928,
+          "difficulty": 9.199241862987952,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.8930969817366731,
+          "stability": 5.112472486862964,
+          "difficulty": 9.185270990421802,
+          "interval_days": 5
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 25488000,
+          "retrievability_before": 0.5352788662727676,
+          "stability": 1.697505935832648,
+          "difficulty": 9.71743248400575,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 1.7225699698263273,
+          "difficulty": 9.702943420818581,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 1.7463190329574292,
+          "difficulty": 9.688468846694601,
+          "interval_days": 2
+        }
+      ]
+    },
+    {
+      "name": "random_08",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 298256,
+          "retrievability_before": 0.9542852058192565,
+          "stability": 34.614276209412175,
+          "difficulty": 1.0,
+          "interval_days": 35
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 7368382,
+          "retrievability_before": 0.8277532567750737,
+          "stability": 144.8295547008383,
+          "difficulty": 4.010608969296839,
+          "interval_days": 145
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 9536395,
+          "retrievability_before": 0.9177640034944129,
+          "stability": 508.8832419290132,
+          "difficulty": 1.994461961754711,
+          "interval_days": 509
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 34765994,
+          "retrievability_before": 0.9153659701231308,
+          "stability": 1244.1763528369418,
+          "difficulty": 1.9876958690897946,
+          "interval_days": 1244
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 107481600,
+          "retrievability_before": 0.9000097383054837,
+          "stability": 4695.453271424678,
+          "difficulty": 1.0,
+          "interval_days": 4695
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 405648000,
+          "retrievability_before": 0.9000066322073405,
+          "stability": 10880.52655092085,
+          "difficulty": 1.0,
+          "interval_days": 10881
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 10880.52655092085,
+          "difficulty": 4.010608969296839,
+          "interval_days": 10881
+        }
+      ]
+    },
+    {
+      "name": "random_09",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 292753,
+          "retrievability_before": 0.8328494127463344,
+          "stability": 0.43101359200188527,
+          "difficulty": 8.378632117467106,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 107258,
+          "retrievability_before": 0.8328453270691196,
+          "stability": 1.633951822132836,
+          "difficulty": 8.365481854646477,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 1.6622458537465996,
+          "difficulty": 8.352344742088668,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8867965649441817,
+          "stability": 0.4607559888838108,
+          "difficulty": 9.443655290077135,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 32659200,
+          "retrievability_before": 0.3563723839006869,
+          "stability": 2.595912461227175,
+          "difficulty": 9.615900825186557,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 435936,
+          "retrievability_before": 0.8491220323556453,
+          "stability": 5.139236319635365,
+          "difficulty": 9.601513293658208,
+          "interval_days": 5
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 432000,
+          "retrievability_before": 0.9018758591644842,
+          "stability": 8.029698952917832,
+          "difficulty": 9.587140149661387,
+          "interval_days": 8
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.900254370318011,
+          "stability": 10.620815616740199,
+          "difficulty": 9.711152761373041,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3136864,
+          "retrievability_before": 0.7979260446349254,
+          "stability": 21.09951452785019,
+          "difficulty": 9.696669977908506,
+          "interval_days": 21
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 21.09951452785019,
+          "difficulty": 9.682201677227436,
+          "interval_days": 21
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 21.09951452785019,
+          "difficulty": 9.774259033238568,
+          "interval_days": 21
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 21.09951452785019,
+          "difficulty": 9.835370996031548,
+          "interval_days": 21
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1123396,
+          "retrievability_before": 0.9297296906018208,
+          "stability": 26.630596777577374,
+          "difficulty": 9.820763994332355,
+          "interval_days": 27
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5984503,
+          "retrievability_before": 0.8228906726216219,
+          "stability": 60.145748564119074,
+          "difficulty": 9.746100042932929,
+          "interval_days": 60
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 5184000,
+          "retrievability_before": 0.9001665963427453,
+          "stability": 80.64310002082259,
+          "difficulty": 9.731582312186832,
+          "interval_days": 81
+        }
+      ]
+    },
+    {
+      "name": "random_10",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 19699200,
+          "retrievability_before": 0.4931915528113775,
+          "stability": 59.90041524105078,
+          "difficulty": 2.111214235785395,
+          "interval_days": 60
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1566033,
+          "retrievability_before": 0.9609682908660386,
+          "stability": 2.9400855023750947,
+          "difficulty": 7.392238132342694,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.8986080624541314,
+          "stability": 7.784207299111042,
+          "difficulty": 7.38007426350719,
+          "interval_days": 8
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1226082,
+          "retrievability_before": 0.8549388255882647,
+          "stability": 17.366435216726416,
+          "difficulty": 8.24599957687359,
+          "interval_days": 17
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 20390400,
+          "retrievability_before": 0.6633497742280946,
+          "stability": 53.09115274617489,
+          "difficulty": 8.820841152005809,
+          "interval_days": 53
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 8235659,
+          "retrievability_before": 0.8553670311696395,
+          "stability": 141.7951016441298,
+          "difficulty": 8.412049583105304,
+          "interval_days": 142
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 15911165,
+          "retrievability_before": 0.8811251519334332,
+          "stability": 245.53576609409419,
+          "difficulty": 8.398865902819036,
+          "interval_days": 246
+        }
+      ]
+    },
+    {
+      "name": "random_11",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 41212800,
+          "retrievability_before": 0.30506498865809895,
+          "stability": 0.20176633585888237,
+          "difficulty": 8.806304468856837,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7613838550512164,
+          "stability": 0.6744786885708497,
+          "difficulty": 9.192797649512254,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 0.7272927795746094,
+          "difficulty": 9.17883322115958,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.8766779560325182,
+          "stability": 0.24516146099064687,
+          "difficulty": 9.715316433026087,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 0.48609164472279515,
+          "difficulty": 9.605416820494465,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 0.921348666751731,
+          "difficulty": 9.458793878776717,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.894274105612365,
+          "stability": 1.7432033854366886,
+          "difficulty": 9.444563454194778,
+          "interval_days": 2
+        }
+      ]
+    },
+    {
+      "name": "random_12",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 0.7750839828558984,
+          "difficulty": 7.394502741279718,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 0.8281648000472626,
+          "difficulty": 7.382336607835277,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 0.8810323149596583,
+          "difficulty": 7.37018264052428,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 122163,
+          "retrievability_before": 0.8910646618043954,
+          "stability": 2.0380441931727757,
+          "difficulty": 8.239433056587904,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 457428,
+          "retrievability_before": 0.8278378163142734,
+          "stability": 4.908131853357235,
+          "difficulty": 8.816481989840325,
+          "interval_days": 5
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 432000,
+          "retrievability_before": 0.8987209105964712,
+          "stability": 0.9128666694299548,
+          "difficulty": 9.596214047279823,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.8936154074317955,
+          "stability": 1.3625056788377747,
+          "difficulty": 9.717176437455787,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9198146186680389,
+          "stability": 1.790379782201821,
+          "difficulty": 9.797476908901974,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 300205,
+          "retrievability_before": 0.8608360882293944,
+          "stability": 3.2787129121094876,
+          "difficulty": 9.782907801289909,
+          "interval_days": 3
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 110367,
+          "retrievability_before": 0.9604644409149253,
+          "stability": 3.6880798847500467,
+          "difficulty": 9.841112451296619,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.8943258742817617,
+          "stability": 5.650419906739414,
+          "difficulty": 9.82649970814216,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 5.650419906739414,
+          "difficulty": 9.811901577730856,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 965636,
+          "retrievability_before": 0.848207856198889,
+          "stability": 9.851744952984427,
+          "difficulty": 9.797318045449963,
+          "interval_days": 10
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 9.851744952984427,
+          "difficulty": 9.850678642887441,
+          "interval_days": 10
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2797681,
+          "retrievability_before": 0.8019466462468888,
+          "stability": 18.439897616666535,
+          "difficulty": 9.836056333541391,
+          "interval_days": 18
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1838710,
+          "retrievability_before": 0.8908224513326811,
+          "stability": 23.129315883654847,
+          "difficulty": 9.876394923726755,
+          "interval_days": 23
+        }
+      ]
+    },
+    {
+      "name": "random_13",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 284875,
+          "retrievability_before": 0.8328494127463344,
+          "stability": 0.43101359200188527,
+          "difficulty": 8.378632117467106,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 374991,
+          "retrievability_before": 0.7000781647633596,
+          "stability": 1.8017551614817713,
+          "difficulty": 8.908888813128176,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 109060,
+          "retrievability_before": 0.9352031752471679,
+          "stability": 2.977397245821194,
+          "difficulty": 8.895208293611885,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 177439,
+          "retrievability_before": 0.9249512224295526,
+          "stability": 5.069024130484353,
+          "difficulty": 8.88154145461511,
+          "interval_days": 5
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 1767656,
+          "retrievability_before": 0.7834489316289664,
+          "stability": 23.8425683230472,
+          "difficulty": 8.493033098212534,
+          "interval_days": 24
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 6164434,
+          "retrievability_before": 0.8100774401293963,
+          "stability": 2.360864070040782,
+          "difficulty": 9.48989859605423,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 100249,
+          "retrievability_before": 0.9478542735140455,
+          "stability": 2.8729576547570006,
+          "difficulty": 9.646599286632211,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.89699980825758,
+          "stability": 6.266669237171552,
+          "difficulty": 9.513737605994777,
+          "interval_days": 6
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 184081,
+          "retrievability_before": 0.9588924143174732,
+          "stability": 9.045783998797441,
+          "difficulty": 9.336479743042629,
+          "interval_days": 9
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 14.145032920667301,
+          "difficulty": 9.099990562508287,
+          "interval_days": 14
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3118418,
+          "retrievability_before": 0.8245169906601122,
+          "stability": 30.99458998408652,
+          "difficulty": 9.086118941242617,
+          "interval_days": 31
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 8310974,
+          "retrievability_before": 0.8064083276087981,
+          "stability": 52.806499651771446,
+          "difficulty": 9.37855153563635,
+          "interval_days": 53
+        }
+      ]
+    },
+    {
+      "name": "random_14",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.9024733005284542,
+          "stability": 1.3886324609821161,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9209363733716734,
+          "stability": 5.5208221053259114,
+          "difficulty": 6.018776394938751,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1493824,
+          "retrievability_before": 0.8069552379713891,
+          "stability": 27.865495776036983,
+          "difficulty": 6.007985987840651,
+          "interval_days": 28
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3321686,
+          "retrievability_before": 0.877315723105357,
+          "stability": 59.922609211286556,
+          "difficulty": 7.335143440172496,
+          "interval_days": 60
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 5184000,
+          "retrievability_before": 0.8999113040764867,
+          "stability": 95.93598563344217,
+          "difficulty": 8.216172402567652,
+          "interval_days": 96
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 8294400,
+          "retrievability_before": 0.8999541669843414,
+          "stability": 136.41174229489718,
+          "difficulty": 8.801040483755203,
+          "interval_days": 136
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 14980945,
+          "retrievability_before": 0.8828630469434471,
+          "stability": 186.95503947990218,
+          "difficulty": 9.189303170900084,
+          "interval_days": 187
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 186.95503947990218,
+          "difficulty": 9.17534223702602,
+          "interval_days": 187
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 22501760,
+          "retrievability_before": 0.875792512053119,
+          "stability": 244.9517842624106,
+          "difficulty": 9.437782117182957,
+          "interval_days": 245
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 308.2982173363366,
+          "difficulty": 9.235143469395679,
+          "interval_days": 308
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 382.1981944412515,
+          "difficulty": 8.964792428478878,
+          "interval_days": 382
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 35202532,
+          "retrievability_before": 0.8956225864556064,
+          "stability": 544.9254284241418,
+          "difficulty": 8.951056005347237,
+          "interval_days": 545
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 32177161,
+          "retrievability_before": 0.9240327896704558,
+          "stability": 703.347547807409,
+          "difficulty": 8.937333318638727,
+          "interval_days": 703
+        }
+      ]
+    },
+    {
+      "name": "random_15",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 0.212,
+          "difficulty": 7.604209769076838,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 198207,
+          "retrievability_before": 0.6984830026911623,
+          "stability": 1.8562922222581406,
+          "difficulty": 7.5918339286046,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8947958656632249,
+          "stability": 7.927408496364649,
+          "difficulty": 6.772365417380022,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.8993725401677409,
+          "stability": 20.799780795507843,
+          "difficulty": 6.760821421259481,
+          "interval_days": 21
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 6839133,
+          "retrievability_before": 0.7870982011941093,
+          "stability": 59.207040359998054,
+          "difficulty": 7.834910683007112,
+          "interval_days": 59
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3566238,
+          "retrievability_before": 0.9232135086468385,
+          "stability": 98.12105404646253,
+          "difficulty": 7.822304141620943,
+          "interval_days": 98
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 23155200,
+          "retrievability_before": 0.8180676647081355,
+          "stability": 245.2785332268062,
+          "difficulty": 7.809710206776161,
+          "interval_days": 245
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 16243200,
+          "retrievability_before": 0.917211592940598,
+          "stability": 4.875752456181899,
+          "difficulty": 9.265295008234755,
+          "interval_days": 5
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 36201600,
+          "retrievability_before": 0.5038365372453065,
+          "stability": 43.18984112473883,
+          "difficulty": 9.005019206536264,
+          "interval_days": 43
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3715200,
+          "retrievability_before": 0.9003023568837226,
+          "stability": 67.90119014507118,
+          "difficulty": 8.991242556626565,
+          "interval_days": 68
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5875200,
+          "retrievability_before": 0.8999000672863376,
+          "stability": 136.13172228154318,
+          "difficulty": 8.639391196444862,
+          "interval_days": 136
+        }
+      ]
+    },
+    {
+      "name": "random_16",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 522602,
+          "retrievability_before": 0.8225279534224971,
+          "stability": 0.7012250920627185,
+          "difficulty": 7.394502741279718,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 0.7542011353380248,
+          "difficulty": 7.382336607835277,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.879480079094742,
+          "stability": 0.25484195848146685,
+          "difficulty": 9.12482021240336,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7839740996655135,
+          "stability": 0.987006974078384,
+          "difficulty": 9.110923761487795,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 123685,
+          "retrievability_before": 0.8990989961551069,
+          "stability": 2.0031808494462893,
+          "difficulty": 9.097041207023144,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.900109140347955,
+          "stability": 0.5119893795453143,
+          "difficulty": 9.688431954165138,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 40348800,
+          "retrievability_before": 0.3506015176908168,
+          "stability": 0.4321216227857883,
+          "difficulty": 9.88281807129363,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 129038,
+          "retrievability_before": 0.8330742994313122,
+          "stability": 0.740650755295646,
+          "difficulty": 9.907437544343672,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "random_17",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 0.42437996387663374,
+          "difficulty": 5.200020369516838,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 0.471775903193459,
+          "difficulty": 5.190048718444159,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 113467,
+          "retrievability_before": 0.8408318542443302,
+          "stability": 2.1126874513418397,
+          "difficulty": 6.792158564870351,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 123459,
+          "retrievability_before": 0.9429144197366032,
+          "stability": 4.485193031291891,
+          "difficulty": 6.780594775602319,
+          "interval_days": 4
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.9076707819677011,
+          "stability": 8.88065152916606,
+          "difficulty": 7.848037157058201,
+          "interval_days": 9
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 777600,
+          "retrievability_before": 0.8990802397177591,
+          "stability": 19.462245327963096,
+          "difficulty": 7.835417489197981,
+          "interval_days": 19
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 19.462245327963096,
+          "difficulty": 7.822810441005622,
+          "interval_days": 19
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 4407101,
+          "retrievability_before": 0.8218605402733584,
+          "stability": 2.124276580310206,
+          "difficulty": 9.269600966144388,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 27907200,
+          "retrievability_before": 0.4617622469420772,
+          "stability": 8.90586208605495,
+          "difficulty": 9.500355454028504,
+          "interval_days": 9
+        }
+      ]
+    },
+    {
+      "name": "random_18",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 0.6075801062519337,
+          "difficulty": 7.394502741279718,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 17366400,
+          "retrievability_before": 0.4098282854621592,
+          "stability": 6.189174700279058,
+          "difficulty": 8.25557787278606,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 351385,
+          "retrievability_before": 0.9271146137715433,
+          "stability": 11.058809399711349,
+          "difficulty": 8.24255066421011,
+          "interval_days": 11
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 950400,
+          "retrievability_before": 0.9003659015253157,
+          "stability": 17.654195178235906,
+          "difficulty": 8.818551603060461,
+          "interval_days": 18
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3372451,
+          "retrievability_before": 0.837197216898741,
+          "stability": 39.13117497764119,
+          "difficulty": 8.804961420754239,
+          "interval_days": 39
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3369600,
+          "retrievability_before": 0.9002305205350697,
+          "stability": 64.19266185518418,
+          "difficulty": 8.791384828630322,
+          "interval_days": 64
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3756147,
+          "retrievability_before": 0.9251089029768236,
+          "stability": 2.9356913727330265,
+          "difficulty": 9.58796478105079,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.8985043884057519,
+          "stability": 6.485933442077665,
+          "difficulty": 9.435510181016005,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.9052603755182116,
+          "stability": 10.271056847181184,
+          "difficulty": 9.421303040131827,
+          "interval_days": 10
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 864000,
+          "retrievability_before": 0.9018268520412095,
+          "stability": 1.3531808714278002,
+          "difficulty": 9.795014613727497,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 0.4709667811344239,
+          "difficulty": 9.917851066729693,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 362101,
+          "retrievability_before": 0.7087142913510792,
+          "stability": 1.060569976133485,
+          "difficulty": 9.930694079251717,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 277936,
+          "retrievability_before": 0.8148423142405933,
+          "stability": 1.7579799938624605,
+          "difficulty": 9.939219869448221,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 109667,
+          "retrievability_before": 0.9339441920617063,
+          "stability": 0.4391169377813993,
+          "difficulty": 9.965250353689354,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.8345037875989741,
+          "stability": 0.7260840793511109,
+          "difficulty": 9.962159934742312,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 19872000,
+          "retrievability_before": 0.41257196411248537,
+          "stability": 2.5791035288397826,
+          "difficulty": 9.960108370631744,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.889282496771456,
+          "stability": 5.148991569982972,
+          "difficulty": 9.93200681634364,
+          "interval_days": 5
+        }
+      ]
+    },
+    {
+      "name": "random_19",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 0.212,
+          "difficulty": 7.604209769076838,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 88241,
+          "retrievability_before": 0.7661957302284143,
+          "stability": 0.0998362097615688,
+          "difficulty": 9.197748411765964,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 0.041248918828920345,
+          "difficulty": 9.72153372755511,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 14083200,
+          "retrievability_before": 0.27969794193109837,
+          "stability": 0.3128225507328065,
+          "difficulty": 9.800369481119624,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.803447886121796,
+          "stability": 0.8143821592959554,
+          "difficulty": 9.785797480935342,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 271151,
+          "retrievability_before": 0.7900186503758772,
+          "stability": 0.3090895165838496,
+          "difficulty": 9.914821457857414,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.8023194985679921,
+          "stability": 0.7610675609581649,
+          "difficulty": 9.900135005696395,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 118222,
+          "retrievability_before": 0.880173651943095,
+          "stability": 1.1039213336482667,
+          "difficulty": 9.91893333236937,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 300111,
+          "retrievability_before": 0.8185305082938102,
+          "stability": 3.3256902679466696,
+          "difficulty": 9.877072999050764,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.9069230846065012,
+          "stability": 6.1887550955526365,
+          "difficulty": 9.821224893028612,
+          "interval_days": 6
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.9021138278429718,
+          "stability": 1.029708416424426,
+          "difficulty": 9.926466207306069,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "random_20",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 10.964332335820698,
+          "difficulty": 2.111214235785395,
+          "interval_days": 11
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 950400,
+          "retrievability_before": 0.8997767176252718,
+          "stability": 77.10745326192749,
+          "difficulty": 1.0,
+          "interval_days": 77
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 20.568520779161627,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 21
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1814400,
+          "retrievability_before": 0.8985673802880745,
+          "stability": 47.56893835053632,
+          "difficulty": 7.0151909490243805,
+          "interval_days": 48
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 13.098851427304147,
+          "difficulty": 9.004141930942698,
+          "interval_days": 13
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 13.098851427304147,
+          "difficulty": 8.990366158308593,
+          "interval_days": 13
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 1039033,
+          "retrievability_before": 0.9059056794330551,
+          "stability": 29.341690168425217,
+          "difficulty": 8.638221946649185,
+          "interval_days": 29
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 29.341690168425217,
+          "difficulty": 9.08121663862528,
+          "interval_days": 29
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 6152533,
+          "retrievability_before": 0.8290783997959223,
+          "stability": 47.61706066650337,
+          "difficulty": 9.375297158711659,
+          "interval_days": 48
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 10988422,
+          "retrievability_before": 0.8202483843094925,
+          "stability": 3.0887565029718154,
+          "difficulty": 9.77989279334468,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 3.0887565029718154,
+          "difficulty": 9.765341269848173,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 812988,
+          "retrievability_before": 0.8120981234731562,
+          "stability": 9.298318707827718,
+          "difficulty": 9.672157626625095,
+          "interval_days": 9
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1146962,
+          "retrievability_before": 0.875379068989705,
+          "stability": 15.072941784909053,
+          "difficulty": 9.657713838295308,
+          "interval_days": 15
+        }
+      ]
+    },
+    {
+      "name": "random_21",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 115283,
+          "retrievability_before": 0.7661957302284143,
+          "stability": 3.348709732599786,
+          "difficulty": 5.200020369516838,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.9073750884394829,
+          "stability": 18.146929719947757,
+          "difficulty": 3.5813192253569843,
+          "interval_days": 18
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 626073,
+          "retrievability_before": 0.9517437690320093,
+          "stability": 1.7422845834157878,
+          "difficulty": 7.875451645700947,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8902459107562393,
+          "stability": 3.5141398616848836,
+          "difficulty": 8.574854167759817,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 785647,
+          "retrievability_before": 0.8239471944036029,
+          "stability": 10.275771368507971,
+          "difficulty": 8.561507682888895,
+          "interval_days": 10
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1816858,
+          "retrievability_before": 0.8440153029013681,
+          "stability": 24.88709294536301,
+          "difficulty": 8.548174544502842,
+          "interval_days": 25
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 6340094,
+          "retrievability_before": 0.8114806257609315,
+          "stability": 47.50257580228618,
+          "difficulty": 9.021438976871597,
+          "interval_days": 48
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 4147200,
+          "retrievability_before": 0.8992827365364906,
+          "stability": 74.31609663815667,
+          "difficulty": 9.007645907191563,
+          "interval_days": 74
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 19.87207774170546,
+          "difficulty": 9.659048326998535,
+          "interval_days": 20
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 19.87207774170546,
+          "difficulty": 9.644617647968374,
+          "interval_days": 20
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1728000,
+          "retrievability_before": 0.8995585611582496,
+          "stability": 28.731528200001804,
+          "difficulty": 9.630201399617244,
+          "interval_days": 29
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 41.63807396328572,
+          "difficulty": 9.491860309280941,
+          "interval_days": 42
+        }
+      ]
+    },
+    {
+      "name": "random_22",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 10800000,
+          "retrievability_before": 0.5403863998707037,
+          "stability": 53.50371945927153,
+          "difficulty": 2.111214235785395,
+          "interval_days": 54
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 4665600,
+          "retrievability_before": 0.8993644349755551,
+          "stability": 302.42028991398803,
+          "difficulty": 1.0,
+          "interval_days": 302
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 26092800,
+          "retrievability_before": 0.9000955159330946,
+          "stability": 6.10933107029274,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 6
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 8899200,
+          "retrievability_before": 0.6430075221734055,
+          "stability": 29.185016875942942,
+          "difficulty": 8.011605503110008,
+          "interval_days": 29
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 29.185016875942942,
+          "difficulty": 8.665239443077706,
+          "interval_days": 29
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 29.185016875942942,
+          "difficulty": 9.099152111769866,
+          "interval_days": 29
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 527135,
+          "retrievability_before": 0.9720847161756113,
+          "stability": 33.805495654068594,
+          "difficulty": 9.085281328954935,
+          "interval_days": 34
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2937600,
+          "retrievability_before": 0.899605366173772,
+          "stability": 53.28336198954866,
+          "difficulty": 9.071424416922817,
+          "interval_days": 53
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3032461,
+          "retrievability_before": 0.9262105914872201,
+          "stability": 2.7184775207299543,
+          "difficulty": 9.680011889453333,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 893672,
+          "retrievability_before": 0.7901545646036098,
+          "stability": 6.309451106801947,
+          "difficulty": 9.665560246860716,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.9034175538827808,
+          "stability": 9.528373438387188,
+          "difficulty": 9.651123055910693,
+          "interval_days": 10
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1396519,
+          "retrievability_before": 0.8606602715421727,
+          "stability": 16.262295435837164,
+          "difficulty": 9.63670030215162,
+          "interval_days": 16
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1248699,
+          "retrievability_before": 0.9099569414035166,
+          "stability": 22.993558332088114,
+          "difficulty": 9.622291971146307,
+          "interval_days": 23
+        }
+      ]
+    },
+    {
+      "name": "random_23",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 208817,
+          "retrievability_before": 0.9678133504004337,
+          "stability": 1.2468488115773837,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 292680,
+          "retrievability_before": 0.8295887320058433,
+          "stability": 3.959664041120489,
+          "difficulty": 8.011605503110008,
+          "interval_days": 4
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 3.959664041120489,
+          "difficulty": 8.665239443077706,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 121994,
+          "retrievability_before": 0.9664648814174036,
+          "stability": 5.252785337025988,
+          "difficulty": 8.651802572931466,
+          "interval_days": 5
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 109118,
+          "retrievability_before": 0.9739583183152329,
+          "stability": 6.019172198656448,
+          "difficulty": 9.090232091208643,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.900219026121357,
+          "stability": 10.601167924153712,
+          "difficulty": 9.076370228414271,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2185055,
+          "retrievability_before": 0.8313893031787198,
+          "stability": 23.454204241236468,
+          "difficulty": 9.062522227482695,
+          "interval_days": 23
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1987200,
+          "retrievability_before": 0.9013378531950732,
+          "stability": 2.008408952321689,
+          "difficulty": 9.677085800319253,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 0.6810862584688968,
+          "difficulty": 9.879088667678333,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 1.262610303154163,
+          "difficulty": 9.823914104181357,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 2.2474897373933036,
+          "difficulty": 9.75030277269835,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 438032,
+          "retrievability_before": 0.836575384484082,
+          "stability": 6.399849118617926,
+          "difficulty": 9.652093964521766,
+          "interval_days": 6
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 88821,
+          "retrievability_before": 0.9782622775507155,
+          "stability": 7.745746868016788,
+          "difficulty": 9.52106834918303,
+          "interval_days": 8
+        }
+      ]
+    },
+    {
+      "name": "random_24",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 547585,
+          "retrievability_before": 0.9206802329132497,
+          "stability": 54.58115434725919,
+          "difficulty": 1.0,
+          "interval_days": 55
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 54.58115434725919,
+          "difficulty": 1.0,
+          "interval_days": 55
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 122031,
+          "retrievability_before": 0.9972587164896206,
+          "stability": 58.56294538845684,
+          "difficulty": 1.0,
+          "interval_days": 59
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5097600,
+          "retrievability_before": 0.8994883728139585,
+          "stability": 360.1107742188534,
+          "difficulty": 1.0,
+          "interval_days": 360
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 7122607,
+          "retrievability_before": 0.9694069139943152,
+          "stability": 490.3130239277784,
+          "difficulty": 4.010608969296839,
+          "interval_days": 490
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 589.5656713358684,
+          "difficulty": 1.994461961754711,
+          "interval_days": 590
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 50976000,
+          "retrievability_before": 0.8999493988700357,
+          "stability": 7.298775082457619,
+          "difficulty": 7.353862453784273,
+          "interval_days": 7
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 546042,
+          "retrievability_before": 0.9128887423659912,
+          "stability": 12.664724813466574,
+          "difficulty": 8.228598956109185,
+          "interval_days": 13
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 432760,
+          "retrievability_before": 0.9508017330407308,
+          "stability": 18.636223145272137,
+          "difficulty": 8.215598726449914,
+          "interval_days": 19
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 5020651,
+          "retrievability_before": 0.8059591551087287,
+          "stability": 39.45596305947869,
+          "difficulty": 8.800659650814943,
+          "interval_days": 39
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 460192,
+          "retrievability_before": 0.9821050729097639,
+          "stability": 2.199635429908891,
+          "difficulty": 9.591013352034084,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 2.199635429908891,
+          "difficulty": 9.713723973599267,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 2.199635429908891,
+          "difficulty": 9.7951850025092,
+          "interval_days": 2
+        }
+      ]
+    },
+    {
+      "name": "random_25",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 18.52175418175859,
+          "difficulty": 1.0,
+          "interval_days": 19
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1925685,
+          "retrievability_before": 0.8877475103445113,
+          "stability": 2.1136867030831743,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 106546,
+          "retrievability_before": 0.9429362080403192,
+          "stability": 6.309186784830251,
+          "difficulty": 6.018776394938751,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 26092800,
+          "retrievability_before": 0.5506250695378995,
+          "stability": 70.96817138795254,
+          "difficulty": 6.007985987840651,
+          "interval_days": 71
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 9023971,
+          "retrievability_before": 0.8716791263284521,
+          "stability": 299.07182817877396,
+          "difficulty": 4.659269302126801,
+          "interval_days": 299
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 8837670,
+          "retrievability_before": 0.9564962891351966,
+          "stability": 400.15545601804627,
+          "difficulty": 6.439802453998088,
+          "interval_days": 400
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 15739427,
+          "retrievability_before": 0.9447293432796869,
+          "stability": 768.5201651463383,
+          "difficulty": 5.235378708626732,
+          "interval_days": 769
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 768.5201651463383,
+          "difficulty": 5.225371699214944,
+          "interval_days": 769
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 72837132,
+          "retrievability_before": 0.8935201455998067,
+          "stability": 1275.9712104465714,
+          "difficulty": 6.8156076055569015,
+          "interval_days": 1276
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 110246400,
+          "retrievability_before": 0.8999984499112912,
+          "stability": 2149.8394610861133,
+          "difficulty": 6.804020367248183,
+          "interval_days": 2150
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 185760000,
+          "retrievability_before": 0.8999948698469153,
+          "stability": 10.136897075814156,
+          "difficulty": 8.934731596672819,
+          "interval_days": 10
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 864000,
+          "retrievability_before": 0.9009313970038515,
+          "stability": 14.703916640322277,
+          "difficulty": 9.27805356166066,
+          "interval_days": 15
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 14.703916640322277,
+          "difficulty": 9.505966680823155,
+          "interval_days": 15
+        }
+      ]
+    },
+    {
+      "name": "random_26",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 174355,
+          "retrievability_before": 0.9678133504004337,
+          "stability": 18.136119871982867,
+          "difficulty": 1.0,
+          "interval_days": 18
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 18.136119871982867,
+          "difficulty": 4.010608969296839,
+          "interval_days": 18
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 27.090939586931967,
+          "difficulty": 1.994461961754711,
+          "interval_days": 27
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1132918,
+          "retrievability_before": 0.9422798178919287,
+          "stability": 52.98085564267748,
+          "difficulty": 4.670779161437033,
+          "interval_days": 53
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 4579200,
+          "retrievability_before": 0.8999751776843572,
+          "stability": 2.9500216562389303,
+          "difficulty": 8.233549718362893,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 175577,
+          "retrievability_before": 0.9244268135450451,
+          "stability": 5.6977283555162055,
+          "difficulty": 8.220544537941368,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1067584,
+          "retrievability_before": 0.8413927239646649,
+          "stability": 16.06793448698909,
+          "difficulty": 8.207552362700264,
+          "interval_days": 16
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1382400,
+          "retrievability_before": 0.9002908175357762,
+          "stability": 31.24246053578468,
+          "difficulty": 8.194573179634402,
+          "interval_days": 31
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2678400,
+          "retrievability_before": 0.900534349733373,
+          "stability": 57.70904685627509,
+          "difficulty": 8.181606975751604,
+          "interval_days": 58
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 5011200,
+          "retrievability_before": 0.8996541246714191,
+          "stability": 84.62095666143341,
+          "difficulty": 8.778094342685822,
+          "interval_days": 85
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 15811200,
+          "retrievability_before": 0.8390726998099646,
+          "stability": 234.01809622112177,
+          "difficulty": 8.355018782111893,
+          "interval_days": 234
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 234.01809622112177,
+          "difficulty": 8.341892132626619,
+          "interval_days": 234
+        }
+      ]
+    },
+    {
+      "name": "random_27",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 13392000,
+          "retrievability_before": 0.6334418655922047,
+          "stability": 136.76763096901658,
+          "difficulty": 1.0,
+          "interval_days": 137
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 11836800,
+          "retrievability_before": 0.8998833326054864,
+          "stability": 4.637929967144171,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 5
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 7.578302995604821,
+          "difficulty": 6.018776394938751,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.8962366885594154,
+          "stability": 22.660797672581424,
+          "difficulty": 6.007985987840651,
+          "interval_days": 23
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1987200,
+          "retrievability_before": 0.8989760055109749,
+          "stability": 59.28471563560492,
+          "difficulty": 5.997206371149648,
+          "interval_days": 59
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 12397018,
+          "retrievability_before": 0.829364066606776,
+          "stability": 201.41310450209352,
+          "difficulty": 5.986437534075337,
+          "interval_days": 201
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 20047130,
+          "retrievability_before": 0.8899964757187651,
+          "stability": 4.842772698772235,
+          "difficulty": 8.665997678972168,
+          "interval_days": 5
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 432000,
+          "retrievability_before": 0.8977899681023674,
+          "stability": 9.632801354211077,
+          "difficulty": 8.652560050590033,
+          "interval_days": 10
+        }
+      ]
+    },
+    {
+      "name": "random_28",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 2.2981513617969918,
+          "difficulty": 3.4641142975548855,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9092593883393549,
+          "stability": 6.714368514251239,
+          "difficulty": 5.646402867740037,
+          "interval_days": 7
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 214243,
+          "retrievability_before": 0.9612637579509522,
+          "stability": 12.044049487207628,
+          "difficulty": 5.635984834169136,
+          "interval_days": 12
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1036800,
+          "retrievability_before": 0.9002515288209657,
+          "stability": 25.83614359013479,
+          "difficulty": 7.088191739111583,
+          "interval_days": 26
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 2246400,
+          "retrievability_before": 0.8995650741487141,
+          "stability": 85.4301265744751,
+          "difficulty": 6.100429477884469,
+          "interval_days": 85
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2775411,
+          "retrievability_before": 0.9529147321797783,
+          "stability": 134.97639762178773,
+          "difficulty": 6.089557417703423,
+          "interval_days": 135
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 34.70279930388484,
+          "difficulty": 8.699892483505511,
+          "interval_days": 35
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2634602,
+          "retrievability_before": 0.9096889428991111,
+          "stability": 56.12833782079064,
+          "difficulty": 8.686420960318843,
+          "interval_days": 56
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 38620800,
+          "retrievability_before": 0.7149977660327147,
+          "stability": 166.05259895285653,
+          "difficulty": 8.672962908655363,
+          "interval_days": 166
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14342400,
+          "retrievability_before": 0.9000217638650434,
+          "stability": 254.86149664176546,
+          "difficulty": 8.659518315043545,
+          "interval_days": 255
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 20044800,
+          "retrievability_before": 0.906325770338352,
+          "stability": 478.29342265711824,
+          "difficulty": 8.196820171674455,
+          "interval_days": 478
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 41299200,
+          "retrievability_before": 0.900042154181567,
+          "stability": 6.251620281032192,
+          "difficulty": 9.392535421349063,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2017005,
+          "retrievability_before": 0.790141168240065,
+          "stability": 15.006029749657838,
+          "difficulty": 9.378371255224552,
+          "interval_days": 15
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 27043200,
+          "retrievability_before": 0.6233028065301852,
+          "stability": 2.5814854700650116,
+          "difficulty": 9.780903227964611,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 967253,
+          "retrievability_before": 0.7760405300096229,
+          "stability": 8.967938920657659,
+          "difficulty": 9.692919665956799,
+          "interval_days": 9
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 2717268,
+          "retrievability_before": 0.796067613822623,
+          "stability": 14.573917502129953,
+          "difficulty": 9.781374133615396,
+          "interval_days": 15
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1296000,
+          "retrievability_before": 0.8980080534784243,
+          "stability": 1.6145200290631343,
+          "difficulty": 9.913367533672108,
+          "interval_days": 2
+        }
+      ]
+    },
+    {
+      "name": "random_29",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 1.2931,
+          "difficulty": 6.7404595108297,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 1.2931,
+          "difficulty": 7.821393497998797,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 2.2981513617969918,
+          "difficulty": 7.078633097389827,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 2.2981513617969918,
+          "difficulty": 8.045888883646544,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 2.2981513617969918,
+          "difficulty": 8.033071364059735,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 288479,
+          "retrievability_before": 0.8806717028105853,
+          "stability": 9.501365581197682,
+          "difficulty": 7.361043842099772,
+          "interval_days": 10
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 185376,
+          "retrievability_before": 0.9714854691688345,
+          "stability": 13.048414376267116,
+          "difficulty": 7.34891116755451,
+          "interval_days": 13
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 13.048414376267116,
+          "difficulty": 8.225312061579931,
+          "interval_days": 13
+        }
+      ]
+    },
+    {
+      "name": "random_30",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 120793,
+          "retrievability_before": 0.9166697187203525,
+          "stability": 4.546029441066125,
+          "difficulty": 5.102286904192293,
+          "interval_days": 5
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 34387200,
+          "retrievability_before": 0.5024101912600518,
+          "stability": 1.7340383854708201,
+          "difficulty": 8.375383379153895,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 613442,
+          "retrievability_before": 0.7812512642256391,
+          "stability": 0.5651734295683009,
+          "difficulty": 9.451227933417744,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 42595200,
+          "retrievability_before": 0.3530209090694525,
+          "stability": 8.46246869225924,
+          "difficulty": 9.253082250841095,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 38016000,
+          "retrievability_before": 0.5437857473085267,
+          "stability": 63.69197658871575,
+          "difficulty": 8.988725514736137,
+          "interval_days": 64
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 8651550,
+          "retrievability_before": 0.8661552727568329,
+          "stability": 110.56644494431674,
+          "difficulty": 8.974965158518238,
+          "interval_days": 111
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 21686400,
+          "retrievability_before": 0.8347839347366313,
+          "stability": 204.00154585144585,
+          "difficulty": 8.961218562656557,
+          "interval_days": 204
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3311445,
+          "retrievability_before": 0.9744682870391145,
+          "stability": 4.128526269811606,
+          "difficulty": 9.643787974555822,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 188176,
+          "retrievability_before": 0.9418379732760324,
+          "stability": 5.490792408081263,
+          "difficulty": 9.629372555878104,
+          "interval_days": 5
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 432000,
+          "retrievability_before": 0.9063028200420764,
+          "stability": 10.834807752381808,
+          "difficulty": 9.490754504588299,
+          "interval_days": 11
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 799278,
+          "retrievability_before": 0.9122332906685304,
+          "stability": 13.94603005078964,
+          "difficulty": 9.647167478602464,
+          "interval_days": 14
+        }
+      ]
+    },
+    {
+      "name": "random_31",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 8.2956,
+          "difficulty": 4.010608969296839,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 2628218,
+          "retrievability_before": 0.7917787593364196,
+          "stability": 97.77720839424171,
+          "difficulty": 1.994461961754711,
+          "interval_days": 98
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 97.77720839424171,
+          "difficulty": 1.9876958690897946,
+          "interval_days": 98
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 8467200,
+          "retrievability_before": 0.8998435614001545,
+          "stability": 319.395153323184,
+          "difficulty": 1.980936542517543,
+          "interval_days": 319
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 10312108,
+          "retrievability_before": 0.9531251960904522,
+          "stability": 591.8752543926365,
+          "difficulty": 1.9741839752718635,
+          "interval_days": 592
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 51148800,
+          "retrievability_before": 0.8999855211446408,
+          "stability": 1189.5855203829922,
+          "difficulty": 4.657317689055549,
+          "interval_days": 1190
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 102816000,
+          "retrievability_before": 0.8999760652121892,
+          "stability": 1941.1703898891446,
+          "difficulty": 6.438506882296222,
+          "interval_days": 1941
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 168135472,
+          "retrievability_before": 0.8998291931880428,
+          "stability": 2755.3356279560303,
+          "difficulty": 7.6209432721857855,
+          "interval_days": 2755
+        }
+      ]
+    },
+    {
+      "name": "random_32",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 0.6075801062519337,
+          "difficulty": 7.394502741279718,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 259296,
+          "retrievability_before": 0.7617500654241707,
+          "stability": 2.55136282845072,
+          "difficulty": 8.25557787278606,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.8884907768732037,
+          "stability": 9.32304082852574,
+          "difficulty": 7.657901657239127,
+          "interval_days": 9
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 777600,
+          "retrievability_before": 0.9024043417610016,
+          "stability": 30.456536394363543,
+          "difficulty": 6.860509902168054,
+          "interval_days": 30
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 30.456536394363543,
+          "difficulty": 6.848877761562724,
+          "interval_days": 30
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 30.456536394363543,
+          "difficulty": 7.893366585125864,
+          "interval_days": 30
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 30.456536394363543,
+          "difficulty": 7.880701587837576,
+          "interval_days": 30
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 5025702,
+          "retrievability_before": 0.8500928836018372,
+          "stability": 2.4696270463881214,
+          "difficulty": 9.288629392448252,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 439981,
+          "retrievability_before": 0.844827260031653,
+          "stability": 8.290522462021634,
+          "difficulty": 9.036150854571607,
+          "interval_days": 8
+        }
+      ]
+    },
+    {
+      "name": "random_33",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 0.6075801062519337,
+          "difficulty": 7.394502741279718,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 379975,
+          "retrievability_before": 0.7336292025692567,
+          "stability": 0.2705440141666025,
+          "difficulty": 9.128819137736839,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7896958816070577,
+          "stability": 0.71909430022951,
+          "difficulty": 9.40689791589837,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 21772800,
+          "retrievability_before": 0.4062141381870878,
+          "stability": 9.625512140887523,
+          "difficulty": 9.19393920724556,
+          "interval_days": 10
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3370606,
+          "retrievability_before": 0.7808965988868751,
+          "stability": 24.395775774173245,
+          "difficulty": 9.179973637335152,
+          "interval_days": 24
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2073600,
+          "retrievability_before": 0.9011197464312278,
+          "stability": 38.28180044962666,
+          "difficulty": 9.166022032994654,
+          "interval_days": 38
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 6170777,
+          "retrievability_before": 0.8523421286292476,
+          "stability": 69.30511837866472,
+          "difficulty": 9.152084380258497,
+          "interval_days": 69
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 5961600,
+          "retrievability_before": 0.9003028412997044,
+          "stability": 89.72098779223143,
+          "difficulty": 9.422342468044548,
+          "interval_days": 90
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1587055,
+          "retrievability_before": 0.9726931144920089,
+          "stability": 99.28311512269113,
+          "difficulty": 9.408148494873341,
+          "interval_days": 99
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 42681600,
+          "retrievability_before": 0.7610026346258891,
+          "stability": 199.38817727885063,
+          "difficulty": 9.393968715675305,
+          "interval_days": 199
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 17193600,
+          "retrievability_before": 0.9001338251245019,
+          "stability": 4.616322800062846,
+          "difficulty": 9.786030007152045,
+          "interval_days": 5
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 195348,
+          "retrievability_before": 0.9468788485810428,
+          "stability": 5.3499522939217234,
+          "difficulty": 9.8431851170427,
+          "interval_days": 5
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 205801,
+          "retrievability_before": 0.9529927247768254,
+          "stability": 6.047781088345592,
+          "difficulty": 9.881127342416235,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1057543,
+          "retrievability_before": 0.8465691649200796,
+          "stability": 10.282893504064358,
+          "difficulty": 9.866474584370657,
+          "interval_days": 10
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2540793,
+          "retrievability_before": 0.8151185241789175,
+          "stability": 18.43311170114277,
+          "difficulty": 9.851836479083124,
+          "interval_days": 18
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1474129,
+          "retrievability_before": 0.9054633142909333,
+          "stability": 25.052171270152503,
+          "difficulty": 9.837213011900879,
+          "interval_days": 25
+        }
+      ]
+    },
+    {
+      "name": "random_34",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 2.3065,
+          "difficulty": 4.752858488532557,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 546692,
+          "retrievability_before": 0.8225279534224971,
+          "stability": 14.67545128258711,
+          "difficulty": 4.743333999340863,
+          "interval_days": 15
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 14.67545128258711,
+          "difficulty": 6.4956085174236735,
+          "interval_days": 15
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2422091,
+          "retrievability_before": 0.8499318532074626,
+          "stability": 49.53795010662609,
+          "difficulty": 6.484341278203089,
+          "interval_days": 50
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 4591076,
+          "retrievability_before": 0.8952922241263875,
+          "stability": 2.836550455052833,
+          "difficulty": 8.829655253921501,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 2.836550455052833,
+          "difficulty": 8.816053967964418,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 723914,
+          "retrievability_before": 0.8151149504797253,
+          "stability": 8.204984157604503,
+          "difficulty": 8.802466283293292,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 691200,
+          "retrievability_before": 0.9017287178555853,
+          "stability": 14.92314804986278,
+          "difficulty": 8.788892186306835,
+          "interval_days": 15
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3054740,
+          "retrievability_before": 0.8318791982667366,
+          "stability": 26.70118357866282,
+          "difficulty": 9.181238564943197,
+          "interval_days": 27
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 38.88272691514558,
+          "difficulty": 8.892875016926924,
+          "interval_days": 39
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 38.88272691514558,
+          "difficulty": 8.879210511206834,
+          "interval_days": 39
+        }
+      ]
+    },
+    {
+      "name": "random_35",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9094932559773545,
+          "stability": 10.964332335820698,
+          "difficulty": 2.111214235785395,
+          "interval_days": 11
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 950400,
+          "retrievability_before": 0.8997767176252718,
+          "stability": 77.10745326192749,
+          "difficulty": 1.0,
+          "interval_days": 77
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 6652800,
+          "retrievability_before": 0.900095777058743,
+          "stability": 3.751322679260681,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.8955300166351384,
+          "stability": 10.493783129210888,
+          "difficulty": 7.0151909490243805,
+          "interval_days": 10
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 129133,
+          "retrievability_before": 0.9863225030505535,
+          "stability": 14.262027133631252,
+          "difficulty": 6.003035225586943,
+          "interval_days": 14
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1209600,
+          "retrievability_before": 0.9012688747570261,
+          "stability": 28.89710413997685,
+          "difficulty": 7.331856893482963,
+          "interval_days": 29
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 2335237,
+          "retrievability_before": 0.9045968838567103,
+          "stability": 47.57131032167461,
+          "difficulty": 8.213990639722066,
+          "interval_days": 48
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 4147200,
+          "retrievability_before": 0.8993824853404965,
+          "stability": 85.33396348396471,
+          "difficulty": 8.201005018379181,
+          "interval_days": 85
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 6566400,
+          "retrievability_before": 0.9077590255095357,
+          "stability": 3.3825964851093495,
+          "difficulty": 9.39391095200395,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 5.643096029004286,
+          "difficulty": 9.176612605210144,
+          "interval_days": 6
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 27907200,
+          "retrievability_before": 0.5359339709769972,
+          "stability": 19.120797663796314,
+          "difficulty": 9.438625446782734,
+          "interval_days": 19
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 5.590627436916734,
+          "difficulty": 9.800708371001285,
+          "interval_days": 6
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 90551,
+          "retrievability_before": 0.9753936198222611,
+          "stability": 0.8617395744296266,
+          "difficulty": 9.919722566028037,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 0.30896261733787017,
+          "difficulty": 9.958841722636805,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.802280871977325,
+          "stability": 0.5697216712894219,
+          "difficulty": 9.957905586807424,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.8569808188293424,
+          "stability": 0.2052316406779594,
+          "difficulty": 9.971392221922446,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7630412907429318,
+          "stability": 0.5762093489972394,
+          "difficulty": 9.956649198997361,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "random_36",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 97180,
+          "retrievability_before": 0.9468474993825461,
+          "stability": 5.318792767488077,
+          "difficulty": 4.752858488532557,
+          "interval_days": 5
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 1.6917345171099134,
+          "difficulty": 8.260528635039767,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 2.953927699198464,
+          "difficulty": 7.6645067335325034,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 894884,
+          "retrievability_before": 0.7980446126987458,
+          "stability": 12.282631797463818,
+          "difficulty": 7.652070596095809,
+          "interval_days": 12
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1818714,
+          "retrievability_before": 0.8591686300003941,
+          "stability": 33.16887559651604,
+          "difficulty": 7.639646894796552,
+          "interval_days": 33
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 9072000,
+          "retrievability_before": 0.8043650123817114,
+          "stability": 74.15389629823096,
+          "difficulty": 8.418315985608086,
+          "interval_days": 74
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 74.15389629823096,
+          "difficulty": 8.935232814068414,
+          "interval_days": 74
+        }
+      ]
+    },
+    {
+      "name": "random_37",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 173729,
+          "retrievability_before": 0.8673675017566826,
+          "stability": 11.18501209141202,
+          "difficulty": 3.4641142975548855,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 950400,
+          "retrievability_before": 0.9011417959348339,
+          "stability": 41.19594178857051,
+          "difficulty": 3.455878552554169,
+          "interval_days": 41
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3542400,
+          "retrievability_before": 0.900327211574475,
+          "stability": 209.40950724367093,
+          "difficulty": 1.254366490174061,
+          "interval_days": 209
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 209.40950724367093,
+          "difficulty": 4.179469298952822,
+          "interval_days": 209
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 209.40950724367093,
+          "difficulty": 6.121288853211052,
+          "interval_days": 209
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 31017600,
+          "retrievability_before": 0.8589449650244178,
+          "stability": 533.465937976692,
+          "difficulty": 6.110395933654679,
+          "interval_days": 533
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 46051200,
+          "retrievability_before": 0.9000600198769604,
+          "stability": 830.1781022474731,
+          "difficulty": 7.403127934507323,
+          "interval_days": 830
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 71712000,
+          "retrievability_before": 0.900014739747523,
+          "stability": 1145.8659918452308,
+          "difficulty": 8.261303677984545,
+          "interval_days": 1146
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 103099406,
+          "retrievability_before": 0.897206772190911,
+          "stability": 1469.4909511780193,
+          "difficulty": 8.831000727494372,
+          "interval_days": 1469
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 126921600,
+          "retrievability_before": 0.9000229550447987,
+          "stability": 1978.905515758889,
+          "difficulty": 8.817398096063714,
+          "interval_days": 1979
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 170985600,
+          "retrievability_before": 0.8999967198500642,
+          "stability": 2636.00142179991,
+          "difficulty": 8.803809067264488,
+          "interval_days": 2636
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 2636.00142179991,
+          "difficulty": 9.191141085649539,
+          "interval_days": 2636
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5788800,
+          "retrievability_before": 0.9962119665445117,
+          "stability": 2683.20808533263,
+          "difficulty": 8.906086498595862,
+          "interval_days": 2683
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 231811200,
+          "retrievability_before": 0.900005327973261,
+          "stability": 3495.6156724146294,
+          "difficulty": 8.892408781394103,
+          "interval_days": 3496
+        }
+      ]
+    },
+    {
+      "name": "random_38",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 2268841,
+          "retrievability_before": 0.8053003309510625,
+          "stability": 71.86094446063294,
+          "difficulty": 1.0,
+          "interval_days": 72
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 6220800,
+          "retrievability_before": 0.8998671319124413,
+          "stability": 262.0562943758912,
+          "difficulty": 1.0,
+          "interval_days": 262
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 328.36445664682043,
+          "difficulty": 1.0,
+          "interval_days": 328
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 405.38886681912356,
+          "difficulty": 1.0,
+          "interval_days": 405
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1509859,
+          "retrievability_before": 0.9938068029782494,
+          "stability": 434.1992356689689,
+          "difficulty": 4.010608969296839,
+          "interval_days": 434
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 36553123,
+          "retrievability_before": 0.9017851819543488,
+          "stability": 6.310062170694078,
+          "difficulty": 8.016556265363716,
+          "interval_days": 6
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.9034240628221929,
+          "stability": 19.78878092218603,
+          "difficulty": 7.339010167023143,
+          "interval_days": 20
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1728000,
+          "retrievability_before": 0.8992689314652439,
+          "stability": 1.8914508534801626,
+          "difficulty": 9.11057910592821,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 97275,
+          "retrievability_before": 0.9376364545390405,
+          "stability": 2.5310784845607515,
+          "difficulty": 9.394789332798318,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1054653,
+          "retrievability_before": 0.7657010108280154,
+          "stability": 7.1713583715150016,
+          "difficulty": 9.380622912762357,
+          "interval_days": 7
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 214104,
+          "retrievability_before": 0.9634165465957372,
+          "stability": 1.012390305193626,
+          "difficulty": 9.781643332486018,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9008437655070157,
+          "stability": 1.6697490909910946,
+          "difficulty": 9.76709005845037,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8871295805455759,
+          "stability": 2.364593006637972,
+          "difficulty": 9.830611896492917,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 616389,
+          "retrievability_before": 0.8106264507904811,
+          "stability": 0.661868781649921,
+          "difficulty": 9.929551651513163,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 121647,
+          "retrievability_before": 0.8692480138454157,
+          "stability": 1.2031723423862928,
+          "difficulty": 9.914850469158488,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "random_39",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 2350242,
+          "retrievability_before": 0.801756122020701,
+          "stability": 129.68985687151186,
+          "difficulty": 1.0,
+          "interval_days": 130
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 170.20358588599916,
+          "difficulty": 1.0,
+          "interval_days": 170
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 10544411,
+          "retrievability_before": 0.9212095897806568,
+          "stability": 474.60867797456945,
+          "difficulty": 1.0,
+          "interval_days": 475
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 474.60867797456945,
+          "difficulty": 1.0,
+          "interval_days": 475
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 41040000,
+          "retrievability_before": 0.899943368034334,
+          "stability": 1391.0669966742366,
+          "difficulty": 1.0,
+          "interval_days": 1391
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 120182400,
+          "retrievability_before": 0.900003308845374,
+          "stability": 5594.11809427625,
+          "difficulty": 1.0,
+          "interval_days": 5594
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 483321600,
+          "retrievability_before": 0.9000014503243458,
+          "stability": 12751.459863743068,
+          "difficulty": 1.0,
+          "interval_days": 12751
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 515742768,
+          "retrievability_before": 0.9434244086733389,
+          "stability": 20658.56786478245,
+          "difficulty": 1.0,
+          "interval_days": 20659
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 801716635,
+          "retrievability_before": 0.9452899719112114,
+          "stability": 42051.78717378958,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 17539200,
+          "retrievability_before": 0.9992722338633853,
+          "stability": 42320.67974715808,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3153600000,
+          "retrievability_before": 0.9098394723654915,
+          "stability": 77031.2686463805,
+          "difficulty": 1.0,
+          "interval_days": 36500
+        }
+      ]
+    },
+    {
+      "name": "random_40",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 2016015,
+          "retrievability_before": 0.8166898255442255,
+          "stability": 1.599540377075783,
+          "difficulty": 7.0269895692968385,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 107372,
+          "retrievability_before": 0.9289390907271308,
+          "stability": 3.8233621900903563,
+          "difficulty": 7.0151909490243805,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.8968672410108512,
+          "stability": 10.602301409047742,
+          "difficulty": 7.003404127372194,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3128600,
+          "retrievability_before": 0.79776101594048,
+          "stability": 43.07725118206317,
+          "difficulty": 6.99162909254166,
+          "interval_days": 43
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 3715200,
+          "retrievability_before": 0.9001232664917226,
+          "stability": 136.03942457549627,
+          "difficulty": 5.971600094650209,
+          "interval_days": 136
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 16517793,
+          "retrievability_before": 0.8750500465215498,
+          "stability": 341.2207499063087,
+          "difficulty": 5.960856863852397,
+          "interval_days": 341
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 29462400,
+          "retrievability_before": 0.9000444539823416,
+          "stability": 5.7019142904048,
+          "difficulty": 8.657589486618448,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.8964610820772012,
+          "stability": 11.284726170696148,
+          "difficulty": 8.644160266428667,
+          "interval_days": 11
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 2873423,
+          "retrievability_before": 0.8117639882760116,
+          "stability": 22.507487450697187,
+          "difficulty": 9.085158772020602,
+          "interval_days": 23
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1404849,
+          "retrievability_before": 0.9216942395133958,
+          "stability": 28.959925278946162,
+          "difficulty": 9.377914130562889,
+          "interval_days": 29
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1576755,
+          "retrievability_before": 0.929255630932663,
+          "stability": 2.09868516677451,
+          "difficulty": 9.780752974196771,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9032746374380762,
+          "stability": 2.8065196769599656,
+          "difficulty": 9.839681976657252,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 36288000,
+          "retrievability_before": 0.4628889654324338,
+          "stability": 12.318818772921608,
+          "difficulty": 9.825070663977431,
+          "interval_days": 12
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1036800,
+          "retrievability_before": 0.9017913027419627,
+          "stability": 17.355297795855805,
+          "difficulty": 9.810473962610292,
+          "interval_days": 17
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 192296,
+          "retrievability_before": 0.9836305876919839,
+          "stability": 18.449711283110947,
+          "difficulty": 9.79589185794452,
+          "interval_days": 18
+        }
+      ]
+    },
+    {
+      "name": "random_41",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 13.046064691177454,
+          "difficulty": 1.0,
+          "interval_days": 13
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1123200,
+          "retrievability_before": 0.900242824416613,
+          "stability": 40.53161560507446,
+          "difficulty": 4.010608969296839,
+          "interval_days": 41
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3542400,
+          "retrievability_before": 0.8992086956868492,
+          "stability": 2.675808467925897,
+          "difficulty": 8.016556265363716,
+          "interval_days": 3
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1038456,
+          "retrievability_before": 0.7710960160342121,
+          "stability": 0.7769659217210497,
+          "difficulty": 9.333283901139287,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.88174757017203,
+          "stability": 2.4004448294134515,
+          "difficulty": 9.095726819167082,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 2.4004448294134515,
+          "difficulty": 9.081859461644752,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9120416963781418,
+          "stability": 3.529063527928943,
+          "difficulty": 9.375723894587537,
+          "interval_days": 4
+        }
+      ]
+    },
+    {
+      "name": "random_42",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 4,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 8.2956,
+          "difficulty": 1.0,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1125966,
+          "retrievability_before": 0.86630804282743,
+          "stability": 50.873643161718135,
+          "difficulty": 1.0,
+          "interval_days": 51
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 50.873643161718135,
+          "difficulty": 4.010608969296839,
+          "interval_days": 51
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 4406400,
+          "retrievability_before": 0.8998294847561018,
+          "stability": 237.6464306515249,
+          "difficulty": 1.994461961754711,
+          "interval_days": 238
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 24894821,
+          "retrievability_before": 0.8862630941804123,
+          "stability": 5.519368543925682,
+          "difficulty": 7.353862453784273,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 5.519368543925682,
+          "difficulty": 7.341736960627327,
+          "interval_days": 6
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.8941618032735132,
+          "stability": 21.780256002521124,
+          "difficulty": 6.4386976972234535,
+          "interval_days": 22
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1900800,
+          "retrievability_before": 0.8993088533016447,
+          "stability": 54.045997698788064,
+          "difficulty": 6.427487368823068,
+          "interval_days": 54
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 54.045997698788064,
+          "difficulty": 6.416288250751084,
+          "interval_days": 54
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 4665600,
+          "retrievability_before": 0.9000584848635289,
+          "stability": 122.66381282718498,
+          "difficulty": 6.405100331797171,
+          "interval_days": 123
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 10627200,
+          "retrievability_before": 0.8998118561053776,
+          "stability": 204.77906013794134,
+          "difficulty": 7.598766447219262,
+          "interval_days": 205
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 260.7923613809425,
+          "difficulty": 6.781614460660338,
+          "interval_days": 261
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 22550400,
+          "retrievability_before": 0.8999453135417744,
+          "stability": 401.9471500917491,
+          "difficulty": 7.848714071517038,
+          "interval_days": 402
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 489.67343818252436,
+          "difficulty": 7.115082933439138,
+          "interval_days": 490
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 5557172,
+          "retrievability_before": 0.9815810845151063,
+          "stability": 611.6047635289311,
+          "difficulty": 6.136306456226637,
+          "interval_days": 612
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 52876800,
+          "retrievability_before": 0.8999556114166086,
+          "stability": 1162.171910919012,
+          "difficulty": 6.125398519067249,
+          "interval_days": 1162
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 68014952,
+          "retrievability_before": 0.9244923750803831,
+          "stability": 1585.6253631467039,
+          "difficulty": 7.413087349824667,
+          "interval_days": 1586
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 69418923,
+          "retrievability_before": 0.939732902212576,
+          "stability": 2118.108925959485,
+          "difficulty": 7.400902631771681,
+          "interval_days": 2118
+        }
+      ]
+    },
+    {
+      "name": "random_43",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 0.24668918777567272,
+          "difficulty": 6.402115069296838,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 261548,
+          "retrievability_before": 0.6739578307886145,
+          "stability": 0.13520919467965714,
+          "difficulty": 8.802628058192235,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 0.16205900577592794,
+          "difficulty": 8.789053799430881,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 0.19193926587498536,
+          "difficulty": 8.775493114928288,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.7565173600784467,
+          "stability": 0.973666035334666,
+          "difficulty": 8.761945991110197,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 0.973666035334666,
+          "difficulty": 9.163350424878972,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 117895,
+          "retrievability_before": 0.898156110071186,
+          "stability": 1.5668472185171578,
+          "difficulty": 9.4298213934613,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.882374464639723,
+          "stability": 0.44130172059421197,
+          "difficulty": 9.79781453854209,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 0.48932698965757865,
+          "difficulty": 9.783245093300385,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 33004800,
+          "retrievability_before": 0.35910697528269325,
+          "stability": 0.4094671041632648,
+          "difficulty": 9.91398250539804,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 195943,
+          "retrievability_before": 0.7628048645193379,
+          "stability": 1.7154082018061385,
+          "difficulty": 9.870467836414152,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8891125077538916,
+          "stability": 3.7057359501822136,
+          "difficulty": 9.812412592839422,
+          "interval_days": 4
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 1.2070358562650156,
+          "difficulty": 9.923569664157524,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "random_44",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 281820,
+          "retrievability_before": 0.8809479557659419,
+          "stability": 13.826903694354568,
+          "difficulty": 2.111214235785395,
+          "interval_days": 14
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 4323290,
+          "retrievability_before": 0.7917849836015013,
+          "stability": 69.76195399701255,
+          "difficulty": 4.748284761594571,
+          "interval_days": 70
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 6048000,
+          "retrievability_before": 0.8997658012906372,
+          "stability": 287.2529381871375,
+          "difficulty": 2.9786346281464255,
+          "interval_days": 287
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 24796800,
+          "retrievability_before": 0.9000605096293136,
+          "stability": 5.615237930279689,
+          "difficulty": 7.677353316853098,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 380082,
+          "retrievability_before": 0.9215733657925855,
+          "stability": 11.477927039644776,
+          "difficulty": 7.664904332833083,
+          "interval_days": 11
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 3.4705802023897734,
+          "difficulty": 9.217698302149609,
+          "interval_days": 3
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.9096945103120108,
+          "stability": 4.935897992681594,
+          "difficulty": 9.465900047004627,
+          "interval_days": 5
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 93564,
+          "retrievability_before": 0.9724506114194739,
+          "stability": 6.50301480788563,
+          "difficulty": 9.272657101068221,
+          "interval_days": 7
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 2.0412182085348305,
+          "difficulty": 9.746155704349674,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.9013953436501292,
+          "stability": 3.2478014612981463,
+          "difficulty": 9.73163791794216,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 173356,
+          "retrievability_before": 0.9297583226408669,
+          "stability": 5.618674861310956,
+          "difficulty": 9.627192185088292,
+          "interval_days": 6
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 19440000,
+          "retrievability_before": 0.56562915197673,
+          "stability": 14.964545176387677,
+          "difficulty": 9.73774116891427,
+          "interval_days": 15
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 14.964545176387677,
+          "difficulty": 9.811128735960601,
+          "interval_days": 15
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1296000,
+          "retrievability_before": 0.8998373390529227,
+          "stability": 1.6298121669138421,
+          "difficulty": 9.923147669131684,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 710687,
+          "retrievability_before": 0.7623250183335927,
+          "stability": 2.947544212495525,
+          "difficulty": 9.93421021074783,
+          "interval_days": 3
+        }
+      ]
+    },
+    {
+      "name": "random_45",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 3,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459016,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 366603,
+          "retrievability_before": 0.8579857892330743,
+          "stability": 10.648376990076525,
+          "difficulty": 4.752858488532557,
+          "interval_days": 11
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 124279,
+          "retrievability_before": 0.9865112948138891,
+          "stability": 13.797012594503846,
+          "difficulty": 4.743333999340863,
+          "interval_days": 14
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1209600,
+          "retrievability_before": 0.898993463293975,
+          "stability": 1.6413445469967398,
+          "difficulty": 8.257398000208983,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 0.5640495454586988,
+          "difficulty": 9.412446941659129,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.8561434376365855,
+          "stability": 0.2044722784803705,
+          "difficulty": 9.792103674380991,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 0.23849640899797356,
+          "difficulty": 9.777539940003448,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 0.23849640899797356,
+          "difficulty": 9.83754901483233,
+          "interval_days": 1
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 1.0,
+          "stability": 0.09305102895114456,
+          "difficulty": 9.931831835138924,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 105146,
+          "retrievability_before": 0.6858569172998426,
+          "stability": 0.36577847865587954,
+          "difficulty": 9.917128372600622,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 116898,
+          "retrievability_before": 0.8179811069691905,
+          "stability": 0.8405889276837446,
+          "difficulty": 9.902439613524859,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 212725,
+          "retrievability_before": 0.8305932164811081,
+          "stability": 2.510263604791584,
+          "difficulty": 9.855067847975715,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 177832,
+          "retrievability_before": 0.9148396323131808,
+          "stability": 3.634727760547049,
+          "difficulty": 9.840441149424576,
+          "interval_days": 4
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 282838,
+          "retrievability_before": 0.9126356410796249,
+          "stability": 5.226613624015616,
+          "difficulty": 9.825829077571989,
+          "interval_days": 5
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1399522,
+          "retrievability_before": 0.8075028869496107,
+          "stability": 8.243651705029382,
+          "difficulty": 9.869605594624138,
+          "interval_days": 8
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 1939936,
+          "retrievability_before": 0.820193206233282,
+          "stability": 12.189522937699717,
+          "difficulty": 9.898666486629049,
+          "interval_days": 12
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 41299200,
+          "retrievability_before": 0.5674151233046459,
+          "stability": 56.497375136685115,
+          "difficulty": 9.850033917899037,
+          "interval_days": 56
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3579452,
+          "retrievability_before": 0.920483117413247,
+          "stability": 64.97480650036005,
+          "difficulty": 9.885673895578792,
+          "interval_days": 65
+        }
+      ]
+    },
+    {
+      "name": "random_46",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 120992,
+          "retrievability_before": 0.7661957302284143,
+          "stability": 1.8867876195204154,
+          "difficulty": 6.402115069296838,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8959469231731587,
+          "stability": 10.094535318470776,
+          "difficulty": 5.18509795619045,
+          "interval_days": 10
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 864000,
+          "retrievability_before": 0.9006451152579172,
+          "stability": 31.465442675118705,
+          "difficulty": 5.175141227531098,
+          "interval_days": 31
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 4251901,
+          "retrievability_before": 0.8668168172877558,
+          "stability": 2.4997898672346945,
+          "difficulty": 8.399330099825962,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 609411,
+          "retrievability_before": 0.8157745195652468,
+          "stability": 0.6879077547129827,
+          "difficulty": 9.459099057664952,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 600,
+          "retrievability_before": 1.0,
+          "stability": 0.6879077547129827,
+          "difficulty": 9.62615311779092,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 98181,
+          "retrievability_before": 0.8723169679722923,
+          "stability": 1.387629237778904,
+          "difficulty": 9.611755333969967,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 113900,
+          "retrievability_before": 0.920893893661236,
+          "stability": 2.158516873759185,
+          "difficulty": 9.597371947932835,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 432934,
+          "retrievability_before": 0.832987952076631,
+          "stability": 3.6394169557722607,
+          "difficulty": 9.717945105867427,
+          "interval_days": 4
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 60,
+          "retrievability_before": 1.0,
+          "stability": 6.0423771721796165,
+          "difficulty": 9.608923873303226,
+          "interval_days": 6
+        }
+      ]
+    },
+    {
+      "name": "random_47",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 1,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 0.212,
+          "difficulty": 6.4133,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 96422,
+          "retrievability_before": 0.7661957302284143,
+          "stability": 1.8867876195204154,
+          "difficulty": 6.402115069296838,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 366045,
+          "retrievability_before": 0.8408171955137733,
+          "stability": 14.72666014375688,
+          "difficulty": 5.18509795619045,
+          "interval_days": 15
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 4259275,
+          "retrievability_before": 0.7996778867979537,
+          "stability": 1.9839106908843518,
+          "difficulty": 8.402602808830537,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86399,
+          "retrievability_before": 1.0,
+          "stability": 1.9839106908843518,
+          "difficulty": 8.924801675089439,
+          "interval_days": 2
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8994441263379814,
+          "stability": 3.1808759254815504,
+          "difficulty": 9.271461616979266,
+          "interval_days": 3
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 43200,
+          "retrievability_before": 1.0,
+          "stability": 3.1808759254815504,
+          "difficulty": 9.257418524659125,
+          "interval_days": 3
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.9039713788071991,
+          "stability": 0.6921395784130495,
+          "difficulty": 9.741146887906323,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 122970,
+          "retrievability_before": 0.8728012650357305,
+          "stability": 1.894295350087774,
+          "difficulty": 9.639878609696478,
+          "interval_days": 2
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 172800,
+          "retrievability_before": 0.8962262852469581,
+          "stability": 3.191324715346104,
+          "difficulty": 9.625467100383618,
+          "interval_days": 3
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 3600,
+          "retrievability_before": 1.0,
+          "stability": 3.191324715346104,
+          "difficulty": 9.736595977298363,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259200,
+          "retrievability_before": 0.9041908320867719,
+          "stability": 6.398615372076229,
+          "difficulty": 9.633806996835771,
+          "interval_days": 6
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 518400,
+          "retrievability_before": 0.9043577972998305,
+          "stability": 9.699189223468226,
+          "difficulty": 9.619401559135772,
+          "interval_days": 10
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 1053006,
+          "retrievability_before": 0.8847220611507883,
+          "stability": 1.3499729072863136,
+          "difficulty": 9.860128249854164,
+          "interval_days": 1
+        }
+      ]
+    },
+    {
+      "name": "random_48",
+      "kind": "random",
+      "reviews": [
+        {
+          "rating": 2,
+          "elapsed_seconds": 0,
+          "retrievability_before": 0.0,
+          "stability": 1.2931,
+          "difficulty": 5.112170705601056,
+          "interval_days": 1
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9166697187203525,
+          "stability": 7.385511550172746,
+          "difficulty": 3.4641142975548855,
+          "interval_days": 7
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 542658,
+          "retrievability_before": 0.9136287346354266,
+          "stability": 1.187083699917511,
+          "difficulty": 7.836927182925906,
+          "interval_days": 1
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 86400,
+          "retrievability_before": 0.9113438884349979,
+          "stability": 2.2305237292931808,
+          "difficulty": 8.549279834129779,
+          "interval_days": 2
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 14400,
+          "retrievability_before": 1.0,
+          "stability": 3.824490508583663,
+          "difficulty": 8.049745127552518,
+          "interval_days": 4
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 259221,
+          "retrievability_before": 0.9157992973583231,
+          "stability": 11.442494156099066,
+          "difficulty": 7.383289200354464,
+          "interval_days": 11
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 2783750,
+          "retrievability_before": 0.815894517043149,
+          "stability": 28.461152522270098,
+          "difficulty": 8.248133801768867,
+          "interval_days": 28
+        },
+        {
+          "rating": 2,
+          "elapsed_seconds": 4872518,
+          "retrievability_before": 0.8472929790898003,
+          "stability": 51.12249242656402,
+          "difficulty": 8.822257949946176,
+          "interval_days": 51
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 4406400,
+          "retrievability_before": 0.900164725165836,
+          "stability": 2.796136020059615,
+          "difficulty": 9.598112566090085,
+          "interval_days": 3
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 549458,
+          "retrievability_before": 0.8397563964199385,
+          "stability": 8.268332335658698,
+          "difficulty": 9.44904888292865,
+          "interval_days": 8
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 1421815,
+          "retrievability_before": 0.848723241957335,
+          "stability": 15.773424619195422,
+          "difficulty": 9.43482820334256,
+          "interval_days": 16
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 3547591,
+          "retrievability_before": 0.8225992605040235,
+          "stability": 31.151164590248737,
+          "difficulty": 9.420621744436055,
+          "interval_days": 31
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 550988,
+          "retrievability_before": 0.9736814295860883,
+          "stability": 2.011762554627886,
+          "difficulty": 9.794790676465107,
+          "interval_days": 2
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 3456000,
+          "retrievability_before": 0.6277008906655709,
+          "stability": 0.8009203307674234,
+          "difficulty": 9.91777746007432,
+          "interval_days": 1
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 11404800,
+          "retrievability_before": 0.4560968101016775,
+          "stability": 3.969674595391102,
+          "difficulty": 9.903088051911082,
+          "interval_days": 4
+        },
+        {
+          "rating": 4,
+          "elapsed_seconds": 345600,
+          "retrievability_before": 0.8994763143032628,
+          "stability": 7.480810103582244,
+          "difficulty": 9.855932964253384,
+          "interval_days": 7
+        },
+        {
+          "rating": 3,
+          "elapsed_seconds": 604800,
+          "retrievability_before": 0.9044985838255027,
+          "stability": 10.624365956559355,
+          "difficulty": 9.841305400585968,
+          "interval_days": 11
+        },
+        {
+          "rating": 1,
+          "elapsed_seconds": 901492,
+          "retrievability_before": 0.9041066306424304,
+          "stability": 1.367756685336328,
+          "difficulty": 9.933066533592722,
+          "interval_days": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "wordfreq",
+  "url": "https://pypi.org/project/wordfreq/3.1.1/",
+  "revision": "3.1.1",
+  "licence": "CC BY-SA 4.0 (data); Apache-2.0 (code)",
+  "licence_evidence": {
+    "quote": "`wordfreq` is freely redistributable under the Apache license (see `LICENSE.txt`), and it includes data files that may be redistributed under a Creative Commons Attribution-ShareAlike 4.0 license (<https://creativecommons.org/licenses/by-sa/4.0/>).",
+    "where": "wordfreq 3.1.1 Python package METADATA (## License section)"
+  },
+  "credit": "Robyn Speer (2022), wordfreq 3.1.1 (https://doi.org/10.5281/zenodo.7199437), data licensed under CC BY-SA 4.0.",
+  "shipped": true,
+  "non_commercial": false
+}

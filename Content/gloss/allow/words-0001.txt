@@ -1,0 +1,62 @@
+fr	acceptable	Standard French adjective for something satisfactory or permissible.
+fr	question	Standard French noun for something asked.
+fr	moment	Standard French noun for a point or period in time.
+fr	nation	Standard French noun for a country or nation.
+fr	aspect	Standard French noun for a facet of something.
+fr	administration	Standard French noun for the administration of a government.
+fr	impression	Standard French noun for a feeling or perception.
+fr	décision	Standard French noun for a choice that has been made.
+es	decisión	Standard Spanish noun for a choice that has been made.
+fr	international	Standard French adjective for something involving multiple nations.
+fr	téléphone	Standard French noun for a phone.
+fr	intention	Standard French noun for what someone means or plans to do.
+fr	conséquence	Standard French noun for the outcome of an action or event.
+fr	Hong Kong	Standard French spelling of the place name.
+fr	Hongkong	Alternate French spelling attested in the shard dictionary.
+es	Hong Kong	Standard Spanish spelling of the place name.
+es	Hongkong	Alternate Spanish spelling of the place name.
+fr	spécial	Standard French adjective for something special.
+fr	chance	Standard French noun for an opportunity.
+fr	technique	Standard French noun for a practical or technical method.
+fr	Beijing	Official place name also attested in the shard's French dictionary.
+es	Beijing	Official place name used alongside the Spanish exonym Pekín.
+fr	culture	Standard French noun for customs and cultural life.
+es	doctor	Standard Spanish title for a physician.
+fr	mode	Standard French noun for a way of doing something.
+fr	photo	Standard French noun for a photograph.
+fr	segment	Standard French noun for a section or part.
+fr	assistance	Standard French noun for aid.
+fr	compétition	Standard French noun for a sporting contest.
+fr	match	Standard French noun for a sporting match.
+es	fundamental	Standard Spanish adjective for something basic or foundational.
+fr	service	Standard French noun for service.
+fr	protection	Standard French noun for the act of protecting.
+fr	police	Standard French noun for the police force.
+fr	minute	Standard French noun for a unit of time.
+fr	documents	Standard French plural for documents or reference materials.
+es	real	Ordinary Spanish adjective for something real or genuine.
+es	interior	Ordinary Spanish noun for the inside of something.
+fr	éducation	Ordinary French noun for education.
+fr	président	Ordinary French title for the head of a republic.
+fr	solution	Ordinary French noun for a way to solve a problem.
+fr	action	Ordinary French noun for acting or taking steps.
+fr	opération	Ordinary French noun for an organized action.
+fr	direct	Ordinary French adjective for something direct.
+fr	mission	Ordinary French noun for an assigned task.
+fr	conférence	Ordinary French noun for a conference.
+fr	message	Ordinary French noun for a message.
+fr	information	Ordinary French noun for information.
+fr	existence	Ordinary French noun for the state of existing.
+fr	reporter	French noun for a journalist who reports from the field.
+fr	incident	Ordinary French noun for an incident.
+fr	aptitude	Ordinary French noun for an ability.
+fr	compétence	Ordinary French noun for an ability or skill.
+fr	commission	Ordinary French noun for a body appointed for a task.
+fr	construction	Ordinary French noun for building or development.
+fr	coopération	Ordinary French noun for working together.
+fr	Taïwan	Standard French spelling of the place name.
+es	Formosa	Historical Spanish name for the island of Taiwan.
+es	Taiwán	Standard Spanish spelling of the place name.
+fr	personnel	Ordinary French noun for staff.
+fr	population	Ordinary French noun for the people of a place.
+es	hospital	Ordinary Spanish noun for a hospital.

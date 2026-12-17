@@ -1,0 +1,61 @@
+# Unihan_Readings.txt
+# Date: 2026-07-31 00:00:00 GMT [KL]
+# Unicode Version 18.0.0
+#
+# Unicode Character Database
+# © 2026 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see https://www.unicode.org/reports/tr38/
+#
+# This file contains data on the following fields from the Unihan database:
+#	kCantonese
+#	kDefinition
+#	kFanqie
+#	kHangul
+#	kHanyuPinlu
+#	kHanyuPinyin
+#	kJapanese
+#	kJapaneseKun
+#	kJapaneseOn
+#	kKorean
+#	kMandarin
+#	kSMSZD2003Readings
+#	kTang
+#	kTGHZ2013
+#	kVietnamese
+#	kXHC1983
+#	kZhuang
+#
+U+4E7E	kMandarin	qián gān
+U+4F60	kMandarin	nǐ
+U+508D	kMandarin	bàng
+U+513F	kMandarin	ér
+U+51BC	kMandarin	xiǎn
+U+5355	kMandarin	dān
+U+53CB	kMandarin	yǒu
+U+5417	kMandarin	ma
+U+548C	kMandarin	hé
+U+591F	kMandarin	gòu
+U+5973	kMandarin	nǚ
+U+5988	kMandarin	mā
+U+5A7B	kMandarin	nàn
+U+5E94	kMandarin	yīng
+U+662F	kMandarin	shì
+U+671F	kMandarin	qī
+U+67E0	kMandarin	níng
+U+73BB	kMandarin	bō
+U+7740	kMandarin	zhe
+U+7801	kMandarin	mǎ
+U+7AFA	kMandarin	zhú
+U+7EFF	kMandarin	lǜ
+U+884C	kMandarin	xíng
+U+8BF4	kMandarin	shuō
+U+8C01	kMandarin	shéi
+U+91CD	kMandarin	zhòng
+U+94A5	kMandarin	yào
+U+957F	kMandarin	zhǎng
+# EOF
+U+5A92	kMandarin	méi
+U+788C	kMandarin	lù

@@ -1,0 +1,27 @@
+{
+  "name": "audio-cmn",
+  "url": "https://github.com/hugolpz/audio-cmn",
+  "revision": "3b48e380c5eb5d23c1d3d815d52c182a812c81c8",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licence_evidence": {
+    "quote": "[Audio-CMN](https://github.com/hugolpz/audio-cmn/) (CCBYSA-4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.",
+    "where": "https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/README.md#license",
+    "single_subset_citation_credits": [
+      "[Audio-CMN](https://github.com/hugolpz/audio-cmn/) (CCBYSA-4.0, 2015), Chen Wang, Hugo Pierre Lopez.",
+      "[Audio-CMN](https://github.com/hugolpz/audio-cmn/) (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez."
+    ]
+  },
+  "credit": "Audio-CMN (CC BY-SA 4.0, 2015) by Chen Wang, Yue Tan, Nicolas Vion, and Hugo Pierre Lopez. The original Mandarin word recordings are from the Shtooka project and the University of Caen, copyright 2009 Yue Tan (CC BY-SA 3.0 US).",
+  "upstream_word_pack": {
+    "name": "Shtooka cmn-caen-tan",
+    "licence": "CC BY-SA 3.0 US",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+    "licence_evidence": {
+      "quote": "Le contenu de cette collection est distribué librement sous licence \"Creative Commons Attribution Share Alike 3.0 United States\".",
+      "where": "https://web.archive.org/web/20250415045528id_/https://packs.shtooka.net/cmn-caen-tan/readme.txt"
+    }
+  },
+  "shipped": true,
+  "non_commercial": false
+}

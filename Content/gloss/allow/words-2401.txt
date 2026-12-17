@@ -1,0 +1,128 @@
+fr	aviation	Standard French term for air transport.
+fr	fortune	Standard French noun for wealth.
+fr	invention	Standard French noun for a thing invented.
+fr	satellite	Standard French term for an orbiting body.
+fr	infection	Standard French noun for the medical sense.
+es	ritual	Standard Spanish noun for a rite.
+fr	Shenzhen	Official city name used in French.
+es	Shenzhen	Official city name used in Spanish.
+fr	idiot	Common French noun for a fool.
+fr	Vietnam	Established French name of the country.
+es	Vietnam	Established Spanish name of the country.
+es	local	Standard Spanish adjective for a given locality.
+fr	confusion	Standard French noun for a state of disorder.
+es	confusión	Standard Spanish noun for a state of disorder.
+fr	Viêt Nam	Established French spelling of the country name.
+es	Viet Nam	Spanish variant of the country name.
+fr	accusation	Standard French noun for an accusation.
+fr	importation	Standard French noun for importing goods.
+fr	gadget	Established French noun for a small device.
+fr	idéal	Standard French noun for an ideal.
+es	ideal	Standard Spanish noun for an ideal.
+fr	pollution	Standard French noun for environmental contamination.
+fr	définition	Standard French noun for a statement of meaning.
+es	judicial	Standard Spanish adjective for the courts and justice system.
+fr	cosmos	Standard French noun for the universe.
+fr	conclusion	Standard French noun for a conclusion.
+es	conclusión	Standard Spanish noun for a conclusion.
+fr	brave	French adjective meaning courageous.
+fr	George Washington	Conventional French form of the person's name.
+fr	Washington	Conventional French name of the city and state.
+fr	Washington DC	Conventional French name of the capital.
+es	George Washington	Conventional Spanish form of the person's name.
+es	Washington	Conventional Spanish name of the city and state.
+fr	robot	Standard French noun for a robot.
+es	robot	Standard Spanish noun for a robot.
+fr	Christ	Conventional French title of Jesus.
+fr	Jésus	Conventional French form of the name.
+fr	Jésus-Christ	Conventional French form of the full name.
+es	Jesús	Conventional Spanish form of the name.
+fr	transformation	Standard French noun for a change.
+fr	végétation	Standard French noun for plant life.
+fr	conversation	Standard French noun for an exchange of words.
+fr	dialogue	Standard French noun for a dialogue.
+es	Australia	Conventional Spanish name of the country.
+fr	masses	Standard French plural noun for the broad population.
+fr	direction	Standard French noun for a direction of movement.
+fr	innocent	Standard French adjective for someone free from blame.
+fr	Chongqing	Official city name used in French.
+es	Chongqing	Official city name used in Spanish.
+fr	dimensions	Standard French noun for the size of an object.
+fr	référence	Standard French noun for a source consulted.
+fr	illusion	Standard French noun for an unreal perception or belief.
+fr	surveillance	Standard French noun for monitoring.
+fr	conséquences	Standard French noun for the effects of an action.
+fr	répercussions	Standard French noun for consequences.
+fr	record	Standard French noun for the best recorded performance.
+es	récord	Standard Spanish noun for the best recorded performance.
+fr	WeChat	Product name used in French.
+es	WeChat	Product name used in Spanish.
+fr	Weixin	Product name used in French.
+es	Weixin	Product name used in Spanish.
+fr	Jiangsu	Official province name used in French.
+es	Jiangsu	Official province name used in Spanish.
+fr	métal	Standard French noun for the material.
+es	metal	Standard Spanish noun for the material.
+fr	combat	Standard French noun for fighting.
+fr	détective	Standard French noun for an investigator.
+es	detective	Standard Spanish noun for an investigator.
+fr	libération	Standard French noun for setting free.
+fr	surface	Standard French noun for an outer face.
+fr	contradiction	Standard French noun for inconsistent assertions.
+fr	avenue	Standard French noun for a major street.
+fr	Baidu	Product and company name used in French.
+es	Baidu	Product and company name used in Spanish.
+fr	Xinjiang	Official region name used in French.
+es	Xinjiang	Official region name used in Spanish.
+fr	courage	Standard French noun for bravery.
+fr	senior	Common French term for an older adult.
+es	criminal	Standard Spanish noun for someone who commits crimes.
+fr	client	Standard French noun for a customer.
+fr	intelligence	Standard French noun for the faculty of understanding.
+fr	mile	Standard French variant of mille for the land unit.
+fr	unique	Standard French adjective for something one of a kind.
+es	singular	Standard Spanish adjective for something distinctive.
+fr	inclination	Standard French noun for a tendency.
+es	supervisor	Standard Spanish noun for someone who supervises.
+fr	miracle	Standard French noun for a miraculous event.
+es	balance	Spanish noun for equilibrium.
+fr	patient	Standard French noun for a person receiving medical care.
+fr	océan	Standard French noun for a large expanse of sea.
+fr	costume	Standard French noun for an outfit in the relevant sense.
+fr	Xizang	Alternate official region name used in French.
+es	Xizang	Alternate official region name used in Spanish.
+fr	Tibet	Conventional French region name.
+es	Tíbet	Conventional Spanish region name.
+fr	Hollywood	Conventional French district name.
+es	Hollywood	Conventional Spanish district name.
+fr	résolution	Standard French noun for a formal decision.
+fr	exact	Standard French adjective for something accurate.
+fr	date	Standard French noun for a calendar date.
+fr	renminbi	Standard French name for the currency.
+es	renminbi	Standard Spanish name for the currency.
+fr	CNY	ISO currency code used in French.
+es	CNY	ISO currency code used in Spanish.
+fr	RMB	Common currency abbreviation used in French.
+es	RMB	Common currency abbreviation used in Spanish.
+es	chocolate	Standard Spanish noun for chocolate.
+fr	campus	Standard French noun for the grounds of a school.
+es	campus	Standard Spanish noun for the grounds of a school.
+fr	communications	Standard French noun for communication links.
+fr	télécommunications	Standard French noun for long-distance communications.
+fr	boulevard	Standard French noun for a wide avenue.
+fr	instant	Standard French noun for a brief moment.
+fr	consultant	Standard French noun for a professional adviser.
+fr	distinction	Standard French noun for recognition of merit.
+es	honor	Standard Spanish noun for recognition of merit.
+fr	Philippines	Conventional French name of the country.
+fr	race	Standard French noun for the racial-group sense.
+es	similar	Standard Spanish adjective for resemblance.
+es	California	Conventional Spanish name of the state.
+fr	Iran	Conventional French name of the country.
+es	Irán	Conventional Spanish name of the country.
+fr	fan	Common French noun for an admirer.
+es	fan	Common Spanish noun for an admirer.
+fr	archétypal	French adjective meaning characteristic of an archetype.
+fr	George	Original English given name retained in French.
+fr	Georges	Conventional French equivalent of the given name.
+es	George	Original English given name retained in Spanish.

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Excerpt from the pinned omw-en release. -->
+<LexicalResource>
+  <Lexicon id="omw-en" language="en">
+    <Synset id="omw-en-00005205-a" ili="i22" partOfSpeech="a">
+      <SynsetRelation target="omw-en-00005718-s" relType="similar" />
+    </Synset>
+    <Synset id="omw-en-00005718-s" ili="i25" partOfSpeech="s">
+      <SynsetRelation target="omw-en-00005205-a" relType="similar" />
+    </Synset>
+    <Synset id="omw-en-02958343-n" ili="i51496" partOfSpeech="n">
+      <SynsetRelation target="omw-en-03791235-n" relType="hypernym" />
+    </Synset>
+    <Synset id="omw-en-03670208-n" ili="i55704" partOfSpeech="n">
+      <SynsetRelation target="omw-en-02958343-n" relType="hypernym" />
+    </Synset>
+    <Synset id="omw-en-03791235-n" ili="i56401" partOfSpeech="n" />
+  </Lexicon>
+</LexicalResource>

@@ -1,0 +1,22 @@
+{
+  "name": "SUBTLEX-CH",
+  "url": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/",
+  "revision": "Cai & Brysbaert (2010)",
+  "sha256": {
+    "subtlex_chr": "ac5f26c497bf3975bec52895cef039cdb72b667dc3c95f05e4ee35ca8cb97a1f",
+    "subtlex_wf": "72d4b18a53488da97dd63becef429fd626f9be3f1940e5463b9cd692c2ff15f5"
+  },
+  "files": {
+    "subtlex_chr": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/subtlexchchr.zip",
+    "subtlex_wf": "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/subtlexchwf.zip"
+  },
+  "licence": "Any-purpose permission with attribution and notice that SUBTLEX is freely available data (raw source files are never bundled; used only as ranking input)",
+  "licence_evidence": {
+    "quote": "I (Robyn Speer) have obtained permission by e-mail from Marc Brysbaert to distribute these wordlists in wordfreq, to be used for any purpose, not just for academic use, under these conditions: - Wordfreq and code derived from it must credit the SUBTLEX authors. - It must remain clear that SUBTLEX is freely available data.",
+    "where": "wordfreq 3.1.1 Python package METADATA (## License section)"
+  },
+  "credit": "Cai, Q., & Brysbaert, M. (2010). SUBTLEX-CH: Chinese word and character frequencies based on film subtitles. PLoS ONE, 5(6), e10729. SUBTLEX-CH is freely available data (https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch/).",
+  "shipped": true,
+  "non_commercial": false,
+  "role": "ranking input only; raw SUBTLEX-CH files never enter the app bundle"
+}

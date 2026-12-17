@@ -1,0 +1,75 @@
+# Allowed cognates and pinyin-overlapping words for chars-3001.jsonl
+# Format: <lang><TAB><word><TAB><reason>
+es	saliva	Shared anatomical term for saliva.
+fr	élément P	Shared chemical notation for phosphorus.
+fr	thrombus	Shared medical term for a blood clot.
+fr	indécent	French adjective for the obscene sense.
+es	clamor	Shared noun for an uproar.
+fr	élément N	Shared chemical notation for nitrogen.
+fr	minuscule	French adjective for the tiny sense.
+fr	Na	Chemical symbol for sodium.
+es	Na	Chemical symbol for sodium.
+fr	élément Na	Shared chemical notation for sodium.
+fr	sodium	Shared name of the chemical element.
+fr	boudoir	French noun for a private sitting room.
+fr	imperfection	Shared noun for a flaw.
+fr	content	French adjective for being pleased.
+fr	concave	Shared adjective for inward curvature.
+fr	arc	Shared geometric term for a curved segment.
+fr	pustule	Shared dermatological term.
+fr	pancréas	French anatomical noun for the pancreas.
+es	páncreas	Spanish anatomical noun for the pancreas.
+fr	fluorescence	Shared term for light emitted by excitation.
+fr	scorpion	Shared name of the arachnid.
+fr	Sui	Conventional name of the Chinese dynasty.
+es	Sui	Conventional name of the Chinese dynasty.
+fr	indolent	Shared adjective for laziness.
+fr	jujube	Shared name of the fruit.
+fr	Lushan	Proper name of the mountain in Jiangxi.
+es	Lushan	Proper name of the mountain in Jiangxi.
+fr	élément U	Shared chemical notation for uranium.
+fr	uranium	Shared name of the chemical element.
+fr	20	Shared written numeral for vingt.
+es	20	Shared written numeral for veinte.
+fr	bracelet	Shared noun for a wrist ornament.
+fr	cône	French geometric term for a cone.
+fr	Wenchuan	Proper name of the Sichuan county.
+es	Wenchuan	Proper name of the Sichuan county.
+fr	élément Kr	Shared chemical notation for krypton.
+fr	krypton	Shared name of the chemical element.
+es	hematoma	Shared medical term for pooled blood in tissue.
+fr	Zhangzhou	Proper name of the city in Fujian.
+es	Zhangzhou	Proper name of the city in Fujian.
+fr	ester	Shared name of the chemical class.
+es	éster	Spanish name of the chemical class.
+fr	élément F	Shared chemical notation for fluorine.
+fr	chaos	Shared noun for disorder.
+fr	frugal	Shared adjective for thrift.
+es	frugal	Shared adjective for thrift.
+fr	élément K	Shared chemical notation for potassium.
+fr	potassium	Shared name of the chemical element.
+fr	Linyi	Proper name of the city in Shandong.
+fr	concubine	Shared historical noun.
+fr	adage	Shared noun for a proverbial saying.
+fr	éthanedinitrile	French chemical name of cyanogen.
+fr	élément Ti	Shared chemical notation for titanium.
+fr	agate	Shared name of the gemstone.
+fr	moxibustion	Shared name of the traditional heat treatment.
+es	moxibustión	Spanish name of the traditional heat treatment.
+fr	jadéite	French mineral name for jadeite.
+fr	gong	Shared name of the percussion instrument.
+es	gong	Shared name of the percussion instrument.
+fr	firmament	Shared noun for the sky.
+es	salmón	Spanish name of the fish.
+fr	élément Zn	Shared chemical notation for zinc.
+fr	zinc	Shared name of the chemical element.
+es	zinc	Shared name of the chemical element.
+fr	sinus	Shared anatomical term.
+fr	pus	Shared name of purulent fluid.
+es	pus	Shared name of purulent fluid.
+fr	élément Mg	Shared chemical notation for magnesium.
+fr	magnésium	French name of the chemical element.
+fr	Xue	Conventional name of the Zhou-era state.
+es	Xue	Conventional name of the Zhou-era state.
+fr	Shu	Conventional historical name in the kingdom name Shu Han.
+es	Shu	Conventional historical name in the kingdom name Shu Han.

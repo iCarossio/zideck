@@ -1,0 +1,15 @@
+{
+  "name": "Jun Da Modern Chinese Character Frequency List",
+  "url": "https://lingua.mtsu.edu/chinese-computing/statistics/char/list.php?Which=MO",
+  "revision": "2004 (list.php?Which=MO)",
+  "sha256": "de1207fcb7a3b8b5512cbdbd0a524aeaa5a4093b20f4ad6fc447bef58da6220d",
+  "licence": "Research and teaching/learning only; commercial use requires written permission",
+  "licence_evidence": {
+    "quote": "They are provided here for research and teaching/learning purposes only. Any commercial use of the lists should have prior written permission from the author.",
+    "where": "https://lingua.mtsu.edu/Chinese-computing/copyright.html"
+  },
+  "credit": "Jun Da (2004), Modern Chinese Character Frequency List (https://lingua.mtsu.edu/chinese-computing/statistics/char/list.php?Which=MO) — analysis cross-check only, not shipped.",
+  "shipped": false,
+  "non_commercial": true,
+  "role": "analysis cross-check only; never enters the app bundle"
+}

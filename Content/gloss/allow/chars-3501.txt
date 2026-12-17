@@ -1,0 +1,80 @@
+# Allowed cognates and pinyin-overlapping words for chars-3501.jsonl
+# Format: <lang><TAB><word><TAB><reason>
+fr	nanmu	Established name of the Chinese tree and its timber.
+es	nanmu	Established name of the Chinese tree and its timber.
+es	Pistacia chinensis	Botanical name of the Chinese pistache.
+fr	Dancheng	Proper name of the county in Henan.
+es	Dancheng	Proper name of the county in Henan.
+fr	Yao	Ethnonym for the Yao people.
+es	yao	Ethnonym for the Yao people.
+fr	millet	French name for millet grain.
+fr	Yi	Ethnonym for the Yi people.
+es	yi	Ethnonym for the Yi people.
+fr	Teng	Historical name of the Zhou vassal state in Shandong.
+es	Teng	Historical name of the Zhou vassal state in Shandong.
+fr	Dian	Proper name used for Lake Dian in Yunnan.
+es	Dian	Proper name used for Lake Dian in Yunnan.
+es	cicada	Spanish zoological synonym of cigarra.
+fr	nickel	French name of the chemical element.
+fr	négligent	French adjective for carelessness.
+fr	Li	Proper name of the river in Guangxi and chemical symbol for lithium.
+es	Li	Proper name of the river in Guangxi and chemical symbol for lithium.
+fr	Luzhou	Proper name of the city in Sichuan.
+es	Luzhou	Proper name of the city in Sichuan.
+fr	Lushui	Historical proper name of the river in Jiangxi (卢水/泸水).
+es	Lushui	Historical proper name of the river in Jiangxi (卢水/泸水).
+fr	Wei	Proper name of the tributary of the Yellow River.
+es	Wei	Proper name of the tributary of the Yellow River.
+es	Guanzhong	Proper name of the plain in Shaanxi.
+fr	hydroxybenzène	French chemical name for phenol.
+fr	phénol	French name of the chemical compound and family.
+fr	spore	French biological noun for a spore.
+fr	malaria	French synonym of paludisme.
+es	malaria	Spanish synonym of paludismo.
+fr	taro	French name of the plant and its edible corm.
+es	taro	Spanish name of the plant and its edible corm.
+es	Colocasia esculenta	Botanical name of taro.
+fr	Fen	Proper name of the river in Shanxi.
+es	Fen	Proper name of the river in Shanxi.
+fr	ulcération	French medical term for an ulcerated lesion.
+es	Bohai	Proper name of the sea between Liaoning and Shandong.
+fr	cangue	French name of the wooden punishment collar.
+fr	Citrus maxima	Botanical name of the pomelo.
+es	Citrus maxima	Botanical name of the pomelo.
+es	cimboa	Spanish name for pomelo (Citrus maxima), split as pinyin syllables ci+m+bo+a.
+fr	Bengbu	Proper name of the city in Anhui.
+es	Bengbu	Proper name of the city in Anhui.
+fr	pistil	French botanical noun for the female floral organ.
+fr	Longnan	Proper name of the city in Gansu.
+es	Longnan	Proper name of the city in Gansu.
+fr	Dai	Ethnonym for the Dai people.
+es	dai	Ethnonym for the Dai people.
+fr	Yuan	Proper name of the river in Guizhou and Hunan.
+es	Yuan	Proper name of the river in Guizhou and Hunan.
+fr	Dongting	Proper name of the lake in Hunan.
+fr	luxuriant (végétation)	French adjective with its plant-growth sense specified.
+fr	Yu	Proper name of the legendary ruler Yu the Great.
+es	Yu	Proper name of the legendary ruler Yu the Great.
+fr	lithium	French name of the chemical element.
+fr	Jie	Ethnonym for the ancient Jie people.
+es	jie	Ethnonym for the ancient Jie people.
+fr	gangrène	French medical term for gangrene.
+fr	aldéhyde	French name of the chemical class.
+fr	galericulata	Species epithet in the zoological binomial for the Mandarin duck.
+es	galericulata	Species epithet in the zoological binomial for the Mandarin duck.
+fr	Aix galericulata	Zoological name of the Mandarin duck.
+es	Aix galericulata	Zoological name of the Mandarin duck.
+fr	Ruta graveolens	Botanical name of common rue.
+es	Ruta graveolens	Botanical name of common rue.
+es	exuvia	Spanish noun for a skin cast off during molting.
+es	Sonchus oleraceus	Botanical name of common sowthistle.
+fr	Catalpa ovata	Botanical name of Chinese catalpa.
+es	Catalpa ovata	Botanical name of Chinese catalpa.
+fr	plutonium	French name of the chemical element.
+fr	Daji	Proper name of the consort associated with the last Shang king.
+es	Daji	Proper name of the consort associated with the last Shang king.
+fr	Qi	Historical name of the Zhou vassal state written 杞.
+es	Qi	Historical name of the Zhou vassal state written 杞.
+es	chinense	Species epithet in the botanical name of the Chinese wolfberry.
+fr	Zi	Proper name of the river in Shandong.
+es	Zi	Proper name of the river in Shandong.

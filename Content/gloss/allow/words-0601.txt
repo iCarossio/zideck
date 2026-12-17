@@ -1,0 +1,82 @@
+fr	internet	French noun for the global computer network.
+es	internet	Spanish noun for the global computer network.
+fr	Net	French short name for the internet.
+fr	institution	French noun for an established organization.
+fr	Shanghai	Standard French spelling of the city name.
+es	Shanghái	Standard Spanish spelling of the city name.
+es	simple	Spanish adjective meaning uncomplicated.
+fr	France	Standard French spelling of the country name.
+fr	science	French noun for scientific knowledge or study.
+fr	phase	French noun for a stage in a process.
+fr	suggestion	French noun for a proposed idea.
+fr	télévision	French noun for television.
+es	televisión	Spanish noun for television.
+fr	USD	International currency code for the US dollar in French.
+es	USD	International currency code for the US dollar in Spanish.
+fr	bloc	French noun for a group acting together.
+fr	second	French ordinal for the position after first.
+fr	tradition	French noun for a custom handed down.
+fr	mental	French adjective for something relating to the mind.
+es	mental	Spanish adjective for something relating to the mind.
+es	vigor	Spanish noun for energy or strength.
+fr	aéroplane	French noun for an airplane.
+fr	discussion	French noun for talking a subject over.
+fr	objection	French noun for an expression of disagreement.
+fr	opinion	French noun for a view or judgment.
+es	opinión	Spanish noun for a view or judgment.
+fr	force	French noun for strength or power.
+fr	signification	French noun for meaning.
+fr	parents	French noun for a person’s parents.
+fr	incorrect	French adjective meaning wrong.
+fr	Europe	Standard French spelling of the continent name.
+es	natural	Spanish adjective meaning natural.
+fr	élection	French noun for an election.
+fr	expérience	French noun for experience.
+fr	condition	French noun for a requirement or stipulation.
+fr	architecture	French noun for the art of designing buildings.
+fr	édifice	French noun for a building.
+fr	masses	French plural noun for the general populace.
+fr	illustration	French noun for a picture used to illustrate something.
+fr	auto	French noun for a car.
+fr	automobile	French noun for a motor car.
+es	auto	Spanish noun for a car.
+fr	standard	French noun for a norm or reference.
+fr	équivalent	French adjective meaning equivalent.
+fr	révolution	French noun for a revolution.
+fr	attention	French noun for directed interest or focus.
+es	formal	Spanish adjective for something formal.
+fr	PC	French abbreviation for an ordinateur personnel.
+fr	transaction	French noun for a commercial deal.
+fr	New York	Standard French spelling of the city name.
+fr	obligation	French noun for a duty.
+fr	correct	French adjective meaning right or accurate.
+es	peculiar	Spanish adjective for something unusual.
+es	local	Spanish adjective for something of the area.
+fr	impact	French noun for an effect.
+fr	réaction	French noun for a response.
+es	adorable	Spanish adjective for someone or something endearing.
+fr	profession	French noun for a line of work.
+fr	indispensable	French adjective meaning necessary.
+es	indispensable	Spanish adjective meaning necessary.
+fr	stress	French noun for psychological pressure.
+es	India	Standard Spanish spelling of the country name.
+fr	place	French noun for a position or a seat.
+fr	position	French noun for a position or location.
+fr	article	French noun for a written article.
+fr	justification	French noun for a reason offered in support.
+fr	menace	French noun for a threat.
+es	exterior	Spanish noun for the outside.
+fr	document	French noun for a written record.
+fr	direction	French noun for the way something points or moves.
+fr	orientation	French noun for a direction relative to a reference.
+fr	stable	French adjective meaning not subject to change.
+fr	football	French noun for soccer.
+fr	sphère	French noun for a field or domain.
+fr	accord	French noun for an agreement.
+fr	résident	French noun for someone who lives in a given place.
+fr	électron	French noun for the negatively charged particle.
+es	electrón	Spanish noun for the negatively charged particle.
+fr	fiction	French noun for invented narrative.
+es	Asia	Standard Spanish spelling of the continent name.
+fr	application	French noun for a practical or software application.
+es	terrible	Spanish adjective meaning very bad or dreadful.

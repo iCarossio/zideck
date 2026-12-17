@@ -1,0 +1,15 @@
+{
+  "name": "CC-CEDICT",
+  "url": "https://web.archive.org/web/20261110065512id_/https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+  "upstream_url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+  "revision": "2026-11-09T04:23:50Z",
+  "sha256": "2e8921a90b9abdca2ce78b8a6af104368f848681b7afe8020043f500fbe0238a",
+  "licence": "CC BY-SA 4.0",
+  "licence_evidence": {
+    "quote": "License: Creative Commons Attribution-ShareAlike 4.0 International License https://creativecommons.org/licenses/by-sa/4.0/",
+    "where": "Header of cedict_1_0_ts_utf-8_mdbg.txt.gz (date=2026-11-09T04:23:50Z, entries=125397)"
+  },
+  "credit": "CC-CEDICT (published by MDBG, https://www.mdbg.net/chinese/dictionary?page=cc-cedict), licensed under CC BY-SA 4.0; based on CEDICT by Paul Andrew Denisowski.",
+  "shipped": true,
+  "non_commercial": false
+}

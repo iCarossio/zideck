@@ -1,0 +1,4 @@
+# Allowed cognates and pinyin-overlapping words for chars-0001.jsonl
+# Format: <lang><TAB><word><TAB><reason>
+fr	éléphant	French cognate matching English "elephant" after accent folding (rank 467 象)
+es	color	Spanish cognate identical to English "color" (rank 349 色)

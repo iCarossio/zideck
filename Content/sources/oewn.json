@@ -1,0 +1,15 @@
+{
+  "name": "Open English WordNet",
+  "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz",
+  "revision": "2024",
+  "sha256": "e1f633b0a93758cae34ea27c44c4dad310a8af2467b155f99dd6673af697e875",
+  "licence": "CC BY 4.0; upstream Princeton WordNet licence",
+  "licence_evidence": {
+    "quote": "license=\"https://creativecommons.org/licenses/by/4.0\"",
+    "where": "WN-LMF Lexicon header in english-wordnet-2024.xml.gz; see also https://github.com/globalwordnet/english-wordnet/blob/2024-edition/LICENSE.md"
+  },
+  "credit": "Open English WordNet team (2024), based on Princeton WordNet. https://github.com/globalwordnet/english-wordnet/releases/tag/2024-edition",
+  "shipped": true,
+  "non_commercial": false,
+  "role": "English lemmas, synsets and direct synset relations."
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Excerpt from the pinned omw-es release. -->
+<LexicalResource>
+  <Lexicon id="omw-es" language="es">
+    <LexicalEntry id="omw-es-automóvil-n">
+      <Lemma writtenForm="automóvil" partOfSpeech="n" />
+      <Sense id="omw-es-automóvil-02958343-n" synset="omw-es-02958343-n" />
+    </LexicalEntry>
+    <LexicalEntry id="omw-es-coche-n">
+      <Lemma writtenForm="coche" partOfSpeech="n" />
+      <Sense id="omw-es-coche-02958343-n" synset="omw-es-02958343-n" />
+    </LexicalEntry>
+    <LexicalEntry id="omw-es-limusina-n">
+      <Lemma writtenForm="limusina" partOfSpeech="n" />
+      <Sense id="omw-es-limusina-03670208-n" synset="omw-es-03670208-n" />
+    </LexicalEntry>
+    <LexicalEntry id="omw-es-vehículo_de_motor-n">
+      <Lemma writtenForm="vehículo de motor" partOfSpeech="n" />
+      <Sense id="omw-es-vehículo_de_motor-03791235-n" synset="omw-es-03791235-n" />
+    </LexicalEntry>
+    <LexicalEntry id="omw-es-absoluto-a">
+      <Lemma writtenForm="absoluto" partOfSpeech="a" />
+      <Sense id="omw-es-absoluto-00005205-a" synset="omw-es-00005205-a" />
+    </LexicalEntry>
+    <LexicalEntry id="omw-es-puro-a">
+      <Lemma writtenForm="puro" partOfSpeech="a" />
+      <Sense id="omw-es-puro-00005205-a" synset="omw-es-00005205-a" />
+    </LexicalEntry>
+    <LexicalEntry id="omw-es-infinito-a">
+      <Lemma writtenForm="infinito" partOfSpeech="a" />
+      <Sense id="omw-es-infinito-00005718-a" synset="omw-es-00005718-a" />
+    </LexicalEntry>
+    <Synset id="omw-es-00005205-a" ili="i22" partOfSpeech="a" />
+    <Synset id="omw-es-00005718-a" ili="i25" partOfSpeech="a" />
+    <Synset id="omw-es-02958343-n" ili="i51496" partOfSpeech="n" />
+    <Synset id="omw-es-03670208-n" ili="i55704" partOfSpeech="n" />
+    <Synset id="omw-es-03791235-n" ili="i56401" partOfSpeech="n" />
+  </Lexicon>
+</LexicalResource>

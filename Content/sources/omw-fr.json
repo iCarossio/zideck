@@ -1,0 +1,15 @@
+{
+  "name": "WOLF (Wordnet Libre du Français)",
+  "url": "https://github.com/omwn/omw-data/releases/download/v2.0/omw-fr-2.0.tar.xz",
+  "revision": "2.0",
+  "sha256": "a96a1fd046676313a919156502a2b8e6504b8387ea24a58320534d2c9a7da70a",
+  "licence": "CeCILL-C 1.0",
+  "licence_evidence": {
+    "quote": "the right to market, either in consideration of a fee, or free of charge, one or more copies of the Software",
+    "where": "omw-fr/LICENSE in omw-fr-2.0.tar.xz, Article 5.3; https://spdx.org/licenses/CECILL-C.html"
+  },
+  "credit": "Benoît Sagot and Darja Fišer (2008), Building a free French wordnet from multilingual resources, LREC 2008. Distributed by Open Multilingual WordNet. https://github.com/omwn/omw-data/releases/tag/v2.0",
+  "shipped": true,
+  "non_commercial": false,
+  "role": "French lemmas and synset membership."
+}

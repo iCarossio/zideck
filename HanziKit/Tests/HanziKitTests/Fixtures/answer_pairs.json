@@ -1,0 +1,2602 @@
+[
+  {
+    "id": "pair-001",
+    "item": "吃",
+    "accepted": {
+      "en": ["to eat", "to consume"],
+      "fr": ["manger", "consommer"],
+      "es": ["comer", "consumir"]
+    },
+    "answer": "eat",
+    "lang": "en",
+    "label": "correct",
+    "why": "The bare infinitive expresses the primary sense."
+  },
+  {
+    "id": "pair-002",
+    "item": "吃",
+    "accepted": {
+      "en": ["to eat", "to consume"],
+      "fr": ["manger", "consommer"],
+      "es": ["comer", "consumir"]
+    },
+    "answer": "mange",
+    "lang": "fr",
+    "label": "correct",
+    "why": "This is an inflected form of manger."
+  },
+  {
+    "id": "pair-003",
+    "item": "吃",
+    "accepted": {
+      "en": ["to eat", "to consume"],
+      "fr": ["manger", "consommer"],
+      "es": ["comer", "consumir"]
+    },
+    "answer": "comes",
+    "lang": "es",
+    "label": "correct",
+    "why": "This is the second-person singular of comer."
+  },
+  {
+    "id": "pair-004",
+    "item": "吃",
+    "accepted": {
+      "en": ["to eat", "to consume"],
+      "fr": ["manger", "consommer"],
+      "es": ["comer", "consumir"]
+    },
+    "answer": "to eat food",
+    "lang": "en",
+    "label": "correct",
+    "why": "The object makes the ordinary eating sense explicit."
+  },
+  {
+    "id": "pair-005",
+    "item": "吃",
+    "accepted": {
+      "en": ["to eat", "to consume"],
+      "fr": ["manger", "consommer"],
+      "es": ["comer", "consumir"]
+    },
+    "answer": "grignoter",
+    "lang": "fr",
+    "label": "partial",
+    "why": "Snacking is a narrower way of eating."
+  },
+  {
+    "id": "pair-006",
+    "item": "吃",
+    "accepted": {
+      "en": ["to eat", "to consume"],
+      "fr": ["manger", "consommer"],
+      "es": ["comer", "consumir"]
+    },
+    "answer": "cat",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[short-neighbor] One letter separates cat from eat. The answer names an animal."
+  },
+  {
+    "id": "pair-007",
+    "item": "吃",
+    "accepted": {
+      "en": ["to eat", "to consume"],
+      "fr": ["manger", "consommer"],
+      "es": ["comer", "consumir"]
+    },
+    "answer": "drink",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[same-field] Drinking is a different action in the same food and drink domain."
+  },
+  {
+    "id": "pair-008",
+    "item": "的",
+    "accepted": {
+      "en": ["of", "possessive particle"],
+      "fr": ["de", "particule possessive"],
+      "es": ["de", "partícula posesiva"]
+    },
+    "answer": "of",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is a common English rendering of the possessive linker."
+  },
+  {
+    "id": "pair-009",
+    "item": "的",
+    "accepted": {
+      "en": ["of", "possessive particle"],
+      "fr": ["de", "particule possessive"],
+      "es": ["de", "partícula posesiva"]
+    },
+    "answer": "possessive",
+    "lang": "en",
+    "label": "correct",
+    "why": "The keyword identifies the particle's possessive function."
+  },
+  {
+    "id": "pair-010",
+    "item": "的",
+    "accepted": {
+      "en": ["of", "possessive particle"],
+      "fr": ["de", "particule possessive"],
+      "es": ["de", "partícula posesiva"]
+    },
+    "answer": "particle",
+    "lang": "en",
+    "label": "correct",
+    "why": "The keyword identifies its grammatical role."
+  },
+  {
+    "id": "pair-011",
+    "item": "的",
+    "accepted": {
+      "en": ["of", "possessive particle"],
+      "fr": ["de", "particule possessive"],
+      "es": ["de", "partícula posesiva"]
+    },
+    "answer": "liaison adjectivale",
+    "lang": "fr",
+    "label": "partial",
+    "why": "It identifies the particle's attributive use with adjectives, a subset of its uses."
+  },
+  {
+    "id": "pair-012",
+    "item": "的",
+    "accepted": {
+      "en": ["of", "possessive particle"],
+      "fr": ["de", "particule possessive"],
+      "es": ["de", "partícula posesiva"]
+    },
+    "answer": "pronombre",
+    "lang": "es",
+    "label": "wrong",
+    "why": "A pronoun stands in for a noun. The gloss describes a linking particle."
+  },
+  {
+    "id": "pair-013",
+    "item": "狗",
+    "accepted": {
+      "en": ["dog"],
+      "fr": ["chien"],
+      "es": ["perro"]
+    },
+    "answer": "le chien",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The definite article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-014",
+    "item": "狗",
+    "accepted": {
+      "en": ["dog"],
+      "fr": ["chien"],
+      "es": ["perro"]
+    },
+    "answer": "perros",
+    "lang": "es",
+    "label": "correct",
+    "why": "The plural retains the meaning of perro."
+  },
+  {
+    "id": "pair-015",
+    "item": "狗",
+    "accepted": {
+      "en": ["dog"],
+      "fr": ["chien"],
+      "es": ["perro"]
+    },
+    "answer": "cachorro",
+    "lang": "es",
+    "label": "partial",
+    "why": "In the canine sense, it specifies a young dog."
+  },
+  {
+    "id": "pair-016",
+    "item": "狗",
+    "accepted": {
+      "en": ["dog"],
+      "fr": ["chien"],
+      "es": ["perro"]
+    },
+    "answer": "Hund",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[fourth-language] This is German for dog."
+  },
+  {
+    "id": "pair-017",
+    "item": "狗",
+    "accepted": {
+      "en": ["dog"],
+      "fr": ["chien"],
+      "es": ["perro"]
+    },
+    "answer": "el",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[article-only] The article alone gives no meaning."
+  },
+  {
+    "id": "pair-018",
+    "item": "明亮",
+    "accepted": {
+      "en": ["bright", "shining", "glittering"],
+      "fr": ["lumineux", "brillant"],
+      "es": ["luminoso", "brillante"]
+    },
+    "answer": "LUMINEUX",
+    "lang": "fr",
+    "label": "correct",
+    "why": "Capitalization does not change the gloss."
+  },
+  {
+    "id": "pair-019",
+    "item": "明亮",
+    "accepted": {
+      "en": ["bright", "shining", "glittering"],
+      "fr": ["lumineux", "brillant"],
+      "es": ["luminoso", "brillante"]
+    },
+    "answer": "glittering",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is a listed synonym."
+  },
+  {
+    "id": "pair-020",
+    "item": "明亮",
+    "accepted": {
+      "en": ["bright", "shining", "glittering"],
+      "fr": ["lumineux", "brillant"],
+      "es": ["luminoso", "brillante"]
+    },
+    "answer": "dazzling",
+    "lang": "en",
+    "label": "partial",
+    "why": "It adds an exceptional intensity to the brightness."
+  },
+  {
+    "id": "pair-021",
+    "item": "明亮",
+    "accepted": {
+      "en": ["bright", "shining", "glittering"],
+      "fr": ["lumineux", "brillant"],
+      "es": ["luminoso", "brillante"]
+    },
+    "answer": "sombre",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[antonym] Darkness is the opposite of brightness."
+  },
+  {
+    "id": "pair-022",
+    "item": "购买",
+    "accepted": {
+      "en": ["to purchase", "to buy"],
+      "fr": ["acheter", "acquérir"],
+      "es": ["comprar", "adquirir"]
+    },
+    "answer": "buy",
+    "lang": "en",
+    "label": "correct",
+    "why": "The bare infinitive matches a listed synonym."
+  },
+  {
+    "id": "pair-023",
+    "item": "购买",
+    "accepted": {
+      "en": ["to purchase", "to buy"],
+      "fr": ["acheter", "acquérir"],
+      "es": ["comprar", "adquirir"]
+    },
+    "answer": "adquirir",
+    "lang": "es",
+    "label": "correct",
+    "why": "It is a listed synonym in the purchasing sense."
+  },
+  {
+    "id": "pair-024",
+    "item": "购买",
+    "accepted": {
+      "en": ["to purchase", "to buy"],
+      "fr": ["acheter", "acquérir"],
+      "es": ["comprar", "adquirir"]
+    },
+    "answer": "faire les courses",
+    "lang": "fr",
+    "label": "partial",
+    "why": "Shopping usually involves buying, but it narrows the action to routine errands."
+  },
+  {
+    "id": "pair-025",
+    "item": "购买",
+    "accepted": {
+      "en": ["to purchase", "to buy"],
+      "fr": ["acheter", "acquérir"],
+      "es": ["comprar", "adquirir"]
+    },
+    "answer": "vendre",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[antonym] Selling is the converse of buying."
+  },
+  {
+    "id": "pair-026",
+    "item": "购买",
+    "accepted": {
+      "en": ["to purchase", "to buy"],
+      "fr": ["acheter", "acquérir"],
+      "es": ["comprar", "adquirir"]
+    },
+    "answer": "",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "The answer is blank."
+  },
+  {
+    "id": "pair-027",
+    "item": "医生",
+    "accepted": {
+      "en": ["doctor", "medical practitioner"],
+      "fr": ["médecin", "docteur"],
+      "es": ["médico", "doctor"]
+    },
+    "answer": "un medecin",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The article and missing accent do not change the profession."
+  },
+  {
+    "id": "pair-028",
+    "item": "医生",
+    "accepted": {
+      "en": ["doctor", "medical practitioner"],
+      "fr": ["médecin", "docteur"],
+      "es": ["médico", "doctor"]
+    },
+    "answer": "el médico",
+    "lang": "es",
+    "label": "correct",
+    "why": "The noun still names the profession with its article."
+  },
+  {
+    "id": "pair-029",
+    "item": "医生",
+    "accepted": {
+      "en": ["doctor", "medical practitioner"],
+      "fr": ["médecin", "docteur"],
+      "es": ["médico", "doctor"]
+    },
+    "answer": "cirujano",
+    "lang": "es",
+    "label": "partial",
+    "why": "A surgeon is a specific kind of doctor."
+  },
+  {
+    "id": "pair-030",
+    "item": "医生",
+    "accepted": {
+      "en": ["doctor", "medical practitioner"],
+      "fr": ["médecin", "docteur"],
+      "es": ["médico", "doctor"]
+    },
+    "answer": "infirmier",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[same-field] A nurse is a different medical professional."
+  },
+  {
+    "id": "pair-031",
+    "item": "奔跑",
+    "accepted": {
+      "en": ["to run"],
+      "fr": ["courir"],
+      "es": ["correr"]
+    },
+    "answer": "runnning",
+    "lang": "en",
+    "label": "correct",
+    "why": "The extra n is a clear spelling slip in running."
+  },
+  {
+    "id": "pair-032",
+    "item": "奔跑",
+    "accepted": {
+      "en": ["to run"],
+      "fr": ["courir"],
+      "es": ["correr"]
+    },
+    "answer": "courent",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The plural verb form retains the meaning of courir."
+  },
+  {
+    "id": "pair-033",
+    "item": "奔跑",
+    "accepted": {
+      "en": ["to run"],
+      "fr": ["courir"],
+      "es": ["correr"]
+    },
+    "answer": "corría",
+    "lang": "es",
+    "label": "correct",
+    "why": "This imperfect form retains the meaning of correr."
+  },
+  {
+    "id": "pair-034",
+    "item": "奔跑",
+    "accepted": {
+      "en": ["to run"],
+      "fr": ["courir"],
+      "es": ["correr"]
+    },
+    "answer": "to jog",
+    "lang": "en",
+    "label": "partial",
+    "why": "Jogging adds a slow, steady pace."
+  },
+  {
+    "id": "pair-035",
+    "item": "奔跑",
+    "accepted": {
+      "en": ["to run"],
+      "fr": ["courir"],
+      "es": ["correr"]
+    },
+    "answer": "caminar",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[same-field] Walking uses a different gait."
+  },
+  {
+    "id": "pair-036",
+    "item": "预订",
+    "accepted": {
+      "en": ["to place an order", "to book ahead"],
+      "fr": ["réserver", "commander à l'avance"],
+      "es": ["reservar", "hacer un pedido por adelantado"]
+    },
+    "answer": "réserve",
+    "lang": "fr",
+    "label": "correct",
+    "why": "This is an inflected form of réserver."
+  },
+  {
+    "id": "pair-037",
+    "item": "预订",
+    "accepted": {
+      "en": ["to place an order", "to book ahead"],
+      "fr": ["réserver", "commander à l'avance"],
+      "es": ["reservar", "hacer un pedido por adelantado"]
+    },
+    "answer": "book ahead",
+    "lang": "en",
+    "label": "correct",
+    "why": "The bare infinitive preserves the listed advance booking sense."
+  },
+  {
+    "id": "pair-038",
+    "item": "预订",
+    "accepted": {
+      "en": ["to place an order", "to book ahead"],
+      "fr": ["réserver", "commander à l'avance"],
+      "es": ["reservar", "hacer un pedido por adelantado"]
+    },
+    "answer": "prendre rendez-vous",
+    "lang": "fr",
+    "label": "partial",
+    "why": "Making an appointment captures arranging a time in advance, one aspect of booking."
+  },
+  {
+    "id": "pair-039",
+    "item": "预订",
+    "accepted": {
+      "en": ["to place an order", "to book ahead"],
+      "fr": ["réserver", "commander à l'avance"],
+      "es": ["reservar", "hacer un pedido por adelantado"]
+    },
+    "answer": "anular",
+    "lang": "es",
+    "label": "wrong",
+    "why": "Canceling reverses an existing booking or order."
+  },
+  {
+    "id": "pair-040",
+    "item": "苹果",
+    "accepted": {
+      "en": ["apple"],
+      "fr": ["pomme"],
+      "es": ["manzana"]
+    },
+    "answer": "la pomme",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The definite article leaves the fruit's meaning intact."
+  },
+  {
+    "id": "pair-041",
+    "item": "苹果",
+    "accepted": {
+      "en": ["apple"],
+      "fr": ["pomme"],
+      "es": ["manzana"]
+    },
+    "answer": "la manzana",
+    "lang": "es",
+    "label": "correct",
+    "why": "The definite article leaves the fruit's meaning intact."
+  },
+  {
+    "id": "pair-042",
+    "item": "苹果",
+    "accepted": {
+      "en": ["apple"],
+      "fr": ["pomme"],
+      "es": ["manzana"]
+    },
+    "answer": "pomme verte",
+    "lang": "fr",
+    "label": "partial",
+    "why": "It identifies the fruit and limits it to a color."
+  },
+  {
+    "id": "pair-043",
+    "item": "苹果",
+    "accepted": {
+      "en": ["apple"],
+      "fr": ["pomme"],
+      "es": ["manzana"]
+    },
+    "answer": "",
+    "lang": "en",
+    "label": "wrong",
+    "why": "The answer is blank."
+  },
+  {
+    "id": "pair-044",
+    "item": "苹果",
+    "accepted": {
+      "en": ["apple"],
+      "fr": ["pomme"],
+      "es": ["manzana"]
+    },
+    "answer": "pera",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[same-field] A pear is a different fruit."
+  },
+  {
+    "id": "pair-045",
+    "item": "冰冷",
+    "accepted": {
+      "en": ["ice-cold"],
+      "fr": ["glacé", "très froid"],
+      "es": ["helado", "muy frío"]
+    },
+    "answer": "ICE-COLD",
+    "lang": "en",
+    "label": "correct",
+    "why": "Uppercase preserves the listed meaning."
+  },
+  {
+    "id": "pair-046",
+    "item": "冰冷",
+    "accepted": {
+      "en": ["ice-cold"],
+      "fr": ["glacé", "très froid"],
+      "es": ["helado", "muy frío"]
+    },
+    "answer": "glace",
+    "lang": "fr",
+    "label": "correct",
+    "why": "In this context, missing the acute accent leaves the intended adjective glacé recognizable."
+  },
+  {
+    "id": "pair-047",
+    "item": "冰冷",
+    "accepted": {
+      "en": ["ice-cold"],
+      "fr": ["glacé", "très froid"],
+      "es": ["helado", "muy frío"]
+    },
+    "answer": "muy frio",
+    "lang": "es",
+    "label": "correct",
+    "why": "The missing accent still leaves the intended adjective clear."
+  },
+  {
+    "id": "pair-048",
+    "item": "冰冷",
+    "accepted": {
+      "en": ["ice-cold"],
+      "fr": ["glacé", "très froid"],
+      "es": ["helado", "muy frío"]
+    },
+    "answer": "fresco",
+    "lang": "es",
+    "label": "partial",
+    "why": "Cool conveys low temperature but misses the intensity."
+  },
+  {
+    "id": "pair-049",
+    "item": "冰冷",
+    "accepted": {
+      "en": ["ice-cold"],
+      "fr": ["glacé", "très froid"],
+      "es": ["helado", "muy frío"]
+    },
+    "answer": "brûlant",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[antonym] Burning hot is the opposite temperature."
+  },
+  {
+    "id": "pair-050",
+    "item": "冰冷",
+    "accepted": {
+      "en": ["ice-cold"],
+      "fr": ["glacé", "très froid"],
+      "es": ["helado", "muy frío"]
+    },
+    "answer": "un",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[article-only] The article alone gives no meaning."
+  },
+  {
+    "id": "pair-051",
+    "item": "太阳",
+    "accepted": {
+      "en": ["sun", "sunlight", "sunshine"],
+      "fr": ["soleil", "lumière du soleil"],
+      "es": ["sol", "luz solar"]
+    },
+    "answer": "the sun",
+    "lang": "en",
+    "label": "correct",
+    "why": "The article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-052",
+    "item": "太阳",
+    "accepted": {
+      "en": ["sun", "sunlight", "sunshine"],
+      "fr": ["soleil", "lumière du soleil"],
+      "es": ["sol", "luz solar"]
+    },
+    "answer": "le soleil",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The noun names the same star that the English head gloss describes."
+  },
+  {
+    "id": "pair-053",
+    "item": "太阳",
+    "accepted": {
+      "en": ["sun", "sunlight", "sunshine"],
+      "fr": ["soleil", "lumière du soleil"],
+      "es": ["sol", "luz solar"]
+    },
+    "answer": "LUZ SOLAR",
+    "lang": "es",
+    "label": "correct",
+    "why": "Uppercase preserves the listed sunlight sense."
+  },
+  {
+    "id": "pair-054",
+    "item": "太阳",
+    "accepted": {
+      "en": ["sun", "sunlight", "sunshine"],
+      "fr": ["soleil", "lumière du soleil"],
+      "es": ["sol", "luz solar"]
+    },
+    "answer": "rayo de sol",
+    "lang": "es",
+    "label": "partial",
+    "why": "A single ray narrows the broader sunlight sense."
+  },
+  {
+    "id": "pair-055",
+    "item": "太阳",
+    "accepted": {
+      "en": ["sun", "sunlight", "sunshine"],
+      "fr": ["soleil", "lumière du soleil"],
+      "es": ["sol", "luz solar"]
+    },
+    "answer": "sin",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[short-neighbor] Sin differs from sun by one letter and has a different meaning."
+  },
+  {
+    "id": "pair-056",
+    "item": "大海",
+    "accepted": {
+      "en": ["sea", "ocean"],
+      "fr": ["mer", "océan"],
+      "es": ["mar", "océano"]
+    },
+    "answer": "sea",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is the first English gloss."
+  },
+  {
+    "id": "pair-057",
+    "item": "大海",
+    "accepted": {
+      "en": ["sea", "ocean"],
+      "fr": ["mer", "océan"],
+      "es": ["mar", "océano"]
+    },
+    "answer": "l'océan",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The elided article leaves the listed synonym intact."
+  },
+  {
+    "id": "pair-058",
+    "item": "大海",
+    "accepted": {
+      "en": ["sea", "ocean"],
+      "fr": ["mer", "océan"],
+      "es": ["mar", "océano"]
+    },
+    "answer": "mar abierto",
+    "lang": "es",
+    "label": "partial",
+    "why": "It specifies only the open part of the sea."
+  },
+  {
+    "id": "pair-059",
+    "item": "大海",
+    "accepted": {
+      "en": ["sea", "ocean"],
+      "fr": ["mer", "océan"],
+      "es": ["mar", "océano"]
+    },
+    "answer": "mur",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[short-neighbor] Mur differs from mer by one letter and means wall."
+  },
+  {
+    "id": "pair-060",
+    "item": "大海",
+    "accepted": {
+      "en": ["sea", "ocean"],
+      "fr": ["mer", "océan"],
+      "es": ["mar", "océano"]
+    },
+    "answer": "Meer",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[fourth-language] This is German for sea."
+  },
+  {
+    "id": "pair-061",
+    "item": "是",
+    "accepted": {
+      "en": ["to be", "correct", "right", "true"],
+      "fr": ["être", "exact", "vrai"],
+      "es": ["ser", "correcto", "verdadero"]
+    },
+    "answer": "to be",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is the listed copula."
+  },
+  {
+    "id": "pair-062",
+    "item": "是",
+    "accepted": {
+      "en": ["to be", "correct", "right", "true"],
+      "fr": ["être", "exact", "vrai"],
+      "es": ["ser", "correcto", "verdadero"]
+    },
+    "answer": "etre",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The missing circumflex leaves the copula être clear."
+  },
+  {
+    "id": "pair-063",
+    "item": "是",
+    "accepted": {
+      "en": ["to be", "correct", "right", "true"],
+      "fr": ["être", "exact", "vrai"],
+      "es": ["ser", "correcto", "verdadero"]
+    },
+    "answer": "somos",
+    "lang": "es",
+    "label": "correct",
+    "why": "This is a form of ser."
+  },
+  {
+    "id": "pair-064",
+    "item": "是",
+    "accepted": {
+      "en": ["to be", "correct", "right", "true"],
+      "fr": ["être", "exact", "vrai"],
+      "es": ["ser", "correcto", "verdadero"]
+    },
+    "answer": "exister",
+    "lang": "fr",
+    "label": "partial",
+    "why": "Existence shares the broad idea of being. The copula specifically links a subject to an identity or description."
+  },
+  {
+    "id": "pair-065",
+    "item": "是",
+    "accepted": {
+      "en": ["to be", "correct", "right", "true"],
+      "fr": ["être", "exact", "vrai"],
+      "es": ["ser", "correcto", "verdadero"]
+    },
+    "answer": "to",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[article-only] The infinitive marker alone does not supply a verb."
+  },
+  {
+    "id": "pair-066",
+    "item": "学校",
+    "accepted": {
+      "en": ["school"],
+      "fr": ["école", "établissement scolaire"],
+      "es": ["escuela", "centro escolar"]
+    },
+    "answer": "une école",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The indefinite article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-067",
+    "item": "学校",
+    "accepted": {
+      "en": ["school"],
+      "fr": ["école", "établissement scolaire"],
+      "es": ["escuela", "centro escolar"]
+    },
+    "answer": "las escuelas",
+    "lang": "es",
+    "label": "correct",
+    "why": "The article and plural preserve the school sense."
+  },
+  {
+    "id": "pair-068",
+    "item": "学校",
+    "accepted": {
+      "en": ["school"],
+      "fr": ["école", "établissement scolaire"],
+      "es": ["escuela", "centro escolar"]
+    },
+    "answer": "école primaire",
+    "lang": "fr",
+    "label": "partial",
+    "why": "It limits the school sense to the primary level."
+  },
+  {
+    "id": "pair-069",
+    "item": "学校",
+    "accepted": {
+      "en": ["school"],
+      "fr": ["école", "établissement scolaire"],
+      "es": ["escuela", "centro escolar"]
+    },
+    "answer": "la",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[article-only] The article alone gives no meaning."
+  },
+  {
+    "id": "pair-070",
+    "item": "学校",
+    "accepted": {
+      "en": ["school"],
+      "fr": ["école", "établissement scolaire"],
+      "es": ["escuela", "centro escolar"]
+    },
+    "answer": "hôpital",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "It names a different kind of institution."
+  },
+  {
+    "id": "pair-071",
+    "item": "朋友",
+    "accepted": {
+      "en": ["friend"],
+      "fr": ["ami", "amie"],
+      "es": ["amigo", "amiga"]
+    },
+    "answer": "a friend",
+    "lang": "en",
+    "label": "correct",
+    "why": "The indefinite article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-072",
+    "item": "朋友",
+    "accepted": {
+      "en": ["friend"],
+      "fr": ["ami", "amie"],
+      "es": ["amigo", "amiga"]
+    },
+    "answer": "AMIE",
+    "lang": "fr",
+    "label": "correct",
+    "why": "Capitalization leaves the listed feminine form intact."
+  },
+  {
+    "id": "pair-073",
+    "item": "朋友",
+    "accepted": {
+      "en": ["friend"],
+      "fr": ["ami", "amie"],
+      "es": ["amigo", "amiga"]
+    },
+    "answer": "amiggo",
+    "lang": "es",
+    "label": "correct",
+    "why": "The duplicated g is a clear spelling slip."
+  },
+  {
+    "id": "pair-074",
+    "item": "朋友",
+    "accepted": {
+      "en": ["friend"],
+      "fr": ["ami", "amie"],
+      "es": ["amigo", "amiga"]
+    },
+    "answer": "connaissance",
+    "lang": "fr",
+    "label": "partial",
+    "why": "An acquaintance is someone known, but friendship implies a closer relationship."
+  },
+  {
+    "id": "pair-075",
+    "item": "朋友",
+    "accepted": {
+      "en": ["friend"],
+      "fr": ["ami", "amie"],
+      "es": ["amigo", "amiga"]
+    },
+    "answer": "Freund",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[fourth-language] This is German for friend."
+  },
+  {
+    "id": "pair-076",
+    "item": "生气",
+    "accepted": {
+      "en": ["to get angry", "to be furious"],
+      "fr": ["se fâcher", "se mettre en colère", "être furieux"],
+      "es": ["enfadarse", "enojarse", "estar furioso"]
+    },
+    "answer": "se facher",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The missing circumflex leaves the intended reflexive verb clear."
+  },
+  {
+    "id": "pair-077",
+    "item": "生气",
+    "accepted": {
+      "en": ["to get angry", "to be furious"],
+      "fr": ["se fâcher", "se mettre en colère", "être furieux"],
+      "es": ["enfadarse", "enojarse", "estar furioso"]
+    },
+    "answer": "get mad",
+    "lang": "en",
+    "label": "correct",
+    "why": "This unlisted synonym conveys getting angry."
+  },
+  {
+    "id": "pair-078",
+    "item": "生气",
+    "accepted": {
+      "en": ["to get angry", "to be furious"],
+      "fr": ["se fâcher", "se mettre en colère", "être furieux"],
+      "es": ["enfadarse", "enojarse", "estar furioso"]
+    },
+    "answer": "to be annoyed",
+    "lang": "en",
+    "label": "partial",
+    "why": "Annoyance conveys irritation at a lower intensity than anger."
+  },
+  {
+    "id": "pair-079",
+    "item": "生气",
+    "accepted": {
+      "en": ["to get angry", "to be furious"],
+      "fr": ["se fâcher", "se mettre en colère", "être furieux"],
+      "es": ["enfadarse", "enojarse", "estar furioso"]
+    },
+    "answer": "calmarse",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[antonym] Calming down reverses the movement toward anger."
+  },
+  {
+    "id": "pair-080",
+    "item": "生气",
+    "accepted": {
+      "en": ["to get angry", "to be furious"],
+      "fr": ["se fâcher", "se mettre en colère", "être furieux"],
+      "es": ["enfadarse", "enojarse", "estar furioso"]
+    },
+    "answer": "f",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "One letter does not express an emotion."
+  },
+  {
+    "id": "pair-081",
+    "item": "安静",
+    "accepted": {
+      "en": ["quiet", "peaceful", "calm"],
+      "fr": ["calme", "tranquille", "silencieux"],
+      "es": ["tranquilo", "silencioso", "apacible"]
+    },
+    "answer": "calm",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is a listed synonym."
+  },
+  {
+    "id": "pair-082",
+    "item": "安静",
+    "accepted": {
+      "en": ["quiet", "peaceful", "calm"],
+      "fr": ["calme", "tranquille", "silencieux"],
+      "es": ["tranquilo", "silencioso", "apacible"]
+    },
+    "answer": "tranquile",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The missing l is a clear spelling slip in tranquille."
+  },
+  {
+    "id": "pair-083",
+    "item": "安静",
+    "accepted": {
+      "en": ["quiet", "peaceful", "calm"],
+      "fr": ["calme", "tranquille", "silencieux"],
+      "es": ["tranquilo", "silencioso", "apacible"]
+    },
+    "answer": "sosegado",
+    "lang": "es",
+    "label": "correct",
+    "why": "This unlisted synonym conveys the same calm state."
+  },
+  {
+    "id": "pair-084",
+    "item": "安静",
+    "accepted": {
+      "en": ["quiet", "peaceful", "calm"],
+      "fr": ["calme", "tranquille", "silencieux"],
+      "es": ["tranquilo", "silencioso", "apacible"]
+    },
+    "answer": "callado",
+    "lang": "es",
+    "label": "partial",
+    "why": "It narrows the sense of quiet to silence, often a person's silence."
+  },
+  {
+    "id": "pair-085",
+    "item": "安静",
+    "accepted": {
+      "en": ["quiet", "peaceful", "calm"],
+      "fr": ["calme", "tranquille", "silencieux"],
+      "es": ["tranquilo", "silencioso", "apacible"]
+    },
+    "answer": "noisy",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[antonym] Noise is the opposite of quiet."
+  },
+  {
+    "id": "pair-086",
+    "item": "火车",
+    "accepted": {
+      "en": ["train"],
+      "fr": ["train"],
+      "es": ["tren"]
+    },
+    "answer": "le train",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-087",
+    "item": "火车",
+    "accepted": {
+      "en": ["train"],
+      "fr": ["train"],
+      "es": ["tren"]
+    },
+    "answer": "trenes",
+    "lang": "es",
+    "label": "correct",
+    "why": "The plural retains the meaning of tren."
+  },
+  {
+    "id": "pair-088",
+    "item": "火车",
+    "accepted": {
+      "en": ["train"],
+      "fr": ["train"],
+      "es": ["tren"]
+    },
+    "answer": "freight train",
+    "lang": "en",
+    "label": "partial",
+    "why": "It names a train and limits its purpose to carrying freight."
+  },
+  {
+    "id": "pair-089",
+    "item": "火车",
+    "accepted": {
+      "en": ["train"],
+      "fr": ["train"],
+      "es": ["tren"]
+    },
+    "answer": "autobús",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[same-field] A bus is another form of transport."
+  },
+  {
+    "id": "pair-090",
+    "item": "火车",
+    "accepted": {
+      "en": ["train"],
+      "fr": ["train"],
+      "es": ["tren"]
+    },
+    "answer": "",
+    "lang": "en",
+    "label": "wrong",
+    "why": "The answer is blank."
+  },
+  {
+    "id": "pair-091",
+    "item": "学习",
+    "accepted": {
+      "en": ["to learn", "to study"],
+      "fr": ["apprendre", "étudier"],
+      "es": ["aprender", "estudiar"]
+    },
+    "answer": "learning",
+    "lang": "en",
+    "label": "correct",
+    "why": "The gerund preserves the action of learning."
+  },
+  {
+    "id": "pair-092",
+    "item": "学习",
+    "accepted": {
+      "en": ["to learn", "to study"],
+      "fr": ["apprendre", "étudier"],
+      "es": ["aprender", "estudiar"]
+    },
+    "answer": "J'étudie",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The French verb expresses the same action as the English gloss to study."
+  },
+  {
+    "id": "pair-093",
+    "item": "学习",
+    "accepted": {
+      "en": ["to learn", "to study"],
+      "fr": ["apprendre", "étudier"],
+      "es": ["aprender", "estudiar"]
+    },
+    "answer": "estudiar para un examen",
+    "lang": "es",
+    "label": "correct",
+    "why": "The answer identifies studying and supplies an ordinary purpose for the action."
+  },
+  {
+    "id": "pair-094",
+    "item": "学习",
+    "accepted": {
+      "en": ["to learn", "to study"],
+      "fr": ["apprendre", "étudier"],
+      "es": ["aprender", "estudiar"]
+    },
+    "answer": "réviser",
+    "lang": "fr",
+    "label": "partial",
+    "why": "Reviewing learned material is a narrower kind of study."
+  },
+  {
+    "id": "pair-095",
+    "item": "学习",
+    "accepted": {
+      "en": ["to learn", "to study"],
+      "fr": ["apprendre", "étudier"],
+      "es": ["aprender", "estudiar"]
+    },
+    "answer": "teach",
+    "lang": "en",
+    "label": "wrong",
+    "why": "Teaching imparts knowledge. Learning acquires it."
+  },
+  {
+    "id": "pair-096",
+    "item": "拒绝",
+    "accepted": {
+      "en": ["to refuse", "to decline", "to reject"],
+      "fr": ["refuser", "rejeter"],
+      "es": ["rechazar", "rehusar"]
+    },
+    "answer": "TO DECLINE",
+    "lang": "en",
+    "label": "correct",
+    "why": "Capitalization preserves the listed sense."
+  },
+  {
+    "id": "pair-097",
+    "item": "拒绝",
+    "accepted": {
+      "en": ["to refuse", "to decline", "to reject"],
+      "fr": ["refuser", "rejeter"],
+      "es": ["rechazar", "rehusar"]
+    },
+    "answer": "rechaza",
+    "lang": "es",
+    "label": "correct",
+    "why": "The inflected verb retains the meaning of rechazar."
+  },
+  {
+    "id": "pair-098",
+    "item": "拒绝",
+    "accepted": {
+      "en": ["to refuse", "to decline", "to reject"],
+      "fr": ["refuser", "rejeter"],
+      "es": ["rechazar", "rehusar"]
+    },
+    "answer": "to veto",
+    "lang": "en",
+    "label": "partial",
+    "why": "It narrows rejection to exercising formal authority to block a decision."
+  },
+  {
+    "id": "pair-099",
+    "item": "拒绝",
+    "accepted": {
+      "en": ["to refuse", "to decline", "to reject"],
+      "fr": ["refuser", "rejeter"],
+      "es": ["rechazar", "rehusar"]
+    },
+    "answer": "accept",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[antonym] Acceptance is the opposite of refusal."
+  },
+  {
+    "id": "pair-100",
+    "item": "拒绝",
+    "accepted": {
+      "en": ["to refuse", "to decline", "to reject"],
+      "fr": ["refuser", "rejeter"],
+      "es": ["rechazar", "rehusar"]
+    },
+    "answer": "une",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[article-only] The article alone gives no meaning."
+  },
+  {
+    "id": "pair-101",
+    "item": "盐",
+    "accepted": {
+      "en": ["salt"],
+      "fr": ["sel"],
+      "es": ["sal"]
+    },
+    "answer": "salt",
+    "lang": "en",
+    "label": "correct",
+    "why": "The answer matches the listed English noun exactly."
+  },
+  {
+    "id": "pair-102",
+    "item": "盐",
+    "accepted": {
+      "en": ["salt"],
+      "fr": ["sel"],
+      "es": ["sal"]
+    },
+    "answer": "du sel",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The partitive article leaves the substance unchanged."
+  },
+  {
+    "id": "pair-103",
+    "item": "盐",
+    "accepted": {
+      "en": ["salt"],
+      "fr": ["sel"],
+      "es": ["sal"]
+    },
+    "answer": "la SAL",
+    "lang": "es",
+    "label": "correct",
+    "why": "The article and capitalization preserve the noun."
+  },
+  {
+    "id": "pair-104",
+    "item": "盐",
+    "accepted": {
+      "en": ["salt"],
+      "fr": ["sel"],
+      "es": ["sal"]
+    },
+    "answer": "table salt",
+    "lang": "en",
+    "label": "partial",
+    "why": "It identifies salt but limits it to culinary use."
+  },
+  {
+    "id": "pair-105",
+    "item": "盐",
+    "accepted": {
+      "en": ["salt"],
+      "fr": ["sel"],
+      "es": ["sal"]
+    },
+    "answer": "sol",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[short-neighbor] Sol differs from sel by one letter and means ground or floor."
+  },
+  {
+    "id": "pair-106",
+    "item": "面包",
+    "accepted": {
+      "en": ["bread"],
+      "fr": ["pain"],
+      "es": ["pan"]
+    },
+    "answer": "bread",
+    "lang": "en",
+    "label": "correct",
+    "why": "The answer matches the listed English noun exactly."
+  },
+  {
+    "id": "pair-107",
+    "item": "面包",
+    "accepted": {
+      "en": ["bread"],
+      "fr": ["pain"],
+      "es": ["pan"]
+    },
+    "answer": "le pain",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The article leaves the food's meaning intact."
+  },
+  {
+    "id": "pair-108",
+    "item": "面包",
+    "accepted": {
+      "en": ["bread"],
+      "fr": ["pain"],
+      "es": ["pan"]
+    },
+    "answer": "pan de molde",
+    "lang": "es",
+    "label": "partial",
+    "why": "It specifies sliced sandwich bread, only one type of bread."
+  },
+  {
+    "id": "pair-109",
+    "item": "面包",
+    "accepted": {
+      "en": ["bread"],
+      "fr": ["pain"],
+      "es": ["pan"]
+    },
+    "answer": "fan",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[short-neighbor] Fan differs from pan by one letter and means an enthusiast."
+  },
+  {
+    "id": "pair-110",
+    "item": "面包",
+    "accepted": {
+      "en": ["bread"],
+      "fr": ["pain"],
+      "es": ["pan"]
+    },
+    "answer": "Butter",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[same-field] Butter is a food commonly eaten with bread and a different ingredient."
+  },
+  {
+    "id": "pair-111",
+    "item": "红色",
+    "accepted": {
+      "en": ["red"],
+      "fr": ["rouge"],
+      "es": ["rojo"]
+    },
+    "answer": "RED",
+    "lang": "en",
+    "label": "correct",
+    "why": "Capitalization preserves the color."
+  },
+  {
+    "id": "pair-112",
+    "item": "红色",
+    "accepted": {
+      "en": ["red"],
+      "fr": ["rouge"],
+      "es": ["rojo"]
+    },
+    "answer": "rouges",
+    "lang": "fr",
+    "label": "correct",
+    "why": "Plural agreement preserves the color."
+  },
+  {
+    "id": "pair-113",
+    "item": "红色",
+    "accepted": {
+      "en": ["red"],
+      "fr": ["rouge"],
+      "es": ["rojo"]
+    },
+    "answer": "roja",
+    "lang": "es",
+    "label": "correct",
+    "why": "Feminine agreement preserves the color."
+  },
+  {
+    "id": "pair-114",
+    "item": "红色",
+    "accepted": {
+      "en": ["red"],
+      "fr": ["rouge"],
+      "es": ["rojo"]
+    },
+    "answer": "écarlate",
+    "lang": "fr",
+    "label": "partial",
+    "why": "Scarlet is a specific shade of red."
+  },
+  {
+    "id": "pair-115",
+    "item": "红色",
+    "accepted": {
+      "en": ["red"],
+      "fr": ["rouge"],
+      "es": ["rojo"]
+    },
+    "answer": "bed",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[short-neighbor] Bed differs from red by one letter and names a piece of furniture."
+  },
+  {
+    "id": "pair-116",
+    "item": "咖啡",
+    "accepted": {
+      "en": ["coffee"],
+      "fr": ["café"],
+      "es": ["café"]
+    },
+    "answer": "un cafe",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The article and omitted accent leave the drink recognizable."
+  },
+  {
+    "id": "pair-117",
+    "item": "咖啡",
+    "accepted": {
+      "en": ["coffee"],
+      "fr": ["café"],
+      "es": ["café"]
+    },
+    "answer": "el café",
+    "lang": "es",
+    "label": "correct",
+    "why": "The definite article leaves the listed noun intact."
+  },
+  {
+    "id": "pair-118",
+    "item": "咖啡",
+    "accepted": {
+      "en": ["coffee"],
+      "fr": ["café"],
+      "es": ["café"]
+    },
+    "answer": "café con leche",
+    "lang": "es",
+    "label": "partial",
+    "why": "It identifies coffee and restricts it to a drink with milk."
+  },
+  {
+    "id": "pair-119",
+    "item": "咖啡",
+    "accepted": {
+      "en": ["coffee"],
+      "fr": ["café"],
+      "es": ["café"]
+    },
+    "answer": "tea",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[same-field] Tea is a different brewed drink."
+  },
+  {
+    "id": "pair-120",
+    "item": "咖啡",
+    "accepted": {
+      "en": ["coffee"],
+      "fr": ["café"],
+      "es": ["café"]
+    },
+    "answer": "",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "The answer is blank."
+  },
+  {
+    "id": "pair-121",
+    "item": "旅行",
+    "accepted": {
+      "en": ["to travel", "journey", "trip"],
+      "fr": ["voyager", "voyage"],
+      "es": ["viajar", "viaje"]
+    },
+    "answer": "to travel",
+    "lang": "en",
+    "label": "correct",
+    "why": "The answer matches the listed verb exactly."
+  },
+  {
+    "id": "pair-122",
+    "item": "旅行",
+    "accepted": {
+      "en": ["to travel", "journey", "trip"],
+      "fr": ["voyager", "voyage"],
+      "es": ["viajar", "viaje"]
+    },
+    "answer": "to take a trip",
+    "lang": "en",
+    "label": "correct",
+    "why": "This unlisted phrase expresses the same action as traveling."
+  },
+  {
+    "id": "pair-123",
+    "item": "旅行",
+    "accepted": {
+      "en": ["to travel", "journey", "trip"],
+      "fr": ["voyager", "voyage"],
+      "es": ["viajar", "viaje"]
+    },
+    "answer": "viajó",
+    "lang": "es",
+    "label": "correct",
+    "why": "The preterite preserves the meaning of viajar."
+  },
+  {
+    "id": "pair-124",
+    "item": "旅行",
+    "accepted": {
+      "en": ["to travel", "journey", "trip"],
+      "fr": ["voyager", "voyage"],
+      "es": ["viajar", "viaje"]
+    },
+    "answer": "to tour",
+    "lang": "en",
+    "label": "partial",
+    "why": "It adds the idea of visiting several places along a route."
+  },
+  {
+    "id": "pair-125",
+    "item": "旅行",
+    "accepted": {
+      "en": ["to travel", "journey", "trip"],
+      "fr": ["voyager", "voyage"],
+      "es": ["viajar", "viaje"]
+    },
+    "answer": "mudarse",
+    "lang": "es",
+    "label": "wrong",
+    "why": "Moving house changes one's residence, which traveling does not imply."
+  },
+  {
+    "id": "pair-126",
+    "item": "帮助",
+    "accepted": {
+      "en": ["assistance", "aid", "to help", "to assist"],
+      "fr": ["aide", "aider", "assister"],
+      "es": ["ayuda", "ayudar", "asistir"]
+    },
+    "answer": "assist",
+    "lang": "en",
+    "label": "correct",
+    "why": "The bare infinitive matches a listed synonym."
+  },
+  {
+    "id": "pair-127",
+    "item": "帮助",
+    "accepted": {
+      "en": ["assistance", "aid", "to help", "to assist"],
+      "fr": ["aide", "aider", "assister"],
+      "es": ["ayuda", "ayudar", "asistir"]
+    },
+    "answer": "ayduar",
+    "lang": "es",
+    "label": "correct",
+    "why": "The transposition leaves ayudar recognizable."
+  },
+  {
+    "id": "pair-128",
+    "item": "帮助",
+    "accepted": {
+      "en": ["assistance", "aid", "to help", "to assist"],
+      "fr": ["aide", "aider", "assister"],
+      "es": ["ayuda", "ayudar", "asistir"]
+    },
+    "answer": "dépanner",
+    "lang": "fr",
+    "label": "partial",
+    "why": "It conveys help with a difficulty or an immediate need."
+  },
+  {
+    "id": "pair-129",
+    "item": "帮助",
+    "accepted": {
+      "en": ["assistance", "aid", "to help", "to assist"],
+      "fr": ["aide", "aider", "assister"],
+      "es": ["ayuda", "ayudar", "asistir"]
+    },
+    "answer": "hinder",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[antonym] Hindering makes an action harder, the opposite of helping."
+  },
+  {
+    "id": "pair-130",
+    "item": "帮助",
+    "accepted": {
+      "en": ["assistance", "aid", "to help", "to assist"],
+      "fr": ["aide", "aider", "assister"],
+      "es": ["ayuda", "ayudar", "asistir"]
+    },
+    "answer": "Hilfe",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[fourth-language] This is German for help."
+  },
+  {
+    "id": "pair-131",
+    "item": "花园",
+    "accepted": {
+      "en": ["garden", "landscaped park"],
+      "fr": ["jardin", "parc aménagé"],
+      "es": ["jardín", "parque ajardinado"]
+    },
+    "answer": "a garden",
+    "lang": "en",
+    "label": "correct",
+    "why": "The indefinite article keeps the noun's meaning."
+  },
+  {
+    "id": "pair-132",
+    "item": "花园",
+    "accepted": {
+      "en": ["garden", "landscaped park"],
+      "fr": ["jardin", "parc aménagé"],
+      "es": ["jardín", "parque ajardinado"]
+    },
+    "answer": "le jardin",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-133",
+    "item": "花园",
+    "accepted": {
+      "en": ["garden", "landscaped park"],
+      "fr": ["jardin", "parc aménagé"],
+      "es": ["jardín", "parque ajardinado"]
+    },
+    "answer": "jardin",
+    "lang": "es",
+    "label": "correct",
+    "why": "The omitted accent leaves the intended noun clear."
+  },
+  {
+    "id": "pair-134",
+    "item": "花园",
+    "accepted": {
+      "en": ["garden", "landscaped park"],
+      "fr": ["jardin", "parc aménagé"],
+      "es": ["jardín", "parque ajardinado"]
+    },
+    "answer": "roseraie",
+    "lang": "fr",
+    "label": "partial",
+    "why": "A rose garden is restricted to growing roses."
+  },
+  {
+    "id": "pair-135",
+    "item": "花园",
+    "accepted": {
+      "en": ["garden", "landscaped park"],
+      "fr": ["jardin", "parc aménagé"],
+      "es": ["jardín", "parque ajardinado"]
+    },
+    "answer": "el",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[article-only] The article alone gives no meaning."
+  },
+  {
+    "id": "pair-136",
+    "item": "等待",
+    "accepted": {
+      "en": ["to wait", "to wait for"],
+      "fr": ["attendre"],
+      "es": ["esperar", "aguardar"]
+    },
+    "answer": "attende",
+    "lang": "fr",
+    "label": "correct",
+    "why": "This is a subjunctive form of attendre."
+  },
+  {
+    "id": "pair-137",
+    "item": "等待",
+    "accepted": {
+      "en": ["to wait", "to wait for"],
+      "fr": ["attendre"],
+      "es": ["esperar", "aguardar"]
+    },
+    "answer": "aguardar",
+    "lang": "es",
+    "label": "correct",
+    "why": "This is a listed synonym."
+  },
+  {
+    "id": "pair-138",
+    "item": "等待",
+    "accepted": {
+      "en": ["to wait", "to wait for"],
+      "fr": ["attendre"],
+      "es": ["esperar", "aguardar"]
+    },
+    "answer": "to stand by",
+    "lang": "en",
+    "label": "partial",
+    "why": "In the waiting sense it adds readiness to respond."
+  },
+  {
+    "id": "pair-139",
+    "item": "等待",
+    "accepted": {
+      "en": ["to wait", "to wait for"],
+      "fr": ["attendre"],
+      "es": ["esperar", "aguardar"]
+    },
+    "answer": "warten",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[fourth-language] This is German for to wait."
+  },
+  {
+    "id": "pair-140",
+    "item": "等待",
+    "accepted": {
+      "en": ["to wait", "to wait for"],
+      "fr": ["attendre"],
+      "es": ["esperar", "aguardar"]
+    },
+    "answer": "w",
+    "lang": "en",
+    "label": "wrong",
+    "why": "One letter does not identify the verb."
+  },
+  {
+    "id": "pair-141",
+    "item": "快速",
+    "accepted": {
+      "en": ["fast", "high-speed", "rapid"],
+      "fr": ["rapide", "à grande vitesse"],
+      "es": ["rápido", "de alta velocidad"]
+    },
+    "answer": "rapid",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is a listed synonym."
+  },
+  {
+    "id": "pair-142",
+    "item": "快速",
+    "accepted": {
+      "en": ["fast", "high-speed", "rapid"],
+      "fr": ["rapide", "à grande vitesse"],
+      "es": ["rápido", "de alta velocidad"]
+    },
+    "answer": "rapdie",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The transposed letters leave rapide recognizable."
+  },
+  {
+    "id": "pair-143",
+    "item": "快速",
+    "accepted": {
+      "en": ["fast", "high-speed", "rapid"],
+      "fr": ["rapide", "à grande vitesse"],
+      "es": ["rápido", "de alta velocidad"]
+    },
+    "answer": "rapidos",
+    "lang": "es",
+    "label": "correct",
+    "why": "The omitted accent and plural preserve the intended adjective."
+  },
+  {
+    "id": "pair-144",
+    "item": "快速",
+    "accepted": {
+      "en": ["fast", "high-speed", "rapid"],
+      "fr": ["rapide", "à grande vitesse"],
+      "es": ["rápido", "de alta velocidad"]
+    },
+    "answer": "instantaneous",
+    "lang": "en",
+    "label": "partial",
+    "why": "It recognizes speed but adds that the action takes effectively no time."
+  },
+  {
+    "id": "pair-145",
+    "item": "快速",
+    "accepted": {
+      "en": ["fast", "high-speed", "rapid"],
+      "fr": ["rapide", "à grande vitesse"],
+      "es": ["rápido", "de alta velocidad"]
+    },
+    "answer": "lento",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[antonym] Slow is the opposite of fast."
+  },
+  {
+    "id": "pair-146",
+    "item": "照片",
+    "accepted": {
+      "en": ["photograph"],
+      "fr": ["photographie", "photo"],
+      "es": ["fotografía", "foto"]
+    },
+    "answer": "photographs",
+    "lang": "en",
+    "label": "correct",
+    "why": "The plural retains the meaning of photograph."
+  },
+  {
+    "id": "pair-147",
+    "item": "照片",
+    "accepted": {
+      "en": ["photograph"],
+      "fr": ["photographie", "photo"],
+      "es": ["fotografía", "foto"]
+    },
+    "answer": "una foto",
+    "lang": "es",
+    "label": "correct",
+    "why": "The article leaves the listed synonym intact."
+  },
+  {
+    "id": "pair-148",
+    "item": "照片",
+    "accepted": {
+      "en": ["photograph"],
+      "fr": ["photographie", "photo"],
+      "es": ["fotografía", "foto"]
+    },
+    "answer": "retrato fotográfico",
+    "lang": "es",
+    "label": "partial",
+    "why": "It identifies a photograph and restricts its subject to a portrait."
+  },
+  {
+    "id": "pair-149",
+    "item": "照片",
+    "accepted": {
+      "en": ["photograph"],
+      "fr": ["photographie", "photo"],
+      "es": ["fotografía", "foto"]
+    },
+    "answer": "peinture",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[same-field] A painting uses a different medium from a photograph."
+  },
+  {
+    "id": "pair-150",
+    "item": "照片",
+    "accepted": {
+      "en": ["photograph"],
+      "fr": ["photographie", "photo"],
+      "es": ["fotografía", "foto"]
+    },
+    "answer": "the",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[article-only] The article alone gives no meaning."
+  },
+  {
+    "id": "pair-151",
+    "item": "茶",
+    "accepted": {
+      "en": ["tea", "tea plant"],
+      "fr": ["thé", "théier"],
+      "es": ["té", "planta del té"]
+    },
+    "answer": "a tea",
+    "lang": "en",
+    "label": "correct",
+    "why": "The indefinite article still identifies tea, as in ordering a serving."
+  },
+  {
+    "id": "pair-152",
+    "item": "茶",
+    "accepted": {
+      "en": ["tea", "tea plant"],
+      "fr": ["thé", "théier"],
+      "es": ["té", "planta del té"]
+    },
+    "answer": "THE",
+    "lang": "fr",
+    "label": "correct",
+    "why": "Removing the accent and capitalization leaves the intended French noun thé."
+  },
+  {
+    "id": "pair-153",
+    "item": "茶",
+    "accepted": {
+      "en": ["tea", "tea plant"],
+      "fr": ["thé", "théier"],
+      "es": ["té", "planta del té"]
+    },
+    "answer": "té verde",
+    "lang": "es",
+    "label": "partial",
+    "why": "Green tea is one kind of tea."
+  },
+  {
+    "id": "pair-154",
+    "item": "茶",
+    "accepted": {
+      "en": ["tea", "tea plant"],
+      "fr": ["thé", "théier"],
+      "es": ["té", "planta del té"]
+    },
+    "answer": "ten",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[short-neighbor] Ten differs from tea by one letter and names a number."
+  },
+  {
+    "id": "pair-155",
+    "item": "茶",
+    "accepted": {
+      "en": ["tea", "tea plant"],
+      "fr": ["thé", "théier"],
+      "es": ["té", "planta del té"]
+    },
+    "answer": "café",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[same-field] Coffee is a different brewed drink."
+  },
+  {
+    "id": "pair-156",
+    "item": "鱼",
+    "accepted": {
+      "en": ["fish"],
+      "fr": ["poisson"],
+      "es": ["pez", "pescado"]
+    },
+    "answer": "fish",
+    "lang": "en",
+    "label": "correct",
+    "why": "The answer matches the listed English noun exactly."
+  },
+  {
+    "id": "pair-157",
+    "item": "鱼",
+    "accepted": {
+      "en": ["fish"],
+      "fr": ["poisson"],
+      "es": ["pez", "pescado"]
+    },
+    "answer": "peces",
+    "lang": "es",
+    "label": "correct",
+    "why": "The irregular plural retains the meaning of pez."
+  },
+  {
+    "id": "pair-158",
+    "item": "鱼",
+    "accepted": {
+      "en": ["fish"],
+      "fr": ["poisson"],
+      "es": ["pez", "pescado"]
+    },
+    "answer": "le poisson",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The definite article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-159",
+    "item": "鱼",
+    "accepted": {
+      "en": ["fish"],
+      "fr": ["poisson"],
+      "es": ["pez", "pescado"]
+    },
+    "answer": "poisson d'eau douce",
+    "lang": "fr",
+    "label": "partial",
+    "why": "The answer identifies fish and limits their habitat to fresh water."
+  },
+  {
+    "id": "pair-160",
+    "item": "鱼",
+    "accepted": {
+      "en": ["fish"],
+      "fr": ["poisson"],
+      "es": ["pez", "pescado"]
+    },
+    "answer": "el",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[article-only] The article alone gives no meaning."
+  },
+  {
+    "id": "pair-161",
+    "item": "门",
+    "accepted": {
+      "en": ["door", "gate", "doorway", "gateway"],
+      "fr": ["porte", "portail", "entrée"],
+      "es": ["puerta", "portón", "entrada"]
+    },
+    "answer": "door",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is the listed everyday sense."
+  },
+  {
+    "id": "pair-162",
+    "item": "门",
+    "accepted": {
+      "en": ["door", "gate", "doorway", "gateway"],
+      "fr": ["porte", "portail", "entrée"],
+      "es": ["puerta", "portón", "entrada"]
+    },
+    "answer": "el portón",
+    "lang": "es",
+    "label": "correct",
+    "why": "The article leaves the listed gate sense intact."
+  },
+  {
+    "id": "pair-163",
+    "item": "门",
+    "accepted": {
+      "en": ["door", "gate", "doorway", "gateway"],
+      "fr": ["porte", "portail", "entrée"],
+      "es": ["puerta", "portón", "entrada"]
+    },
+    "answer": "front door",
+    "lang": "en",
+    "label": "partial",
+    "why": "It identifies a door and specifies where it is."
+  },
+  {
+    "id": "pair-164",
+    "item": "门",
+    "accepted": {
+      "en": ["door", "gate", "doorway", "gateway"],
+      "fr": ["porte", "portail", "entrée"],
+      "es": ["puerta", "portón", "entrada"]
+    },
+    "answer": "Tür",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[fourth-language] This is German for door."
+  },
+  {
+    "id": "pair-165",
+    "item": "门",
+    "accepted": {
+      "en": ["door", "gate", "doorway", "gateway"],
+      "fr": ["porte", "portail", "entrée"],
+      "es": ["puerta", "portón", "entrada"]
+    },
+    "answer": "ventana",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[same-field] A window is a different architectural opening."
+  },
+  {
+    "id": "pair-166",
+    "item": "铅笔",
+    "accepted": {
+      "en": ["pencil"],
+      "fr": ["crayon", "crayon à papier"],
+      "es": ["lápiz"]
+    },
+    "answer": "pencill",
+    "lang": "en",
+    "label": "correct",
+    "why": "The extra l is a clear spelling slip."
+  },
+  {
+    "id": "pair-167",
+    "item": "铅笔",
+    "accepted": {
+      "en": ["pencil"],
+      "fr": ["crayon", "crayon à papier"],
+      "es": ["lápiz"]
+    },
+    "answer": "un crayon",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The indefinite article preserves the meaning of the listed gloss."
+  },
+  {
+    "id": "pair-168",
+    "item": "铅笔",
+    "accepted": {
+      "en": ["pencil"],
+      "fr": ["crayon", "crayon à papier"],
+      "es": ["lápiz"]
+    },
+    "answer": "lapices",
+    "lang": "es",
+    "label": "correct",
+    "why": "The missing accent leaves the plural of lápiz recognizable."
+  },
+  {
+    "id": "pair-169",
+    "item": "铅笔",
+    "accepted": {
+      "en": ["pencil"],
+      "fr": ["crayon", "crayon à papier"],
+      "es": ["lápiz"]
+    },
+    "answer": "lápiz de color",
+    "lang": "es",
+    "label": "partial",
+    "why": "It identifies a pencil but restricts it to coloring."
+  },
+  {
+    "id": "pair-170",
+    "item": "铅笔",
+    "accepted": {
+      "en": ["pencil"],
+      "fr": ["crayon", "crayon à papier"],
+      "es": ["lápiz"]
+    },
+    "answer": "bolígrafo",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[same-field] A ballpoint pen is a different writing instrument."
+  },
+  {
+    "id": "pair-171",
+    "item": "睡觉",
+    "accepted": {
+      "en": ["to sleep", "to go to bed"],
+      "fr": ["dormir", "aller se coucher"],
+      "es": ["dormir", "acostarse"]
+    },
+    "answer": "to sleep at night",
+    "lang": "en",
+    "label": "correct",
+    "why": "The phrase identifies sleeping and gives it an ordinary time."
+  },
+  {
+    "id": "pair-172",
+    "item": "睡觉",
+    "accepted": {
+      "en": ["to sleep", "to go to bed"],
+      "fr": ["dormir", "aller se coucher"],
+      "es": ["dormir", "acostarse"]
+    },
+    "answer": "je dors",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The first-person form preserves the meaning of dormir."
+  },
+  {
+    "id": "pair-173",
+    "item": "睡觉",
+    "accepted": {
+      "en": ["to sleep", "to go to bed"],
+      "fr": ["dormir", "aller se coucher"],
+      "es": ["dormir", "acostarse"]
+    },
+    "answer": "se acuesta",
+    "lang": "es",
+    "label": "correct",
+    "why": "This is an inflected form of acostarse."
+  },
+  {
+    "id": "pair-174",
+    "item": "睡觉",
+    "accepted": {
+      "en": ["to sleep", "to go to bed"],
+      "fr": ["dormir", "aller se coucher"],
+      "es": ["dormir", "acostarse"]
+    },
+    "answer": "faire la sieste",
+    "lang": "fr",
+    "label": "partial",
+    "why": "A nap narrows the sleep sense to a short daytime sleep."
+  },
+  {
+    "id": "pair-175",
+    "item": "睡觉",
+    "accepted": {
+      "en": ["to sleep", "to go to bed"],
+      "fr": ["dormir", "aller se coucher"],
+      "es": ["dormir", "acostarse"]
+    },
+    "answer": "se réveiller",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "[antonym] Waking up ends the state of sleep."
+  },
+  {
+    "id": "pair-176",
+    "item": "便宜",
+    "accepted": {
+      "en": ["cheap", "inexpensive"],
+      "fr": ["bon marché", "peu coûteux"],
+      "es": ["barato", "económico"]
+    },
+    "answer": "inexpensive",
+    "lang": "en",
+    "label": "correct",
+    "why": "This is a listed synonym."
+  },
+  {
+    "id": "pair-177",
+    "item": "便宜",
+    "accepted": {
+      "en": ["cheap", "inexpensive"],
+      "fr": ["bon marché", "peu coûteux"],
+      "es": ["barato", "económico"]
+    },
+    "answer": "baratas",
+    "lang": "es",
+    "label": "correct",
+    "why": "Gender and number agreement preserve the adjective's meaning."
+  },
+  {
+    "id": "pair-178",
+    "item": "便宜",
+    "accepted": {
+      "en": ["cheap", "inexpensive"],
+      "fr": ["bon marché", "peu coûteux"],
+      "es": ["barato", "económico"]
+    },
+    "answer": "asequible",
+    "lang": "es",
+    "label": "partial",
+    "why": "Affordability overlaps with low cost and depends on the buyer's budget."
+  },
+  {
+    "id": "pair-179",
+    "item": "便宜",
+    "accepted": {
+      "en": ["cheap", "inexpensive"],
+      "fr": ["bon marché", "peu coûteux"],
+      "es": ["barato", "económico"]
+    },
+    "answer": "caro",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[antonym] Expensive is the opposite of cheap."
+  },
+  {
+    "id": "pair-180",
+    "item": "便宜",
+    "accepted": {
+      "en": ["cheap", "inexpensive"],
+      "fr": ["bon marché", "peu coûteux"],
+      "es": ["barato", "económico"]
+    },
+    "answer": "billig",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[fourth-language] This is German for inexpensive."
+  },
+  {
+    "id": "pair-181",
+    "item": "雨",
+    "accepted": {
+      "en": ["rain"],
+      "fr": ["pluie"],
+      "es": ["lluvia"]
+    },
+    "answer": "the rain",
+    "lang": "en",
+    "label": "correct",
+    "why": "The article leaves the noun's meaning intact."
+  },
+  {
+    "id": "pair-182",
+    "item": "雨",
+    "accepted": {
+      "en": ["rain"],
+      "fr": ["pluie"],
+      "es": ["lluvia"]
+    },
+    "answer": "pluies",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The plural retains the meaning of pluie."
+  },
+  {
+    "id": "pair-183",
+    "item": "雨",
+    "accepted": {
+      "en": ["rain"],
+      "fr": ["pluie"],
+      "es": ["lluvia"]
+    },
+    "answer": "lluvais",
+    "lang": "es",
+    "label": "correct",
+    "why": "The transposed letters leave lluvias, the plural of lluvia, recognizable."
+  },
+  {
+    "id": "pair-184",
+    "item": "雨",
+    "accepted": {
+      "en": ["rain"],
+      "fr": ["pluie"],
+      "es": ["lluvia"]
+    },
+    "answer": "drizzle",
+    "lang": "en",
+    "label": "partial",
+    "why": "Drizzle specifies very light rain."
+  },
+  {
+    "id": "pair-185",
+    "item": "雨",
+    "accepted": {
+      "en": ["rain"],
+      "fr": ["pluie"],
+      "es": ["lluvia"]
+    },
+    "answer": "",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "The answer is blank."
+  },
+  {
+    "id": "pair-186",
+    "item": "开心",
+    "accepted": {
+      "en": ["to feel happy", "to rejoice", "to have a great time"],
+      "fr": ["être heureux", "se réjouir", "bien s'amuser"],
+      "es": ["estar contento", "alegrarse", "pasarlo muy bien"]
+    },
+    "answer": "être content",
+    "lang": "fr",
+    "label": "correct",
+    "why": "This unlisted synonym expresses the same happy state."
+  },
+  {
+    "id": "pair-187",
+    "item": "开心",
+    "accepted": {
+      "en": ["to feel happy", "to rejoice", "to have a great time"],
+      "fr": ["être heureux", "se réjouir", "bien s'amuser"],
+      "es": ["estar contento", "alegrarse", "pasarlo muy bien"]
+    },
+    "answer": "me alegro",
+    "lang": "es",
+    "label": "correct",
+    "why": "The reflexive verb is conjugated and retains the sense of rejoicing."
+  },
+  {
+    "id": "pair-188",
+    "item": "开心",
+    "accepted": {
+      "en": ["to feel happy", "to rejoice", "to have a great time"],
+      "fr": ["être heureux", "se réjouir", "bien s'amuser"],
+      "es": ["estar contento", "alegrarse", "pasarlo muy bien"]
+    },
+    "answer": "être euphorique",
+    "lang": "fr",
+    "label": "partial",
+    "why": "Euphoria adds a degree of intensity to feeling happy."
+  },
+  {
+    "id": "pair-189",
+    "item": "开心",
+    "accepted": {
+      "en": ["to feel happy", "to rejoice", "to have a great time"],
+      "fr": ["être heureux", "se réjouir", "bien s'amuser"],
+      "es": ["estar contento", "alegrarse", "pasarlo muy bien"]
+    },
+    "answer": "triste",
+    "lang": "es",
+    "label": "wrong",
+    "why": "[antonym] Sadness is the opposite of happiness."
+  },
+  {
+    "id": "pair-190",
+    "item": "开心",
+    "accepted": {
+      "en": ["to feel happy", "to rejoice", "to have a great time"],
+      "fr": ["être heureux", "se réjouir", "bien s'amuser"],
+      "es": ["estar contento", "alegrarse", "pasarlo muy bien"]
+    },
+    "answer": "h",
+    "lang": "en",
+    "label": "wrong",
+    "why": "One letter does not identify the feeling."
+  },
+  {
+    "id": "pair-191",
+    "item": "打开",
+    "accepted": {
+      "en": ["to open", "to turn on", "to switch on"],
+      "fr": ["ouvrir", "allumer"],
+      "es": ["abrir", "encender"]
+    },
+    "answer": "turn on",
+    "lang": "en",
+    "label": "correct",
+    "why": "The bare infinitive matches a listed sense."
+  },
+  {
+    "id": "pair-192",
+    "item": "打开",
+    "accepted": {
+      "en": ["to open", "to turn on", "to switch on"],
+      "fr": ["ouvrir", "allumer"],
+      "es": ["abrir", "encender"]
+    },
+    "answer": "ouvre",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The inflected verb retains the meaning of ouvrir."
+  },
+  {
+    "id": "pair-193",
+    "item": "打开",
+    "accepted": {
+      "en": ["to open", "to turn on", "to switch on"],
+      "fr": ["ouvrir", "allumer"],
+      "es": ["abrir", "encender"]
+    },
+    "answer": "abren",
+    "lang": "es",
+    "label": "correct",
+    "why": "The Spanish verb expresses the same action as the English head gloss to open."
+  },
+  {
+    "id": "pair-194",
+    "item": "打开",
+    "accepted": {
+      "en": ["to open", "to turn on", "to switch on"],
+      "fr": ["ouvrir", "allumer"],
+      "es": ["abrir", "encender"]
+    },
+    "answer": "entrouvrir",
+    "lang": "fr",
+    "label": "partial",
+    "why": "It means opening something only slightly."
+  },
+  {
+    "id": "pair-195",
+    "item": "打开",
+    "accepted": {
+      "en": ["to open", "to turn on", "to switch on"],
+      "fr": ["ouvrir", "allumer"],
+      "es": ["abrir", "encender"]
+    },
+    "answer": "to",
+    "lang": "en",
+    "label": "wrong",
+    "why": "[article-only] The infinitive marker alone does not supply a verb."
+  },
+  {
+    "id": "pair-196",
+    "item": "了",
+    "accepted": {
+      "en": ["completed action marker", "modal particle indicating change of state"],
+      "fr": ["marqueur d'action accomplie", "particule de changement d'état"],
+      "es": ["marcador de acción completada", "partícula de cambio de estado"]
+    },
+    "answer": "particle",
+    "lang": "en",
+    "label": "correct",
+    "why": "The keyword identifies its grammatical role."
+  },
+  {
+    "id": "pair-197",
+    "item": "了",
+    "accepted": {
+      "en": ["completed action marker", "modal particle indicating change of state"],
+      "fr": ["marqueur d'action accomplie", "particule de changement d'état"],
+      "es": ["marcador de acción completada", "partícula de cambio de estado"]
+    },
+    "answer": "action accomplie",
+    "lang": "fr",
+    "label": "correct",
+    "why": "The keyword phrase correctly identifies the aspectual use."
+  },
+  {
+    "id": "pair-198",
+    "item": "了",
+    "accepted": {
+      "en": ["completed action marker", "modal particle indicating change of state"],
+      "fr": ["marqueur d'action accomplie", "particule de changement d'état"],
+      "es": ["marcador de acción completada", "partícula de cambio de estado"]
+    },
+    "answer": "change",
+    "lang": "en",
+    "label": "partial",
+    "why": "Change hints at the change-of-state use and leaves the kind of change and the particle's role unspecified."
+  },
+  {
+    "id": "pair-199",
+    "item": "了",
+    "accepted": {
+      "en": ["completed action marker", "modal particle indicating change of state"],
+      "fr": ["marqueur d'action accomplie", "particule de changement d'état"],
+      "es": ["marcador de acción completada", "partícula de cambio de estado"]
+    },
+    "answer": "pronom",
+    "lang": "fr",
+    "label": "wrong",
+    "why": "A pronoun stands in for a noun. The gloss describes an aspect or change-of-state particle."
+  },
+  {
+    "id": "pair-200",
+    "item": "了",
+    "accepted": {
+      "en": ["completed action marker", "modal particle indicating change of state"],
+      "fr": ["marqueur d'action accomplie", "particule de changement d'état"],
+      "es": ["marcador de acción completada", "partícula de cambio de estado"]
+    },
+    "answer": "x",
+    "lang": "en",
+    "label": "wrong",
+    "why": "One letter does not identify a grammatical function."
+  }
+]

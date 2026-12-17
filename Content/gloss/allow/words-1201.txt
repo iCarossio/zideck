@@ -1,0 +1,95 @@
+fr	héroïne	French counterpart of héros for a woman.
+fr	imagination	French noun for the faculty of imagining.
+fr	comparable	French adjective for a comparable thing.
+es	similar	Spanish adjective for something similar.
+fr	opinion	French noun for a point of view.
+es	opinión	Spanish noun for a point of view.
+fr	combat	French noun for fighting or battle.
+fr	provenance	French noun for the origin of something.
+fr	crucial	French adjective for something decisive.
+es	crucial	Spanish adjective for something decisive.
+es	digital	Spanish adjective for something digital.
+es	numeral	Spanish noun for a number symbol.
+fr	date	French noun for a calendar day.
+fr	Occident	French name for the Western world.
+fr	magazine	French noun for a periodical.
+fr	format	French noun for a form or layout.
+fr	Canada	French name for the country.
+es	Canadá	Spanish name for the country.
+fr	alliance	French noun for a union between parties.
+fr	coalition	French noun for a coalition.
+fr	union	French noun for an alliance or union.
+es	unión	Spanish noun for an alliance or union.
+fr	athlète	French noun for an athlete.
+fr	Jack	English given name retained in French.
+es	Jack	English given name retained in Spanish.
+fr	restriction	French noun for a limit or constraint.
+fr	religion	French noun for a religion.
+es	religión	Spanish noun for a religion.
+fr	gain	French noun for a benefit or gain.
+fr	non public	French adjective phrase for something private.
+es	terror	Spanish noun for extreme fear or horror.
+fr	phase	French noun for a stage.
+es	actor	Spanish noun for a performer in a play or film.
+fr	suicide	French noun for death by suicide.
+fr	contingent	French noun for a group of troops.
+fr	thème	French noun for a topic.
+es	editor	Spanish noun for a person who edits.
+fr	association	French noun for an organized group.
+fr	procédure	French noun for an established set of steps.
+fr	client	French noun for a customer.
+fr	équitable	French adjective for a fair outcome.
+fr	impartial	French adjective for freedom from bias.
+fr	constitution	French noun for a state's fundamental law.
+fr	innovation	French noun for the introduction of new ideas.
+es	plaza	Spanish noun for a public square.
+fr	finance	French noun for finance as a sector.
+fr	fédéral	French adjective for a federation.
+fr	fédération	French noun for a federal state.
+es	federal	Spanish adjective for a federation.
+fr	instant	French noun for a point in time.
+fr	assassin	French noun for a murderer.
+fr	accident	French noun for an unforeseen harmful event.
+fr	explosion	French noun for an explosion.
+es	explosión	Spanish noun for an explosion.
+fr	machine	French noun for a mechanical device.
+fr	distance	French noun for the space between things.
+fr	patient	French noun for someone receiving medical care.
+fr	signal	French noun for a sign or signal.
+es	crisis	Spanish noun for a critical situation.
+fr	affection	French noun for an emotional attachment.
+fr	émotion	French noun for a feeling.
+fr	sentiment	French noun for a feeling.
+fr	kilomètre	French unit of one thousand meters.
+fr	km	Standard French abbreviation for kilomètre.
+es	km	Standard Spanish abbreviation for kilómetro.
+fr	légal	French adjective for something permitted by law.
+es	legal	Spanish adjective for something permitted by law.
+fr	ego	French noun for the self.
+es	ego	Spanish noun for the self.
+fr	route	French noun for a road.
+fr	création	French noun for a creative work or act.
+fr	champion	French noun for the winner of a championship.
+es	formidable	Spanish adjective for something impressive.
+fr	style	French noun for a characteristic manner.
+fr	capital	French noun for capital in the economic sense.
+fr	plus	French word for addition.
+fr	optimal	French adjective for the best choice.
+fr	régime	French noun for a form of government.
+fr	club	French noun for a club or society.
+es	club	Spanish noun for a club or society.
+es	software	Conventional Spanish loanword for computer programs.
+es	gay	Spanish adjective and noun for a homosexual person.
+fr	star	Conventional French loanword for a celebrity.
+fr	position	French noun for standing or place.
+fr	URL	Standard French abbreviation for a web address.
+es	URL	Standard Spanish abbreviation for a web address.
+fr	Canton	Conventional French name for Guangzhou.
+es	Cantón	Conventional Spanish name for Guangzhou.
+fr	en route	French expression for being on the way.
+fr	sexy	Conventional French adjective for sexually attractive.
+es	sexy	Conventional Spanish adjective for sexually attractive.
+fr	site	French noun for a place or location.
+fr	distinction	French noun for a difference.
+fr	forum	French noun for a discussion space.
+fr	qualification	French noun for a required credential or ability.

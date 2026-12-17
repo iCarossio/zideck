@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Excerpt from the pinned oewn release. -->
+<LexicalResource>
+  <Lexicon id="oewn" language="en">
+    <LexicalEntry id="oewn-auto-n">
+      <Lemma writtenForm="auto" partOfSpeech="n" />
+      <Sense id="oewn-auto__1.06.00.." synset="oewn-02961779-n" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-car-n">
+      <Lemma writtenForm="car" partOfSpeech="n" />
+      <Sense id="oewn-car__1.06.00.." synset="oewn-02961779-n" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-horseless_carriage-n">
+      <Lemma writtenForm="horseless carriage" partOfSpeech="n" />
+      <Sense id="oewn-horseless_carriage__1.06.00.." synset="oewn-03544283-n" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-motor_vehicle-n">
+      <Lemma writtenForm="motor vehicle" partOfSpeech="n" />
+      <Sense id="oewn-motor_vehicle__1.06.00.." synset="oewn-03796768-n" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-motorcar-n">
+      <Lemma writtenForm="motorcar" partOfSpeech="n" />
+      <Sense id="oewn-motorcar__1.06.00.." synset="oewn-02961779-n" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-rental-n">
+      <Lemma writtenForm="rental" partOfSpeech="n" />
+      <Sense id="oewn-rental__1.04.00.." synset="oewn-01113280-n" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-in_a_flash-r">
+      <Lemma writtenForm="in a flash" partOfSpeech="r" />
+      <Sense id="oewn-in_a_flash__4.02.00.." synset="oewn-00033808-r" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-instantaneously-r">
+      <Lemma writtenForm="instantaneously" partOfSpeech="r" />
+      <Sense id="oewn-instantaneously__4.02.00.." synset="oewn-00033808-r" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-in_the_end-r">
+      <Lemma writtenForm="in the end" partOfSpeech="r" />
+      <Sense id="oewn-in_the_end__4.02.00.." synset="oewn-00048441-r" />
+    </LexicalEntry>
+    <LexicalEntry id="oewn-at_last-r">
+      <Lemma writtenForm="at last" partOfSpeech="r" />
+      <Sense id="oewn-at_last__4.02.00.." synset="oewn-00048441-r" />
+    </LexicalEntry>
+    <Synset id="oewn-00033808-r" ili="i18331" partOfSpeech="r" />
+    <Synset id="oewn-00048441-r" ili="i18420" partOfSpeech="r" />
+    <Synset id="oewn-01113280-n" ili="i41224" partOfSpeech="n" />
+    <Synset id="oewn-02961779-n" ili="i51496" partOfSpeech="n">
+      <SynsetRelation relType="hypernym" target="oewn-03796768-n" />
+      <SynsetRelation relType="has_domain_topic" target="oewn-01113280-n" />
+      <SynsetRelation relType="hyponym" target="oewn-03544283-n" />
+    </Synset>
+    <Synset id="oewn-03544283-n" ili="i54926" partOfSpeech="n" />
+    <Synset id="oewn-03796768-n" ili="i56401" partOfSpeech="n" />
+  </Lexicon>
+</LexicalResource>

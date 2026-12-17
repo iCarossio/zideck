@@ -1,0 +1,16 @@
+{
+  "name": "CFDICT",
+  "url": "https://chine.in/assets/cfdict/cfdict.u8",
+  "upstream_url": "https://chine.in/mandarin/dictionnaire/CFDICT/",
+  "revision": "2024-12-14 02:30",
+  "sha256": "124d87f0fc2aed305e42ec3794584fa62bf00df9ed0aac45b950aba518795e75",
+  "licence": "CC BY-SA 3.0 Unported",
+  "licence_evidence": {
+    "quote": "Creative Commons Paternité - Partage des Conditions Initiales à l'Identique",
+    "where": "Licence section at https://chine.in/mandarin/dictionnaire/CFDICT/ and archive header linking https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "credit": "CFDICT by Chine Informations and its contributors (https://chine.in/mandarin/dictionnaire/CFDICT/), licensed under CC BY-SA 3.0 Unported.",
+  "role": "French reference glosses redistributed in Content/gloss/inputs/ with attribution. The raw dictionary stays in the tools cache.",
+  "shipped": true,
+  "non_commercial": false
+}

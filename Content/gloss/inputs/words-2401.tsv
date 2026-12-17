@@ -1,0 +1,454 @@
+rank	item	pinyin	en	fr	allowed_vocab_added	allowed_through_rank
+2401	航空	["hang2 kong1"]	["aviation"]	["aviation"]	["的", "我", "你", "是", "了", "在", "不", "他", "有", "我们", "这", "就", "和", "好", "人", "会", "吗", "说", "要", "都", "也", "什么", "来", "对", "她", "一", "很", "个", "想", "到", "一个", "上", "能", "知道", "他们", "吧", "那", "为", "还", "去", "没", "中", "没有", "让", "年", "把", "给", "与", "做", "这个", "啊", "被", "着", "过", "可以", "看", "得", "但", "你们", "现在", "怎么", "而", "事", "自己", "真", "从", "多", "月", "等", "如果", "里", "因为", "大", "只", "这样", "中国", "后", "呢", "下", "点", "将", "用", "已经", "并", "问题", "它", "又", "最", "跟", "再", "走", "于", "可能", "太", "可", "时候", "别", "谁", "但是", "时", "这些", "哦", "快", "日", "以", "需要", "更", "出", "听", "为什么", "觉得", "告诉", "这里", "开始", "就是", "国家", "像", "们", "该", "这么", "喜欢", "工作", "天", "才", "应该", "小", "美国", "新", "时间", "地", "之", "那么", "所", "所以", "找", "死", "当", "爱", "还有", "谢谢", "起来", "前", "话", "认为", "么", "次", "那个", "先生", "或", "干", "东西", "两", "孩子", "请", "三", "所有", "一起", "一样", "由", "叫", "向", "钱", "带", "公司", "地方", "发生", "打", "希望", "不是", "及", "是的", "世界", "吃", "见", "看到", "比", "开", "家", "然后", "不过", "拿", "嘿", "必须", "错", "朋友", "非常", "政府", "发现", "今天", "还是", "却", "成为", "为了", "计划", "一直", "不能", "发展", "那些", "进行", "事情", "生活", "回", "只是", "一定", "不要", "其他", "出来", "一些", "当然", "这种", "一下", "起", "嗯", "帮", "社会", "已", "问", "行", "哪", "其", "号", "而且", "情况", "相信", "日本", "一切", "内", "准备", "长", "杀", "第", "妈妈", "正", "一点", "重要", "大家", "也许", "任何", "如何", "感觉", "明白", "决定", "最后", "看看", "车", "噢", "真的", "使用", "买", "地区", "找到", "继续", "通过", "国际", "进", "活动", "您", "回来", "怎么样", "住", "离开", "以及", "电话", "写", "关系", "组织", "出现", "些", "历史", "岁", "高", "经济", "第一", "成", "者", "几", "老", "过去", "位", "政治", "种", "之后", "这儿", "嗨", "意思", "人民", "电影", "不会", "之前", "同时", "先", "完全", "站", "搞", "放", "主要", "关于", "爸爸", "此", "其中", "认识", "作为", "件", "肯定", "女人", "或者", "网站", "玩", "哪里", "得到", "安全", "要求", "人们", "万", "结果", "香港", "不错", "那里", "只有", "有人", "不同", "包括", "以为", "呃", "使", "那样", "影响", "无", "总", "抱歉", "学校", "本", "特别", "对不起", "如", "游戏", "妈", "提供", "小时", "名", "全国", "学生", "手", "虽然", "另", "参加", "送", "啦", "机会", "嘛", "系统", "每", "技术", "研究", "则", "无法", "选择", "条", "过来", "企业", "自", "男人", "名字", "至", "棒", "当时", "北京", "高兴", "了解", "文化", "根据", "医生", "多少", "支持", "对于", "方式", "代表", "照片", "部分", "父亲", "以前", "等等", "它们", "分", "大学", "穿", "中心", "掉", "帮助", "有些", "因此", "女", "比赛", "根本", "服务", "可是", "以后", "城市", "结束", "只要", "受", "别人", "区", "甚至", "保护", "曾", "女孩", "警察", "约", "担心", "跑", "怎样", "算", "发", "记得", "下来", "接受", "改变", "获得", "儿子", "坐", "原因", "变", "进入", "能够", "目前", "间", "喝", "因", "自由", "早", "场", "连", "完成", "许多", "国", "正在", "心", "上帝", "狗", "分钟", "谈", "成功", "每个", "有关", "资料", "确定", "新闻", "之间", "如此", "故事", "完", "美", "看见", "由于", "道", "其实", "市场", "马", "表示", "路", "张", "内容", "真是", "是否", "真正", "元", "里面", "永远", "教育", "处", "处理", "总统", "好像", "较", "办法", "哪儿", "今晚", "运动", "弄", "头", "难", "书", "解决", "调查", "个人", "刚", "行动", "表现", "直接", "活", "求", "整个", "伙计", "到底", "注意", "清楚", "全", "任务", "学", "够", "讲", "努力", "呀", "会议", "枪", "漂亮", "作", "家伙", "水", "消息", "图", "方法", "门", "报告", "女儿", "愿意", "出去", "同", "晚上", "一种", "信息", "便", "明天", "存在", "一般", "法律", "达", "控制", "建立", "总是", "队", "拉", "比较", "花", "外", "拥有", "记者", "事件", "接", "亲爱", "见到", "家庭", "欢迎", "唯一", "能力", "应", "保证", "战争", "她们", "抓", "即", "说话", "产品", "委员会", "建设", "动", "相关", "合作", "二", "台湾", "设计", "并且", "人员", "管", "目标", "母亲", "回家", "管理", "确实", "生产", "单位", "指", "联系", "领导", "方面", "宝贝", "人类", "份", "解释", "学习", "除了", "英国", "环境", "打电话", "来自", "负责", "手机", "行为", "感谢", "称", "证明", "提出", "生", "过程", "国内", "人口", "拍", "医院", "兄弟", "派", "未", "定", "网络", "卖", "周", "马上", "党", "考虑", "副", "音乐", "块", "台", "法", "机构", "四", "信", "一次", "最近", "女士", "变成", "项目", "笑", "严重", "喂", "或许", "上海", "选", "看来", "性", "简单", "再见", "至少", "感到", "视频", "参与", "生命", "靠", "绝对", "赢", "民主", "各", "受到", "市", "男", "节目", "没什么", "记录", "身上", "声音", "省", "专业", "曾经", "未来", "失去", "留", "不断", "容易", "超过", "段", "哇", "法国", "科学", "从来", "下去", "利用", "造成", "不管", "救", "时代", "规定", "时期", "睡", "远", "县", "建议", "少", "令", "艺术", "加入", "员", "电视", "敢", "小姐", "科技", "经", "网", "仍", "加", "那儿", "听说", "忙", "跳", "衣服", "政策", "律师", "懂", "关", "产生", "美元", "坏", "集团", "分析", "第二", "举行", "传统", "停", "老师", "同意", "银行", "经过", "资源", "五", "有点", "怎么办", "现场", "妻子", "非", "好好", "属于", "房子", "部", "倒", "独立", "成立", "办", "理解", "作品", "之一", "俩", "终于", "投资", "听到", "精神", "事实", "全部", "保持", "重新", "飞机", "说明", "久", "换", "全球", "打算", "世纪", "强", "米", "另外", "转", "嘴", "他妈的", "反对", "各种", "成员", "期间", "表演", "坚持", "提", "韩国", "难道", "查", "据", "挺", "结婚", "危险", "快乐", "增加", "办公室", "实现", "制", "带来", "军", "线", "越", "晚", "按", "死亡", "身体", "讨论", "媒体", "回去", "后来", "黑", "刚刚", "意见", "离", "往", "占", "年代", "以来", "反", "爸", "害怕", "重", "价值", "力量", "意义", "每天", "麻烦", "球", "忘", "达到", "显示", "权利", "基本", "导致", "基础", "开心", "检查", "具有", "同样", "回到", "教", "谈谈", "父母", "错误", "欧洲", "工业", "介绍", "进来", "正常", "杯", "女性", "突然", "经历", "专家", "试", "拜托", "房间", "人物", "自然", "脸", "选举", "明显", "的话", "待", "样子", "经验", "进去", "以下", "放弃", "不再", "条件", "子", "德国", "最终", "部门", "直到", "变化", "儿", "数据", "原来", "咱们", "伤害", "小心", "建筑", "眼睛", "几乎", "才能", "刚才", "主席", "亦", "斯", "群众", "秘密", "版", "承认", "半", "语言", "以上", "猜", "读", "别的", "特", "制度", "闭", "图片", "执行", "共", "汽车", "打开", "标准", "丈夫", "相当", "期", "经常", "我国", "革命", "健康", "面", "歌", "开发", "舞", "酒", "即使", "今年", "证据", "近", "上面", "关注", "集", "而已", "宣布", "最高", "类", "神", "形成", "西", "该死", "不到", "发布", "本来", "博士", "呆", "理论", "不仅", "几个", "武器", "原", "真实", "首先", "正式", "想到", "金", "价格", "区域", "仍然", "主", "唱", "范围", "不用", "系列", "是不是", "官方", "行政", "关心", "电脑", "交易", "而是", "意识", "附近", "回答", "纽约", "家里", "紧张", "年轻", "责任", "正确", "疯", "十分", "攻击", "奇怪", "早上", "免费", "讨厌", "指出", "增长", "床", "字", "混蛋", "只能", "辆", "留下", "事实上", "不好", "当地", "组", "不行", "那边", "型", "作用", "动物", "俄罗斯", "治疗", "装", "反应", "公开", "社区", "均", "中央", "训练", "有趣", "可爱", "梦", "尽管", "无论", "空间", "喔", "报", "军队", "发表", "收到", "若", "实在", "目的", "职业", "必要", "土地", "安排", "低", "怕", "昨天", "学院", "首", "大概", "重点", "兴趣", "权力", "想法", "级", "句", "引起", "共同", "改革", "长官", "那种", "的确", "监狱", "实际上", "取得", "象", "式", "压力", "似乎", "工程", "机关", "允许", "结构", "克", "提高", "哈", "用户", "设备", "帮忙", "分别", "否则", "疯狂", "面对", "拒绝", "所谓", "片", "然而", "更加", "破坏", "六", "持续", "采用", "假", "状态", "报道", "数", "群", "失败", "功能", "大量", "印度", "位置", "文章", "后面", "理由", "综合", "光", "口", "再次", "卡", "威胁", "简直", "完美", "犯罪", "外面", "夫人", "包", "实际", "约会", "文件", "显然", "方向", "组成", "身边", "旅游", "值得", "照顾", "城", "例如", "稳定", "逼", "来到", "记", "机场", "仅", "实施", "各位", "案子", "血", "停止", "入", "广告", "画", "相", "足球", "双", "遇到", "系", "啥", "主意", "老板", "开放", "案", "哥哥", "民族", "老婆", "亿", "偷", "店", "阻止", "探", "领域", "认真", "比如", "寻找", "昨晚", "操", "怪", "药", "王", "声", "困难", "东", "德", "现实", "身份", "通常", "角色", "位于", "尔", "农业", "下午", "同志", "多久", "不少", "下面", "飞", "为何", "词", "热", "尤其", "教授", "投票", "街", "适合", "协议", "伤", "身", "病", "超", "机", "结合", "脚", "居民", "男孩", "且", "有时", "电子", "通知", "忘记", "越来越", "船", "分享", "面前", "人士", "醒", "创造", "小说", "尸体", "鬼", "其它", "小孩", "命令", "冲", "伟大", "状况", "亚洲", "尽", "应用", "任", "哪个", "挂", "制造", "和平", "现象", "哭", "联合", "内部", "糟糕", "享受", "极了", "人生", "骗", "产业", "痛苦", "做到", "邀请", "统一", "恩", "阿", "官员", "没关系", "宣传", "丢", "制作", "想要", "最好", "申请", "面积", "交", "模式", "教师", "军事", "黄", "差", "情", "命", "恢复", "红", "替", "英雄", "公民", "感受", "思想", "消失", "大陆", "在于", "看上去", "权", "想象", "季", "加油", "于是", "照", "采取", "州", "受伤", "类似", "聪明", "睡觉", "观点", "战斗", "休息", "藏", "来源", "需", "关键", "局", "项", "知识", "工具", "加强", "美丽", "常", "收", "星期", "知", "地球", "楼", "犯", "糟", "乱", "某", "事业", "家人", "数字", "日子", "取消", "西方", "现代", "去年", "强调", "每年", "杂志", "进一步", "气", "儿童", "习惯", "镇", "戴", "行业", "公园", "单", "阅读", "咖啡", "经营", "速度", "不够", "有效", "属", "医疗", "怀疑", "形式", "改", "传", "长期", "这边", "交通", "减少", "一旦", "程度", "瞧", "态度", "加拿大", "票", "平台", "联盟", "多么", "秒", "山", "积极", "敌人", "胜利", "交流", "奖", "法官", "食物", "除非", "礼物", "方案", "选手", "体育", "抓住", "姑娘", "毕业", "头发", "主任", "腿", "苏联", "清", "随便", "超级", "幸运", "对方", "杰克", "足够", "普通", "亚", "资金", "十", "实行", "手术", "可怕", "步", "限制", "到处", "宗教", "随", "追", "届", "观众", "边", "就要", "左右", "白", "妹妹", "农民", "小子", "度", "动作", "座", "规模", "岛", "警方", "祝", "电", "团", "正是", "太太", "猫", "屁股", "生日", "部队", "利益", "玩笑", "此外", "套", "私人", "傻", "出发", "恐怖", "阶段", "演员", "水平", "不好意思", "生气", "有没有", "挑战", "规则", "复杂", "梦想", "著名", "语", "付", "那时", "英语", "公布", "信任", "原则", "谋杀", "测试", "青年", "部长", "针对", "既", "满", "销售", "那天", "一边", "碰", "效果", "充满", "作家", "自杀", "相同", "开枪", "队伍", "姐姐", "滚", "毁", "主题", "编辑", "取", "外国", "团体", "举办", "按照", "感", "输", "团队", "南", "程序", "旧", "出版", "投", "弟弟", "吓", "作者", "既然", "重大", "火", "具体", "客户", "基地", "底", "设", "答案", "公平", "可怜", "特殊", "宪法", "协会", "调整", "试图", "根", "农村", "设立", "版本", "创新", "总理", "商业", "师", "节", "扔", "逐渐", "甜", "广场", "剩下", "人数", "大会", "不想", "第一次", "耶", "规律", "放松", "官", "罪", "金融", "冷静", "见面", "道歉", "搬", "洗", "力", "妇女", "巨大", "要是", "战", "深", "联邦", "真相", "格", "值", "通", "时刻", "质量", "评论", "风", "估计", "轮", "前往", "全面", "心理", "破", "凶手", "双方", "演出", "风险", "战略", "推", "陪", "愿", "短", "现", "集中", "意外", "支", "购买", "今", "称为", "答应", "鱼", "毛", "晚安", "案件", "爆炸", "点儿", "借", "班", "不可", "成绩", "优秀", "机器", "今日", "需求", "赢得", "业务", "做出", "公共", "酷", "确认", "距离", "委员", "差不多", "室", "病人", "信号", "派对", "酒店", "肉", "遍", "满足", "危机", "不知", "感情", "发出", "名单", "体", "一半", "记住", "公里", "合法", "鸡", "推动", "自我", "获", "道路", "数量", "创作", "安", "心里", "杀人", "号码", "中共", "不了", "冠军", "国务院", "厉害", "生意", "监督", "风格", "资本", "表达", "爱情", "科", "确保", "体系", "加上", "彻底", "吸引", "警", "卷", "之中", "接近", "最佳", "整", "避免", "什么样", "政权", "俱乐部", "幸福", "随着", "工人", "或是", "规划", "尊重", "老兄", "明", "方", "史", "成长", "软件", "眼", "事儿", "文", "发行", "国王", "生物", "养", "平均", "移动", "国外", "大部分", "究竟", "多年", "员工", "一会儿", "铁路", "页", "争取", "同性恋", "本身", "不得不", "维护", "召开", "面临", "明星", "公众", "失望", "各地", "抢", "算是", "失踪", "背景", "地位", "意味着", "房", "婚礼", "牛", "袭击", "影片", "垃圾", "居然", "一生", "极", "批评", "法院", "黑人", "高中", "撞", "难以", "某些", "混", "统治", "一家", "网址", "层", "从没", "干什么", "慢", "北", "对象", "恨", "家族", "尝试", "尼", "笔", "浪费", "合", "手段", "婚姻", "及其", "丰富", "投入", "法庭", "自从", "类型", "收入", "射", "海", "朝", "先进", "钥匙", "出口", "罗", "设置", "表", "将军", "脱", "下载", "苹果", "展示", "乡", "财产", "等待", "学会", "赚", "快速", "接触", "舞蹈", "饿", "推荐", "不必", "灵魂", "专门", "小组", "左", "演", "多数", "兴奋", "指导", "广州", "化", "开展", "人人", "担任", "统计", "情绪", "七", "朝鲜", "路上", "改善", "文学", "介意", "封", "女子", "跳舞", "提醒", "最新", "杀死", "人权", "强大", "进步", "性感", "倍", "竟然", "男子", "听见", "评价", "遭", "强烈", "言", "逃", "地点", "材料", "调", "地址", "意", "打击", "抱", "美好", "观察", "刀", "广泛", "赶", "干吗", "谢", "太阳", "顺利", "区别", "记忆", "大约", "促进", "论坛", "资格", "颜色", "警告", "吻", "拍摄", "高级", "遗憾", "砸", "更新", "各国", "男性", "电视台", "缺乏", "课", "竞争", "运用", "基金", "共产党", "圈", "物质", "命运", "放下", "自动", "处于", "贴", "实验", "明确", "猪", "鼓励", "模特", "夜", "亲", "随时", "紧急", "原谅", "李", "推出", "大人", "周围", "食品", "旅行", "公寓", "接着", "报纸", "圣", "大型", "连续", "出生", "撒谎", "议员", "一部分", "非洲", "西班牙", "有限公司", "贸易", "星", "初", "受害者", "前面", "味道", "不然", "合适", "广东", "措施", "吃饭", "八", "恶心", "中间", "鸟", "移民", "符合", "计算", "描述", "非法", "扩大", "相对", "民众", "互相", "期待", "反正", "同学", "钟", "漫画", "巴黎", "立刻", "发挥", "优势", "依据", "主张", "编", "意大利", "中学", "著", "女生", "准", "线索", "考试", "白痴", "逮捕", "有时候", "云", "主义", "想起", "恭喜", "并非", "除", "变得", "烧", "炸弹", "谈话", "乐", "劳动", "纪念", "有意思", "舒服", "教堂", "发誓", "利", "贡献", "只不过", "访问", "传播", "好运", "拯救", "特色", "对待", "酒吧", "网上", "冷", "请求", "洛杉矶", "安静", "分子", "路线", "器", "课程", "旁边", "建", "周末", "约翰", "关闭", "大多数", "村", "皆", "联合国", "不得", "怀孕", "毛泽东", "形象", "审判", "文明", "紧", "因素", "这位", "注", "每次", "赛", "娱乐", "少数", "从事", "核心", "红色", "部落", "全世界", "保险", "干净", "毫无", "树", "精彩", "体现", "维持", "雷", "冲突", "互联网", "领", "说法", "迅速", "架", "工厂", "概念", "龙", "女朋友", "物", "布", "伦敦", "分布", "空", "具", "链接", "转移", "禁止", "制定", "爆发", "士兵", "彼此", "到达", "角度", "直播", "舞台", "司机", "蛋", "重视", "暴力", "英文", "讲话", "叫做", "货币", "打扰", "推进", "如今", "上班", "地图", "锁", "设施", "学者", "立即", "干部", "烂", "书记", "要么", "释放", "看法", "陈", "损失", "慢慢", "好处", "之外", "帝国", "躲", "兼", "量", "依然", "再说", "篇", "不幸", "特点", "至今", "思考", "市长", "人才", "整体", "之类", "当年", "信仰", "保障", "支付", "批准", "饭", "黑暗", "恐怕", "斗争", "发动", "印象", "庆祝", "样", "出色", "承诺", "躺", "交给", "福利", "顿", "暂时", "给予", "体制", "东京", "天气", "男朋友", "几天", "南京", "某种", "从未", "签", "道德", "断", "产", "对付", "掌握", "档案", "实验室", "年轻人", "完整", "即将", "愚蠢", "流", "累", "判断", "年龄", "经理", "团结", "美女", "下次", "毕竟", "文字", "毒品", "愉快", "厕所", "直", "提升", "起诉", "离婚", "病毒", "欠", "正义", "当中", "论", "展开", "修改", "淘汰", "轻松", "菜", "背后", "林", "良好", "呼吸", "不足", "事故", "单独", "吹", "法规", "修", "牺牲", "用于", "商品", "墨西哥", "机械", "巴", "高度", "自身", "运行", "激动", "秀", "退出", "急", "戏", "刺激", "事务", "中华", "国民", "教练", "疼", "理", "满意", "警官", "费", "子弹", "严格", "中文", "而言", "绑架", "从而", "广播", "背", "频道", "培训", "交换", "操作", "前进", "空气", "提到", "基", "组合", "情报", "供", "骄傲", "消费", "使得", "森林", "为止", "海外", "心情", "注册", "游行", "排", "有所", "方便", "适应", "九", "归", "尽快", "降低", "翻译", "驻", "墙", "痛", "咬", "出席", "坐下", "搭", "他人", "费用", "作出", "牌", "仅仅", "小学", "放开", "踢", "不在乎", "脑袋", "绿色", "采访", "生存", "哥", "用来", "开玩笑", "本人", "运输", "标志", "启动", "进展", "石油", "反映", "平", "抽", "主人", "杀手", "厂", "违法", "皮", "恐惧", "成熟", "境内", "公路", "上去", "轻", "培养", "发射", "好看", "配", "可惜", "少女", "婊子", "指挥", "压", "长大", "推广", "似的", "教学", "开车", "天下", "邪恶", "脑子", "协助", "火车", "冒险", "带走", "骗子", "聚会", "机制", "品牌", "各个", "网友", "天使", "好事", "卫生", "一致", "臭", "首次", "同事", "经典", "公主", "闻", "国民党", "人家", "社会主义", "正好", "东北", "主动", "名称", "醉", "颗", "资产", "新加坡", "升级", "拖", "引发", "收集", "成就", "粮食", "至于", "疾病", "害", "能量", "地狱", "比例", "特征", "合理", "祈祷", "右", "叔叔", "早就", "歌曲", "不久", "跟踪", "细节", "塔", "山东", "代", "表明", "临时", "声明", "少年", "摆", "预算", "河", "立场", "全都", "造", "达成", "仔细", "密码", "结", "澳门", "预测", "代理", "不许", "吉", "喝酒", "举", "弹", "蓝", "热情", "餐厅", "配合", "难过", "无关", "成本", "规范", "就算", "惊喜", "抗议", "欣赏", "鞋", "遭到", "体验", "实力", "生态", "海军", "绝不", "年度", "天堂", "审查", "性质", "千万", "证人", "装置", "表情", "详细", "爽", "贷款", "差点", "包含", "熟悉", "错过", "地震", "复", "绝", "平等", "客气", "你好", "录", "爬", "客人", "话题", "歌手", "构成", "愤怒", "赶快", "监视", "罗马", "率", "凭", "分手", "付出", "有着", "领导人", "科学家", "透", "动力", "涉及", "家长", "众多", "神秘", "武汉", "武装", "追求", "飞行", "肯", "西部", "天津", "违反", "故意", "邻居", "多谢", "东方", "授权", "之下", "对手", "读者", "啤酒", "乐队", "地上", "始终", "代价", "皮肤", "当局", "乡村", "视", "数学", "骂", "心中", "股", "死者", "丝", "惹", "奶奶", "实践", "落", "队长", "盯", "俄国", "何"]	2400
+2402	试验	["shi4 yan4"]	["experiment", "test", "to experiment", "experimental"]	["essayer", "tester", "expérimenter", "test", "expérience", "expérimental"]	["航空"]	2401
+2403	势力	["shi4 li5"]	["power", "influence", "a force (military, political etc)"]	["puissance", "pouvoir", "(capacité d') influence"]	["试验"]	2402
+2404	基于	["ji1 yu2"]	["because of", "on the basis of", "in view of", "on account of"]	["selon", "suivant", "d'après", "conformément à"]	["势力"]	2403
+2405	搜索	["sou1 suo3"]	["to search (a place, a database, online etc); to search for (sth)"]	["recherche"]	["基于"]	2404
+2406	播放	["bo1 fang4"]	["to broadcast; to transmit (by radio or TV)"]	["radiodiffuser", "émettre"]	["搜索"]	2405
+2407	中华人民共和国	["zhong1 hua2 ren2 min2 gong4 he2 guo2"]	["People's Republic of China"]	["République populaire de Chine"]	["播放"]	2406
+2408	传说	["chuan2 shuo1"]	["legend; folk tale", "to repeat from mouth to mouth; they say that..."]	["légende", "folklore", "On dit que..."]	["中华人民共和国"]	2407
+2409	内心	["nei4 xin1"]	["heart; innermost being", "(math.) incenter"]	["coeur", "être le plus intime", "for intérieur"]	["传说"]	2408
+2410	就业	["jiu4 ye4"]	["to get a job", "employment"]	["trouver un emploi", "entamer une carrière"]	["内心"]	2409
+2414	校长	["xiao4 zhang3"]	["(college, university) president", "headmaster"]	["directeur d'école", "proviseur", "recteur"]	["就业", "托", "色", "塞"]	2413
+2417	道理	["dao4 li5"]	["reason", "argument", "sense", "principle", "basis", "justification"]	["principe", "raison", "argument", "morale (de l'histoire)"]	["校长", "翻", "治"]	2416
+2419	财富	["cai2 fu4"]	["wealth", "riches"]	["richesse"]	["道理", "赌"]	2418
+2420	发明	["fa1 ming2"]	["to invent", "an invention"]	["inventer", "invention"]	["财富"]	2419
+2421	证实	["zheng4 shi2"]	["to confirm (sth to be true)", "to verify"]	["confirmer", "vérifier"]	["发明"]	2420
+2422	领袖	["ling3 xiu4"]	["leader"]	["dirigeant"]	["证实"]	2421
+2423	及时	["ji2 shi2"]	["timely; at the right time", "promptly; without delay"]	["à temps", "tout de suite", "immédiatement"]	["领袖"]	2422
+2424	城镇	["cheng2 zhen4"]	["town", "cities and towns"]	["bourg"]	["及时"]	2423
+2425	民间	["min2 jian1"]	["among the people", "popular", "folk", "non-governmental", "involving people rather than governments"]	["populaire", "folklorique", "non gouvernemental", "non officiel"]	["城镇"]	2424
+2426	巴西	["ba1 xi1"]	["Brazil"]	["Brésil"]	["民间"]	2425
+2428	回忆	["hui2 yi4"]	["to recall", "memories"]	["se souvenir de", "évoquer", "se remémorer", "souvenir"]	["巴西", "吸"]	2427
+2430	晚餐	["wan3 can1"]	["evening meal; dinner"]	["diner"]	["回忆", "蠢"]	2429
+2431	卫星	["wei4 xing1"]	["(aerospace) satellite", "(astronomy) satellite; moon"]	["satellite"]	["晚餐"]	2430
+2433	立法	["li4 fa3"]	["to enact laws; to legislate"]	["établir des lois", "législation"]	["卫星", "堆"]	2432
+2434	被捕	["bei4 bu3"]	["to be arrested", "under arrest"]	["être arrêté"]	["立法"]	2433
+2435	应当	["ying1 dang1"]	["should; ought to"]	["devoir", "falloir", "mériter"]	["被捕"]	2434
+2436	工资	["gong1 zi1"]	["wages; pay"]	["salaire", "salarial"]	["应当"]	2435
+2437	迟到	["chi2 dao4"]	["to arrive late"]	["être en retard"]	["工资"]	2436
+2438	感染	["gan3 ran3"]	["to infect; infection", "(fig.) to influence"]	["infection", "contagion", "infecter", "influencer", "contaminer"]	["迟到"]	2437
+2439	以外	["yi3 wai4"]	["apart from", "other than", "except for", "external", "outside of", "on the other side of"]	["en dehors de", "au-dessus de", "outre", "en plus de", "à l'exception de", "sauf"]	["感染"]	2438
+2440	仪式	["yi2 shi4"]	["ceremony"]	["cérémonie", "rituel"]	["以外"]	2439
+2441	承担	["cheng2 dan1"]	["to undertake", "to assume (responsibility etc)"]	["se charger de", "assumer"]	["仪式"]	2440
+2442	原本	["yuan2 ben3"]	["originally", "the original; original copy; original version"]	["original"]	["承担"]	2441
+2443	偶像	["ou3 xiang4"]	["idol"]	["idole", "faux dieu", "fétiche", "coqueluche"]	["原本"]	2442
+2444	建造	["jian4 zao4"]	["to construct; to build"]	["bâtir"]	["偶像"]	2443
+2445	亲自	["qin1 zi4"]	["personally", "in person", "oneself"]	["en personne", "soi-même", "en chair et en os", "individuellement", "personnellement"]	["建造"]	2444
+2448	深圳	["shen1 zhen4"]	["Shenzhen, sub-provincial city in Guangdong Province 广东省"]	["Shenzhen"]	["亲自", "退", "吐"]	2447
+2449	普遍	["pu3 bian4"]	["universal", "general", "widespread", "common"]	["universel", "général", "populaire", "commun", "communément"]	["深圳"]	2448
+2450	补充	["bu3 chong1"]	["to replenish", "to supplement", "to complement", "additional", "supplementary"]	["compléter", "ajouter"]	["普遍"]	2449
+2451	计算机	["ji4 suan4 ji1"]	["computer", "(Tw) calculator"]	["ordinateur"]	["补充"]	2450
+2453	周年	["zhou1 nian2"]	["anniversary", "annual"]	["anniversaire", "annuel"]	["计算机", "维"]	2452
+2454	看起来	["kan4 qi3 lai5"]	["seemingly; apparently; looks as if; appears to be; gives the impression that; seems on the face of it to be"]	["apparemment", "sembler comme si", "sembler être", "donner l'impression que", "avoir l'air", "paraitre"]	["周年"]	2453
+2455	往往	["wang3 wang3"]	["usually; in many cases; more often than not"]	["souvent", "fréquemment"]	["看起来"]	2454
+2456	心脏	["xin1 zang4"]	["heart"]	["coeur (organe)"]	["往往"]	2455
+2458	现金	["xian4 jin1"]	["cash"]	["argent comptant", "argent liquide"]	["心脏", "帅"]	2457
+2459	黑色	["hei1 se4"]	["black"]	["noir", "couleur noire"]	["现金"]	2458
+2461	尽力	["jin4 li4"]	["to strive one's hardest; to spare no effort"]	["faire tout son possible"]	["黑色", "寄"]	2460
+2462	博物馆	["bo2 wu4 guan3"]	["museum"]	["musée", "muséum"]	["尽力"]	2461
+2463	事物	["shi4 wu4"]	["thing; object"]	["chose", "objet"]	["博物馆"]	2462
+2464	笨蛋	["ben4 dan4"]	["(mild insult) fool; idiot", "(playful) silly person"]	["imbécile", "niais", "nigaud", "couillon", "neuneu", "idiot", "andouille"]	["事物"]	2463
+2465	信心	["xin4 xin1"]	["confidence", "faith (in sb or sth)"]	["confiance", "foi en"]	["笨蛋"]	2464
+2466	混乱	["hun4 luan4"]	["confused; chaotic; disorderly"]	["confusion", "chaos", "désordre"]	["信心"]	2465
+2467	婴儿	["ying1 er2"]	["infant", "baby", "lead (Pb)"]	["bébé (de moins d'un an)", "nouveau-né", "nourrisson", "poupon"]	["混乱"]	2466
+2469	总部	["zong3 bu4"]	["headquarters"]	["quartier-général"]	["婴儿", "屁"]	2468
+2470	药物	["yao4 wu4"]	["medicaments", "pharmaceuticals", "medication", "medicine", "drug"]	["drogue"]	["总部"]	2469
+2471	不见	["bu4 jian4"]	["not to see", "not to meet", "to have disappeared", "to be missing"]	["disparaitre"]	["药物"]	2470
+2473	进攻	["jin4 gong1"]	["to attack", "to assault", "to go on the offensive", "attack", "assault", "offense (sports)"]	["attaquer"]	["不见", "运"]	2472
+2474	越南	["yue4 nan2"]	["Vietnam"]	["Viêt Nam", "Vietnam"]	["进攻"]	2473
+2475	策略	["ce4 lve4"]	["strategy; tactics", "crafty; adroit"]	["tactique"]	["越南"]	2474
+2476	下降	["xia4 jiang4"]	["to decline", "to drop", "to fall", "to go down", "to decrease"]	["descendre", "tomber"]	["策略"]	2475
+2477	重复	["chong2 fu4"]	["to repeat", "to duplicate"]	["répéter"]	["下降"]	2476
+2478	大楼	["da4 lou2"]	["building (a relatively large, multistory one)"]	["grand bâtiment", "immeuble"]	["重复"]	2477
+2481	无聊	["wu2 liao2"]	["bored", "boring", "senseless"]	["ennuyeux", "sans intérêt", "s'ennuyer"]	["大楼", "奇", "剩"]	2480
+2482	时光	["shi2 guang1"]	["time (esp. as sth that passes)"]	["temps", "moment", "jours"]	["无聊"]	2481
+2483	共有	["gong4 you3"]	["in total there are ...", "to own jointly"]	["copropriété", "communié"]	["时光"]	2482
+2484	停下	["ting2 xia4"]	["to stop"]	["s'arrêter"]	["共有"]	2483
+2485	议会	["yi4 hui4"]	["parliament", "legislative assembly"]	["parlement", "assemblée"]	["停下"]	2484
+2486	白人	["bai2 ren2"]	["white man or woman; Caucasian"]	["blanc (être humain)", "de peau blanche"]	["议会"]	2485
+2488	杀害	["sha1 hai4"]	["to murder"]	["tuer", "massacrer", "assassiner"]	["白人", "帐"]	2487
+2492	随后	["sui2 hou4"]	["afterward; later; subsequently; following that"]	["ensuite", "puis", "par la suite"]	["杀害", "铁", "波", "故"]	2491
+2493	爷爷	["ye2 ye5"]	["(coll.) paternal grandfather; grandpa"]	["grand-père"]	["随后"]	2492
+2494	天天	["tian1 tian1"]	["every day"]	["jour après jour", "quotidiennement"]	["爷爷"]	2493
+2495	老公	["lao3 gong1"]	["(coll.) husband"]	["(famil.) mari", "mari", "époux"]	["天天"]	2494
+2497	哥们	["ge1 men5"]	["(coll.) dude; buddy; bro"]	["pote (masculin)"]	["老公", "货"]	2496
+2498	指控	["zhi3 kong4"]	["accusation", "a (criminal) charge", "to accuse"]	["accuser"]	["哥们"]	2497
+2499	尽量	["jin3 liang4"]	["as much as possible", "to the greatest extent"]	["de toutes ses forces", "autant que possible", "dans la mesure du possible", "autant que l'on peut"]	["指控"]	2498
+2500	希腊	["xi1 la4"]	["Greece"]	["Grèce"]	["尽量"]	2499
+2501	本地	["ben3 di4"]	["local", "this locality"]	["local", "natal", "cette localité", "ce pays"]	["希腊"]	2500
+2503	适当	["shi4 dang4"]	["suitable; appropriate"]	["convenable", "apte", "approprié", "opportun", "adéquat"]	["本地", "馆"]	2502
+2504	相互	["xiang1 hu4"]	["each other", "mutual"]	["mutuel", "réciproque"]	["适当"]	2503
+2505	将来	["jiang1 lai2"]	["in the future", "future", "the future"]	["futur", "avenir", "à l'avenir"]	["相互"]	2504
+2506	趋势	["qu1 shi4"]	["trend; tendency"]	["tendance (économie)", "tendance"]	["将来"]	2505
+2507	装备	["zhuang1 bei4"]	["equipment", "to equip", "to outfit"]	["équiper", "équipement", "matériel"]	["趋势"]	2506
+2510	分类	["fen1 lei4"]	["to classify"]	["classifier", "classer"]	["装备", "茶", "尿"]	2509
+2511	假装	["jia3 zhuang1"]	["to feign", "to pretend"]	["feindre", "faire semblant de"]	["分类"]	2510
+2514	保留	["bao3 liu2"]	["to keep", "to retain", "to have reservations (about sth)", "to hold back (from saying sth)", "to put aside for later"]	["garder", "conserver", "retenir", "réserver"]	["假装", "千", "顶"]	2513
+2515	去世	["qu4 shi4"]	["to pass away", "to die"]	["mourir", "décéder"]	["保留"]	2514
+2516	死去	["si3 qu4"]	["to die"]	["mourir"]	["去世"]	2515
+2517	伙伴	["huo3 ban4"]	["companion; pal", "partner; business associate"]	["compagnon", "partenaire"]	["死去"]	2516
+2518	进口	["jin4 kou3"]	["to import", "imported", "entrance", "inlet (for the intake of air, water etc)"]	["importation", "porte d'entrée", "entrer dans un port"]	["伙伴"]	2517
+2519	蛋糕	["dan4 gao1"]	["cake"]	["gâteau", "pâtisserie (aux oeufs)"]	["进口"]	2518
+2520	宝宝	["bao3 bao5"]	["darling; baby"]	["chéri", "bébé"]	["蛋糕"]	2519
+2522	惩罚	["cheng2 fa2"]	["penalty", "punishment", "to punish"]	["châtiment"]	["宝宝", "烟"]	2521
+2523	一面	["yi1 mian4"]	["one side", "one aspect", "simultaneously... (and...)", "one's whole face"]	["un côté"]	["惩罚"]	2522
+2524	咨询	["zi1 xun2"]	["to inquire; to consult; to seek advice from"]	["consulter", "consultant"]	["一面"]	2523
+2526	网页	["wang3 ye4"]	["web page"]	["page Web"]	["咨询", "嫁"]	2525
+2527	一路	["yi1 lu4"]	["the whole journey", "all the way", "going the same way", "going in the same direction", "of the same kind"]	["tout le trajet", "tout le chemin", "suivre le même chemin", "aller dans le même sens", "du même genre"]	["网页"]	2526
+2528	旅馆	["lv3 guan3"]	["hotel"]	["hôtel"]	["一路"]	2527
+2529	常常	["chang2 chang2"]	["frequently; often"]	["souvent", "d'ordinaire"]	["旅馆"]	2528
+2530	突破	["tu1 po4"]	["to break through", "to make a breakthrough", "to surmount (an obstacle)", "(sports) to break through the opponent's defense"]	["percer", "faire une percée", "surmonter (une épreuve)", "venir à bout de"]	["常常"]	2529
+2531	玩意	["wan2 yi4"]	["toy", "plaything", "thing", "act", "trick (in a performance, stage show, acrobatics etc)"]	["truc", "gadget"]	["突破"]	2530
+2533	理想	["li3 xiang3"]	["an ideal", "a dream", "ideal", "perfect"]	["idéal", "perfection", "parfait"]	["玩意", "草"]	2532
+2534	几年	["ji3 nian2"]	["a few years; several years", "how many years?"]	["quelques années", "plusieurs années"]	["理想"]	2533
+2535	南部	["nan2 bu4"]	["southern part"]	["partie sud"]	["几年"]	2534
+2536	污染	["wu1 ran3"]	["(lit. and fig.) to pollute; to contaminate"]	["pollution", "contamination", "polluer"]	["南部"]	2535
+2537	居住	["ju1 zhu4"]	["to reside", "to dwell", "to live in a place", "resident in"]	["habiter", "résider"]	["污染"]	2536
+2538	定义	["ding4 yi4"]	["definition", "to define"]	["définition"]	["居住"]	2537
+2540	会员	["hui4 yuan2"]	["member"]	["membre", "adhérent"]	["定义", "油"]	2539
+2541	多次	["duo1 ci4"]	["many times", "repeatedly"]	["à plusieurs reprises", "à maintes reprises"]	["会员"]	2540
+2543	阳光	["yang2 guang1"]	["sunshine", "(of personality) upbeat; energetic", "transparent (open to public scrutiny)"]	["lumière (du Soleil)", "rayon de soleil", "ensoleillement", "transparent (ouvert à l'examen public)"]	["多次", "英"]	2542
+2544	教训	["jiao4 xun5"]	["to provide guidance; to lecture sb; to upbraid", "a talking-to; a bitter lesson"]	["leçon (morale)", "avertissement", "donner une leçon"]	["阳光"]	2543
+2545	司法	["si1 fa3"]	["judicial", "(administration of) justice"]	["justice"]	["教训"]	2544
+2546	宇宙	["yu3 zhou4"]	["universe; cosmos; space"]	["univers"]	["司法"]	2545
+2549	能源	["neng2 yuan2"]	["energy sources; energy"]	["source d'énergie", "énergie"]	["宇宙", "实", "解"]	2548
+2551	结论	["jie2 lun4"]	["conclusion", "verdict", "to conclude", "to reach a verdict"]	["conclusion", "conclure"]	["能源", "切"]	2550
+2553	靠近	["kao4 jin4"]	["to be close to", "to approach; to draw near"]	["être près de", "s'approcher de"]	["结论", "炸"]	2552
+2554	勇敢	["yong3 gan3"]	["brave; courageous"]	["brave", "courageux", "vaillant"]	["靠近"]	2553
+2555	华盛顿	["hua2 sheng4 dun4"]	["Washington (name)", "George Washington (1732-1799), first US president", "Washington, US State", "Washington, D.C. (US federal capital)"]	["Washington"]	["勇敢"]	2554
+2558	争议	["zheng1 yi4"]	["controversy", "dispute", "to dispute"]	["controverse", "dispute", "polémique"]	["华盛顿", "诗", "板"]	2557
+2560	机器人	["ji1 qi4 ren2"]	["robot; android"]	["robot", "androïde"]	["争议", "骑"]	2559
+2562	化学	["hua4 xue2"]	["chemistry", "chemical"]	["chimie"]	["机器人", "厅"]	2561
+2563	古代	["gu3 dai4"]	["ancient times"]	["antiquité"]	["化学"]	2562
+2566	手里	["shou3 li3"]	["in hand", "(a situation is) in sb's hands"]	["dans les mains"]	["古代", "魔", "拜"]	2565
+2567	赶紧	["gan3 jin3"]	["hurriedly", "without delay"]	["se hâter", "se dépêcher"]	["手里"]	2566
+2568	伤心	["shang1 xin1"]	["to grieve", "to be broken-hearted", "to feel deeply hurt"]	["triste", "affligé"]	["赶紧"]	2567
+2572	登记	["deng1 ji4"]	["to register (one's name)"]	["enregistrer", "inscrire"]	["伤心", "招", "奥", "保"]	2571
+2573	商店	["shang1 dian4"]	["store; shop"]	["magasin"]	["登记"]	2572
+2574	在乎	["zai4 hu5"]	["to rest with; to lie in; to be due to (a certain attribute)", "(often used in the negative) to care about"]	["attacher de l'importance à", "faire cas de"]	["商店"]	2573
+2575	全体	["quan2 ti3"]	["all", "entire"]	["tout", "entier"]	["在乎"]	2574
+2576	谈判	["tan2 pan4"]	["to negotiate", "negotiation", "talks", "conference"]	["négociation"]	["全体"]	2575
+2577	导演	["dao3 yan3"]	["to direct", "director (film etc)"]	["réaliser", "metteur en scène", "réalisateur"]	["谈判"]	2576
+2578	好多	["hao3 duo1"]	["many", "quite a lot", "much better"]	["nombreux", "beaucoup de"]	["导演"]	2577
+2579	深入	["shen1 ru4"]	["to penetrate deeply", "thorough"]	["à fond", "approfondi", "pénétrer", "approfondir"]	["好多"]	2578
+2580	接到	["jie1 dao4"]	["to receive (letter etc)"]	["réception"]	["深入"]	2579
+2581	首都	["shou3 du1"]	["capital (city)"]	["capitale"]	["接到"]	2580
+2582	耶稣	["ye1 su1"]	["Jesus"]	["Jésus (Christ)"]	["首都"]	2581
+2583	转变	["zhuan3 bian4"]	["to change", "to transform", "shift", "transformation"]	["transformer", "changer"]	["耶稣"]	2582
+2585	植物	["zhi2 wu4"]	["plant", "vegetation"]	["plante", "végétation"]	["转变", "般"]	2584
+2586	对话	["dui4 hua4"]	["to talk (with sb)", "dialogue; conversation"]	["dialogue", "dialoguer"]	["植物"]	2585
+2587	惊讶	["jing1 ya4"]	["amazed", "astonished", "to surprise", "amazing", "astonishment", "awe"]	["surpris", "étonné"]	["对话"]	2586
+2588	股份	["gu3 fen4"]	["a share (in a company)", "stock"]	["action", "part"]	["惊讶"]	2587
+2589	练习	["lian4 xi2"]	["to practice", "exercise", "drill", "practice"]	["s'exercer à", "s'entrainer à", "exercice", "répétition", "coutume", "pratique", "habitude"]	["股份"]	2588
+2591	澳洲	["ao4 zhou1"]	["Australia"]	["Australie"]	["练习", "载"]	2590
+2592	谈论	["tan2 lun4"]	["to discuss; to talk about"]	["parler", "discuter"]	["澳洲"]	2591
+2594	沟通	["gou1 tong1"]	["to join; to connect; to link up", "to communicate"]	["relier", "rejoindre", "communiquer", "se comprendre", "échanger des idées"]	["谈论", "盖"]	2593
+2595	哪些	["na3 xie1"]	["which ones?", "who?", "what?"]	["quels", "qui ou quel", "quoi"]	["沟通"]	2594
+2598	大众	["da4 zhong4"]	["the masses", "the great bulk of the population", "popular (of music, science etc)"]	["masses (personnes)", "peuple", "grande majorité de la population"]	["哪些", "洞", "义"]	2597
+2599	厨房	["chu2 fang2"]	["kitchen"]	["cuisine (pièce)"]	["大众"]	2598
+2600	连接	["lian2 jie1"]	["to link; to join; to connect"]	["relier", "lier", "attacher", "connecter", "lien"]	["厨房"]	2599
+2601	走向	["zou3 xiang4"]	["direction", "strike (i.e. angle of inclination in geology)", "inclination", "trend", "to move towards", "to head for"]	["orientation", "direction", "tendance"]	["连接"]	2600
+2602	奴隶	["nu2 li4"]	["slave"]	["esclave"]	["走向"]	2601
+2605	流行	["liu2 xing2"]	["(of a contagious disease etc) to spread; to propagate", "(of a style of clothing, song etc) popular; fashionable"]	["(être) populaire", "(être) à la mode", "être courant"]	["奴隶", "剑", "业"]	2604
+2608	无辜	["wu2 gu1"]	["blameless; innocent", "the innocent"]	["innocence", "innocent", "non coupable"]	["流行", "喊", "负"]	2607
+2609	好人	["hao3 ren2"]	["good person", "healthy person", "person who tries not to offend anyone, even at the expense of principle"]	[]	["无辜"]	2608
+2611	成果	["cheng2 guo3"]	["result", "achievement", "gain", "profit"]	["oeuvre", "résultat", "réussite", "fruit (d'un travail)", "butin", "design", "aboutir", "bénéfice"]	["好人", "瓶"]	2610
+2612	国会	["guo2 hui4"]	["Parliament (UK)", "Congress (US)", "Diet (Japan)", "Legislative Yuan (Taiwan)"]	["parlement", "congrès"]	["成果"]	2611
+2613	合同	["he2 tong5"]	["contract; agreement"]	["contrat"]	["国会"]	2612
+2614	蓝色	["lan2 se4"]	["blue (color)"]	["couleur bleue", "bleu"]	["合同"]	2613
+2616	主持	["zhu3 chi2"]	["to take charge of", "to manage or direct", "to preside over", "to uphold", "to stand for (justice etc)", "to host (a TV or radio program etc)"]	["diriger", "présider", "soutenir", "présenter (un programme de télévision ou de radio)"]	["蓝色", "娘"]	2615
+2617	摄影	["she4 ying3"]	["to take a photograph", "photography", "to shoot (a movie)"]	["photographie", "photographier", "filmer"]	["主持"]	2616
+2618	夏天	["xia4 tian1"]	["summer"]	["été"]	["摄影"]	2617
+2621	泰国	["tai4 guo2"]	["Thailand"]	["Thaïlande"]	["夏天", "吵", "糖"]	2620
+2623	到来	["dao4 lai2"]	["to arrive", "arrival; advent"]	["arrivée", "venue", "présence"]	["泰国", "狂"]	2622
+2624	重庆	["chong2 qing4"]	["Chongqing municipality (short name 渝)"]	["Chongqing"]	["到来"]	2623
+2625	收拾	["shou1 shi5"]	["to put in order", "to tidy up", "to pack", "to repair", "(coll.) to sort sb out", "to fix sb"]	["ranger", "mettre en ordre", "corriger qqn"]	["重庆"]	2624
+2626	分开	["fen1 kai1"]	["to separate", "to part"]	["séparer", "isoler", "se séparer"]	["收拾"]	2625
+2627	一句	["yi1 ju4"]	["a line of verse", "a sentence"]	["un vers", "une phrase"]	["分开"]	2626
+2628	多个	["duo1 ge5"]	["many", "multiple", "multi- (faceted, ethnic etc)"]	["nombreux", "multiples", "multi-"]	["一句"]	2627
+2629	电力	["dian4 li4"]	["electrical power", "electricity"]	["électricité", "force électrique"]	["多个"]	2628
+2630	老实	["lao3 shi5"]	["honest; sincere", "well-behaved", "naive; gullible"]	["honnête", "sage", "sérieux"]	["电力"]	2629
+2631	作业	["zuo4 ye4"]	["school assignment", "homework", "work", "task", "operation", "to operate"]	["devoir écrit", "travail scolaire", "opération", "ouvrage"]	["老实"]	2630
+2632	疯子	["feng1 zi5"]	["madman", "lunatic"]	["dément", "dingo", "dingue", "fou", "enragé", "forcené", "aliéné", "lunatique"]	["作业"]	2631
+2633	留言	["liu2 yan2"]	["to leave a message; to leave one's comments", "message"]	["laisser un commentaire", "laisser un message"]	["疯子"]	2632
+2634	聊天	["liao2 tian1"]	["to chat; to gossip"]	["causer", "bavarder", "faire la causette", "jaser"]	["留言"]	2633
+2636	大小	["da4 xiao3"]	["large and small", "size", "adults and children", "consideration of seniority", "at any rate"]	["grandeur", "dimension", "pointure", "taille"]	["聊天", "挖"]	2635
+2637	裤子	["ku4 zi5"]	["trousers; pants"]	["pantalon", "culotte"]	["大小"]	2636
+2638	参考	["can1 kao3"]	["consultation", "reference", "to consult", "to refer"]	["se référer à", "consulter"]	["裤子"]	2637
+2640	变态	["bian4 tai4"]	["to metamorphose (biology)", "abnormal", "perverted", "hentai", "(slang) pervert"]	["obsédé", "métamorphose", "perverti", "déviant", "anormal"]	["参考", "款"]	2639
+2641	逻辑	["luo2 ji5"]	["(loanword) logic"]	["logique"]	["变态"]	2640
+2642	幻想	["huan4 xiang3"]	["to fantasize; to imagine", "an illusion; a fantasy"]	["illusion", "fantasme"]	["逻辑"]	2641
+2643	大师	["da4 shi1"]	["great master", "master"]	["grand maitre"]	["幻想"]	2642
+2644	接下来	["jie1 xia4 lai2"]	["to accept", "to take", "next", "following"]	["accepter", "prendre", "suivant", "ensuite"]	["大师"]	2643
+2645	拿走	["na2 zou3"]	["to take away"]	["enlever", "emporter"]	["接下来"]	2644
+2647	上次	["shang4 ci4"]	["last time"]	["dernière fois"]	["拿走", "欧"]	2646
+2648	黄金	["huang2 jin1"]	["gold", "golden (opportunity)", "prime (time)"]	["or", "doré", "prime time"]	["上次"]	2647
+2649	战士	["zhan4 shi4"]	["fighter", "soldier", "warrior"]	["soldat", "guerrier", "combattant", "militant"]	["黄金"]	2648
+2650	退休	["tui4 xiu1"]	["to retire (from the workforce); to go into retirement"]	["prendre sa retraite", "retraite"]	["战士"]	2649
+2651	回头	["hui2 tou2"]	["to turn round; to turn one's head", "later; by and by"]	["tourner la tête", "se retourner", "repentir", "plus tard"]	["退休"]	2650
+2653	总之	["zong3 zhi1"]	["in a word", "in short", "in brief"]	["en un mot", "en résumé"]	["回头", "脑"]	2652
+2654	监控	["jian1 kong4"]	["to monitor"]	["surveiller"]	["总之"]	2653
+2655	感激	["gan3 ji1"]	["to be grateful", "to appreciate", "thankful"]	["éprouver de la reconnaissance", "être reconnaissant à"]	["监控"]	2654
+2659	说服	["shuo1 fu2"]	["to persuade", "to convince", "to talk sb over"]	["persuader", "convaincre"]	["感激", "夫", "灯", "摸"]	2658
+2660	后果	["hou4 guo3"]	["consequences; aftermath"]	["conséquence"]	["说服"]	2659
+2661	石头	["shi2 tou5"]	["stone"]	["pierre"]	["后果"]	2660
+2662	纪录	["ji4 lu4"]	["(Note: In mainland China, 纪录 is preferred for the sense \"record (e.g. in sports)\". In Taiwan, 紀錄 is generally preferred for noun senses, while 記錄 is generally preferred for the verb sense.)"]	["enregistrer", "prendre note", "record"]	["石头"]	2661
+2666	市民	["shi4 min2"]	["city resident; townspeople"]	["citadin"]	["纪录", "纸", "桥", "码"]	2665
+2667	因而	["yin1 er2"]	["therefore", "as a result", "thus", "and as a result, ..."]	["donc", "par conséquent"]	["市民"]	2666
+2669	签署	["qian1 shu3"]	["to sign (an agreement)"]	["signer", "parapher"]	["因而", "聊"]	2668
+2671	微信	["wei1 xin4"]	["Weixin or WeChat (instant messaging and social media app developed by Tencent 腾讯)", "WeChat message", "WeChat account"]	[]	["签署", "伊"]	2670
+2672	江苏	["jiang1 su1"]	["Jiangsu Province, capital Nanjing 南京市 (short name 苏)"]	["Jiangsu"]	["微信"]	2671
+2673	队员	["dui4 yuan2"]	["team member"]	["membre d'une équipe", "équipier"]	["江苏"]	2672
+2675	上述	["shang4 shu4"]	["aforementioned", "above-mentioned"]	["susmentionné", "précité"]	["队员", "贵"]	2674
+2676	东部	["dong1 bu4"]	["the east", "eastern part"]	["(partie) est", "partie orientale"]	["上述"]	2675
+2677	金属	["jin1 shu3"]	["metal"]	["métal"]	["东部"]	2676
+2679	作战	["zuo4 zhan4"]	["combat", "to fight"]	["combattre", "livrer bataille"]	["金属", "稍"]	2678
+2683	广大	["guang3 da4"]	["(of an area) vast or extensive", "large-scale", "widespread", "(of people) numerous"]	["vaste", "large", "immense", "nombreux"]	["作战", "古", "韩", "章"]	2682
+2685	街道	["jie1 dao4"]	["street", "subdistrict", "residential district"]	["rue", "voie publique", "avenue", "artère", "quartier"]	["广大", "控"]	2684
+2686	地铁	["di4 tie3"]	["underground railway; subway", "subway train"]	["métro"]	["街道"]	2685
+2687	侦探	["zhen1 tan4"]	["detective", "to do detective work"]	["espionner", "espion", "détective"]	["地铁"]	2686
+2688	大学生	["da4 xue2 sheng1"]	["university student; college student"]	["étudiant"]	["侦探"]	2687
+2689	评委	["ping2 wei3"]	["evaluation committee; judging panel", "judging panel member; adjudicator"]	["comité d'évaluation", "juges", "membre du jury", "arbitre"]	["大学生"]	2688
+2691	神经	["shen2 jing1"]	["nerve", "mental state", "(coll.) unhinged", "nutjob"]	["nerf"]	["评委", "硬"]	2690
+2692	驾驶	["jia4 shi3"]	["to drive (vehicle); to pilot (ship, airplane etc)", "driver; pilot; captain"]	["piloter", "conduire"]	["神经"]	2691
+2694	集体	["ji2 ti3"]	["collective (decision)", "joint (effort)", "a group", "a team", "en masse", "as a group"]	["collectif", "collectivité", "social", "équipe"]	["驾驶", "响"]	2693
+2696	人大	["ren2 da4"]	["people's congress, a legislative body within the PRC's system of government at any of various levels – national, provincial, municipal, county or township"]	["Congrès national du peuple (chinois)"]	["集体", "列"]	2695
+2697	深刻	["shen1 ke4"]	["profound", "deep", "deep-going"]	["profond"]	["人大"]	2696
+2698	解放	["jie3 fang4"]	["to liberate", "to emancipate", "liberation", "refers to the Communists' victory over the Nationalists in 1949"]	["libération (histoire)"]	["深刻"]	2697
+2699	顺便	["shun4 bian4"]	["conveniently", "in passing", "without much extra effort"]	["au passage", "par la même occasion", "profiter de l'occasion pour"]	["解放"]	2698
+2701	表面	["biao3 mian4"]	["surface", "face", "outside", "appearance"]	["surface", "apparence", "superficiel"]	["顺便", "怎"]	2700
+2702	艺术家	["yi4 shu4 jia1"]	["artist"]	["artiste"]	["表面"]	2701
+2703	矛盾	["mao2 dun4"]	["contradiction", "conflicting views", "contradictory"]	["contradiction", "désaccord", "contradictoire"]	["艺术家"]	2702
+2704	显得	["xian3 de5"]	["to seem", "to look", "to appear"]	["paraitre", "sembler", "avoir l'air"]	["矛盾"]	2703
+2706	恶魔	["e4 mo2"]	["demon", "fiend"]	["démon", "homme diabolique"]	["显得", "念"]	2705
+2707	地下	["di4 xia4"]	["underground; subterranean", "covert; clandestine"]	["souterrain", "sous terre", "clandestin"]	["恶魔"]	2706
+2708	护士	["hu4 shi5"]	["nurse"]	["infirmière", "infirmier", "aide-soignant"]	["地下"]	2707
+2709	大街	["da4 jie1"]	["street", "main street"]	["rue", "avenue", "boulevard"]	["护士"]	2708
+2711	整理	["zheng3 li3"]	["to arrange", "to tidy up", "to sort out", "to straighten out", "to list systematically", "to collate (data, files)"]	["classer", "ranger", "mettre de l'ordre", "arranger"]	["大街", "冒"]	2710
+2712	说谎	["shuo1 huang3"]	["to lie", "to tell an untruth"]	["menteur", "mentir"]	["整理"]	2711
+2713	百度	["bai3 du4"]	["Baidu, Chinese internet company and search engine"]	["Baidu (site internet et entreprise chinoise)", "(lit.) cent degrés"]	["说谎"]	2712
+2714	新疆	["xin1 jiang1"]	["Xinjiang Uyghur Autonomous Region, capital Ürümqi 乌鲁木齐市 (short name 新)"]	["Xinjiang"]	["百度"]	2713
+2715	财政	["cai2 zheng4"]	["public finance; government finance"]	["finances", "financier"]	["新疆"]	2714
+2717	圣诞	["sheng4 dan4"]	["Christmas", "birthday of reigning Emperor", "Confucius' birthday"]	["Noël", "nativité de Jésus-Christ"]	["财政", "欲"]	2716
+2718	追踪	["zhui1 zong1"]	["to track; to trace; to follow up", "(HK, Tw) to follow (on social media)"]	["suivre de près", "pister", "tracer"]	["圣诞"]	2717
+2719	勇气	["yong3 qi4"]	["courage"]	["courage", "valeur"]	["追踪"]	2718
+2720	老人	["lao3 ren2"]	["old man or woman", "the elderly", "one's aged parents or grandparents"]	["vieux", "vieillard", "ancien (n.m.)"]	["勇气"]	2719
+2721	消灭	["xiao1 mie4"]	["to put an end to", "to annihilate", "to cause to perish", "to perish", "annihilation (in quantum field theory)"]	["exterminer", "supprimer"]	["老人"]	2720
+2724	当前	["dang1 qian2"]	["the present time", "to be faced with"]	["devant", "en présence de", "à présent", "de nos jours"]	["消灭", "挑", "题"]	2723
+2725	在家	["zai4 jia1"]	["to be at home", "(at a workplace) to be in (as opposed to being away on official business 出差)", "(Buddhism etc) to remain a layman (as opposed to becoming a monk or a nun 出家)"]	["être à la maison", "être chez soi"]	["当前"]	2724
+2727	一辈子	["yi1 bei4 zi5"]	["(for) a lifetime"]	["toute la vie"]	["在家", "纳"]	2726
+2728	当初	["dang1 chu1"]	["at that time", "originally"]	["à l'origine", "au début", "à l'époque"]	["一辈子"]	2727
+2729	见鬼	["jian4 gui3"]	["absurd", "strange", "(interj.) curse it!", "to hell with it!"]	["malédiction", "va au diable"]	["当初"]	2728
+2730	电台	["dian4 tai2"]	["transmitter-receiver", "broadcasting station", "radio station"]	["(station de) radio"]	["见鬼"]	2729
+2731	增强	["zeng1 qiang2"]	["to increase", "to strengthen"]	["renforcer", "fortifier", "augmenter"]	["电台"]	2730
+2732	罪犯	["zui4 fan4"]	["criminal"]	["criminel", "coupable"]	["增强"]	2731
+2733	特定	["te4 ding4"]	["special; specific; designated; particular"]	["spécial", "spécifique", "désigné", "particulier"]	["罪犯"]	2732
+2735	观看	["guan1 kan4"]	["to watch; to view"]	["regarder", "observer"]	["特定", "族"]	2734
+2736	摆脱	["bai3 tuo1"]	["to break away from", "to cast off (old ideas etc)", "to get rid of", "to break away (from)", "to break out (of)", "to free oneself from"]	["se débarrasser de", "se tirer de"]	["观看"]	2735
+2737	顾客	["gu4 ke4"]	["customer; client"]	["client (économie)"]	["摆脱"]	2736
+2738	放心	["fang4 xin1"]	["to feel relieved", "to feel reassured", "to be at ease"]	["être tranquille", "être rassuré", "avoir le coeur libre", "se tranquiliser"]	["顾客"]	2737
+2739	女友	["nv3 you3"]	["girlfriend"]	["amie", "copine", "petite amie"]	["放心"]	2738
+2740	车辆	["che1 liang4"]	["vehicle"]	["véhicule"]	["女友"]	2739
+2742	尚未	["shang4 wei4"]	["not yet; still not"]	["pas encore"]	["车辆", "职"]	2741
+2743	智慧	["zhi4 hui4"]	["wisdom; intelligence"]	["sagesse", "intelligent", "intelligence"]	["尚未"]	2742
+2745	充分	["chong1 fen4"]	["ample", "sufficient", "adequate", "full", "fully", "to the full"]	["plein", "complet", "abondant", "adéquat"]	["智慧", "司"]	2744
+2746	个性	["ge4 xing4"]	["individuality", "personality"]	["individualité", "personnalité"]	["充分"]	2745
+2747	医学	["yi1 xue2"]	["medicine", "medical science", "study of medicine"]	["médecine"]	["个性"]	2746
+2748	打败	["da3 bai4"]	["to defeat", "to overpower", "to beat", "to be defeated"]	["vaincre", "battre", "se faire battre", "être vaincu"]	["医学"]	2747
+2749	不论	["bu4 lun4"]	["whatever", "no matter what (who, how etc)", "regardless of", "not to discuss"]	["n'importe (qui, quoi, quel, comment)", "quelque...que", "sans se soucier de"]	["打败"]	2748
+2750	完善	["wan2 shan4"]	["(of systems, facilities etc) comprehensive", "well-developed", "excellent", "to refine", "to improve"]	["parfait", "excellent"]	["不论"]	2749
+2751	清理	["qing1 li3"]	["to clear up", "to tidy up", "to dispose of"]	["arranger", "régler"]	["完善"]	2750
+2752	条例	["tiao2 li4"]	["regulations; rules; code of conduct; ordinances; statutes"]	["règlements", "statuts"]	["清理"]	2751
+2753	等于	["deng3 yu2"]	["to equal", "to be tantamount to"]	["égalité (math.)"]	["条例"]	2752
+2754	上市	["shang4 shi4"]	["to hit the market (of a new product)", "to float (a company on the stock market)"]	["introduction en bourse"]	["等于"]	2753
+2757	固定	["gu4 ding4"]	["to fix", "to fasten", "to set rigidly in place", "fixed", "set", "regular"]	["fixe", "régulier", "fixer"]	["上市", "户", "雨"]	2756
+2758	笑话	["xiao4 hua5"]	["joke; jest", "to laugh at; to mock", "ridiculous; absurd"]	["blague", "plaisanterie", "ridiculiser", "se moquer de"]	["固定"]	2757
+2760	外交	["wai4 jiao1"]	["diplomacy", "diplomatic", "foreign affairs"]	["diplomatie", "relations diplomatiques"]	["笑话", "烦"]	2759
+2761	英里	["ying1 li3"]	["mile (unit of length equal to 1.609 km)"]	["mille (unité)"]	["外交"]	2760
+2763	独特	["du2 te4"]	["unique; distinctive"]	["particulier", "original"]	["英里", "宝"]	2762
+2765	预计	["yu4 ji4"]	["to forecast", "to predict", "to estimate"]	["estimer", "prévoir"]	["独特", "升"]	2764
+2766	不如	["bu4 ru2"]	["not equal to; not as good as; inferior to", "it would be better to"]	["ne pas égaler", "ne pas être aussi bon que", "être inférieur à"]	["预计"]	2765
+2767	度过	["du4 guo4"]	["to pass", "to spend (time)", "to survive", "to get through"]	["passer (du temps)", "passer à travers", "survivre"]	["不如"]	2766
+2771	异常	["yi4 chang2"]	["unusual; abnormal", "extremely; exceptionally"]	["extrêmement", "anormal", "étrange"]	["度过", "库", "唔", "扯"]	2770
+2772	图书馆	["tu2 shu1 guan3"]	["library"]	["bibliothèque (lieu)"]	["异常"]	2771
+2773	反而	["fan3 er2"]	["on the contrary; instead"]	["en revanche", "par contre", "au lieu de"]	["图书馆"]	2772
+2774	总结	["zong3 jie2"]	["to sum up", "to conclude", "summary", "résumé"]	["résumer", "faire le bilan", "bilan"]	["反而"]	2773
+2775	日常	["ri4 chang2"]	["day-to-day; daily; everyday"]	["quotidien", "courant"]	["总结"]	2774
+2776	提前	["ti2 qian2"]	["to shift to an earlier date", "to do sth ahead of time", "in advance"]	["à l'avance", "avancer", "anticiper"]	["日常"]	2775
+2777	年纪	["nian2 ji4"]	["age"]	["âge"]	["提前"]	2776
+2778	女王	["nv3 wang2"]	["queen"]	["reine", "souveraine"]	["年纪"]	2777
+2780	倾向	["qing1 xiang4"]	["trend", "tendency", "orientation"]	["incliner à", "tendre à", "tendance"]	["女王", "兰"]	2779
+2781	令人	["ling4 ren2"]	["to cause one (to do sth)", "to make one (angry, delighted etc)"]	["provoquer le sentiment ou l'action d'une personne"]	["倾向"]	2780
+2783	障碍	["zhang4 ai4"]	["barrier", "obstruction", "hindrance", "impediment", "obstacle"]	["obstacle", "entrave"]	["令人", "证"]	2782
+2787	如下	["ru2 xia4"]	["as follows"]	["comme suit"]	["障碍", "屋", "诺", "必"]	2786
+2789	主管	["zhu3 guan3"]	["in charge", "responsible for", "person in charge", "manager"]	["être responsable de", "se charger de", "responsable", "chef de service"]	["如下", "插"]	2788
+2790	所在	["suo3 zai4"]	["place", "location", "(after a noun) place where it is located"]	["place", "local", "endroit", "lieu"]	["主管"]	2789
+2791	连结	["lian2 jie2"]	["(Tw) link (on a website); hyperlink"]	["rattachement", "connexion", "concaténation"]	["所在"]	2790
+2792	联络	["lian2 luo4"]	["to get in touch with", "to contact", "to stay in contact (with)", "liaison", "(math.) connection"]	["contacter", "lier", "entrer en contact avec", "rester en liaison avec", "connexion (math.)"]	["连结"]	2791
+2793	具备	["ju4 bei4"]	["to possess", "to have", "equipped with", "able to fulfill (conditions or requirements)"]	["posséder", "avoir", "remplir", "réunir", "présenter"]	["联络"]	2792
+2794	奇迹	["qi2 ji4"]	["miracle; wonder; marvel"]	["miracle", "merveille"]	["具备"]	2793
+2796	秘书	["mi4 shu1"]	["secretary"]	["secrétaire"]	["奇迹", "盘"]	2795
+2798	平衡	["ping2 heng2"]	["balance", "equilibrium"]	["équilibre", "équilibré"]	["秘书", "毒"]	2797
+2799	患者	["huan4 zhe3"]	["patient; sufferer"]	["patient"]	["平衡"]	2798
+2801	海洋	["hai3 yang2"]	["ocean"]	["océan"]	["患者", "苏"]	2800
+2802	赚钱	["zhuan4 qian2"]	["to earn money", "moneymaking"]	["gagner de l'argent", "rémunérer", "rentable"]	["海洋"]	2801
+2803	服装	["fu2 zhuang1"]	["dress", "clothing", "costume", "clothes"]	["vêtement", "habillement", "costume"]	["赚钱"]	2802
+2805	当作	["dang4 zuo4"]	["to treat as", "to regard as"]	["traiter comme", "considérer comme"]	["服装", "绑"]	2804
+2806	假设	["jia3 she4"]	["to suppose", "to presume", "to assume", "supposing that ...", "if", "hypothesis"]	["hypothèse", "supposer"]	["当作"]	2805
+2807	高速	["gao1 su4"]	["high speed", "expressway"]	["grande vitesse"]	["假设"]	2806
+2810	大脑	["da4 nao3"]	["brain", "cerebrum"]	["cerveau"]	["高速", "印", "剧"]	2809
+2811	搭档	["da1 dang4"]	["to cooperate", "partner"]	["associé", "partenaire"]	["大脑"]	2810
+2812	安装	["an1 zhuang1"]	["to install", "to erect", "to fix", "to mount", "installation"]	["installer", "monter", "placer"]	["搭档"]	2811
+2814	西藏	["xi1 zang4"]	["Tibet Autonomous Region, capital Lhasa 拉萨市 (short name 藏)"]	["Tibet", "Xizang"]	["安装", "府"]	2813
+2815	玩具	["wan2 ju4"]	["plaything", "toy"]	["jouet"]	["西藏"]	2814
+2816	好莱坞	["hao3 lai2 wu4"]	["Hollywood"]	["Hollywood"]	["玩具"]	2815
+2817	回应	["hui2 ying4"]	["to respond", "response"]	["réponse", "répondre"]	["好莱坞"]	2816
+2819	各自	["ge4 zi4"]	["each", "respective", "apiece"]	["respectivement"]	["回应", "引"]	2818
+2820	运作	["yun4 zuo4"]	["to operate", "operations", "workings", "activities (usu. of an organization)", "thread (computing)"]	["opérer", "fonctionner", "manoeuvrer", "faire (général)", "fonctionnement", "fil d'exécution", "fil d'instruction", "fil de discussion", "tâche (en informatique)"]	["各自"]	2819
+2821	改造	["gai3 zao4"]	["to transform", "to reform", "to remodel", "to remold"]	["transformer", "rééduquer"]	["运作"]	2820
+2822	股票	["gu3 piao4"]	["share certificate", "stock (finance)"]	["action (finance)", "bourse"]	["改造"]	2821
+2824	打破	["da3 po4"]	["to break; to smash"]	["briser", "rompre", "écraser"]	["股票", "萨"]	2823
+2825	收费	["shou1 fei4"]	["to charge a fee"]	["payant", "tarif"]	["打破"]	2824
+2826	局长	["ju2 zhang3"]	["bureau chief"]	["directeur"]	["收费"]	2825
+2827	地理	["di4 li3"]	["geography"]	["géographie"]	["局长"]	2826
+2828	协调	["xie2 tiao2"]	["to coordinate", "to harmonize", "to fit together", "to match (colors etc)", "harmonious", "concerted"]	["coordonner", "(s') accorder", "harmoniser"]	["地理"]	2827
+2829	镜头	["jing4 tou2"]	["camera lens", "camera shot (in a movie etc)", "scene"]	["objectif photographique", "(objectif de) caméra"]	["协调"]	2828
+2830	能否	["neng2 fou3"]	["whether one can; whether it is possible"]	["est-il possible de ?", "peut-on ?"]	["镜头"]	2829
+2832	唱歌	["chang4 ge1"]	["to sing a song"]	["chanter (une chanson)"]	["能否", "角"]	2831
+2833	同一	["tong2 yi1"]	["identical; the same"]	["même", "identique"]	["唱歌"]	2832
+2835	哲学	["zhe2 xue2"]	["philosophy"]	["philosophie"]	["同一", "认"]	2834
+2837	证券	["zheng4 quan4"]	["negotiable security (financial)", "certificate", "stocks and bonds"]	["droit des sûretés", "valeur mobilière"]	["哲学", "公"]	2836
+2838	罢了	["ba4 le5"]	["a modal particle indicating (that's all, only, nothing much)"]	["(particule modale placée en fin de phrase pour marquer la satisfaction, la déception, le découragement...)", "cela passe encore", "cela peut aller", "c'est tout", "seulement", "simplement"]	["证券"]	2837
+2839	检测	["jian3 ce4"]	["to test; to detect"]	["essayer", "détection", "détecter"]	["罢了"]	2838
+2840	寻求	["xun2 qiu2"]	["to seek; to look for"]	["rechercher"]	["检测"]	2839
+2841	摧毁	["cui1 hui3"]	["to destroy; to wreck"]	["détruire", "démolir", "briser"]	["寻求"]	2840
+2842	相反	["xiang1 fan3"]	["opposite", "contrary"]	["contraire", "opposé", "au contraire"]	["摧毁"]	2841
+2843	救命	["jiu4 ming4"]	["to save sb's life", "(interj.) Help!", "Save me!"]	["sauver la vie à", "secourir", "au secours !", "à l'aide !"]	["相反"]	2842
+2844	动态	["dong4 tai4"]	["movement", "motion", "development", "trend", "dynamic (science)"]	["tendance", "tournure (des événements)", "évolution"]	["救命"]	2843
+2845	决议	["jue2 yi4"]	["a resolution", "to pass a resolution"]	["résolution"]	["动态"]	2844
+2848	碰到	["peng4 dao4"]	["to come across", "to run into", "to meet", "to hit"]	["rencontrer par hasard", "tomber sur qqn"]	["决议", "嘘", "界"]	2847
+2852	评估	["ping2 gu1"]	["to evaluate", "to assess", "assessment", "evaluation"]	["appréciation", "évaluation"]	["碰到", "擦", "登", "客"]	2851
+2854	占领	["zhan4 ling3"]	["to capture; to seize; to occupy by force"]	["occuper", "s'emparer"]	["评估", "立"]	2853
+2855	上升	["shang4 sheng1"]	["to rise", "to go up", "to ascend"]	["monter", "hausser"]	["占领"]	2854
+2856	玻璃	["bo1 li5"]	["glass", "(slang) male homosexual"]	["verre", "amour entre deux hommes (argot)"]	["上升"]	2855
+2858	准确	["zhun3 que4"]	["accurate; exact; precise"]	["exact", "précis"]	["玻璃", "什"]	2857
+2859	好吃	["hao3 chi1"]	["tasty; delicious"]	["être glouton", "être gourmand", "bon (à manger)", "agréable (au gout)", "savoureux", "succulent", "délicieux", "goûteux"]	["准确"]	2858
+2860	加速	["jia1 su4"]	["to accelerate; to speed up; to expedite"]	["accélérer", "presser"]	["好吃"]	2859
+2862	简称	["jian3 cheng1"]	["to be abbreviated to", "abbreviation; short form"]	["abréviation"]	["加速", "华"]	2861
+2863	抢劫	["qiang3 jie2"]	["to rob", "looting"]	["piller", "dépouiller", "voler (un objet)"]	["简称"]	2862
+2864	日期	["ri4 qi1"]	["date"]	["date"]	["抢劫"]	2863
+2865	人民币	["ren2 min2 bi4"]	["Renminbi, the official currency of the PRC (currency codes: RMB or CNY)"]	["RMB", "monnaie du peuple", "yuan"]	["日期"]	2864
+2867	巧克力	["qiao3 ke4 li4"]	["(loanword) chocolate"]	["chocolat"]	["人民币", "工"]	2866
+2868	大多	["da4 duo1"]	["for the most part", "many", "most", "the greater part", "mostly"]	["pour la plupart", "en majorité"]	["巧克力"]	2867
+2869	上午	["shang4 wu3"]	["morning"]	["matinée"]	["大多"]	2868
+2870	白色	["bai2 se4"]	["white", "fig. reactionary", "anti-communist"]	["blanc", "couleur blanche"]	["上午"]	2869
+2871	中国共产党	["zhong1 guo2 gong4 chan3 dang3"]	["Communist Party of China"]	["Parti communiste chinois"]	["白色"]	2870
+2872	犹太人	["you2 tai4 ren2"]	["Jew"]	["Juif (n.m.)"]	["中国共产党"]	2871
+2873	办理	["ban4 li3"]	["to handle; to transact; to conduct"]	["régler", "traiter (une affaire, une formalité)"]	["犹太人"]	2872
+2874	报警	["bao4 jing3"]	["to sound an alarm", "to report sth to the police"]	["avertir la police", "sonner l'alarme"]	["办理"]	2873
+2875	先后	["xian1 hou4"]	["early or late; first and last; priority", "in succession; one after another"]	["successivement", "l'un après l'autre", "priorité", "ordre"]	["报警"]	2874
+2876	上学	["shang4 xue2"]	["to go to school", "to attend school"]	["aller à l'école"]	["先后"]	2875
+2877	马来西亚	["ma3 lai2 xi1 ya4"]	["Malaysia"]	["Malaisie"]	["上学"]	2876
+2878	皇帝	["huang2 di4"]	["emperor"]	["empereur"]	["马来西亚"]	2877
+2879	时尚	["shi2 shang4"]	["fashion", "fad", "fashionable"]	["mode", "à la mode"]	["皇帝"]	2878
+2880	适用	["shi4 yong4"]	["to be applicable"]	["être applicable", "être praticable"]	["时尚"]	2879
+2881	校园	["xiao4 yuan2"]	["campus"]	["campus"]	["适用"]	2880
+2883	对抗	["dui4 kang4"]	["to withstand", "to resist", "to stand off", "antagonism", "confrontation"]	["antagonisme", "confrontation", "s'opposer à", "résister à"]	["校园", "烤"]	2882
+2884	南方	["nan2 fang1"]	["south; southern direction", "(in China) southern regions, often referring to areas south of the Yangtze River"]	["sud"]	["对抗"]	2883
+2885	模型	["mo2 xing2"]	["model", "mold", "matrix", "pattern"]	["maquette", "modèle", "moule", "matrice"]	["南方"]	2884
+2886	保存	["bao3 cun2"]	["to conserve; to preserve; to keep; to store; (computing) to save (a file etc)"]	["conserver", "préserver", "sauvegarder (fichier, etc.)"]	["模型"]	2885
+2887	折磨	["zhe2 mo2"]	["to torment; to torture"]	["tourmenter"]	["保存"]	2886
+2889	农场	["nong2 chang3"]	["farm"]	["ferme (agriculture)"]	["折磨", "洛"]	2888
+2890	通讯	["tong1 xun4"]	["communications", "news story", "dispatch"]	["communication", "information", "reportage", "dépêche"]	["农场"]	2889
+2892	姐妹	["jie3 mei4"]	["sisters", "siblings", "sister (school, city etc)"]	["soeurs"]	["通讯", "狼"]	2891
+2893	街上	["jie1 shang5"]	["on the street", "in town"]	["dans la rue"]	["姐妹"]	2892
+2894	大道	["da4 dao4"]	["main street", "avenue"]	["grande route", "route à grande circulation", "la voie qui mène à un avenir radieux"]	["街上"]	2893
+2895	一刻	["yi1 ke4"]	["a quarter of an hour; 15 minutes", "a moment; an instant"]	[]	["大道"]	2894
+2896	顾问	["gu4 wen4"]	["adviser", "consultant"]	["consultant", "conseiller"]	["一刻"]	2895
+2897	发起	["fa1 qi3"]	["to originate", "to initiate", "to launch (an attack, an initiative etc)", "to start", "to propose sth (for the first time)"]	["prendre l'initiative de", "déclencher"]	["顾问"]	2896
+2899	老天	["lao3 tian1"]	["God", "Heavens"]	["Dieu", "Cieux"]	["发起", "绿"]	2898
+2901	荣誉	["rong2 yu4"]	["honor", "credit", "glory", "(honorable) reputation", "honorary"]	["honneur"]	["老天", "考"]	2900
+2902	上来	["shang4 lai2"]	["to come up", "to approach", "(verb complement indicating success)"]	["monter vers soi", "Viens ! (à qqn plus bas que soi)"]	["荣誉"]	2901
+2903	停车	["ting2 che1"]	["to pull up (stop one's vehicle)", "to park", "(of a machine) to stop working", "to stall"]	["stationner", "s'arrêter", "arrêter"]	["上来"]	2902
+2905	辞职	["ci2 zhi2"]	["to resign"]	["démissionner"]	["停车", "计"]	2904
+2906	收购	["shou1 gou4"]	["to purchase or acquire in bulk or at an official level (esp. by a state or organization)", "to acquire or take over (a company or equity); acquisition; takeover"]	["offre publique (d'achat)"]	["辞职"]	2905
+2907	神奇	["shen2 qi2"]	["magical", "mystical", "miraculous"]	["mythique", "miraculeux", "prodigieux", "magique", "fantastique", "époustouflant"]	["收购"]	2906
+2908	在线	["zai4 xian4"]	["online; connected to the Internet", "(fig.) (coll.) (of a person) mentally focused; engaged; (of skills, performance etc) sharp; on point; functioning at a high level"]	["en ligne"]	["神奇"]	2907
+2909	激烈	["ji1 lie4"]	["(of competition or fighting) intense", "fierce", "(of pain) acute", "(of an expression of opinion) impassioned", "vehement", "(of a course of action) drastic"]	["violent", "acharné"]	["在线"]	2908
+2910	陷入	["xian4 ru4"]	["to sink into", "to get caught up in", "to land in (a predicament)"]	["s'enfoncer", "sombrer", "tomber"]	["激烈"]	2909
+2911	为主	["wei2 zhu3"]	["to rely mainly on", "to attach most importance to"]	["s'appuyer principalement sur", "attacher plus d'importance à"]	["陷入"]	2910
+2912	录像	["lu4 xiang4"]	["to videotape", "to videorecord", "video recording"]	["enregistrement vidéo", "vidéophonie"]	["为主"]	2911
+2913	一会	["yi1 hui4"]	["a moment", "a while", "in a moment"]	["un moment", "un certain temps", "en un moment"]	["录像"]	2912
+2915	演讲	["yan3 jiang3"]	["to give a lecture; to make a speech"]	["faire un discours", "donner une conférence"]	["一会", "刺"]	2914
+2917	所有人	["suo3 you3 ren2"]	["everyone", "owner"]	[]	["演讲", "冰"]	2916
+2918	当选	["dang1 xuan3"]	["to be elected; to be selected"]	["être élu"]	["所有人"]	2917
+2919	政党	["zheng4 dang3"]	["political party"]	["parti politique"]	["当选"]	2918
+2920	承受	["cheng2 shou4"]	["to bear", "to support", "to inherit"]	["supporter", "résister à"]	["政党"]	2919
+2922	爱上	["ai4 shang4"]	["to fall in love with", "to be in love with"]	["s'éprendre", "tomber amoureux"]	["承受", "屎"]	2921
+2923	探索	["tan4 suo3"]	["to explore; to probe"]	["explorer"]	["爱上"]	2922
+2924	现代化	["xian4 dai4 hua4"]	["modernization"]	["modernisation"]	["探索"]	2923
+2925	上周	["shang4 zhou1"]	["last week"]	["semaine dernière"]	["现代化"]	2924
+2926	菲律宾	["fei1 lv4 bin1"]	["the Philippines"]	["Philippines"]	["上周"]	2925
+2927	否认	["fou3 ren4"]	["to declare to be untrue", "to deny"]	["nier", "dénier"]	["菲律宾"]	2926
+2928	供应	["gong1 ying4"]	["to supply; to provide (goods, services etc)"]	["fournir", "approvisionner", "servir"]	["否认"]	2927
+2929	反抗	["fan3 kang4"]	["to resist", "to rebel"]	["résister à"]	["供应"]	2928
+2931	隐藏	["yin3 cang2"]	["to hide", "to conceal", "to mask", "to shelter", "to harbor (i.e. keep sth hidden)", "to hide oneself"]	["cacher", "masquer", "dissimuler", "se blottir", "se mettre à l'abri", "caché", "privé", "encastré", "secret", "cachette"]	["反抗", "世"]	2930
+2932	负责人	["fu4 ze2 ren2"]	["person in charge"]	["responsable"]	["隐藏"]	2931
+2933	浪漫	["lang4 man4"]	["romantic"]	["romantique"]	["负责人"]	2932
+2934	重建	["chong2 jian4"]	["to rebuild; to reconstruct; to reestablish"]	["reconstruire", "rétablir"]	["浪漫"]	2933
+2936	送给	["song4 gei3"]	["to send", "to give as a present"]	["offrir", "donner", "envoyer"]	["重建", "艘"]	2935
+2938	荷兰	["he2 lan2"]	["Holland; the Netherlands"]	["Pays-Bas"]	["送给", "营"]	2937
+2939	眼前	["yan3 qian2"]	["before one's eyes", "now", "at present"]	["devant les yeux", "à présent", "pour le moment"]	["荷兰"]	2938
+2940	动手	["dong4 shou3"]	["to set about (a task)", "to raise a hand to hit sb", "to touch; to handle (typically used in cautioning sb *not* to touch sth)"]	["toucher", "en venir aux mains", "passer à l'action"]	["眼前"]	2939
+2941	教会	["jiao4 hui4"]	["Christian church"]	["enseigner", "Église (institution)", "congrégation"]	["动手"]	2940
+2942	假如	["jia3 ru2"]	["if"]	["si", "à supposer que", "si jamais"]	["教会"]	2941
+2943	傻瓜	["sha3 gua1"]	["idiot", "fool"]	["imbécile", "nigaud", "idiot", "cornichon"]	["假如"]	2942
+2945	头儿	["tou2 r5"]	["leader"]	["leader", "leadeur"]	["傻瓜", "勒"]	2944
+2947	呈现	["cheng2 xian4"]	["to appear", "to emerge", "to present (a certain appearance)", "to demonstrate"]	["se présenter", "apparaitre", "se montrer"]	["头儿", "胜"]	2946
+2949	微笑	["wei1 xiao4"]	["smile", "to smile"]	["sourire"]	["呈现", "依"]	2948
+2950	球队	["qiu2 dui4"]	["sports team (basketball, soccer, football etc)"]	["équipe"]	["微笑"]	2949
+2951	象征	["xiang4 zheng1"]	["symbol; emblem", "to symbolize; to signify; to represent"]	["symboliser", "symbole"]	["球队"]	2950
+2952	荣幸	["rong2 xing4"]	["honored (to have the privilege of ...)"]	["avoir l'honneur de"]	["象征"]	2951
+2953	竞选	["jing4 xuan3"]	["to take part in an election", "to run for office"]	["campagne électorale", "se présenter (à une élection)"]	["荣幸"]	2952
+2954	大规模	["da4 gui1 mo2"]	["large scale", "extensive", "wide scale", "broad scale"]	["sur une grande échelle", "en grand", "de grande envergure"]	["竞选"]	2953
+2955	世上	["shi4 shang4"]	["on earth"]	["dans le Monde", "sur Terre"]	["大规模"]	2954
+2956	抛弃	["pao1 qi4"]	["to abandon; to discard; to renounce"]	["abandonner", "rejeter"]	["世上"]	2955
+2957	后悔	["hou4 hui3"]	["to regret; to feel remorse"]	["regretter", "se repentir de"]	["抛弃"]	2956
+2958	种族	["zhong3 zu2"]	["race; ethnic group"]	["race", "race humaine"]	["后悔"]	2957
+2960	天空	["tian1 kong1"]	["sky"]	["ciel"]	["种族", "郡"]	2959
+2961	党员	["dang3 yuan2"]	["party member"]	["membre du parti"]	["天空"]	2960
+2962	差异	["cha1 yi4"]	["difference; discrepancy"]	["différence", "divergence"]	["党员"]	2961
+2963	出租车	["chu1 zu1 che1"]	["taxi", "(Tw) rental car"]	["taxi"]	["差异"]	2962
+2964	环保	["huan2 bao3"]	["environmental protection", "environmentally friendly"]	["protection de l'environnement"]	["出租车"]	2963
+2965	日报	["ri4 bao4"]	["daily newspaper"]	["quotidien"]	["环保"]	2964
+2967	便宜	["pian2 yi5"]	["cheap; inexpensive", "a petty advantage", "to let sb off lightly"]	["bon marché", "pas cher", "avantage", "gain", "pratique (adj.)"]	["日报", "耍"]	2966
+2969	知名	["zhi1 ming2"]	["well-known; famous"]	["connu", "célèbre"]	["便宜", "熊"]	2968
+2970	相似	["xiang1 si4"]	["similar; alike"]	["ressembler", "ressemblance", "similaire", "similitude (géométrie)"]	["知名"]	2969
+2971	圣诞节	["sheng4 dan4 jie2"]	["Christmas time", "Christmas season", "Christmas"]	["(fête de) Noël"]	["相似"]	2970
+2972	防止	["fang2 zhi3"]	["to prevent", "to guard against", "to take precautions"]	["éviter", "prévenir"]	["圣诞节"]	2971
+2974	职务	["zhi2 wu4"]	["post", "position", "job", "duties"]	["fonctions", "poste"]	["防止", "炒"]	2973
+2975	加州	["jia1 zhou1"]	["California"]	["Californie"]	["职务"]	2974
+2976	伊朗	["yi1 lang3"]	["Iran"]	["Iran"]	["加州"]	2975
+2977	帽子	["mao4 zi5"]	["hat", "cap", "(fig.) label", "bad name"]	["chapeau", "couvre-chef"]	["伊朗"]	2976
+2978	粉丝	["fen3 si1"]	["bean vermicelli; mung bean starch noodles; cellophane noodles", "fan; enthusiast for sb or sth (loanword from \"fans\")"]	["vermicelle de soja", "fan (anglicisme)", "enthousiaste"]	["帽子"]	2977
+2979	规矩	["gui1 ju5"]	["lit. compass and set square", "fig. established standard", "rule", "customs", "practices", "fig. upright and honest"]	["honnête", "correct", "règle", "pratique courante", "usage", "coutume"]	["粉丝"]	2978
+2980	分配	["fen1 pei4"]	["to distribute", "to assign", "to allocate", "to partition (a hard drive)"]	["distribuer", "partager", "répartir", "désigner", "assigner"]	["规矩"]	2979
+2981	孤独	["gu1 du2"]	["lonely", "solitary"]	["solitaire", "isolé"]	["分配"]	2980
+2982	决赛	["jue2 sai4"]	["finals (of a competition)"]	["finale"]	["孤独"]	2981
+2983	继承	["ji4 cheng2"]	["to inherit", "to succeed to (the throne etc)", "to carry on (a tradition etc)"]	["hériter", "assurer la continuité de", "héritage", "succession"]	["决赛"]	2982
+2984	相比	["xiang1 bi3"]	["to compare"]	["comparer"]	["继承"]	2983
+2985	消费者	["xiao1 fei4 zhe3"]	["consumer"]	["consommateur"]	["相比"]	2984
+2986	企图	["qi3 tu2"]	["to attempt", "to try", "attempt"]	["chercher à", "tenter de"]	["消费者"]	2985
+2987	独自	["du2 zi4"]	["alone"]	["seul", "par soi-même"]	["企图"]	2986
+2988	卡车	["ka3 che1"]	["truck"]	["camion"]	["独自"]	2987
+2991	候选人	["hou4 xuan3 ren2"]	["candidate"]	["candidat"]	["卡车", "莱", "术"]	2990
+2992	典型	["dian3 xing2"]	["model", "typical case", "archetype", "typical", "representative"]	["typique", "représentatif", "caractéristique", "modèle", "type", "archétype"]	["候选人"]	2991
+2993	强迫	["qiang3 po4"]	["to compel", "to force"]	["forcer", "contraindre"]	["典型"]	2992
+2994	指纹	["zhi3 wen2"]	["fingerprint", "the arches, loops and whorls on the fingers"]	["empreinte digitale"]	["强迫"]	2993
+2995	请问	["qing3 wen4"]	["Excuse me, may I ask...?"]	["voudriez-vous me dire...", "puis-je vous demander...", "s'il vous plait (j'ai une question)..."]	["指纹"]	2994
+2996	相应	["xiang1 ying4"]	["to correspond", "answering (one another)", "to agree (among the part)", "corresponding", "relevant", "appropriate"]	["correspondant"]	["请问"]	2995
+2997	乔治	["qiao2 zhi4"]	["George (name)"]	["George"]	["相应"]	2996
+2998	小伙子	["xiao3 huo3 zi5"]	["(coll.) young man; young fellow; lad"]	["jeune homme", "jeunot", "mioche", "môme"]	["乔治"]	2997
+2999	性格	["xing4 ge2"]	["nature", "disposition", "temperament", "character"]	["caractère (personnalité)", "tempérament"]	["小伙子"]	2998
+3000	懂得	["dong3 de5"]	["to understand; to know; to comprehend"]	["comprendre", "savoir", "concevoir", "connaitre", "expliquer"]	["性格"]	2999

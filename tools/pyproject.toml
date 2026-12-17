@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hanzi-tools"
+version = "0.1.0"
+description = "Offline data build tools for the Hanzi iOS app."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "wordfreq==3.1.1",
+    "pypinyin==0.55.0",
+    "opencc==1.4.2",
+    "cn2an==0.5.24",
+    "pytest",
+]
+
+[dependency-groups]
+tts = [
+    "kokoro==0.9.4",
+    "misaki[zh]==0.9.4",
+    "soundfile==0.14.0",
+    "pyloudnorm==0.2.0",
+    "mlx-whisper==0.4.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["hanzi_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

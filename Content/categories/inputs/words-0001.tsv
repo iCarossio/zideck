@@ -1,0 +1,801 @@
+card_number	word	rank	pinyin_marks	en
+1	我们	10	wǒ men	we; us; ourselves
+2	什么	22	shén me	what?; something; anything
+3	一个	31	yī ge	a; an; one; the whole (afternoon, summer vacation etc)
+4	知道	34	zhī dào	to know; to become aware of
+5	他们	35	tā men	they; them
+6	没有	43	méi yǒu	haven't; hasn't; doesn't exist; to not have; to not be
+7	这个	50	zhè ge	(pronoun) this; (adjective) this
+8	可以	55	kě yǐ	can; may; to be able to; possible; permissible; not bad; pretty good
+9	你们	59	nǐ men	you (plural)
+10	现在	60	xiàn zài	now; at present; currently
+11	怎么	61	zěn me	how?; what?; why?
+12	自己	64	zì jǐ	oneself; (attributive) one's own
+13	如果	70	rú guǒ	if; in case; in the event that
+14	因为	72	yīn wèi	because; owing to; on account of
+15	这样	75	zhè yàng	this way; like this; so; (before a noun) this kind of; such
+16	中国	76	zhōng guó	China
+17	已经	83	yǐ jīng	already
+18	问题	85	wèn tí	question; problem; issue; topic
+19	可能	93	kě néng	might (happen); possible; probable; possibility; probability; maybe
+20	时候	96	shí hou	time; length of time; moment; period
+21	但是	99	dàn shì	but; however
+22	这些	101	zhè xiē	these
+23	需要	106	xū yào	to need; to want; to demand; to require; needs
+24	为什么	110	wèi shén me	why?; for what reason?
+25	觉得	111	jué de	to think that ...; to feel that ...; to feel (uncomfortable etc)
+26	告诉	112	gào su	to tell; to inform; to let know
+27	这里	113	zhè lǐ	here
+28	开始	114	kāi shǐ	to begin; to start; beginning; start
+29	就是	115	jiù shì	exactly; precisely; only; simply; just; (used correlatively with 也) even; even if
+30	国家	116	guó jiā	country; nation; state
+31	这么	120	zhè me	so much; this much; how much?; this way; like this
+32	喜欢	121	xǐ huan	to like; to be fond of; to be happy; to be pleased; to tend to
+33	工作	122	gōng zuò	to work; (of a machine) to operate; job; work; task
+34	应该	125	yīng gāi	ought to; should; must
+35	美国	127	měi guó	United States; USA; US
+36	时间	129	shí jiān	(concept of) time; (duration of) time; (point in) time
+37	那么	132	nà me	like that; in that way; to that extent; (before a number) ... or so; about ...; then; in that case
+38	所以	134	suǒ yǐ	therefore; as a result; so; the reason why
+39	还有	139	hái yǒu	there still remain(s); there is (or are) still; in addition
+40	谢谢	140	xiè xie	to thank; thanks; thank you
+41	起来	141	qǐ lai	to stand up; to get up
+42	认为	144	rèn wéi	to believe; to think; to consider; to feel
+43	那个	147	nà ge	"that one; that thing; that (as opposed to this); (used before a verb or adjective for emphasis); (used to humorously or indirectly refer to sth embarrassing, funny etc, or when one can't think of the right word); (used in speech as a filler, similar to ""umm"", ""you know"" etc)"
+44	先生	148	xiān sheng	teacher; gentleman; sir; mister (Mr.); husband; (dialect) doctor
+45	东西	151	dōng xi	thing; stuff; person
+46	孩子	153	hái zi	child
+47	所有	156	suǒ yǒu	all; to have; to possess; to own
+48	一起	157	yī qǐ	(in) the same place; together; in company (with); altogether; in total; an instance of; a case of (murder, accident, dispute etc)
+49	一样	158	yī yàng	same; like; equal to; the same as; just like
+50	公司	164	gōng sī	company; firm; corporation
+51	地方	165	dì fang	place; location; area; space; territory; aspect; part
+52	发生	166	fā shēng	"to happen; to occur; to take place; to arise (e.g. 发生问题 ""a problem arises"")"
+53	希望	168	xī wàng	to hope; a hope; a wish
+54	不是	169	bù shì	no; is not; not
+55	是的	171	shì de	yes, that's right
+56	世界	172	shì jiè	world
+57	看到	175	kàn dào	to see
+58	然后	179	rán hòu	then; after that; afterwards
+59	不过	180	bù guò	only; merely; no more than; but; however; anyway (to get back to a previous topic)
+60	必须	183	bì xū	must; to have to
+61	朋友	185	péng you	friend
+62	非常	186	fēi cháng	very; really; unusual; extraordinary
+63	政府	187	zhèng fǔ	government
+64	发现	188	fā xiàn	to notice; to become aware of; to discover; to find; to detect; a discovery
+65	今天	189	jīn tiān	today; the present time; now
+66	还是	190	hái shi	still (as before); had better; unexpectedly; or
+67	成为	192	chéng wéi	to become; to turn into
+68	为了	193	wèi le	for; for the purpose of; in order to
+69	计划	194	jì huà	plan; project; program; to plan; to map out
+70	一直	195	yī zhí	straight (in a straight line); continuously; always; all the way through
+71	不能	196	bù néng	cannot; must not; should not
+72	发展	197	fā zhǎn	development; growth; to develop; to grow; to expand
+73	那些	198	nà xiē	those
+74	进行	199	jìn xíng	(of a process etc) to proceed; to be in progress; to be underway; (of people) to carry out; to conduct (an investigation or discussion etc); (of an army etc) to be on the march; to advance
+75	事情	200	shì qing	affair; matter; thing; business
+76	生活	201	shēng huó	to live; life; livelihood
+77	只是	203	zhǐ shì	merely; only; just; nothing but; simply; but; however
+78	一定	204	yī dìng	surely; certainly; definitely; fixed; settled; a certain ...; a given ...
+79	不要	205	bù yào	don't!; must not
+80	其他	206	qí tā	other; (sth or sb) else; the rest
+81	出来	207	chū lái	to come out; to appear; to arise
+82	一些	208	yī xiē	some; a few; a little; (following an adjective) slightly ...er
+83	当然	209	dāng rán	only natural; as it should be; certainly; of course; without doubt
+84	这种	210	zhè zhǒng	this kind of
+85	一下	211	yī xià	(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try); all at once; suddenly
+86	社会	215	shè huì	society
+87	而且	222	ér qiě	(not only ...) but also; moreover; in addition; furthermore
+88	情况	223	qíng kuàng	circumstances; state of affairs; situation
+89	相信	224	xiāng xìn	to believe; to be convinced; to accept as true
+90	日本	225	rì běn	Japan
+91	一切	226	yī qiè	everything; every; all
+92	准备	228	zhǔn bèi	preparation; to prepare; to intend; to be about to; reserve (fund)
+93	妈妈	232	mā ma	mama; mommy; mother
+94	一点	234	yī diǎn	a bit; a little bit; (used in negative expressions) (not) the least bit; (after an adjective, used to form the comparative) a bit more, -er; a point (in a discussion etc); (calligraphy) dot stroke (、); one o'clock
+95	重要	235	zhòng yào	important; significant; major
+96	大家	236	dà jiā	everyone; influential family; great expert
+97	也许	237	yě xǔ	perhaps; maybe
+98	任何	238	rèn hé	any; whatever; whichever
+99	如何	239	rú hé	how; what way; what
+100	感觉	240	gǎn jué	feeling; impression; sensation; to feel; to perceive
+101	明白	241	míng bai	clear; obvious; unequivocal; sensible; reasonable; to understand; to realize
+102	决定	242	jué dìng	to decide; to determine; to make up one's mind; decision
+103	最后	243	zuì hòu	final; last; ultimate; finally; in the end
+104	看看	244	kàn kan	to take a look at; to examine; to survey; (coll.) pretty soon
+105	真的	247	zhēn de	really; truly; indeed; real; true; genuine; (math.) proper
+106	使用	248	shǐ yòng	to use; to employ; to apply; to make use of
+107	地区	250	dì qū	region; area (informal or geographical term); prefecture (in China's administrative system)
+108	找到	251	zhǎo dào	to find
+109	继续	252	jì xù	to continue; to proceed with; to go on with
+110	通过	253	tōng guò	to pass through; to get through; to adopt (a resolution); to pass (legislation); to pass (a test); by means of; through; via
+111	国际	254	guó jì	international
+112	活动	256	huó dòng	to exercise; to move about; to work out; shaky; unsteady; loose (tooth etc); movable; flexible; liquid (capital etc); (volcanic, seismic, economic etc) activity; (outdoor etc) activity; event; (political) campaign; (military) maneuver; to use personal influence, connections, bribes etc
+113	回来	258	huí lai	to return; to come back
+114	怎么样	259	zěn me yàng	how?; how about?; how was it?; how are things?
+115	离开	261	lí kāi	to depart; to leave
+116	以及	262	yǐ jí	and; as well as
+117	电话	263	diàn huà	telephone; phone call; phone number
+118	关系	265	guān xi	relation; relationship; connection; to concern; to involve; to affect; guanxi (personal connections)
+119	组织	266	zǔ zhī	to organize; organization; (biology) tissue; (textiles) weave
+120	出现	267	chū xiàn	to appear; to arise; to emerge; to show up
+121	历史	269	lì shǐ	history
+122	经济	272	jīng jì	economy; economic
+123	第一	273	dì yī	first; most important; primary; foremost
+124	过去	278	guò qù	(in the) past; former; previous; to go over; to pass by
+125	政治	280	zhèng zhì	politics; political
+126	之后	282	zhī hòu	after; behind; (at the beginning of a sentence) afterwards; since then
+127	这儿	283	zhè r	here
+128	意思	285	yì si	idea; opinion; meaning; wish; desire; interest
+129	人民	286	rén mín	the people
+130	电影	287	diàn yǐng	movie; film
+131	不会	288	bù huì	improbable; unlikely; will not (act, happen etc); not able; not having learned to do sth; (coll.) (Tw) don't mention it
+132	之前	289	zhī qián	before; prior to; ago; previously; beforehand
+133	同时	290	tóng shí	at the same time; simultaneously
+134	完全	292	wán quán	complete; whole; totally; entirely
+135	主要	296	zhǔ yào	main; principal; major; primary
+136	关于	297	guān yú	pertaining to; concerning; with regard to; about; a matter of
+137	爸爸	298	bà ba	(coll.) father; dad
+138	其中	300	qí zhōng	among; in; included among these
+139	认识	301	rèn shi	to know; to recognize; to be familiar with; to get acquainted with sb; knowledge; understanding
+140	作为	302	zuò wéi	one's conduct; deed; activity; accomplishment; achievement; to act as
+141	肯定	304	kěn dìng	to be certain; to be positive; assuredly; definitely; to give recognition; to affirm; affirmative (answer)
+142	女人	305	nǚ rén	woman
+143	或者	306	huò zhě	or; possibly; maybe; perhaps
+144	网站	307	wǎng zhàn	website
+145	哪里	309	nǎ lǐ	where?; somewhere; anywhere; wherever; nowhere (negative answer to question); humble expression denying compliment
+146	得到	310	dé dào	to get; to obtain; to receive
+147	安全	311	ān quán	safe; secure; safety; security
+148	要求	312	yāo qiú	to request; to require; requirement; to stake a claim; to ask; to demand
+149	人们	313	rén men	people
+150	结果	315	jié guǒ	outcome; result; consequence; in the end; as a result; to kill; to dispatch
+151	香港	316	xiāng gǎng	Hong Kong, special administrative region (SAR) of the PRC (short name 港)
+152	不错	317	bù cuò	correct; right; not bad; pretty good
+153	那里	318	nà li	there; that place
+154	只有	319	zhǐ yǒu	"only have ...; there is only ...; (used in combination with 才) it is only if ... (that one can ...) (as in 只有通过治疗才能痊愈 ""the only way to cure it is with therapy""); it is only (someone) who ... (as in 只有男性才有此需要 ""only men would have such a requirement""); (used to express lack of alternatives) can only; have no choice but to (as in 只有屈服 ""the only thing you can do is give in"")"
+155	有人	320	yǒu rén	someone; people; anyone; there is someone there; occupied (as in restroom)
+156	不同	321	bù tóng	different; distinct; not the same; not alike
+157	包括	322	bāo kuò	to comprise; to include; to involve; to incorporate; to consist of
+158	以为	323	yǐ wéi	to think; to believe (often with the implication that the belief is mistaken – unless referring to one's own current belief)
+159	那样	326	nà yàng	that kind; that sort
+160	影响	327	yǐng xiǎng	influence; effect; to influence; to affect (usually adversely); to disturb
+161	抱歉	330	bào qiàn	to be sorry; to feel apologetic; sorry!
+162	学校	331	xué xiào	school
+163	特别	333	tè bié	unusual; special; very; especially; particularly; expressly; for a specific purpose; (often followed by 是) in particular
+164	对不起	334	duì bu qǐ	I'm sorry; excuse me; I beg your pardon; to let (sb) down; to disappoint
+165	游戏	336	yóu xì	game; to play
+166	提供	338	tí gōng	to offer; to supply; to provide; to furnish
+167	小时	339	xiǎo shí	hour
+168	全国	341	quán guó	whole nation; nationwide; countrywide; national
+169	学生	342	xué sheng	student; schoolchild
+170	虽然	344	suī rán	although; even though (often used correlatively with 可是 or 但是 etc)
+171	参加	346	cān jiā	to participate; to take part; to join
+172	机会	349	jī huì	opportunity; chance; occasion
+173	系统	351	xì tǒng	system
+174	技术	353	jì shù	technology; technique; skill
+175	研究	354	yán jiū	research; a study; to research; to look into
+176	无法	356	wú fǎ	unable to; incapable of
+177	选择	357	xuǎn zé	to select; to pick; choice; option; alternative
+178	过来	359	guò lái	to come over; to manage; to handle; to be able to take care of
+179	企业	360	qǐ yè	company; firm; enterprise; corporation
+180	男人	362	nán rén	a man; a male; men
+181	名字	363	míng zi	name (of a person or thing)
+182	当时	366	dāng shí	then; at that time
+183	北京	367	běi jīng	Beijing municipality, capital of the People's Republic of China (short name 京)
+184	高兴	368	gāo xìng	happy; glad; willing (to do sth); in a cheerful mood
+185	了解	369	liǎo jiě	to understand; to know about; to learn about; to find out
+186	文化	370	wén huà	culture; civilization; cultural
+187	根据	371	gēn jù	according to; based on; basis; foundation
+188	医生	372	yī shēng	doctor; medical practitioner
+189	多少	373	duō shao	how much?; how many?; (phone number, student ID etc) what number?
+190	支持	374	zhī chí	to be in favor of; to support; to back; support; backing; to stand by
+191	对于	375	duì yú	regarding; as far as (sth) is concerned; with regard to
+192	方式	376	fāng shì	way; method; manner; mode; pattern (of behavior etc)
+193	代表	377	dài biǎo	representative; delegate; to represent; to stand for; on behalf of; in the name of
+194	照片	378	zhào piàn	photograph
+195	部分	379	bù fen	part; portion; piece
+196	父亲	380	fù qīn	father
+197	以前	381	yǐ qián	before; formerly; previous; ago
+198	等等	382	děng děng	et cetera; and so on ...; wait a minute!; hold on!
+199	它们	383	tā men	they; them
+200	大学	385	dà xué	university; college
+201	中心	387	zhōng xīn	center; heart; core
+202	帮助	389	bāng zhù	assistance; aid; to help; to assist
+203	有些	390	yǒu xiē	some; somewhat; rather; a bit
+204	因此	391	yīn cǐ	thus; consequently; as a result
+205	比赛	393	bǐ sài	competition (sports etc); match; to compete
+206	根本	394	gēn běn	fundamental; basic; root; simply; absolutely (not); (not) at all
+207	服务	395	fú wù	to serve; service
+208	可是	396	kě shì	but; however; (used for emphasis) indeed
+209	以后	397	yǐ hòu	after; later; afterwards; following; later on; in the future
+210	城市	398	chéng shì	city; town
+211	结束	399	jié shù	to end; to finish; to conclude
+212	只要	400	zhǐ yào	so long as; provided; if
+213	别人	402	bié ren	other people; others; other person
+214	甚至	404	shèn zhì	even; so much so that
+215	保护	405	bǎo hù	to protect; to defend; to safeguard; protection
+216	女孩	407	nǚ hái	girl; lass
+217	警察	408	jǐng chá	police; police officer
+218	担心	410	dān xīn	anxious; worried; uneasy; to worry; to be anxious
+219	怎样	412	zěn yàng	how; what kind
+220	记得	415	jì de	to remember
+221	下来	416	xià lai	to come down; (completed action marker); (after verb of motion, indicates motion down and towards us, also fig.); (indicates continuation from the past towards us); to be harvested (of crops); to be over (of a period of time)
+222	接受	417	jiē shòu	to accept (a suggestion, punishment, bribe etc); to acquiesce
+223	改变	418	gǎi biàn	to change; to alter; to transform
+224	获得	419	huò dé	to obtain; to receive; to get
+225	儿子	420	ér zi	son
+226	原因	422	yuán yīn	cause; origin; root cause; reason
+227	进入	424	jìn rù	to enter; to go into
+228	能够	425	néng gòu	to be capable of; to be able to; can
+229	目前	426	mù qián	at the present time; currently
+230	自由	430	zì yóu	freedom; liberty; free; unrestricted
+231	完成	434	wán chéng	to complete; to accomplish
+232	许多	435	xǔ duō	many; a lot of; much
+233	正在	437	zhèng zài	to be in the process of (doing sth); to be currently ...-ing
+234	上帝	439	shàng dì	God
+235	分钟	441	fēn zhōng	minute
+236	成功	443	chéng gōng	to succeed; success; successful; fruitful
+237	每个	444	měi ge	each; every
+238	有关	445	yǒu guān	to have sth to do with; to relate to; related to; to concern; concerning
+239	资料	446	zī liào	material; resources; data; information; profile (Internet)
+240	确定	447	què dìng	definite; certain; fixed; to fix (on sth); to determine; to be sure
+241	新闻	448	xīn wén	news
+242	之间	449	zhī jiān	(after a noun) between; among; amid; (used after certain bisyllabic words to form expressions indicating a short period of time, e.g. 弹指之间)
+243	如此	450	rú cǐ	like this; so; such
+244	故事	451	gù shi	narrative; story; tale
+245	看见	454	kàn jiàn	to see; to catch sight of
+246	由于	455	yóu yú	due to; as a result of; thanks to; owing to; since; because
+247	其实	457	qí shí	actually; in fact; really
+248	市场	458	shì chǎng	marketplace; market; bazaar; (economics) market
+249	表示	460	biǎo shì	(of sb) to express; to state; to show; (of sth) to indicate; to signify; to show; expression; manifestation
+250	内容	463	nèi róng	content; substance; details
+251	真是	464	zhēn shi	indeed; truly; (coll.) (used to express disapproval, annoyance etc)
+252	是否	465	shì fǒu	whether (or not); if; is or isn't
+253	真正	466	zhēn zhèng	genuine; real; true; really; indeed
+254	里面	468	lǐ miàn	inside; interior
+255	永远	469	yǒng yuǎn	forever; eternal
+256	教育	470	jiào yù	to educate; to teach; education
+257	处理	472	chǔ lǐ	to handle; to deal with; to punish; to treat sth by a special process; to process; to sell at reduced prices
+258	总统	473	zǒng tǒng	president (of a country)
+259	好像	474	hǎo xiàng	as if; to seem like
+260	办法	476	bàn fǎ	way of handling sth; means; measure; (practical) solution to a problem
+261	哪儿	477	nǎ r	where?; wherever; anywhere; somewhere; (used in rhetorical questions) how can ...?; how could ...?
+262	今晚	478	jīn wǎn	tonight
+263	运动	479	yùn dòng	to move; to exercise; sports; exercise; motion; movement
+264	解决	484	jiě jué	to solve; to resolve; to settle (a problem); to eliminate; to wipe out (an enemy, bandits etc)
+265	调查	485	diào chá	investigation; inquiry; to investigate; to survey; survey; (opinion) poll
+266	个人	486	gè rén	an individual; oneself; (attributive) personal; one's own
+267	行动	488	xíng dòng	operation; action; to move about; mobile
+268	表现	489	biǎo xiàn	to show; to show off; to display; to manifest; expression; manifestation
+269	直接	490	zhí jiē	directly; direct
+270	整个	493	zhěng gè	whole; entire; total
+271	伙计	494	huǒ ji	partner; fellow; mate; waiter; servant; shop assistant
+272	到底	495	dào dǐ	finally; in the end; when all is said and done; after all; to the end; to the last
+273	注意	496	zhù yì	to take note of; to pay attention to
+274	清楚	497	qīng chu	clear; distinct; to understand thoroughly; to be clear about
+275	任务	499	rèn wu	mission; assignment; task; duty; role
+276	努力	503	nǔ lì	to make an effort; to try hard; to strive; hard-working; conscientious
+277	会议	505	huì yì	meeting; conference
+278	漂亮	507	piào liang	pretty; beautiful
+279	家伙	509	jiā huo	household dish, implement or furniture; domestic animal; (coll.) guy; chap; weapon
+280	消息	511	xiāo xi	(piece of) news; information; message
+281	方法	513	fāng fǎ	method; way; technique; procedure
+282	报告	515	bào gào	to inform; to report; to make known; report; speech; talk
+283	女儿	516	nǚ ér	daughter
+284	愿意	517	yuàn yì	to wish; to want; ready; willing (to do sth)
+285	出去	518	chū qù	to go out
+286	晚上	520	wǎn shang	evening; night; in the evening
+287	一种	521	yī zhǒng	one kind of; one type of
+288	信息	522	xìn xī	information; news; message
+289	明天	524	míng tiān	tomorrow
+290	存在	525	cún zài	to exist; to be; existence
+291	一般	526	yī bān	same; ordinary; so-so; common; general; generally
+292	法律	527	fǎ lǜ	law
+293	控制	529	kòng zhì	to control
+294	建立	530	jiàn lì	to establish; to set up; to found
+295	总是	531	zǒng shì	always
+296	比较	534	bǐ jiào	to compare; to contrast; comparatively; relatively; quite; comparison
+297	拥有	537	yōng yǒu	to have; to possess; to own
+298	记者	538	jì zhě	reporter; journalist
+299	事件	539	shì jiàn	incident; event
+300	亲爱	541	qīn ài	dear; beloved; darling
+301	见到	542	jiàn dào	to see
+302	家庭	543	jiā tíng	family; household
+303	欢迎	544	huān yíng	to welcome; welcome
+304	唯一	545	wéi yī	only; sole
+305	能力	546	néng lì	capability; ability
+306	保证	548	bǎo zhèng	guarantee; to guarantee; to ensure; to safeguard; to pledge
+307	战争	549	zhàn zhēng	war; conflict
+308	她们	550	tā men	they; them (females)
+309	说话	553	shuō huà	to speak; to say; to talk; to gossip; to tell stories; talk
+310	产品	554	chǎn pǐn	goods; merchandise; product
+311	委员会	555	wěi yuán huì	committee; commission
+312	建设	556	jiàn shè	to build; to construct; to establish; to develop; to institute
+313	相关	558	xiāng guān	related; relevant; pertinent; to be interrelated; (statistics) correlation
+314	合作	559	hé zuò	to cooperate; to collaborate; to work together
+315	台湾	561	tái wān	Taiwan
+316	设计	562	shè jì	to design; to plan; design; plan
+317	并且	563	bìng qiě	and; besides; moreover; furthermore; in addition
+318	人员	564	rén yuán	staff; crew; personnel
+319	目标	566	mù biāo	target; goal; objective
+320	母亲	567	mǔ qīn	mother
+321	回家	568	huí jiā	to return home
+322	管理	569	guǎn lǐ	to supervise; to manage; to administer; management; administration
+323	确实	570	què shí	indeed; really; reliable; real; true
+324	生产	571	shēng chǎn	to produce; to manufacture; to give birth to a child
+325	单位	572	dān wèi	unit (of measure); unit (group of people as a whole); work unit (place of employment, esp. in the PRC prior to economic reform)
+326	联系	574	lián xì	connection; contact; relation; to get in touch with; to integrate; to link
+327	领导	575	lǐng dǎo	lead; leading; to lead; leadership; leader
+328	方面	576	fāng miàn	respect; aspect; field; side
+329	宝贝	577	bǎo bèi	treasured object; treasure; darling; baby; cowry; good-for-nothing or queer character
+330	人类	578	rén lèi	humanity; human race; mankind
+331	解释	580	jiě shì	explanation; to explain; to interpret; to resolve
+332	学习	581	xué xí	to learn; to study
+333	除了	582	chú le	"apart from; besides; in addition to (used to exclude, as in 除了他，谁也没来 ""apart from him, nobody came"", or to include, as in 除了英语，他也会法语 ""in addition to English, he also knows French""); (used to introduce one of two habitual alternatives in the pattern 除了 + A + 就是 + B, ""either A or B"")"
+334	英国	583	yīng guó	United Kingdom (UK); Britain
+335	环境	584	huán jìng	environment; circumstances; surroundings; ambient
+336	打电话	585	dǎ diàn huà	to make a telephone call
+337	来自	586	lái zì	to come from (a place); From: (in email header)
+338	负责	587	fù zé	to be responsible for; to be in charge of; to bear responsibility for; conscientious
+339	手机	588	shǒu jī	cell phone; mobile phone
+340	行为	589	xíng wéi	action; conduct; behavior; activity
+341	感谢	590	gǎn xiè	to thank; to be grateful
+342	证明	592	zhèng míng	proof; certificate; identification; testimonial; to prove; to testify
+343	提出	593	tí chū	to raise (an issue); to propose; to put forward; to suggest; to post (on a website); to withdraw (cash)
+344	过程	595	guò chéng	course of events; process
+345	国内	596	guó nèi	domestic; internal (to a country); civil
+346	人口	597	rén kǒu	population; people
+347	医院	599	yī yuàn	hospital
+348	兄弟	600	xiōng dì	brothers; younger brother; I, me (humble term used by men in public speech); brotherly; fraternal
+349	网络	604	wǎng luò	network; Internet
+350	马上	607	mǎ shàng	at once; right away; immediately; on horseback (i.e. by military force)
+351	考虑	609	kǎo lǜ	to think over; to consider; consideration
+352	音乐	611	yīn yuè	music
+353	机构	615	jī gòu	mechanism; structure; organization; agency; institution
+354	一次	618	yī cì	first; first time; once; (math.) linear (of degree one)
+355	最近	619	zuì jìn	recently; soon; nearest
+356	女士	620	nǚ shì	lady; madam; Miss; Ms
+357	变成	621	biàn chéng	to change into; to turn into; to become
+358	项目	622	xiàng mù	item; project; (sports) event
+359	严重	624	yán zhòng	grave; serious; severe; critical
+360	或许	626	huò xǔ	perhaps; maybe
+361	上海	627	shàng hǎi	Shanghai municipality (short name 沪)
+362	看来	629	kàn lai	apparently; it seems that
+363	简单	631	jiǎn dān	simple; not complicated
+364	再见	632	zài jiàn	goodbye; see you again later
+365	至少	633	zhì shǎo	at least; (to say the) least
+366	感到	634	gǎn dào	to feel; to sense; to perceive
+367	视频	635	shì pín	video
+368	参与	636	cān yù	to participate (in sth)
+369	生命	637	shēng mìng	life (as the characteristic of living beings); living being; creature
+370	绝对	639	jué duì	absolute; unconditional
+371	民主	641	mín zhǔ	democracy; democratic
+372	受到	643	shòu dào	to receive (praise, an education, punishment etc); to be ...ed (praised, educated, punished etc)
+373	节目	646	jié mù	(TV or radio) program; show; item; act; segment; number (on the program of a concert, variety show or cultural event); a planned activity (in one's schedule)
+374	没什么	647	méi shén me	it doesn't matter; it's nothing; never mind; think nothing of it; it's my pleasure; you're welcome
+375	记录	648	jì lù	to record; record (esp. a written account); notetaker; record (e.g. in sports)
+376	身上	649	shēn shang	on the body; at hand; among
+377	声音	650	shēng yīn	sound; voice
+378	专业	652	zhuān yè	specialty; specialized field; main field of study (at university); major; professional
+379	曾经	653	céng jīng	once; already; former; previously; ever; (past tense marker used before verb or clause)
+380	未来	654	wèi lái	future; tomorrow; approaching; coming; pending
+381	失去	655	shī qù	to lose
+382	不断	657	bù duàn	unceasing; uninterrupted; continuous; constant
+383	容易	658	róng yì	easy; straightforward; likely; liable to; apt to
+384	超过	659	chāo guò	to surpass; to exceed; to outstrip
+385	法国	662	fǎ guó	France
+386	科学	663	kē xué	science; scientific knowledge; scientific; rational
+387	从来	664	cóng lái	always; at all times; never (if used in negative sentence)
+388	下去	665	xià qù	to go down; to descend; to go on; to continue; (of a servant) to withdraw
+389	利用	666	lì yòng	to exploit; to make use of; to use; to take advantage of; to utilize
+390	造成	667	zào chéng	to bring about; to create; to cause
+391	不管	668	bù guǎn	not to be concerned; regardless of; no matter
+392	时代	670	shí dài	age; era; epoch; period (in one's life)
+393	规定	671	guī dìng	to stipulate; to specify; to prescribe; to fix (a price); to set (a quota); regulations; rules; provisions; stipulations
+394	时期	672	shí qī	period; phase
+395	建议	676	jiàn yì	to propose; to suggest; to recommend; proposal; suggestion; recommendation
+396	艺术	679	yì shù	art
+397	加入	680	jiā rù	to become a member; to join; to mix into; to participate in; to add in
+398	电视	682	diàn shì	television; TV
+399	小姐	684	xiǎo jie	young lady; miss; (slang) prostitute
+400	科技	685	kē jì	science and technology
+401	那儿	690	nà r	there
+402	听说	691	tīng shuō	to hear (sth said); one hears (that); hearsay; listening and speaking
+403	衣服	694	yī fu	clothes
+404	政策	695	zhèng cè	policy
+405	律师	696	lǜ shī	lawyer
+406	产生	699	chǎn shēng	to arise; to come into being; to come about; to give rise to; to bring into being; to bring about; to produce; to engender; to generate
+407	美元	700	měi yuán	American dollar; US dollar
+408	集团	702	jí tuán	group; bloc; corporation; conglomerate
+409	分析	703	fēn xī	to analyze; analysis
+410	第二	704	dì èr	second; number two; next; secondary
+411	举行	705	jǔ xíng	to hold (a meeting, ceremony etc)
+412	传统	706	chuán tǒng	tradition; traditional
+413	老师	708	lǎo shī	teacher
+414	同意	709	tóng yì	to agree; to consent; to approve
+415	银行	710	yín háng	bank
+416	经过	711	jīng guò	to pass; to go through; process; course
+417	资源	712	zī yuán	natural resource (such as water or minerals); resource (such as manpower or tourism)
+418	有点	714	yǒu diǎn	a little
+419	怎么办	715	zěn me bàn	what's to be done
+420	现场	716	xiàn chǎng	the scene (of a crime, accident etc); (on) the spot; (at) the site
+421	妻子	717	qī zi	wife
+422	好好	719	hǎo hǎo	in perfectly good condition; perfectly all right; well; thoroughly; carefully; properly
+423	属于	720	shǔ yú	to belong to; to fall under (a category)
+424	房子	721	fáng zi	house; building (single- or two-story); apartment; room
+425	独立	724	dú lì	independent; independence; to stand alone
+426	成立	725	chéng lì	to establish; to set up; to be tenable; to hold water
+427	理解	727	lǐ jiě	to comprehend; to understand
+428	作品	728	zuò pǐn	work (of art); opus
+429	之一	729	zhī yī	one of (sth); one out of a multitude; one (third, quarter, percent etc)
+430	终于	731	zhōng yú	at last; in the end; finally; eventually
+431	投资	732	tóu zī	investment; to invest
+432	听到	733	tīng dào	to hear
+433	精神	734	jīng shén	spirit; mind; consciousness; thought; mental; psychological
+434	事实	735	shì shí	fact
+435	全部	736	quán bù	whole; all
+436	保持	737	bǎo chí	to keep; to maintain; to hold; to preserve
+437	重新	738	chóng xīn	again; once more; re-
+438	飞机	739	fēi jī	airplane
+439	说明	740	shuō míng	to explain; to illustrate; to indicate; to show; to prove; explanation
+440	全球	743	quán qiú	the whole world; worldwide; global
+441	打算	744	dǎ suàn	to plan; to intend; to calculate; plan; intention; calculation
+442	世纪	745	shì jì	century
+443	另外	748	lìng wài	additional; in addition; besides; separate; other; moreover
+444	他妈的	751	tā mā de	(taboo curse) damn it!; fucking
+445	反对	752	fǎn duì	to oppose; to be against; to object to
+446	各种	753	gè zhǒng	every kind of; all kinds of; various
+447	成员	754	chéng yuán	member
+448	期间	755	qī jiān	period of time; time; time period; period
+449	表演	756	biǎo yǎn	play; show; performance; exhibition; to perform; to act
+450	坚持	757	jiān chí	to persevere with; to persist in; to insist on
+451	韩国	759	hán guó	South Korea (Republic of Korea); (historical) Han, one of the Seven Warring States 战国七雄
+452	难道	760	nán dào	don't tell me ...; could it be that...?
+453	结婚	764	jié hūn	to marry; to get married
+454	危险	765	wēi xiǎn	danger; dangerous
+455	快乐	766	kuài lè	happy; joyful
+456	增加	767	zēng jiā	to raise; to increase
+457	办公室	768	bàn gōng shì	office; business premises
+458	实现	769	shí xiàn	to achieve; to implement; to realize; to bring about
+459	带来	771	dài lái	to bring; (fig.) to bring about; to produce
+460	死亡	777	sǐ wáng	to die; death
+461	身体	778	shēn tǐ	the body; one's health
+462	讨论	779	tǎo lùn	to discuss; to talk over
+463	媒体	780	méi tǐ	media, esp. news media
+464	回去	781	huí qu	to return; to go back
+465	后来	782	hòu lái	afterwards; later; newly arrived
+466	刚刚	784	gāng gang	just recently; just a moment ago
+467	意见	785	yì jiàn	idea; opinion; suggestion; objection; complaint
+468	年代	789	nián dài	a decade of a century (e.g. the Sixties); age; era; period
+469	以来	790	yǐ lái	since (used after a specified time or event)
+470	害怕	793	hài pà	to be afraid; to be scared
+471	价值	795	jià zhí	value; worth; (ethical, cultural etc) values
+472	力量	796	lì liang	power; force; strength
+473	意义	797	yì yì	sense; meaning; significance; importance
+474	每天	798	měi tiān	every day
+475	麻烦	799	má fan	trouble; inconvenience; inconvenient; troublesome; annoying; to bother sb; to put sb to trouble
+476	达到	802	dá dào	to reach; to achieve; to attain
+477	显示	803	xiǎn shì	to show; to display; to demonstrate
+478	权利	804	quán lì	right (i.e. an entitlement to sth); (classical) power and wealth
+479	基本	805	jī běn	basic; fundamental; main; elementary
+480	导致	806	dǎo zhì	to cause; to lead to
+481	基础	807	jī chǔ	base; foundation; basis; basic; fundamental
+482	开心	808	kāi xīn	to feel happy; to rejoice; to have a great time; to make fun of sb
+483	检查	809	jiǎn chá	inspection; to examine; to inspect
+484	具有	810	jù yǒu	to have; to possess
+485	同样	811	tóng yàng	same; equal; similar; similarly; also; too
+486	回到	812	huí dào	to return to
+487	谈谈	814	tán tán	to discuss; to have a chat
+488	父母	815	fù mǔ	father and mother; parents
+489	错误	816	cuò wù	mistaken; false; wrong; error; mistake
+490	欧洲	817	ōu zhōu	Europe
+491	工业	818	gōng yè	industry
+492	介绍	819	jiè shào	to introduce (sb to sb); to give a presentation; to present (sb for a job etc); introduction
+493	进来	820	jìn lái	to come in
+494	正常	821	zhèng cháng	normal; regular
+495	女性	823	nǚ xìng	woman; the female sex
+496	突然	824	tū rán	sudden; abrupt; unexpected
+497	经历	825	jīng lì	to experience; to go through; experience
+498	专家	826	zhuān jiā	expert; specialist
+499	拜托	828	bài tuō	to request sb to do sth; please!
+500	房间	829	fáng jiān	room
+501	人物	830	rén wù	person; personage; figure (esp. sb of importance); character (in a play, novel etc); (genre of traditional Chinese painting) figure painting
+502	自然	831	zì rán	nature; natural; naturally
+503	选举	833	xuǎn jǔ	to elect; election
+504	明显	834	míng xiǎn	clear; distinct; obvious
+505	的话	835	de huà	if (coming after a conditional clause)
+506	样子	837	yàng zi	appearance; manner; pattern; model
+507	经验	838	jīng yàn	experience; to go through; to experience
+508	进去	839	jìn qù	to go in
+509	以下	840	yǐ xià	that level or lower; that amount or less; the following
+510	放弃	841	fàng qì	to renounce; to abandon; to give up
+511	不再	842	bù zài	no more; no longer
+512	条件	843	tiáo jiàn	condition; circumstance; term; factor; requirement; prerequisite; qualification; situation; state; condition
+513	德国	845	dé guó	Germany
+514	最终	846	zuì zhōng	final; ultimate
+515	部门	847	bù mén	department; branch; section; division
+516	直到	848	zhí dào	until
+517	变化	849	biàn huà	(intransitive) to change; to vary; change; variation
+518	数据	851	shù jù	data
+519	原来	852	yuán lái	original; former; originally; formerly; at first; so, actually, as it turns out
+520	咱们	853	zán men	we or us (including both the speaker and the person(s) spoken to); (dialect) I or me; (dialect) (in a coaxing or familiar way) you
+521	伤害	854	shāng hài	to injure; to harm
+522	小心	855	xiǎo xīn	to be careful; to take care
+523	建筑	856	jiàn zhù	to construct; building
+524	眼睛	857	yǎn jing	eye
+525	几乎	858	jī hū	almost; nearly; practically
+526	才能	859	cái néng	talent; ability; capacity
+527	刚才	860	gāng cái	just now; a moment ago
+528	主席	861	zhǔ xí	chairperson; premier; chairman
+529	群众	864	qún zhòng	mass; multitude; the masses
+530	秘密	865	mì mì	secret; private; confidential; clandestine; a secret
+531	承认	867	chéng rèn	to admit; to concede; to recognize; recognition (diplomatic, artistic etc); to acknowledge
+532	语言	869	yǔ yán	language
+533	以上	870	yǐ shàng	that level or higher; that amount or more; the above-mentioned; (used to indicate that one has completed one's remarks) That is all.
+534	别的	873	bié de	else; other
+535	制度	875	zhì dù	system (e.g. political, adminstrative etc); institution
+536	图片	877	tú piàn	picture; photograph
+537	执行	878	zhí xíng	to implement; to carry out; to execute; to run
+538	汽车	880	qì chē	car; automobile; bus
+539	打开	881	dǎ kāi	to open; to show (a ticket); to turn on; to switch on
+540	标准	882	biāo zhǔn	standard; norm; criterion; (adjective) standard; good; correct; conforming to a standard
+541	丈夫	883	zhàng fu	husband
+542	相当	884	xiāng dāng	equivalent to; appropriate; considerably; to a certain extent; fairly; quite
+543	经常	886	jīng cháng	frequently; constantly; regularly; often; day-to-day; everyday; daily
+544	我国	887	wǒ guó	my country; our country
+545	革命	888	gé mìng	to withdraw the mandate of heaven (and transition to a new dynasty) (original meaning); revolution; revolutionary; to revolt (against sb or sth); to revolutionize (sth); (separable verb sometimes used in the pattern 革noun的命)
+546	健康	889	jiàn kāng	health; healthy
+547	开发	892	kāi fā	to exploit (a resource); to open up (for development); to develop
+548	即使	895	jí shǐ	even if; even though
+549	今年	896	jīn nián	this year
+550	证据	897	zhèng jù	evidence; proof; testimony
+551	上面	899	shàng miàn	on top of; above-mentioned
+552	关注	900	guān zhù	to pay attention to; to follow sth closely; to follow (on social media); concern; interest; attention
+553	而已	902	ér yǐ	that's all; nothing more
+554	宣布	903	xuān bù	to declare; to announce; to proclaim
+555	最高	904	zuì gāo	tallest; highest; supreme (court etc)
+556	形成	907	xíng chéng	to form; to take shape
+557	该死	909	gāi sǐ	Damn it!; damned; wretched
+558	不到	910	bù dào	not to arrive; not reaching; insufficient; less than
+559	发布	911	fā bù	to release; to issue; to announce; to distribute
+560	本来	912	běn lái	original; originally; at first; it goes without saying; of course
+561	博士	913	bó shì	doctor (as an academic degree); (old) person specialized in a skill or trade; (old) court academician
+562	理论	915	lǐ lùn	theory; to argue; to take notice of
+563	不仅	916	bù jǐn	not just; not limited to; (as a correlative conjunction) not only (..., but also ...)
+564	几个	917	jǐ ge	a few; several; how many
+565	武器	918	wǔ qì	weapon; arms
+566	真实	920	zhēn shí	true; real
+567	首先	921	shǒu xiān	first of all; in the first place
+568	正式	922	zhèng shì	formal; official
+569	想到	923	xiǎng dào	to think of; to call to mind; to anticipate
+570	价格	925	jià gé	price
+571	区域	926	qū yù	area; region; district
+572	仍然	927	réng rán	still; as before; yet
+573	范围	930	fàn wéi	range; scope; limit; extent
+574	不用	931	bù yòng	need not
+575	系列	932	xì liè	series; set
+576	是不是	933	shì bu shì	is or is not (used to form yes-no questions)
+577	官方	934	guān fāng	government; official (approved or issued by an authority)
+578	行政	935	xíng zhèng	administration; (attributive) administrative; executive
+579	关心	936	guān xīn	to be concerned about; to care about
+580	电脑	937	diàn nǎo	computer
+581	交易	938	jiāo yì	to deal; to trade; to transact; transaction; deal
+582	而是	939	ér shì	rather
+583	意识	940	yì shí	consciousness; awareness; (usu. followed by 到) to be aware of; to realize
+584	附近	941	fù jìn	nearby; neighboring; (in the) vicinity (of); neighborhood
+585	回答	942	huí dá	to reply; to answer; reply; answer
+586	纽约	943	niǔ yuē	New York
+587	家里	944	jiā lǐ	home
+588	紧张	945	jǐn zhāng	nervous; keyed up; intense; tense; strained; in short supply
+589	年轻	946	nián qīng	young
+590	责任	947	zé rèn	responsibility; duty; liability
+591	正确	948	zhèng què	correct; sound; right; proper
+592	十分	950	shí fēn	very; completely; utterly; extremely; absolutely; hundred percent
+593	攻击	951	gōng jī	to attack; to accuse; to charge; an attack (terrorist or military)
+594	奇怪	952	qí guài	strange; odd; to marvel; to be baffled
+595	早上	953	zǎo shang	early morning
+596	免费	954	miǎn fèi	free (of charge)
+597	讨厌	955	tǎo yàn	to dislike; to loathe; annoying; troublesome
+598	指出	956	zhǐ chū	to indicate; to point out
+599	增长	957	zēng zhǎng	to grow; to increase
+600	混蛋	960	hún dàn	scoundrel; bastard; hoodlum; wretch
+601	只能	961	zhǐ néng	can only; obliged to do sth; to have no other choice
+602	留下	963	liú xià	to leave behind; to stay behind; to remain; to keep; not to let (sb) go
+603	事实上	964	shì shí shàng	in fact; in reality; actually; as a matter of fact; de facto; ipso facto
+604	不好	965	bù hǎo	no good
+605	当地	966	dāng dì	local
+606	不行	968	bù xíng	won't do; be out of the question; be no good; not work; not be capable
+607	那边	969	nà bian	over there; yonder
+608	作用	971	zuò yòng	to act on; to affect; action; function; activity; impact; result; effect; purpose; intent; (suffix) -ation, -tion etc, as in 抑制作用, inhibition
+609	动物	972	dòng wù	animal
+610	俄罗斯	973	é luó sī	Russia
+611	治疗	974	zhì liáo	to treat (an illness); medical treatment; therapy
+612	反应	976	fǎn yìng	to react; to respond; reaction; response; reply; chemical reaction
+613	公开	977	gōng kāi	open; overt; public; to make public; to release
+614	社区	978	shè qū	community; neighborhood
+615	中央	980	zhōng yāng	central; middle; center; central authorities (of a state)
+616	训练	981	xùn liàn	to train; to drill; training
+617	有趣	982	yǒu qù	interesting; fascinating; amusing
+618	可爱	983	kě ài	adorable; cute; lovely
+619	尽管	985	jǐn guǎn	despite; although; even though; in spite of; unhesitatingly; do not hesitate (to ask, complain etc)
+620	无论	986	wú lùn	no matter what or how; regardless of whether...
+621	空间	987	kōng jiān	space; room; (fig.) scope; leeway; (astronomy) outer space; (physics, math.) space
+622	军队	990	jūn duì	armed forces; troops
+623	发表	991	fā biǎo	to issue; to publish
+624	收到	992	shōu dào	to receive
+625	实在	994	shí zài	really; actually; indeed; true; real; honest
+626	目的	995	mù dì	purpose; aim; goal; target; objective
+627	职业	996	zhí yè	occupation; profession; vocation; professional
+628	必要	997	bì yào	necessary; essential; indispensable; required
+629	土地	998	tǔ dì	land; soil; territory
+630	安排	999	ān pái	to arrange; to plan; to set up; arrangements; plans
+631	昨天	1002	zuó tiān	yesterday
+632	学院	1003	xué yuàn	college; educational institute; school; faculty
+633	大概	1005	dà gài	roughly; probably; rough; approximate; about; general idea
+634	重点	1006	zhòng diǎn	important point; main point; focus; key (project etc); to focus on; to put the emphasis on
+635	兴趣	1007	xìng qù	interest (desire to know about sth); interest (thing in which one is interested); hobby
+636	权力	1008	quán lì	power; authority
+637	想法	1009	xiǎng fǎ	way of thinking; opinion; notion; to think of a way (to do sth)
+638	引起	1012	yǐn qǐ	to give rise to; to lead to; to cause; to arouse
+639	共同	1013	gòng tóng	common; joint; jointly; together; collaborative
+640	改革	1014	gǎi gé	reform; to reform
+641	长官	1015	zhǎng guān	senior official; senior officer; commanding officer; sir (term of address for senior officer)
+642	那种	1016	nà zhǒng	that kind of
+643	的确	1017	dí què	really; indeed
+644	监狱	1018	jiān yù	prison
+645	实际上	1019	shí jì shàng	in fact; in reality; as a matter of fact; in practice
+646	取得	1020	qǔ dé	to acquire; to get; to obtain
+647	压力	1023	yā lì	pressure
+648	似乎	1024	sì hū	it seems; seemingly; as if
+649	工程	1025	gōng chéng	engineering; an engineering project; project; undertaking
+650	机关	1026	jī guān	mechanism; gear; machine-operated; office; agency; organ; organization; establishment; institution; body; stratagem; scheme; intrigue; plot; trick
+651	允许	1027	yǔn xǔ	to permit; to allow
+652	结构	1028	jié gòu	structure; composition; makeup; architecture
+653	提高	1030	tí gāo	to raise; to increase; to improve
+654	用户	1032	yòng hù	user; consumer; subscriber; customer
+655	设备	1033	shè bèi	equipment; facilities; installations
+656	帮忙	1034	bāng máng	to help; to lend a hand; to do a favor; to do a good turn
+657	分别	1035	fēn bié	to part; to leave each other; to distinguish; to tell apart; difference; distinction; in different ways; differently; separately; individually; respectively
+658	否则	1036	fǒu zé	otherwise; if not; or (else)
+659	疯狂	1037	fēng kuáng	crazy; frenzied; wild
+660	面对	1038	miàn duì	to face; to confront
+661	拒绝	1039	jù jué	to refuse; to decline; to reject
+662	所谓	1040	suǒ wèi	what is meant by the expression ...; what is referred to as ...; (derog.) so-called
+663	然而	1042	rán ér	however; but; yet
+664	更加	1043	gèng jiā	more (than sth else); even more
+665	破坏	1044	pò huài	destruction; damage; to wreck; to break; to destroy
+666	持续	1046	chí xù	to continue; to last; to persist
+667	采用	1047	cǎi yòng	to adopt; to employ; to use
+668	状态	1049	zhuàng tài	condition; state; state of affairs
+669	报道	1050	bào dào	to report (news); report
+670	失败	1053	shī bài	to be defeated; to lose; to fail (e.g. experiments); failure; defeat
+671	功能	1054	gōng néng	function; capability
+672	大量	1055	dà liàng	great amount; large quantity; bulk; numerous; generous; magnanimous
+673	印度	1056	yìn dù	India
+674	位置	1057	wèi zhi	position; location; seat
+675	文章	1058	wén zhāng	article; essay; literary works; writings; hidden meaning
+676	后面	1059	hòu mian	the back; the rear; the last bit; behind; near the end; at the back; later; afterwards
+677	理由	1060	lǐ yóu	reason; grounds; justification
+678	综合	1061	zōng hé	comprehensive; composite; synthesized; mixed; to sum up; to integrate
+679	再次	1064	zài cì	once more; once again
+680	威胁	1066	wēi xié	to threaten; to menace
+681	简直	1067	jiǎn zhí	simply; really
+682	完美	1068	wán měi	perfect
+683	犯罪	1069	fàn zuì	to commit a crime; crime; offense
+684	外面	1070	wài miàn	outside; surface; exterior; external appearance
+685	夫人	1071	fū ren	lady; madam; Mrs.
+686	实际	1073	shí jì	reality; practice; practical; realistic; real; actual
+687	约会	1074	yuē huì	appointment; engagement; date; to arrange to meet
+688	文件	1075	wén jiàn	document; file
+689	显然	1076	xiǎn rán	clearly; evidently; obviously
+690	方向	1077	fāng xiàng	direction; orientation
+691	组成	1078	zǔ chéng	to form; to make up; to constitute; composition; makeup
+692	身边	1079	shēn biān	at one's side; on hand
+693	旅游	1080	lǚ yóu	trip; journey; tourism; travel; tour; to travel
+694	值得	1081	zhí de	worth the money; to merit; to deserve; to be worth (doing sth)
+695	照顾	1082	zhào gu	to take care of; to show consideration; to attend to; to look after
+696	例如	1084	lì rú	for example; for instance; such as
+697	稳定	1085	wěn dìng	steady; stable; stability; to stabilize; to pacify
+698	来到	1087	lái dào	to arrive; to come
+699	机场	1089	jī chǎng	airport; airfield; (slang) service provider for Shadowsocks or similar software for circumventing Internet censorship
+700	实施	1091	shí shī	to implement; to carry out
+701	各位	1092	gè wèi	everybody; all (guests, colleagues etc); all of you
+702	案子	1093	àn zi	long table; counter; (coll.) case (criminal, medical etc); matter; project; job
+703	停止	1095	tíng zhǐ	to stop; to halt; to cease
+704	广告	1097	guǎng gào	to advertise; a commercial; advertisement
+705	足球	1100	zú qiú	soccer; football; a soccer ball; a football
+706	遇到	1102	yù dào	to meet; to run into; to come across
+707	主意	1105	zhǔ yi	plan; idea; decision; Beijing pr. zhú yi
+708	老板	1106	lǎo bǎn	boss; proprietor
+709	开放	1107	kāi fàng	to bloom; to open; to be open (to the public); to open up (to the outside); to be open-minded; unrestrained by convention
+710	哥哥	1109	gē ge	older brother
+711	民族	1110	mín zú	nationality; ethnic group
+712	老婆	1111	lǎo pó	(coll.) wife
+713	阻止	1115	zǔ zhǐ	to prevent; to block
+714	领域	1117	lǐng yù	domain; sphere; field; territory; area
+715	认真	1118	rèn zhēn	conscientious; earnest; serious; to take seriously; to take to heart
+716	比如	1119	bǐ rú	for example; for instance; such as
+717	寻找	1120	xún zhǎo	to seek; to look for
+718	昨晚	1121	zuó wǎn	yesterday evening; last night
+719	困难	1127	kùn nan	difficult; challenging; straitened circumstances; difficult situation
+720	现实	1130	xiàn shí	reality; actuality; real; actual; realistic; pragmatic; materialistic; self-interested
+721	身份	1131	shēn fèn	"identity; aspect of one's identity (e.g. mayor, father, permanent resident); role; capacity (as in ""in his capacity as ..."" 以 + ... + 的身份); status (social, legal etc); position; rank"
+722	通常	1132	tōng cháng	regular; usual; normal; usually; normally
+723	角色	1133	jué sè	role; part (in a play or movie etc)
+724	位于	1134	wèi yú	to be located at; to be situated at; to lie
+725	农业	1136	nóng yè	agriculture; farming
+726	下午	1137	xià wǔ	afternoon; p.m.
+727	同志	1138	tóng zhì	comrade; (slang) homosexual
+728	多久	1139	duō jiǔ	(of time) how long?; (not) a long time
+729	不少	1140	bù shǎo	many; quite a few; a good number of
+730	下面	1141	xià miàn	below; under; next; the following; to boil noodles
+731	为何	1143	wèi hé	why
+732	尤其	1146	yóu qí	especially; particularly
+733	教授	1147	jiào shòu	professor
+734	投票	1148	tóu piào	to vote; to cast a vote
+735	适合	1150	shì hé	to fit; to suit
+736	协议	1151	xié yì	agreement; pact; protocol
+737	结合	1157	jié hé	to combine; to link; to integrate; binding
+738	居民	1159	jū mín	resident; inhabitant
+739	男孩	1160	nán hái	boy
+740	有时	1162	yǒu shí	sometimes; now and then
+741	电子	1163	diàn zǐ	electronic; electron (particle physics)
+742	通知	1164	tōng zhī	to notify; to inform; notice; notification
+743	忘记	1165	wàng jì	to forget
+744	越来越	1166	yuè lái yuè	more and more
+745	分享	1168	fēn xiǎng	to share (esp. sth enjoyable, useful or beneficial)
+746	面前	1169	miàn qián	in front of; facing; (in the) presence (of)
+747	人士	1170	rén shì	person; figure; public figure
+748	创造	1172	chuàng zào	to create; to bring about; to produce; to set (a record)
+749	小说	1173	xiǎo shuō	novel; fiction
+750	尸体	1174	shī tǐ	corpse; dead body
+751	其它	1176	qí tā	(adjective) other
+752	小孩	1177	xiǎo hái	child
+753	命令	1178	mìng lìng	order; command
+754	伟大	1180	wěi dà	huge; great; grand; worthy of the greatest admiration; important (contribution etc)
+755	状况	1181	zhuàng kuàng	condition; state; situation
+756	亚洲	1182	yà zhōu	Asia
+757	应用	1184	yìng yòng	to put to use; to apply; practical; applied (science, linguistics etc); application; practical use; (computing) app
+758	哪个	1186	nǎ ge	which; who
+759	制造	1188	zhì zào	to manufacture; to make
+760	和平	1189	hé píng	peace; peaceful
+761	现象	1190	xiàn xiàng	phenomenon; appearance
+762	联合	1192	lián hé	to combine; to join; unite; alliance
+763	内部	1193	nèi bù	interior; inside (part, section); internal
+764	糟糕	1194	zāo gāo	too bad; how terrible; what bad luck; terrible; bad
+765	享受	1195	xiǎng shòu	to enjoy; to live it up; pleasure
+766	极了	1196	jí le	extremely; exceedingly
+767	人生	1197	rén shēng	life (one's time on earth)
+768	产业	1199	chǎn yè	industry; estate; property; industrial
+769	痛苦	1200	tòng kǔ	pain; suffering; painful
+770	做到	1201	zuò dào	to accomplish; to achieve
+771	邀请	1202	yāo qǐng	to invite; invitation
+772	统一	1203	tǒng yī	to unify; to integrate; unified; integrated
+773	官员	1206	guān yuán	official (in an organization or government); administrator
+774	没关系	1207	méi guān xi	it doesn't matter
+775	宣传	1208	xuān chuán	to disseminate; to give publicity to; propaganda
+776	制作	1210	zhì zuò	to make; to manufacture
+777	想要	1211	xiǎng yào	to want to; to feel like; to fancy; to care for sb; desirous of
+778	最好	1212	zuì hǎo	best; had better ...; it would be best to ...
+779	申请	1213	shēn qǐng	to apply for sth; application form
+780	面积	1214	miàn jī	area (of a floor, piece of land etc); surface area; tract of land
+781	模式	1216	mó shì	mode; pattern; model
+782	教师	1217	jiào shī	teacher
+783	军事	1218	jūn shì	military affairs; (attributive) military
+784	恢复	1223	huī fù	to reinstate; to resume; to restore; to recover; to regain; to rehabilitate
+785	英雄	1226	yīng xióng	hero
+786	公民	1227	gōng mín	citizen
+787	感受	1228	gǎn shòu	to sense; perception; to feel (through the senses); to experience; a feeling; an impression
+788	思想	1229	sī xiǎng	thought; thinking; idea; ideology
+789	消失	1230	xiāo shī	to disappear; to fade away
+790	大陆	1231	dà lù	continent; mainland
+791	在于	1232	zài yú	to rest with; to lie in; to be due to (a certain attribute); (of a matter) to be determined by; to be up to (sb)
+792	看上去	1233	kàn shang qu	it would appear; it seems (that)
+793	想象	1235	xiǎng xiàng	to imagine; to envision; imagination
+794	加油	1237	jiā yóu	to add oil; to top up with gas; to refuel; to accelerate; to step on the gas; (fig.) to make an extra effort; to cheer sb on
+795	于是	1238	yú shì	thereupon; as a result; consequently; thus; hence
+796	采取	1240	cǎi qǔ	to adopt or carry out (measures, policies, course of action); to take
+797	受伤	1242	shòu shāng	to sustain injuries; wounded (in an accident etc); harmed
+798	类似	1243	lèi sì	similar; analogous
+799	聪明	1244	cōng ming	intelligent; clever; bright; acute (of sight and hearing)
+800	睡觉	1245	shuì jiào	to go to bed; to sleep

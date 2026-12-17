@@ -1,0 +1,86 @@
+fr	environs	Ordinary French plural noun for the area around a place.
+fr	fraction	Ordinary French noun for a part of a whole.
+es	África	Standard Spanish spelling of the continent.
+fr	Guangdong	Standard French name for the Chinese province.
+es	Guangdong	Standard Spanish name for the Chinese province.
+fr	migrant	Ordinary French noun for a person who migrates.
+fr	Paris	Standard French spelling of the capital of France.
+es	París	Standard Spanish spelling of the capital of France.
+fr	idiot	Ordinary French insult for a person regarded as foolish.
+fr	imbécile	Ordinary French insult for a person regarded as foolish.
+fr	doctrine	Ordinary French noun for a system of beliefs.
+fr	conversation	Ordinary French noun for a talk between people.
+fr	contribution	Ordinary French noun for what someone contributes.
+fr	Los Angeles	Standard French spelling of the city name.
+fr	John	English given name retained in French.
+fr	Johan	Given name retained in French.
+fr	Johann	Given name retained in French.
+es	John	English given name retained in Spanish.
+es	Johan	Given name retained in Spanish.
+es	Johann	Given name retained in Spanish.
+fr	Mao	Established French usage of the surname.
+es	Mao	Established Spanish usage of the surname.
+es	Mao Tse-tung	Established Spanish spelling of the historical name.
+fr	figure	Ordinary French noun for a figure or depiction.
+fr	image	Ordinary French noun for a visual or public image.
+fr	représentation	French noun for a depiction or representation.
+fr	civilisation	Standard French noun for a civilization.
+es	factor	Standard Spanish noun for a contributing factor.
+fr	formulation	Ordinary French noun for the wording of a statement.
+fr	concept	Standard French noun for a concept.
+fr	notion	Ordinary French noun for an idea or notion.
+fr	perspective	Ordinary French noun for a point of view.
+fr	chauffeur	Standard French noun for a driver.
+fr	violence	Standard French noun for violence.
+fr	installations	Ordinary French plural noun for facilities.
+fr	cadre	Ordinary French noun for a person in a managerial role.
+fr	empire	Standard French noun for an empire.
+fr	Tokyo	Standard French name for the Japanese capital.
+fr	Nanjing	Standard modern romanization used in French for Nankin.
+es	Nanjing	Standard modern romanization also used in Spanish for Nankín.
+fr	archives	Standard French noun for archival records.
+fr	intact	Standard French adjective for something preserved whole.
+fr	unité	Standard French noun for unity.
+fr	virus	Standard French noun for a virus.
+es	virus	Standard Spanish noun for a virus.
+fr	justice	Standard French noun for justice.
+es	México	Standard Spanish name for the country.
+fr	altitude	Standard French noun for altitude.
+fr	élévation	Standard French noun for elevation.
+fr	air	Standard French noun for air.
+fr	transport	Standard French noun for transportation.
+fr	logo	Ordinary French noun for a logo.
+fr	instruction	Standard French noun for teaching or instruction.
+es	ángel	Standard Spanish noun for an angel.
+fr	hygiène	Standard French noun for hygiene.
+fr	KMT	Abbreviation of the party name used in French.
+es	KMT	Abbreviation of the party name used in Spanish.
+fr	Kuomintang	Established French spelling of the party name.
+es	Kuomintang	Established Spanish spelling of the party name.
+fr	appellation	French noun for a name or designation.
+fr	proportion	Standard French noun for a proportion.
+fr	détail	Standard French noun for a detail.
+fr	Shandong	Standard modern name of the province in French.
+es	Shandong	Standard modern name of the province in Spanish.
+fr	Chantoung	Historical French spelling of the province name.
+es	provisional	Standard Spanish adjective for a temporary arrangement.
+fr	adolescence	Standard French noun for adolescence.
+fr	budget	Standard French noun for a budget.
+fr	Macao	Standard French spelling of the place name.
+fr	Macau	Variant spelling of the place name used in French.
+es	Macao	Standard Spanish spelling of the place name.
+es	Macau	Variant spelling of the place name used in Spanish.
+fr	civil	Standard French adjective for polite behavior.
+fr	surveillance	Standard French noun for monitoring.
+fr	Rome	Standard French name of the Italian capital.
+fr	motivation	Standard French noun for motivation.
+fr	Wuhan	Standard French spelling of the city name.
+es	Wuhan	Standard Spanish spelling of the city name.
+fr	Tianjin	Standard modern spelling of the city name in French.
+es	Tianjin	Standard modern spelling of the city name in Spanish.
+fr	Tientsin	Historical spelling of the city name in French.
+es	Tientsin	Historical spelling of the city name in Spanish.
+fr	Orient	Standard French name for the East.
+fr	rival	Standard French noun for a rival.
+es	rival	Standard Spanish noun for a rival.
+fr	maths	Ordinary French abbreviation for mathématiques.

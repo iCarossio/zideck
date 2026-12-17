@@ -1,0 +1,256 @@
+# CC-CEDICT
+# Community maintained free Chinese-English dictionary.
+# 
+# Published by MDBG
+# 
+# License:
+# Creative Commons Attribution-ShareAlike 4.0 International License
+# https://creativecommons.org/licenses/by-sa/4.0/
+# 
+# Referenced works:
+# CEDICT - Copyright (C) 1997, 1998 Paul Andrew Denisowski
+# 
+# CC-CEDICT can be downloaded from:
+# https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+# 
+# Additions and corrections can be sent through:
+# https://cc-cedict.org/editor/editor.php
+# 
+# For more information about CC-CEDICT see:
+# https://cc-cedict.org/wiki/
+# 
+#! version=1
+#! subversion=0
+#! format=ts
+#! charset=UTF-8
+#! entries=125397
+#! publisher=MDBG
+#! license=https://creativecommons.org/licenses/by-sa/4.0/
+#! date=2026-11-09T04:23:50Z
+#! time=1794198230
+T恤 T恤 [T xu4] /(loanword) T-shirt/
+一會兒 一会儿 [yi1 hui4 r5] /a moment/a while/in a moment/now...now.../also pr. [yi1 hui3 r5]/
+一點 一点 [yi1 dian3] /a bit; a little bit/(used in negative expressions) (not) the least bit/(after an adjective, used to form the comparative) a bit more, -er/a point (in a discussion etc)/(calligraphy) dot stroke (、)/one o'clock (abbr. for 一點鍾|一点钟[yi1 dian3 zhong1])/
+一點兒 一点儿 [yi1 dian3 r5] /erhua variant of 一點|一点[yi1 dian3]/
+中國人民政治協商會議 中国人民政治协商会议 [Zhong1 guo2 Ren2 min2 Zheng4 zhi4 Xie2 shang1 Hui4 yi4] /CPPCC (Chinese People's Political Consultative Conference)/
+乹 乾 [qian2] /old variant of 乾[qian2]/
+乾 乾 [Qian2] /surname Qian/
+乾 乾 [qian2] /one of the Eight Trigrams 八卦[ba1 gua4], symbolizing heaven/male principle/☰/ancient Chinese compass point: 315° (northwest)/
+亁 乾 [qian2] /variant of 乾[qian2]/
+交匯 交汇 [jiao1 hui4] /to flow together/confluence (of rivers, airflow, roads)/(international) cooperation/
+交彙 交汇 [jiao1 hui4] /variant of 交匯|交汇/to flow together/confluence (of rivers, airflow, roads)/(international) cooperation/
+什麼 什么 [shen2 me5] /what?/something; anything/
+仇 仇 [Qiu2] /surname Qiu/
+仇 仇 [chou2] /hatred/animosity/enmity/foe/enemy/to feel animosity toward (the wealthy, foreigners etc)/
+你 你 [ni3] /you (informal, as opposed to courteous 您[nin2])/
+你們 你们 [ni3 men5] /you (plural)/
+你好 你好 [ni3 hao3] /hello; hi/
+傍 傍 [bang4] /near/approaching/to depend on/(slang) to have an intimate relationship with sb/Taiwan pr. [pang2], [bang1], [bang4]/
+兒 儿 [er2] /child/son/
+兒 儿 [r5] /non-syllabic diminutive suffix/retroflex final/
+兙 兙 [shi2ke4] /(old) contracted variant of 十克[shi2 ke4]/
+冼 冼 [Xian3] /surname Xian/
+出差 出差 [chu1 chai1] /to go on an official or business trip/
+友 友 [you3] /friend/
+可不 可不 [ke3 bu5] /see 可不是[ke3 bu5 shi4]/
+可不是 可不是 [ke3 bu5 shi4] /(coll.) exactly!; indeed; that's for sure/
+咊 和 [he2] /old variant of 和[he2]/
+和 和 [He2] /surname He/
+和 和 [he2] /(joining two nouns) and; together with; with (Taiwan pr. [han4])/(math.) sum/to make peace/(sports) to draw; to tie/(bound form) harmonious/(bound form) Japan; Japanese/
+和 和 [he4] /to compose a poem in reply (to sb's poem) using the same rhyme sequence/to join in the singing/to chime in with others/
+和 和 [hu2] /to complete a set in mahjong or playing cards/
+和 和 [huo2] /to combine a powdery substance (flour, plaster etc) with water/Taiwan pr. [huo4]/
+和 和 [huo4] /to mix (ingredients) together/to blend/classifier for rinses of clothes/classifier for boilings of medicinal herbs/
+和平 和平 [he2 ping2] /peace/peaceful/
+和麵 和面 [huo2 mian4] /to knead dough/
+哥們 哥们 [ge1 men5] /(coll.) dude; buddy; bro/
+哥們兒 哥们儿 [ge1 men5 r5] /erhua form of 哥們|哥们[ge1 men5]/
+哪兒 哪儿 [na3 r5] /where?/wherever; anywhere; somewhere/(used in rhetorical questions) how can ...?; how could ...?/
+啥 啥 [sha2] /dialectal equivalent of 什麼|什么[shen2 me5]/also pr. [sha4]/
+單 单 [Shan4] /surname Shan/
+單 单 [chan2] /used in 單于|单于[chan2 yu2]/
+單 单 [dan1] /bill/list/form/single/only/sole/odd number/CL:個|个[ge4]/
+圾 圾 [ji1] /used in 垃圾[la1 ji1]/Taiwan pr. [se4]/
+垃 垃 [la1] /used in 垃圾[la1 ji1]/Taiwan pr. [le4]/
+垃圾 垃圾 [la1 ji1] /trash/refuse/garbage/(coll.) of poor quality/Taiwan pr. [le4 se4]/
+大部分 大部分 [da4 bu4 fen5] /the greater part; the majority; most/Taiwan pr. [da4bu4fen4]/
+女 女 [nu:3] /female/woman/daughter/
+女 女 [ru3] /old variant of 汝[ru3]/
+妳 你 [ni3] /you (Note: In Taiwan, 妳 is used to address females, but in mainland China, it is not commonly used. Instead, 你 is used to address both males and females.)/
+媽 妈 [ma1] /ma/mom/mother/
+媽媽 妈妈 [ma1 ma5] /mama/mommy/mother/CL:個|个[ge4],位[wei4]/
+子 子 [zi3] /son/child/seed/egg/small thing/1st earthly branch: 11 p.m.–1 a.m., midnight, 11th solar month (7th December to 5th January), year of the rat/viscount, fourth of five orders of nobility 五等爵位[wu3 deng3 jue2 wei4]/ancient Chinese compass point: 0° (north)/subsidiary; subordinate; (prefix) sub-/
+子 子 [zi5] /noun suffix, as in 椅子[yi3 zi5] "chair"/
+孩子 孩子 [hai2 zi5] /child/
+寕 宁 [ning4] /old variant of 寧|宁[ning4]/
+寧 宁 [Ning2] /abbr. for Ningxia Hui Autonomous Region 寧夏回族自治區|宁夏回族自治区[Ning2 xia4 Hui2 zu2 Zi4 zhi4 qu1]/abbr. for Nanjing 南京[Nan2 jing1]/surname Ning/
+寧 宁 [ning2] /peaceful/to pacify/to visit (one's parents etc)/
+寧 宁 [ning4] /would rather/to prefer/how (emphatic)/Taiwan pr. [ning2]/
+師傅 师傅 [shi1 fu5] /master/qualified worker/respectful form of address for older men/CL:個|个[ge4],位[wei4],名[ming2]/
+師父 师父 [shi1 fu5] /used for 師傅|师傅 (in Taiwan)/master/qualified worker/
+廣州 广州 [Guang3 zhou1] /see 廣州市|广州市[Guang3 zhou1 Shi4]/
+廣州市 广州市 [Guang3 zhou1 Shi4] /Guangzhou, sub-provincial city and capital of Guangdong Province 廣東省|广东省[Guang3 dong1 Sheng3]/
+政協 政协 [Zheng4 Xie2] /CPPCC (Chinese People's Political Consultative Conference)/abbr. of 中國人民政治協商會議|中国人民政治协商会议[Zhong1 guo2 Ren2 min2 Zheng4 zhi4 Xie2 shang1 Hui4 yi4]/
+日期 日期 [ri4 qi1] /date/
+是 是 [shi4] /to be (followed by substantives only)/correct; right; true/(respectful acknowledgement of a command) very well/(adverb for emphatic assertion)/
+昰 是 [shi4] /variant of 是[shi4]/
+書記 书记 [shu1 ji5] /secretary (head of a Communist Party or Communist Youth League organization)/clerk; scribe/
+朋友 朋友 [peng2 you5] /friend/CL:個|个[ge4],位[wei4]/
+朞 期 [qi1] /variant of 期[qi1]/period/cycle/
+期 期 [qi1] /a period of time/phase/stage/classifier for issues of a periodical, courses of study/time/term/period/to hope/Taiwan pr. [qi2]/
+桌子 桌子 [zhuo1 zi5] /table/desk/CL:張|张[zhang1],套[tao4]/
+檸 柠 [ning2] /used in 檸檬|柠檬[ning2 meng2]/
+檸檬 柠檬 [ning2 meng2] /lemon/
+殷 殷 [Yin1] /surname Yin/dynasty name at the end the Shang dynasty, after its move to Yinxu 殷墟[Yin1 xu1] in present-day Henan/
+殷 殷 [yan1] /dark red/
+殷 殷 [yin1] /flourishing/abundant/earnest/hospitable/
+殷 殷 [yin3] /roll of thunder/
+爸爸 爸爸 [ba4 ba5] /(coll.) father; dad/CL:位[wei4]/
+玻 玻 [bo1] /see 玻璃[bo1 li5]/
+玻璃 玻璃 [bo1 li5] /glass/CL:張|张[zhang1],塊|块[kuai4]/(slang) male homosexual/
+甯 宁 [ning2] /variant of 寧|宁[ning2]/
+知道 知道 [zhi1 dao4] /to know; to become aware of/also pr. [zhi1dao5]/
+綠 绿 [lu4] /used in names/
+綠 绿 [lu:4] /green/(slang) (derived from 綠帽子|绿帽子[lu:4 mao4 zi5]) to cheat on (one's spouse or boyfriend or girlfriend)/
+花 花 [Hua1] /surname Hua/
+花 花 [hua1] /flower/blossom/CL:朵[duo3],支[zhi1],束[shu4],把[ba3],盆[pen2],簇[cu4]/fancy pattern/florid/to spend (money, time)/(coll.) lecherous/lustful/
+花兒 花儿 [hua1 er2] /style of folk song popular in Gansu, Qinghai and Ningxia/CL:首[shou3]/
+花兒 花儿 [hua1 r5] /erhua variant of 花[hua1]/
+芲 花 [hua1] /old variant of 花[hua1]/
+蘤 花 [hua1] /variant of 花[hua1]/flower/blossom/also pr. [wei3]/
+行 行 [hang2] /(bound form) row; line/(bound form) line of business; trade; profession/(bound form) commercial firm/(bound form) to rank (first, second etc) among one's siblings (by age)/(in data tables) row; (Tw) column/classifier for rows or lines/
+行 行 [heng2] /used in 道行[dao4 heng2]/
+行 行 [xing2] /(bound form) to walk; to go; to travel/(literary) trip; journey; visit/(bound form) temporary; makeshift/(bound form) current; in circulation/(bound form) to do; to perform/capable; competent/all right; OK!; will do/behavior; conduct (Taiwan pr. [xing4])/(literary) about to; soon/
+行為 行为 [xing2 wei2] /action; conduct; behavior; activity/
+行長 行长 [hang2 zhang3] /bank president/
+讎 仇 [chou2] /variant of 仇[chou2]/
+讐 仇 [chou2] /variant of 仇[chou2]/
+迷你 迷你 [mi2 ni3] /(loanword) mini-; miniature; very small/
+部分 部分 [bu4 fen5] /part; portion; piece/Taiwan pr. [bu4fen4]/
+重 重 [chong2] /to repeat/repetition/again/re-/classifier: layer/
+重 重 [zhong4] /heavy/serious/to attach importance to/
+頭 头 [tou2] /head/hair style/the top/end/beginning or end/a stub/remnant/chief/boss/side/aspect/first/leading/classifier for pigs or livestock/CL:個|个[ge4]/
+頭 头 [tou5] /suffix for nouns/
+餡兒餅 馅儿饼 [xian4 r5 bing3] /erhua variant of 餡餅|馅饼[xian4 bing3]/
+餡餅 馅饼 [xian4 bing3] /meat pie/pie/pasty/
+龢 和 [he2] /(literary) harmonious (variant of 和[he2])/
+不是 不是 [bu4 shi4] /no/is not/not/
+不是 不是 [bu4 shi5] /fault; blame/
+什麼 什么 [shen2 me5] /what?/something; anything/
+吐嘈 吐嘈 [tu4 cao2] /variant of 吐槽[tu4 cao2]/
+吐槽 吐槽 [tu3 cao2] /(coll.) to complain humorously; to gripe about (sth) in a teasing way/also pr. [tu4cao2]/
+哥們 哥们 [ge1 men5] /(coll.) dude; buddy; bro/
+哥們兒 哥们儿 [ge1 men5 r5] /erhua form of 哥們|哥们[ge1 men5]/
+啥 啥 [sha2] /dialectal equivalent of 什麼|什么[shen2 me5]/also pr. [sha4]/
+嘈 嘈 [cao2] /bustling/tumultuous/noisy/
+嘈雜 嘈杂 [cao2 za2] /noisy; clamorous/
+嘈雜聲 嘈杂声 [cao2 za2 sheng1] /noise/din/
+地方 地方 [di4 fang1] /region/regional (away from the central administration)/local/
+地方 地方 [di4 fang5] /place; location; area; space; territory/aspect; part/CL:處|处[chu4]/
+學問 学问 [xue2 wen4] /learning; knowledge; scholarship/a body of specialized knowledge (CL:門|门[men2]); (fig.) any activity that demands expertise, skill or experience (e.g. gathering forensic evidence, selecting clothing, managing relationships)/
+應 应 [Ying1] /surname Ying/Taiwan pr. [Ying4]/
+應 应 [ying1] /to agree (to do sth)/should/ought to/must/(legal) shall/
+應 应 [ying4] /to answer/to respond/to comply with/to deal or cope with/
+應當 应当 [ying1 dang1] /should; ought to/
+東西 东西 [dong1 xi1] /east and west/
+東西 东西 [dong1 xi5] /thing/stuff/person/CL:個|个[ge4],件[jian4]/
+決定 决定 [jue2 ding4] /to decide; to determine; to make up one's mind/decision (CL:個|个[ge4],項|项[xiang4])/
+竺 竺 [Zhu2] /surname Zhu/abbr. for 天竺[Tian1 zhu2], India (esp. in Tang or Buddhist context)/(archaic) Buddhism/
+竺 竺 [du3] /variant of 篤|笃[du3]/
+篤 笃 [du3] /(bound form) sincere; genuine/(bound form) (of an illness) serious/
+結果 结果 [jie1 guo3] /to bear fruit/
+結果 结果 [jie2 guo3] /outcome; result; consequence/in the end; as a result/to kill; to dispatch/
+署 署 [shu3] /office/bureau/(Taiwan pr. [shu4]) to sign/to arrange/
+老子 老子 [Lao3 zi3] /Laozi or Lao-tze (c. 500 BC), Chinese philosopher, the founder of Taoism/the sacred book of Daoism, 道德經|道德经[Dao4 de2 jing1] by Laozi/
+老子 老子 [lao3 zi5] /father/daddy/"I, your father" (in anger, or out of contempt)/I (used arrogantly or jocularly)/
+誰 谁 [shei2] /who/also pr. [shui2]/
+部署 部署 [bu4 shu3] /to dispose/to deploy/deployment/
+鑰 钥 [yue4] /key/also pr. [yao4]/
+長 长 [chang2] /long/(bound form) length/(bound form) strong point; forte/(bound form) to be good at/(literary) surplus; spare (Taiwan pr. [zhang4])/
+長 长 [zhang3] /chief/head/elder/to grow/to develop/to increase/to enhance/
+長期 长期 [chang2 qi1] /long-term; for a protracted period/
+㳒 法 [fa3] /variant of 法[fa3]/
+勞碌 劳碌 [lao2 lu4] /to work hard/to toil/
+媒 媒 [mei2] /medium/intermediary/matchmaker/go-between/abbr. for 媒體|媒体[mei2 ti3], media, esp. news media/
+媒體 媒体 [mei2 ti3] /media, esp. news media/
+庸碌 庸碌 [yong1 lu4] /mediocre/
+忙碌 忙碌 [mang2 lu4] /busy; bustling/
+想法 想法 [xiang3 fa3] /way of thinking; opinion; notion/to think of a way (to do sth)/
+扭曲 扭曲 [niu3 qu1] /to twist/to warp/to distort/
+方法 方法 [fang1 fa3] /method; way; technique; procedure/
+曲 曲 [Qu1] /surname Qu/
+曲 曲 [qu1] /bent/crooked/wrong/
+曲 曲 [qu3] /tune/song/CL:支[zhi1]/
+曲線 曲线 [qu1 xian4] /curve/curved line/indirect/in a roundabout way/
+朝鮮 朝鲜 [Chao2 xian3] /North Korea/Korea as geographic term/Taiwan pr. [Chao2xian1]/
+法 法 [Fa3] /France/French/abbr. for 法國|法国[Fa3 guo2]/Taiwan pr. [Fa4]/
+法 法 [fa3] /law/method/way/to emulate/(Buddhism) dharma/(abbr. for 法家[Fa3 jia1]) the Legalists/(physics) farad (abbr. for 法拉[fa3 la1])/
+法國 法国 [Fa3 guo2] /France/
+法律 法律 [fa3 lu:4] /law/CL:條|条[tiao2], 套[tao4], 個|个[ge4]/
+灋 法 [fa3] /old variant of 法[fa3]/law/
+疏散 疏散 [shu1 san3] /idle; leisurely; laid-back/Taiwan pr. [shu1san4]/
+疏散 疏散 [shu1 san4] /to scatter; to disperse; to evacuate/scattered; sparse/
+碌 碌 [liu4] /used in 碌碡[liu4 zhou5]/Taiwan pr. [lu4]/
+碌 碌 [lu4] /used in 勞碌|劳碌[lao2 lu4], 忙碌[mang2 lu4] and 碌碌[lu4 lu4]/used in 庸碌[yong1 lu4] and 碌碌[lu4 lu4]/used in 骨碌[gu1 lu5]/
+碌碌 碌碌 [lu4 lu4] /ordinary; commonplace/busy; bustling about/
+碌碡 碌碡 [liu4 zhou5] /stone roller (for threshing grain, leveling ground etc)/Taiwan pr. [lu4 du2]/
+磟 碌 [liu4] /variant of 碌[liu4]/
+辦法 办法 [ban4 fa3] /way of handling sth; means; measure; (practical) solution to a problem/CL:條|条[tiao2]/
+酒麴 酒曲 [jiu3 qu1] /brewer's yeast/
+骨碌 骨碌 [gu1 lu5] /to roll rapidly; to spin/Taiwan pr. [gu2lu5]/
+麯 曲 [qu1] /variant of 麴|曲[qu1]/
+麴 曲 [qu1] /fermentation starter; leaven (molds, yeasts or bacteria used in fermenting soy products or brewing etc)/Taiwan pr. [qu2]/
+來 来 [lai2] /to come/(used as a substitute for a more specific verb)/hither (directional complement for motion toward the speaker, as in 回來|回来[hui2 lai5])/ever since (as in 自古以來|自古以来[zi4 gu3 yi3 lai2])/for the past (amount of time)/(prefix) the coming ...; the next ... (as in 來世|来世[lai2 shi4])/(between two verbs) in order to/(after a round number) approximately/(used after 得[de2] to indicate possibility, as in 談得來|谈得来[tan2 de5 lai2], or after 不[bu4] to indicate impossibility, as in 吃不來|吃不来[chi1 bu5 lai2])/
+出來 出来 [chu1 lai2] /to come out/to appear/to arise/
+出來 出来 [chu5 lai5] /(after a verb, indicates coming out, completion of an action, or ability to discern or detect)/
+過來 过来 [guo4 lai2] /to come over/to manage/to handle/to be able to take care of/
+過來 过来 [guo4 lai5] /see 過來|过来[guo4 lai2]/
+分 分 [fen1] /to divide; to separate/to distribute; to allocate/to distinguish (good and bad)/(bound form) branch of (an organization); sub- (as in 分局[fen1 ju2])/fraction/one tenth (of certain units)/unit of length equivalent to 0.33 cm/minute (unit of time)/minute (angular measurement unit)/a point (in sports or games)/0.01 yuan (unit of money)/
+分 分 [fen4] /part/share/ingredient/component/
+匙 匙 [chi2] /spoon/
+匙 匙 [shi5] /used in 鑰匙|钥匙[yao4 shi5]/
+發 发 [fa1] /to send out/to show (one's feeling)/to issue/to develop/to make a bundle of money/classifier for gunshots (rounds)/
+起來 起来 [qi3 lai5] /to stand up; to get up/also pr. [qi3lai2]/
+起來 起来 [qi5 lai5] /(after a verb) indicating the beginning and continuation of an action or a state/indicating an upward movement (e.g. after 站[zhan4])/indicating completion/(after a perception verb, e.g. 看[kan4]) expressing preliminary judgment/also pr. [qi3lai5]/
+鑰匙 钥匙 [yao4 shi5] /key/CL:把[ba3]/
+頭髮 头发 [tou2 fa5] /hair (on the head)/
+髮 发 [fa4] /hair/Taiwan pr. [fa3]/
+即可 即可 [ji2 ke3] /equivalent to 就可以/can then (do sth)/can immediately (do sth)/(do sth) and that will suffice/
+剛才 刚才 [gang1 cai2] /just now/a moment ago/
+剛纔 刚才 [gang1 cai2] /just now (variant of 剛才|刚才[gang1 cai2])/
+香煙 香烟 [xiang1 yan1] /smoke from incense (burned as an offering to one's ancestors); (fig.) continuation of family line/cigarette (CL:支[zhi1],條|条[tiao2],根[gen1],包[bao1],盒[he2])/
+香菸 香烟 [xiang1 yan1] /cigarette (CL:支[zhi1],條|条[tiao2],根[gen1],包[bao1],盒[he2]) (variant of 香煙|香烟[xiang1 yan1])/
+痳 痳 [lin2] /hernia/urinary hesitancy/erroneous variant of 痲[ma2]/
+登錄 登录 [deng1 lu4] /to register/to log in/
+登陸 登陆 [deng1 lu4] /to land/to come ashore/to make landfall (of typhoon etc)/to log in (frequently used erroneous variant of 登錄|登录[deng1 lu4])/
+週日 周日 [Zhou1 ri4] /Sunday/
+週日 周日 [zhou1 ri4] /(dialect) weekday/
+鍊 链 [lian4] /(bound form) chain (variant of 鏈|链[lian4]) (In Taiwan, 鍊 is often preferred for physical chains, e.g. 項鍊|项链[xiang4 lian4] and 鐵鍊|铁链[tie3 lian4].)/
+鏈 链 [lian4] /(bound form) chain/cable length (nautical unit equal to 185.2 m)/
+閑 闲 [xian2] /enclosure/(variant of 閒|闲[xian2]) idle/unoccupied/leisure/
+閒 闲 [xian2] /idle/unoccupied/leisure/
+T裇 T裇 [T xu4] /variant of T恤[T xu4]/
+十一 十一 [Shi2 Yi1] /PRC National Day (October 1st)/
+十一 十一 [shi2 yi1] /eleven/11/
+塔 塔 [ta3] /pagoda (abbr. for 塔婆[ta3 po2], a loanword from Sanskrit stūpa); tower; pylon (CL:座[zuo4])/(loanword) (pastry) tart/
+央視 央视 [Yang1 shi4] /China Central Television (CCTV), abbr. for 中國中央電視台|中国中央电视台[Zhong1 guo2 Zhong1 yang1 Dian4 shi4 tai2]/
+福爾摩斯 福尔摩斯 [Fu2 er3 mo2 si1] /Sherlock Holmes, 歇洛克·福爾摩斯|歇洛克·福尔摩斯[Xie1 luo4 ke4 · Fu2 er3 mo2 si1]/
+女排 女排 [nu:3 pai2] /women's volleyball/abbr. for 女子排球/
+琵 琵 [pi2] /see 琵琶, pipa lute/
+警局 警局 [jing3 ju2] /police department/police station/abbr. of 警察局/
+以 以 [Yi3] /abbr. for Israel 以色列[Yi3 se4 lie4]/
+以 以 [yi3] /to use/by means of/according to/in order to/because of/at (a certain date or place)/
+吶 呐 [na4] /battle cry/
+吶 呐 [na5] /sentence-final particle (abbr. for 呢啊[ne5 a5] or variant of 哪[na5])/
+埃 埃 [Ai1] /abbr. for Egypt 埃及[Ai1 ji2] or Ethiopia 埃塞俄比亞|埃塞俄比亚[Ai1 sai4 e2 bi3 ya4]/
+蘇 苏 [Su1] /surname Su/abbr. for Soviet Union 蘇維埃|苏维埃[Su1 wei2 ai1] or 蘇聯|苏联[Su1 lian2]/abbr. for Jiangsu 江蘇|江苏[Jiang1 su1]/abbr. for Suzhou 蘇州|苏州[Su1 zhou1]/
+園 园 [Yuan2] /surname Yuan/
+園 园 [yuan2] /land used for growing plants/site used for public recreation/abbr. for a place ending in 園|园, such as a botanical garden 植物園|植物园, kindergarten 幼兒園|幼儿园 etc/
+烏 乌 [Wu1] /abbr. for country names that begin with 烏|乌[wu1]: Ukraine 烏克蘭|乌克兰[Wu1 ke4 lan2], Uzbekistan 烏茲別克斯坦|乌兹别克斯坦[Wu1 zi1 bie2 ke4 si1 tan3] etc/surname Wu/
+烏 乌 [wu1] /crow/black/
+烏 乌 [wu4] /used in 烏拉|乌拉[wu4 la5]/used in 烏拉草|乌拉草[wu4 la5 cao3]/
+字母詞 字母词 [zi4 mu3 ci2] /word that contains one or more letters of an alphabet (e.g. HSK, PK, WTO, PO文, PM2.5, γ射線|γ射线[γ she4 xian4])/
+而言 而言 [er2 yan2] /(typically preceded by 就…[jiu4 xx5] or 對…|对…[dui4 xx5] etc) as far as ... is concerned; speaking in terms of .../
+除了 除了 [chu2 le5] /apart from; besides; in addition to (used to exclude, as in 除了他，誰也沒來|除了他，谁也没来[chu2 le5 ta1 , shei2 ye3 mei2 lai2] "apart from him, nobody came", or to include, as in 除了英語，他也會法語|除了英语，他也会法语[chu2 le5 Ying1 yu3 , ta1 ye3 hui4 Fa3 yu3] "in addition to English, he also knows French")/(used to introduce one of two habitual alternatives in the pattern 除了[chu2 le5] + A + 就是[jiu4 shi4] + B, "either A or B")/
+聲符 声符 [sheng1 fu2] /phonetic component of a Chinese character (e.g. the component 青[qing] in 清[qing1])/
+韜略 韬略 [tao1 lu:e4] /military strategy/military tactics/originally refers to military classics Six Secret Teachings 六韜|六韬[Liu4 tao1] and Three Strategies 三略[San1 lu:e4]/

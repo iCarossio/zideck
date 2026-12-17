@@ -1,0 +1,18 @@
+{
+  "name": "Kokoro-82M v1.1-zh",
+  "url": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+  "revision": "01e7505bd6a7a2ac4975463114c3a7650a9f7218",
+  "voice": "zf_003",
+  "fallback_voices": ["zf_002", "zm_011"],
+  "sha256": "b1d8410fa44dfb5c15471fd6c4225ea6b4e9ac7fa03c98e8bea47a9928476e2b",
+  "licence": "Apache 2.0",
+  "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "licence_evidence": {
+    "quote": "license: apache-2.0",
+    "where": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh/blob/01e7505bd6a7a2ac4975463114c3a7650a9f7218/README.md"
+  },
+  "credit": "Kokoro by hexgrad, with Mandarin training data contributed by LongMaoData.",
+  "shipped": true,
+  "non_commercial": false,
+  "role": "Source of generated AAC audio. Model weights and voice tensors stay in the build cache."
+}

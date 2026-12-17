@@ -1,0 +1,604 @@
+import Foundation
+
+public actor SessionEngine {
+    private static let characterBatchSize = 20
+    private static let introductionGap = 3
+
+    public struct Activity: Sendable {
+        public fileprivate(set) var done = 0
+        public fileprivate(set) var total = 0
+        public fileprivate(set) var reviewed = 0
+        public fileprivate(set) var introduced = 0
+        public fileprivate(set) var again = 0
+    }
+
+    public struct Summary: Sendable {
+        public let due: Int
+        public let newAvailable: Int
+        public let learned: Int
+        public let inProgress: Int
+        public let total: Int
+        public let nextDue: Date?
+        public let isLocked: Bool
+        public let hasResumableWork: Bool
+        public let characterBatch: (number: Int, ranks: ClosedRange<Int>)?
+    }
+
+    private struct Tally: Codable {
+        private let scopeIDs: Set<ItemID>?
+        private let ignoresWordLock: Bool
+        let total: Int
+        var unpassed: Set<ItemID>
+        var reviewed = 0
+        var introduced = 0
+        var again = 0
+
+        init(scope: SessionScope, planned: Set<ItemID> = []) {
+            if case let .cards(ids, _) = scope {
+                scopeIDs = ids
+            } else {
+                scopeIDs = nil
+            }
+            ignoresWordLock = scope.ignoresWordLock
+            total = planned.count
+            unpassed = planned
+        }
+
+        var scope: SessionScope {
+            scopeIDs.map { .cards($0, ignoreLock: ignoresWordLock) } ?? .all
+        }
+
+        var activity: Activity {
+            Activity(done: total - unpassed.count, total: total, reviewed: reviewed,
+                     introduced: introduced, again: again)
+        }
+    }
+
+    private struct StoredCheckpoint: Codable {
+        var session: SessionCheckpoint
+        var deferredIntroduction: SessionCheckpoint.Presentation?
+        var tally: Tally?
+
+        private enum CodingKeys: String, CodingKey {
+            case deferredIntroduction
+            case tally
+        }
+
+        init(session: SessionCheckpoint, deferredIntroduction: SessionCheckpoint.Presentation? = nil,
+             tally: Tally? = nil) {
+            self.session = session
+            self.deferredIntroduction = deferredIntroduction
+            self.tally = tally
+        }
+
+        init(payload: Data?) throws {
+            self = try payload.map { try JSONDecoder().decode(Self.self, from: $0) }
+                ?? Self(session: SessionCheckpoint())
+        }
+
+        init(from decoder: any Decoder) throws {
+            session = try SessionCheckpoint(from: decoder)
+            let values = try decoder.container(keyedBy: CodingKeys.self)
+            deferredIntroduction = try values.decodeIfPresent(
+                SessionCheckpoint.Presentation.self, forKey: .deferredIntroduction
+            )
+            tally = try values.decodeIfPresent(Tally.self, forKey: .tally)
+        }
+
+        func encode(to encoder: any Encoder) throws {
+            // Keep the existing checkpoint fields at the top level.
+            try session.encode(to: encoder)
+            var values = encoder.container(keyedBy: CodingKeys.self)
+            try values.encodeIfPresent(deferredIntroduction, forKey: .deferredIntroduction)
+            try values.encodeIfPresent(tally, forKey: .tally)
+        }
+    }
+
+    private struct Run {
+        let session: Session
+        let available: Set<ItemID>
+        let characterBatchIDs: Set<ItemID>?
+        let introducedCharacters: Set<ItemID>
+        var states: [ItemID: CardState]
+        var due: ArraySlice<CardState>
+        var new: ArraySlice<ContentRow>
+        var checkpoint: SessionCheckpoint
+        var payload: Data?
+        var deferredIntroduction: SessionCheckpoint.Presentation?
+        var replayIntroduction = false
+        var dailyLimitReached = false
+        var tally: Tally
+
+        var kind: ItemKind { session.kind }
+    }
+
+    private let content: ContentStore
+    private let progress: ProgressStore
+    private let fsrs: FSRS
+    private let clock: any Clock
+    private let meaningMatcher: MeaningMatcher
+
+    private var active: Run?
+    private var completed = Activity()
+    private var inputs: (pinyin: String, meaning: String)?
+    private var ranked: [ItemKind: [ContentRow]] = [:]
+    private var wordCharacters: [ItemID: Set<ItemID>] = [:]
+
+    public init(
+        content: ContentStore,
+        progress: ProgressStore,
+        fsrs: FSRS = FSRS(),
+        clock: any Clock = SystemClock(),
+        meaningMatcher: MeaningMatcher = MeaningMatcher()
+    ) {
+        self.content = content
+        self.progress = progress
+        self.fsrs = fsrs
+        self.clock = clock
+        self.meaningMatcher = meaningMatcher
+    }
+
+    public func summary(
+        kind: ItemKind,
+        scope: SessionScope = .all,
+        at date: Date? = nil
+    ) throws -> Summary {
+        let now = date ?? clock.now
+        let saved = try progress.sessionProgress(kind: kind, now: now)
+        let rows = rankedRows(kind: kind, scope: scope)
+        let available = Set(rows.map(\.id))
+        let limit = Self.remainingDailyLimit(kind: kind, settings: saved.settings, introduced: saved.introducedToday)
+        let stored = try restoredCheckpoint(kind: kind, scope: scope, saved: saved, available: available)
+        let checkpoint = stored.session
+        let new = pickNewCards(
+            rows: rows, progress: saved, scope: scope, limit: limit, characterBatch: checkpoint.characterBatch
+        )
+        let hasResumableWork = checkpoint.current != nil || stored.deferredIntroduction != nil
+            || checkpoint.followUps.contains { available.contains($0.id) }
+            || checkpoint.known.contains { available.contains($0) && saved.states[$0]?.status == .learning }
+        let scheduled = saved.states.values.filter { $0.status != .new && available.contains($0.item) }
+        let isLocked = kind == .word && !rows.isEmpty && scheduled.isEmpty && new.isEmpty
+            && (limit > 0 || pickNewCards(rows: rows, progress: saved, scope: scope, limit: 1).isEmpty)
+        var characterBatch: (number: Int, ranks: ClosedRange<Int>)?
+        if kind == .character, let first = new.first, let last = ranked[kind]?.last {
+            let batch = Self.characterBatch(for: first)
+            let start = batch * Self.characterBatchSize + 1
+            characterBatch = (batch + 1, start...min(start + Self.characterBatchSize - 1, last.rank))
+        }
+        let learned = scheduled.count { $0.status == .learned }
+        return Summary(
+            due: scheduled.count { $0.due <= now },
+            newAvailable: new.count,
+            learned: learned,
+            inProgress: scheduled.count - learned,
+            total: rows.count,
+            nextDue: scheduled.lazy.map(\.due).filter { $0 > now }.min(),
+            isLocked: isLocked,
+            hasResumableWork: hasResumableWork,
+            characterBatch: characterBatch
+        )
+    }
+
+    @discardableResult
+    public func start(kind: ItemKind, scope: SessionScope = .all) throws -> Session {
+        let now = clock.now
+        let saved = try progress.sessionProgress(kind: kind, now: now)
+        let rows = rankedRows(kind: kind, scope: scope)
+        let available = Set(rows.map(\.id))
+        let storedCheckpoint = try restoredCheckpoint(kind: kind, scope: scope, saved: saved, available: available)
+        var checkpoint = storedCheckpoint.session
+
+        let pending = Set(checkpoint.followUps.map(\.id) + checkpoint.known)
+        let due = pickDueCards(
+            states: saved.states,
+            available: available.subtracting(pending),
+            now: now
+        ).filter { $0.item != checkpoint.current?.id }
+        let limit = Self.remainingDailyLimit(kind: kind, settings: saved.settings, introduced: saved.introducedToday)
+        let new = pickNewCards(
+            rows: rows, progress: saved, scope: scope, limit: limit, characterBatch: checkpoint.characterBatch
+        )
+        if kind == .character, checkpoint.characterBatch == nil, let first = new.first {
+            checkpoint.characterBatch = Self.characterBatch(for: first)
+            checkpoint.characterBatchScope = scope == .all ? nil : available
+        }
+        let characterBatchIDs = checkpoint.characterBatch.map { batch in
+            Set(rows.lazy.filter { Self.characterBatch(for: $0) == batch }.map(\.id))
+        }
+
+        let session = Session(kind: kind, scope: scope)
+        var run = Run(
+            session: session,
+            available: available,
+            characterBatchIDs: characterBatchIDs,
+            introducedCharacters: saved.introducedCharacters,
+            states: saved.states,
+            due: due[...],
+            new: new[...],
+            checkpoint: checkpoint,
+            payload: saved.checkpoint,
+            deferredIntroduction: storedCheckpoint.deferredIntroduction,
+            replayIntroduction: checkpoint.current?.kind == .introduction,
+            tally: Tally(scope: scope)
+        )
+        if let tally = storedCheckpoint.tally, tally.scope == scope {
+            run.tally = tally
+        } else {
+            run.tally = Tally(scope: scope, planned: plannedCards(in: run, limit: limit))
+        }
+        try persist(&run)
+        active = run
+        inputs = nil
+        return session
+    }
+
+    private func plannedCards(in run: Run, limit: Int) -> Set<ItemID> {
+        var planned = Set(run.due.map(\.item))
+        planned.formUnion(run.checkpoint.followUps.lazy.map(\.id).filter { run.available.contains($0) })
+        if let id = run.checkpoint.current?.id { planned.insert(id) }
+        if let id = run.deferredIntroduction?.id { planned.insert(id) }
+
+        let known = run.checkpoint.known.filter { isEligibleKnown($0, in: run) && !planned.contains($0) }
+        let knownNew = known.filter { (run.states[$0]?.status ?? .new) == .new }
+        let knownQuizzes = knownNew.prefix(limit)
+        planned.formUnion(known.filter { run.states[$0]?.status == .learning })
+        planned.formUnion(knownQuizzes)
+        let newIDs = run.new.lazy.map(\.id).filter { !planned.contains($0) }
+        let introductions = Array(newIDs.prefix(limit - knownQuizzes.count))
+        planned.formUnion(introductions)
+        return planned
+    }
+
+    private func restoredCheckpoint(
+        kind: ItemKind, scope: SessionScope, saved: SessionProgress, available: Set<ItemID>
+    ) throws -> StoredCheckpoint {
+        var stored = try StoredCheckpoint(payload: saved.checkpoint)
+        stored.session.followUps.removeAll { followUp in
+            guard let state = saved.states[followUp.id] else { return true }
+            if let due = followUp.retryDate {
+                return (state.status != .learning && state.status != .lapsed) || state.due != due
+            }
+            return state.status != .learning || state.reps != 0
+        }
+        stored.session.known.removeAll { id in
+            guard let state = saved.states[id] else { return false }
+            return state.status != .new && (state.status != .learning || state.reps != 0)
+        }
+        if let deferred = stored.deferredIntroduction,
+           !available.contains(deferred.id) || saved.states[deferred.id] != deferred.state {
+            stored.deferredIntroduction = nil
+        }
+        if let current = stored.session.current {
+            if !available.contains(current.id) || saved.states[current.id] != current.state {
+                stored.session.current = nil
+            } else if kind == .word, scope.ignoresWordLock, current.kind == .introduction {
+                stored.deferredIntroduction = current
+                stored.session.current = nil
+            }
+        }
+        return stored
+    }
+
+    /// The introduction advances on the next call. A quiz stays current until committed.
+    public func next() throws -> Step? {
+        guard var run = active else { return nil }
+        if let current = run.checkpoint.current {
+            if current.kind != .introduction || run.replayIntroduction {
+                let item = try loadItem(current.id)
+                run.replayIntroduction = false
+                active = run
+                return current.step(for: item)
+            }
+            run.checkpoint.current = nil
+        }
+
+        let now = clock.now
+        while let (id, kind) = selectNext(in: &run, now: now) {
+            let item = try loadItem(id)
+            let previous = run.states[id]
+            let isNew = previous == nil || previous?.status == .new
+            var state = previous ?? CardState(item: id)
+            var update: SessionCardUpdate?
+            if isNew {
+                state.status = .learning
+                state.due = now
+                update = SessionCardUpdate(previous: previous, state: state, introducedAt: now)
+            }
+
+            var presented = run
+            if isNew {
+                presented.tally.introduced += 1
+            }
+            let current: SessionCheckpoint.Presentation
+            if kind == .introduction, let deferred = presented.deferredIntroduction, deferred.id == id {
+                current = deferred
+                presented.deferredIntroduction = nil
+            } else {
+                current = SessionCheckpoint.Presentation(kind: kind, state: state, shownAt: now)
+                presented.checkpoint.shown += 1
+                if kind == .introduction {
+                    presented.checkpoint.followUps.append(.init(
+                        id: id,
+                        timing: .afterSteps(presented.checkpoint.shown + Self.introductionGap)
+                    ))
+                }
+            }
+            presented.checkpoint.current = current
+            presented.states[id] = state
+            do {
+                try persist(&presented, update: update)
+            } catch SessionEngineError.dailyLimitReached {
+                run.dailyLimitReached = true
+                continue
+            }
+            active = presented
+            inputs = nil
+            return current.step(for: item)
+        }
+
+        // Only a scope that covers the batch's original scope can finish it.
+        if run.session.scope == .all || run.checkpoint.characterBatchScope?.isSubset(of: run.available) == true {
+            run.checkpoint.characterBatch = nil
+            run.checkpoint.characterBatchScope = nil
+        }
+        try persist(&run, keepingTally: false)
+        completed = run.tally.activity
+        active = nil
+        inputs = nil
+        return nil
+    }
+
+    /// Counts each planned card at its first passing quiz answer.
+    public func sessionProgress() -> Activity {
+        active?.tally.activity ?? completed
+    }
+
+    public func gradeIntervals(for item: Item) throws -> [Rating: TimeInterval] {
+        let current = try presentedQuiz(for: item.id)
+        let now = clock.now
+        return Dictionary(uniqueKeysWithValues: Rating.allCases.map { rating in
+            (rating, nextState(for: current, rating: rating, now: now).due.timeIntervalSince(now))
+        })
+    }
+
+    public func answer(item: Item, pinyin: String, meaning: String) -> AnswerVerdict {
+        let sound = Pinyin.check(input: pinyin, accepted: item.pronunciations)
+        // CC-CEDICT can group short alternatives in one gloss, separated by semicolons.
+        // Keep the full gloss and also let the matcher compare each alternative on its own.
+        let glosses = item.glosses.flatMap { gloss in
+            let alternatives = TextNormalizer.removingParentheticals(gloss.text).split(separator: ";")
+            guard alternatives.count > 1 else { return [gloss] }
+            return [gloss] + alternatives.map { Gloss(lang: gloss.lang, text: String($0), isPrimary: gloss.isPrimary) }
+        }
+        let definition = meaningMatcher.check(answer: meaning, glosses: glosses)
+        if let current = active?.checkpoint.current, current.id == item.id, current.kind != .introduction {
+            inputs = (pinyin, meaning)
+        }
+        return AnswerVerdict(
+            pinyin: sound.verdict,
+            meaning: definition.verdict,
+            note: sound.note,
+            toneMismatchSyllables: sound.toneMismatchSyllables,
+            matchedPronunciation: sound.matchedPronunciation
+        )
+    }
+
+    public func commit(
+        item: Item,
+        verdict: AnswerVerdict,
+        rating: Rating,
+        overridden: Bool
+    ) throws {
+        guard var run = active else {
+            throw SessionEngineError.quizNotPresented(item.id)
+        }
+        let current = try presentedQuiz(for: item.id)
+        let now = clock.now
+        let before = current.state
+        let isKnownQuiz = current.kind == .knownQuiz
+        let after = nextState(for: current, rating: rating, now: now)
+
+        let log = ReviewLog(
+            reviewedAt: now,
+            rating: rating,
+            pinyinInput: inputs?.pinyin ?? "",
+            meaningInput: inputs?.meaning ?? "",
+            pinyinVerdict: verdict.pinyin,
+            meaningVerdict: verdict.meaning,
+            overridden: overridden,
+            elapsedMS: Int(max(0, now.timeIntervalSince(current.shownAt)) * 1_000),
+            stateBefore: before,
+            stateAfter: after
+        )
+
+        let oldFollowUp = run.checkpoint.followUps.first { $0.id == item.id }
+        run.checkpoint.followUps.removeAll { $0.id == item.id }
+        run.checkpoint.known.removeAll { $0 == item.id }
+        // Each short step may prompt one repeat per session. A further failure at
+        // that step leaves it due at its scheduled time in a future session.
+        if !isKnownQuiz, after.status == .learning || after.status == .lapsed {
+            var retried = oldFollowUp?.retriedSteps ?? []
+            if retried.insert(after.step).inserted {
+                run.checkpoint.followUps.append(.init(id: item.id, timing: .at(after.due), retriedSteps: retried))
+            }
+        }
+        run.checkpoint.current = nil
+        run.states[item.id] = after
+        run.tally.reviewed += 1
+        if rating == .again {
+            run.tally.again += 1
+        } else {
+            run.tally.unpassed.remove(item.id)
+        }
+        try persist(&run, update: .init(previous: before, state: after, log: log))
+        active = run
+        inputs = nil
+    }
+
+    private func presentedQuiz(for id: ItemID) throws -> SessionCheckpoint.Presentation {
+        guard let current = active?.checkpoint.current, current.id == id, current.kind != .introduction else {
+            throw SessionEngineError.quizNotPresented(id)
+        }
+        return current
+    }
+
+    private func nextState(
+        for current: SessionCheckpoint.Presentation, rating: Rating, now: Date
+    ) -> CardState {
+        if current.kind == .knownQuiz && rating == .good {
+            return fsrs.next(state: current.state, rating: .easy, now: now)
+        }
+        return LearningSteps(fsrs: fsrs).next(state: current.state, rating: rating, now: now)
+    }
+
+    /// Queues a first quiz without displaying the answer. Starting a session
+    /// applies its scope, the character batch or word lock, and the daily allowance.
+    public func markKnown(item: Item) throws {
+        let kind = item.id.kind
+        let saved = try progress.sessionProgress(kind: kind, now: clock.now)
+        guard (saved.states[item.id]?.status ?? .new) == .new else { return }
+        _ = try loadItem(item.id)
+
+        if var run = active, run.kind == kind {
+            guard !run.checkpoint.known.contains(item.id) else { return }
+            run.checkpoint.known.append(item.id)
+            try persist(&run)
+            active = run
+        } else {
+            var checkpoint = try StoredCheckpoint(payload: saved.checkpoint)
+            guard !checkpoint.session.known.contains(item.id) else { return }
+            checkpoint.session.known.append(item.id)
+            _ = try persist(kind: kind, checkpoint: checkpoint, replacing: saved.checkpoint)
+        }
+    }
+
+    func pickDueCards(states: [ItemID: CardState], available: Set<ItemID>, now: Date) -> [CardState] {
+        states.values
+            .filter { $0.status != .new && $0.due <= now && available.contains($0.item) }
+            .sorted { ($0.due, $0.item.key) < ($1.due, $1.item.key) }
+    }
+
+    func pickNewCards(
+        rows: [ContentRow],
+        progress: SessionProgress,
+        scope: SessionScope,
+        limit: Int,
+        characterBatch: Int? = nil
+    ) -> [ContentRow] {
+        guard limit > 0 else { return [] }
+        var cards: [ContentRow] = []
+        var batch = characterBatch
+        for row in rows where scope.includes(row.id) && (progress.states[row.id]?.status ?? .new) == .new {
+            if row.id.kind == .character {
+                let rowBatch = Self.characterBatch(for: row)
+                let activeBatch = batch ?? rowBatch
+                if rowBatch < activeBatch { continue }
+                if rowBatch > activeBatch { break }
+                batch = activeBatch
+            }
+            guard isUnlocked(row.id, scope: scope, introduced: progress.introducedCharacters) else { continue }
+            cards.append(row)
+            if cards.count == limit { break }
+        }
+        return cards
+    }
+
+    private static func characterBatch(for row: ContentRow) -> Int {
+        (row.rank - 1) / characterBatchSize
+    }
+
+    static func remainingDailyLimit(kind: ItemKind, settings: UserSettings, introduced: Int) -> Int {
+        let limit = kind == .character ? settings.newCharactersPerDay : settings.newWordsPerDay
+        guard limit > introduced else { return 0 }
+        return limit - introduced
+    }
+
+    private func selectNext(
+        in run: inout Run,
+        now: Date
+    ) -> (ItemID, SessionCheckpoint.Presentation.Kind)? {
+        let followUps = run.checkpoint.followUps.filter { run.available.contains($0.id) }
+        let readyRetry = followUps.lazy.compactMap { followUp -> (id: ItemID, due: Date)? in
+            guard let due = followUp.retryDate, due <= now else { return nil }
+            return (followUp.id, due)
+        }.min { ($0.due, $0.id.key) < ($1.due, $1.id.key) }
+        if let retry = readyRetry,
+           run.due.first.map({ (retry.due, retry.id.key) < ($0.due, $0.item.key) }) ?? true {
+            return (retry.id, .quiz)
+        }
+        if let due = run.due.popFirst() { return (due.item, .quiz) }
+
+        if let introduction = run.deferredIntroduction { return (introduction.id, .introduction) }
+
+        if let known = run.checkpoint.known.first(where: { isEligibleKnown($0, in: run) }) {
+            return (known, .knownQuiz)
+        }
+
+        let spaced = followUps.first { $0.isSpaced(after: run.checkpoint.shown) }
+        if !run.dailyLimitReached {
+            // Leave enough introductions and quizzes to space the last few cards.
+            if run.new.count > Self.introductionGap, let spaced { return (spaced.id, .quiz) }
+            while let row = run.new.popFirst() {
+                if (run.states[row.id]?.status ?? .new) == .new {
+                    return (row.id, .introduction)
+                }
+            }
+        }
+        return (spaced ?? followUps.first).map { ($0.id, .quiz) }
+    }
+
+    private func isEligibleKnown(_ id: ItemID, in run: Run) -> Bool {
+        guard run.available.contains(id) else { return false }
+        if run.states[id]?.status == .learning { return true }
+        guard run.characterBatchIDs?.contains(id) ?? true else { return false }
+        return !run.dailyLimitReached && (run.states[id]?.status ?? .new) == .new
+            && isUnlocked(id, scope: run.session.scope, introduced: run.introducedCharacters)
+    }
+
+    private func rankedRows(kind: ItemKind, scope: SessionScope) -> [ContentRow] {
+        if ranked[kind] == nil {
+            ranked[kind] = kind == .character
+                ? content.characters(range: 1...Int.max)
+                : content.words(range: 1...Int.max)
+        }
+        return (ranked[kind] ?? []).filter { scope.includes($0.id) }
+    }
+
+    private func isUnlocked(_ id: ItemID, scope: SessionScope, introduced: Set<ItemID>) -> Bool {
+        guard id.kind == .word, !scope.ignoresWordLock else { return true }
+        let required = wordCharacters[id] ?? content.characterIDs(ofWord: id)
+        wordCharacters[id] = required
+        return required.isSubset(of: introduced)
+    }
+
+    private func loadItem(_ id: ItemID) throws -> Item {
+        guard let item = content.item(id) else { throw SessionEngineError.contentUnavailable(id) }
+        return item
+    }
+
+    private func persist(_ run: inout Run, update: SessionCardUpdate? = nil, keepingTally: Bool = true) throws {
+        run.payload = try persist(
+            kind: run.kind,
+            checkpoint: StoredCheckpoint(
+                session: run.checkpoint,
+                deferredIntroduction: run.deferredIntroduction,
+                tally: keepingTally ? run.tally : nil
+            ),
+            replacing: run.payload,
+            update: update
+        )
+    }
+
+    private func persist(
+        kind: ItemKind,
+        checkpoint: StoredCheckpoint,
+        replacing previous: Data?,
+        update: SessionCardUpdate? = nil
+    ) throws -> Data {
+        var checkpoint = checkpoint
+        checkpoint.session.revision = UUID()
+        let payload = try JSONEncoder().encode(checkpoint)
+        try progress.saveSessionCheckpoint(kind: kind, replacing: previous, with: payload, update: update)
+        return payload
+    }
+}

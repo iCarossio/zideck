@@ -1,0 +1,385 @@
+import HanziKit
+import XCTest
+
+@MainActor
+final class WordsUITests: XCTestCase {
+    func testFreshLockDropsAndDetailActionsSurviveRelaunch() throws {
+        let deck = try bundledDeck()
+        let app = launch(["-uiTestingPersistent", "-resetStore"])
+        openWords(in: app)
+        let initiallyLocked = try count("Locked", app: app)
+        XCTAssertEqual(initiallyLocked, deck.counts.wordCards)
+        XCTAssertGreaterThan(initiallyLocked, 0)
+        XCTAssertEqual(try count("New", app: app), 0)
+
+        app.buttons["Study words"].tap()
+        XCTAssertTrue(app.staticTexts["Nothing due"].waitForExistence(timeout: 10))
+        app.buttons["Done"].tap()
+
+        app.tabBars.firstMatch.buttons["Characters"].tap()
+        app.buttons["Study characters"].tap()
+        let gotIt = app.buttons["Got it"]
+        for _ in 0..<2 {
+            XCTAssertTrue(gotIt.waitForExistence(timeout: 5))
+            gotIt.tap()
+        }
+        let introduced = element("session-ruby", app: app)
+        XCTAssertTrue(introduced.waitForExistence(timeout: 5))
+        XCTAssertEqual(introduced.label, "是")
+        app.buttons["Close session"].tap()
+
+        openWords(in: app)
+        let fewerLocked = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value != %@", initiallyLocked.formatted()), object: filter("Locked", app: app)
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [fewerLocked], timeout: 10), .completed)
+        XCTAssertLessThan(try count("Locked", app: app), initiallyLocked)
+        XCTAssertGreaterThan(try count("New", app: app), 0)
+
+        filter("New", app: app).tap()
+        openWord("是的", in: app)
+        app.buttons["I already know this"].tap()
+        XCTAssertTrue(app.buttons["First quiz queued"].waitForExistence(timeout: 5))
+        app.buttons["Flag this card"].tap()
+        XCTAssertTrue(app.buttons["Flagged"].waitForExistence(timeout: 5))
+        app.terminate()
+
+        let reopened = launch(["-uiTestingPersistent"])
+        openWords(in: reopened)
+        assertActivity("introduced=3;flags=1;overrides=0", app: reopened)
+        reopened.buttons["Study words"].tap()
+        let prompt = reopened.buttons["session-prompt"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        XCTAssertEqual(prompt.label, "是的")
+        answer("shide", "xylophone", app: reopened)
+        let override = reopened.buttons["I was right"]
+        XCTAssertTrue(override.waitForExistence(timeout: 5))
+        override.tap()
+        assertCorrect("meaning", app: reopened)
+        reopened.buttons["Easy"].tap()
+        reopened.buttons["Continue"].tap()
+        assertActivity("introduced=4;flags=1;overrides=1", app: reopened)
+        reopened.terminate()
+
+        let reviewed = launch(["-uiTestingPersistent"])
+        openWords(in: reviewed)
+        assertActivity("introduced=4;flags=1;overrides=1", app: reviewed)
+        filter("Learning", app: reviewed).tap()
+        openWord("是的", in: reviewed)
+        let nextReview = reviewed.staticTexts["word-next-review"].label
+        XCTAssertTrue(nextReview.hasPrefix("Next review: "), nextReview)
+        XCTAssertNotEqual(nextReview, "Next review: Due now")
+        XCTAssertNotEqual(nextReview, "Next review: Not scheduled")
+    }
+
+    func testSeededWordLayoutsAndSession() throws {
+        let deck = try bundledDeck()
+        let item = try XCTUnwrap(deck.item(ItemID(kind: .word, key: "我们")))
+        let sentence = try XCTUnwrap(item.sentence)
+        let app = launch(["-seedProgress"])
+        openWords(in: app)
+        XCTAssertEqual(try count("All", app: app), deck.counts.wordCards)
+        let locked = try count("Locked", app: app)
+        XCTAssertGreaterThan(locked, 0)
+        XCTAssertLessThan(locked, deck.counts.wordCards)
+        XCTAssertEqual(try count("New", app: app) + locked, deck.counts.wordCards)
+        XCTAssertTrue(row("我们", app: app).waitForExistence(timeout: 5))
+        attach("all", app: app)
+
+        filter("Locked", app: app).tap()
+        XCTAssertFalse(row("我们", app: app).exists)
+        attach("locked", app: app)
+        openWord("什么", in: app)
+        XCTAssertTrue(app.staticTexts["word-missing-characters"].label.hasSuffix("什"))
+        XCTAssertFalse(app.buttons["I already know this"].isEnabled)
+        XCTAssertTrue(app.buttons["Flag this card"].isHittable)
+        attach("locked-detail", app: app)
+        app.buttons["Close details"].tap()
+
+        let longWord = try XCTUnwrap(deck.item(ItemID(kind: .word, key: "不好意思")))
+        XCTAssertEqual(longWord.text.count, 4)
+        search("buhaoyisi", in: app)
+        openWord(longWord.text, in: app)
+        XCTAssertTrue(app.staticTexts["word-missing-characters"].label.hasSuffix("思"))
+        attach("four-character-word", app: app)
+        app.buttons["Close details"].tap()
+
+        filter("All", app: app).tap()
+        search("women", replacing: "buhaoyisi", in: app)
+        openWord(item.text, in: app)
+        assertSentence(sentence, app: app)
+        attach("sentence-detail", app: app)
+        app.buttons["Close details"].tap()
+
+        app.buttons["Study words"].tap()
+        XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 10))
+        XCTAssertEqual(element("session-ruby", app: app).label, item.text)
+        assertSentence(sentence, app: app)
+        assertSentenceAudio(word: item.text, app: app)
+        attach("word-introduction", app: app)
+
+        let prompt = app.buttons["session-prompt"]
+        for _ in 0..<4 where !prompt.exists {
+            app.buttons["Got it"].tap()
+        }
+        XCTAssertEqual(prompt.label, item.text)
+        answer("women", "we", app: app)
+        assertCorrect("pinyin", app: app)
+        assertCorrect("meaning", app: app)
+        assertSentence(sentence, app: app)
+        assertSentenceAudio(word: item.text, app: app)
+        XCTAssertTrue(app.buttons["Continue"].isHittable)
+        attach("word-back", app: app)
+        app.buttons["Easy"].tap()
+        app.buttons["Continue"].tap()
+        app.buttons["Close session"].tap()
+        filter("Learning", app: app).tap()
+        XCTAssertGreaterThan(try count("Learning", app: app), 0)
+        XCTAssertTrue(row(item.text, app: app).exists)
+    }
+
+    func testSeededEnglishOnlyWord() throws {
+        let item = try XCTUnwrap(bundledDeck().item(ItemID(kind: .word, key: "自信")))
+        XCTAssertGreaterThan(item.rank, 3_000)
+        XCTAssertFalse(item.hasTranslations)
+        let app = launch(["-seedProgress"])
+        openWords(in: app)
+        filter("Learned", app: app).tap()
+        XCTAssertTrue(app.staticTexts["No learned words yet"].waitForExistence(timeout: 5))
+        attach("empty-learned", app: app)
+
+        filter("New", app: app).tap()
+        search("zxzxzx", in: app)
+        XCTAssertTrue(app.staticTexts["No matches"].waitForExistence(timeout: 5))
+        attach("no-matches", app: app)
+        search(item.text, replacing: "zxzxzx", in: app)
+        let word = row(item.text, app: app)
+        let englishOnly = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value ENDSWITH %@", "English only"), object: word
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [englishOnly], timeout: 5), .completed)
+        attach("english-only-list", app: app)
+        openWord(item.text, in: app)
+        XCTAssertTrue(app.staticTexts["English only"].exists)
+        XCTAssertFalse(element("session-sentence", app: app).exists)
+        app.buttons["I already know this"].tap()
+        XCTAssertTrue(app.buttons["First quiz queued"].waitForExistence(timeout: 5))
+        app.buttons["Close details"].tap()
+
+        app.buttons["Study words"].tap()
+        let prompt = app.buttons["session-prompt"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 10))
+        XCTAssertEqual(prompt.label, item.text)
+        XCTAssertTrue(app.staticTexts["English only"].exists)
+        XCTAssertEqual(app.textFields["session-meaning"].placeholderValue, "in English")
+        attach("english-only-front", app: app)
+        let pinyin = app.textFields["session-pinyin"]
+        pinyin.tap()
+        let keyboard = app.keyboards.firstMatch
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 5))
+        XCTAssertTrue(pinyin.isHittable)
+        XCTAssertGreaterThanOrEqual(keyboard.frame.minY, pinyin.frame.maxY)
+        attach("english-only-keyboard", app: app)
+        answer("zixin", "to have confidence in oneself", app: app)
+        assertCorrect("pinyin", app: app)
+        assertCorrect("meaning", app: app)
+        XCTAssertTrue(app.staticTexts["English only"].exists)
+        XCTAssertFalse(element("session-sentence", app: app).exists)
+        XCTAssertFalse(app.buttons["Play sentence"].exists)
+        attach("english-only-back", app: app)
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.buttons["Close session"].isHittable)
+    }
+
+    func testSevenCharacterWordAndSentenceInThreeLanguages() throws {
+        let item = try XCTUnwrap(bundledDeck().item(ItemID(kind: .word, key: "中华人民共和国")))
+        let sentence = try XCTUnwrap(item.sentence)
+        let reading = try XCTUnwrap(item.standardPronunciations.first)
+        XCTAssertEqual(item.text.count, 7)
+        XCTAssertEqual(sentence.hanzi.filter { !$0.isPunctuation }.count, 10)
+
+        let missingRecording = ProcessInfo.processInfo.environment["HANZI_WORDS_CAPTURE"] == "missing-audio"
+        let app = launch(missingRecording ? ["-seedProgress", "-noSynthesis"] : ["-seedProgress"])
+        app.tabBars.firstMatch.buttons["Settings"].tap()
+        let languages = element("settings-display-languages", app: app)
+        XCTAssertTrue(languages.waitForExistence(timeout: 10))
+        if !languages.isHittable { app.collectionViews.firstMatch.swipeUp() }
+        languages.tap()
+        let spanish = app.buttons["Add Spanish"]
+        XCTAssertTrue(spanish.waitForExistence(timeout: 5))
+        if !spanish.isHittable { app.collectionViews.firstMatch.swipeUp() }
+        spanish.tap()
+        XCTAssertTrue(app.buttons["Remove Spanish"].waitForExistence(timeout: 5))
+
+        openWords(in: app)
+        search(Pinyin.normalize(reading.pinyin).base, in: app)
+        openWord(item.text, in: app)
+        let ruby = element("session-ruby", app: app)
+        XCTAssertEqual(ruby.label, item.text)
+        XCTAssertEqual(ruby.value as? String, reading.pinyinMarks)
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(scroll.frame.contains(ruby.frame))
+        attach("seven-character-word", app: app)
+
+        let glosses = try [Lang.fr, .en, .es].map { language in
+            let gloss = try XCTUnwrap(item.glosses.first { $0.lang == language && $0.isPrimary })
+            return scroll.staticTexts[gloss.text]
+        }
+        reveal(glosses, in: scroll)
+        attach("three-gloss-languages", app: app)
+
+        let translations = try [Lang.fr, .en, .es].map { language in
+            scroll.staticTexts[try XCTUnwrap(sentence.translations[language])]
+        }
+        let sentenceRuby = element("session-sentence", app: app)
+        let play = scroll.buttons["Play sentence"]
+        reveal([play, sentenceRuby] + translations, in: scroll)
+        XCTAssertEqual(sentenceRuby.label, sentence.hanzi)
+        XCTAssertEqual(sentenceRuby.value as? String, sentence.pinyinMarks)
+        attach("ten-character-sentence", app: app)
+
+        if missingRecording {
+            play.tap()
+            let unavailable = scroll.staticTexts["Audio unavailable"]
+            XCTAssertTrue(unavailable.waitForExistence(timeout: 5))
+            reveal([sentenceRuby, unavailable], in: scroll)
+            attach("sentence-audio-error", app: app)
+        }
+    }
+
+    private func bundledDeck() throws -> ContentStore {
+        let bundle = Bundle(for: WordsUITests.self)
+        let url = try XCTUnwrap(bundle.url(forResource: "content", withExtension: "sqlite"))
+        return try ContentStore(path: url.path)
+    }
+
+    private func launch(_ arguments: [String]) -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = arguments + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        return app
+    }
+
+    private func openWords(in app: XCUIApplication) {
+        let tab = app.tabBars.firstMatch.buttons["Words"]
+        XCTAssertTrue(tab.waitForExistence(timeout: 10))
+        tab.tap()
+        XCTAssertTrue(filter("Locked", app: app).waitForExistence(timeout: 10))
+    }
+
+    private func openWord(_ word: String, in app: XCUIApplication) {
+        let cell = row(word, app: app)
+        XCTAssertTrue(cell.waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(cell.frame.height, 44)
+        cell.tap()
+        XCTAssertTrue(app.staticTexts["Word details"].waitForExistence(timeout: 5))
+    }
+
+    private func filter(_ name: String, app: XCUIApplication) -> XCUIElement {
+        app.buttons["words-filter-\(name.lowercased())"]
+    }
+
+    private func count(_ name: String, app: XCUIApplication) throws -> Int {
+        let value = try XCTUnwrap(filter(name, app: app).value as? String)
+        return try XCTUnwrap(Int(value.filter(\.isNumber)))
+    }
+
+    private func row(_ word: String, app: XCUIApplication) -> XCUIElement {
+        app.buttons["word-\(word)"]
+    }
+
+    private func search(_ term: String, replacing previous: String = "", in app: XCUIApplication) {
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        if !previous.isEmpty {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: previous.count))
+        }
+        field.typeText(term)
+        field.typeKey("\n", modifierFlags: [])
+    }
+
+    private func answer(_ pinyin: String, _ meaning: String, app: XCUIApplication) {
+        let field = app.textFields["session-pinyin"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(pinyin + "\n")
+        app.textFields["session-meaning"].typeText(meaning + "\n")
+    }
+
+    private func assertCorrect(_ field: String, app: XCUIApplication) {
+        let verdict = element("session-\(field)-verdict", app: app)
+        XCTAssertTrue(verdict.waitForExistence(timeout: 5))
+        XCTAssertTrue(verdict.label.contains("Correct"), verdict.label)
+    }
+
+    private func assertSentence(_ sentence: Sentence, app: XCUIApplication) {
+        let ruby = element("session-sentence", app: app)
+        let french = app.staticTexts[sentence.translations[.fr] ?? ""]
+        let english = app.staticTexts[sentence.translations[.en] ?? ""]
+        reveal(english, in: app)
+        let visibleContent = app.scrollViews.firstMatch.frame
+        for element in [ruby, french, english] {
+            XCTAssertTrue(visibleContent.contains(element.frame), element.label)
+        }
+        XCTAssertEqual(ruby.label, sentence.hanzi)
+        XCTAssertFalse((ruby.value as? String ?? "").isEmpty)
+    }
+
+    private func assertSentenceAudio(word: String, app: XCUIApplication) {
+        let play = app.buttons["Play sentence"]
+        reveal(play, in: app)
+        play.tap()
+        let state = element("debug-audio-state", app: app)
+        let key = "sent/\(word)"
+        let played = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value IN %@", ["\(key)|file", "\(key)|synthesis"]),
+            object: state
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [played], timeout: 5), .completed, state.value as? String ?? "")
+    }
+
+    private func assertActivity(_ value: String, app: XCUIApplication) {
+        let saved = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", value), object: element("debug-progress-summary", app: app)
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 5), .completed)
+    }
+
+    private func reveal(_ target: XCUIElement, in app: XCUIApplication) {
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<3 where !scroll.frame.contains(target.frame) { scroll.swipeUp() }
+        XCTAssertTrue(target.isHittable)
+        XCTAssertTrue(scroll.frame.contains(target.frame), target.label)
+    }
+
+    private func reveal(_ targets: [XCUIElement], in scroll: XCUIElement) {
+        let viewport = scroll.frame
+        let center = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        for _ in 0..<4 {
+            let bounds = targets.reduce(CGRect.null) { $0.union($1.frame) }
+            if viewport.contains(bounds) { return }
+            let top = bounds.minY - viewport.minY
+            let bottom = viewport.maxY - bounds.maxY
+            let distance = top < 0 ? max(35, 12 - top) : min(-35, bottom - 12)
+            let limit = viewport.height / 3
+            let end = center.withOffset(CGVector(dx: 0, dy: max(-limit, min(limit, distance))))
+            center.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        for target in targets {
+            XCTAssertTrue(viewport.contains(target.frame), target.label)
+        }
+    }
+
+    private func element(_ identifier: String, app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)[identifier]
+    }
+
+    private func attach(_ name: String, app: XCUIApplication) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

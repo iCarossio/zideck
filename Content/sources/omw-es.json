@@ -1,0 +1,15 @@
+{
+  "name": "Multilingual Central Repository (Spanish)",
+  "url": "https://github.com/omwn/omw-data/releases/download/v2.0/omw-es-2.0.tar.xz",
+  "revision": "2.0",
+  "sha256": "d8450d42885cd51f3db39fe64219a7a003eeb432b4caa00428285fe6ab224303",
+  "licence": "CC BY 3.0",
+  "licence_evidence": {
+    "quote": "All other data in this package are distributed under Attribution 3.0 Unported (CC BY 3.0) license.",
+    "where": "omw-es/LICENSE in omw-es-2.0.tar.xz, item 2; https://creativecommons.org/licenses/by/3.0/"
+  },
+  "credit": "Aitor Gonzalez-Agirre, Egoitz Laparra and German Rigau (2012), Multilingual Central Repository version 3.0: upgrading a very large knowledge base, GWC 2012. Distributed by Open Multilingual WordNet. https://adimen.si.ehu.es/web/MCR/",
+  "shipped": true,
+  "non_commercial": false,
+  "role": "Spanish lemmas and synset membership."
+}

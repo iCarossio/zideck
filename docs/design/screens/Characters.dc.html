@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hanzi: Characters list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#0B5550}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #16181D; font-family: Inter, -apple-system, 'PingFang SC', system-ui, sans-serif; position: relative; display: flex; flex-direction: column">
+<div style="flex-grow: 1; padding: 64px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between"><h1 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.5px">Characters</h1><span style="font-size: 13px; color: #5B6270; padding-bottom: 6px">120 of 3,800</span></div>
+<label style="display: flex; align-items: center; gap: 10px; height: 44px; border-radius: 12px; background: #F4F5F7; padding: 0 14px; color: #5B6270"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input type="text" aria-label="Search" placeholder="Character, pinyin or meaning" style="border: none; background: none; font-size: 15px; flex-grow: 1; font-family: inherit; color: #16181D; height: 44px"></label>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #F4F5F7; border-radius: 14px; padding: 3px"><button style="height: 44px; border-radius: 12px; border: none; font-family: inherit; font-size: 13px; font-weight: 600; background: #FFFFFF; color: #16181D; box-shadow: 0 1px 2px rgba(22,24,29,0.12)">All</button><button style="height: 44px; border-radius: 12px; border: none; font-family: inherit; font-size: 13px; font-weight: 600; background: transparent; color: #5B6270; box-shadow: none">Learned</button><button style="height: 44px; border-radius: 12px; border: none; font-family: inherit; font-size: 13px; font-weight: 600; background: transparent; color: #5B6270; box-shadow: none">Learning</button><button style="height: 44px; border-radius: 12px; border: none; font-family: inherit; font-size: 13px; font-weight: 600; background: transparent; color: #5B6270; box-shadow: none">New</button></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="42"><a href="CardBack.dc.html" aria-label="{{ c.label }}" style="{{ c.style }}">{{ c.ch }}</a></sc-for>
+</div>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #5B6270"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #0F766E"></span>Learned</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #CFEDE9"></span>Learning</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; border: 1px solid #E4E6EA; box-sizing: border-box"></span>New</span></div>
+</div>
+<nav style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #E4E6EA; padding: 8px 8px 22px"><a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; justify-content: center; text-decoration: none; color: #5B6270; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Today</a><a href="Characters.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; justify-content: center; text-decoration: none; color: #0F766E; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Characters</a><a href="Categories.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; justify-content: center; text-decoration: none; color: #5B6270; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Words</a><a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; justify-content: center; text-decoration: none; color: #5B6270; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Settings</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const all = Array.from('的我是你了不一在这有他么人们好来个上到说就那要大吗也看想会能去没什可都对生过子里时后下');
+const base = "display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; border-radius: 12px; text-decoration: none; font-size: 26px; font-family: 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; box-sizing: border-box; ";
+const cells = all.map((ch, i) => {
+const s = i < 20 ? 'learned' : i < 30 ? 'learning' : 'new';
+const look = s === 'learned' ? 'background: #0F766E; color: #FFFFFF' : s === 'learning' ? 'background: #CFEDE9; color: #16181D' : 'background: #FFFFFF; color: #16181D; border: 1px solid #E4E6EA';
+return { ch: ch, label: ch + ', rank ' + (i + 1) + ', ' + s, style: base + look };
+});
+return { cells: cells };
+}
+}
+</script>
+</body>
+</html>

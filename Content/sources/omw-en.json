@@ -1,0 +1,15 @@
+{
+  "name": "OMW English WordNet (Princeton WordNet 3.0)",
+  "url": "https://github.com/omwn/omw-data/releases/download/v2.0/omw-en-2.0.tar.xz",
+  "revision": "2.0",
+  "sha256": "0e09dfb7f096bc3f10b9de68ffecf13839fa22ae46fd9b227cec890d204ca1dc",
+  "licence": "Princeton WordNet licence",
+  "licence_evidence": {
+    "quote": "database and its documentation for any purpose and without fee or royalty is hereby granted",
+    "where": "omw-en/LICENSE in omw-en-2.0.tar.xz, permission paragraph; https://wordnet.princeton.edu/license-and-commercial-use"
+  },
+  "credit": "Princeton University, WordNet 3.0 (2006); Christiane Fellbaum (ed.), WordNet: An Electronic Lexical Database, MIT Press (1998). Distributed by Open Multilingual WordNet. https://wordnet.princeton.edu/",
+  "shipped": true,
+  "non_commercial": false,
+  "role": "Princeton WordNet 3.0 synset ILIs and direct relations for French and Spanish."
+}

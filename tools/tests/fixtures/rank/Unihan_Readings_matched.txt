@@ -1,0 +1,4007 @@
+# Unihan_Readings.txt
+# Date: 2026-07-31 00:00:00 GMT [KL]
+# Unicode Version 18.0.0
+#
+# Unicode Character Database
+# © 2026 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see https://www.unicode.org/reports/tr38/
+#
+# This file contains data on the following fields from the Unihan database:
+#	kCantonese
+#	kDefinition
+#	kFanqie
+U+4E00	kCantonese	jat1
+U+4E00	kDefinition	one; a, an; alone
+U+4E00	kFanqie	於悉
+U+4E00	kHangul	일:0E
+U+4E00	kHanyuPinlu	yī(32747)
+U+4E00	kHanyuPinyin	10001.010:yī
+U+4E00	kJapanese	イチ イツ ひと ひとつ
+U+4E00	kJapaneseKun	HITOTSU HITOTABI HAJIME
+U+4E00	kJapaneseOn	ICHI ITSU
+U+4E00	kKorean	IL
+U+4E00	kMandarin	yī
+U+4E00	kSMSZD2003Readings	yī粵jat1
+U+4E00	kTGHZ2013	430.150:yī
+U+4E00	kTang	*qit qit
+U+4E00	kVietnamese	nhất
+U+4E00	kXHC1983	1351.020:yī 1360.040:yí 1368.160:yì
+U+4E09	kCantonese	saam1
+U+4E09	kDefinition	three
+U+4E09	kFanqie	蘇甘 蘇暫
+U+4E09	kHangul	삼:0E
+U+4E09	kHanyuPinlu	sān(3030)
+U+4E09	kHanyuPinyin	10004.030:sān
+U+4E09	kJapanese	サン シン み みつ みっつ
+U+4E09	kJapaneseKun	MITSU MITABI
+U+4E09	kJapaneseOn	SAN
+U+4E09	kKorean	SAM
+U+4E09	kMandarin	sān
+U+4E09	kSMSZD2003Readings	sān粵saam1 sān,sàn粵saam3
+U+4E09	kTGHZ2013	320.010:sān
+U+4E09	kTang	*sɑm sɑm
+U+4E09	kVietnamese	tam
+U+4E09	kXHC1983	0982.010:sān
+U+4E0A	kCantonese	soeng6
+U+4E0A	kDefinition	top; superior, highest; go up, send up
+U+4E0A	kFanqie	時掌 時亮
+U+4E0A	kHangul	상:0E
+U+4E0A	kHanyuPinlu	shàng(12308) shang(392)
+U+4E0A	kHanyuPinyin	10005.040:shàng,shǎng
+U+4E0A	kJapanese	ジョウ ショウ うえ うわ かみ あげる あがる のぼる のぼせる のぼす たっとぶ たてまつる ほとり
+U+4E0A	kJapaneseKun	UE KAMI NOBORU
+U+4E0A	kJapaneseOn	JOU SHOU
+U+4E0A	kKorean	SANG
+U+4E0A	kMandarin	shàng
+U+4E0A	kSMSZD2003Readings	shàng粵soeng6 shàng粵soeng5 shǎng,shàng粵soeng5
+U+4E0A	kTGHZ2013	326.050:shǎng 326.090:shàng
+U+4E0A	kTang	*zhiɑ̀ng zhiɑ̀ng zhiɑ̌ng
+U+4E0A	kVietnamese	thượng
+U+4E0A	kXHC1983	1002.050:shǎng 1002.100:shàng
+U+4E0B	kCantonese	haa6
+U+4E0B	kDefinition	under, underneath, below; down; inferior; bring down
+U+4E0B	kFanqie	胡雅 胡駕
+U+4E0B	kHangul	하:0E
+U+4E0B	kHanyuPinlu	xià(6430) xia(249)
+U+4E0B	kHanyuPinyin	10007.010:xià
+U+4E0B	kJapanese	カ ゲ ア した しも もと さげる さがる くだる くだす くださる おろす おりる
+U+4E0B	kJapaneseKun	SHITA SHIMO MOTO
+U+4E0B	kJapaneseOn	KA GE
+U+4E0B	kKorean	HA
+U+4E0B	kMandarin	xià
+U+4E0B	kSMSZD2003Readings	xià粵haa6 xià粵haa5
+U+4E0B	kTGHZ2013	396.140:xià
+U+4E0B	kTang	hà hǎ
+U+4E0B	kVietnamese	hạ
+U+4E0B	kXHC1983	1239.090:xià
+U+4E0D	kCantonese	bat1
+U+4E0D	kDefinition	no, not; un-; negative prefix
+U+4E0D	kFanqie	甫鳩 方久 分勿
+U+4E0D	kHangul	부:0N 불:0E
+U+4E0D	kHanyuPinlu	bù(23305) bu(555)
+U+4E0D	kHanyuPinyin	10011.060:bù,fǒu,fōu,fū
+U+4E0D	kJapanese	フ ブ フツ フウ ヒ ホツ ホチ ブチ いなや
+U+4E0D	kJapaneseKun	SEZU NIARAZU INAYA
+U+4E0D	kJapaneseOn	FU BU FUTSU HI
+U+4E0D	kKorean	PWU PWUL
+U+4E0D	kMandarin	bù
+U+4E0D	kSMSZD2003Readings	bù粵bat1
+U+4E0D	kTGHZ2013	029.030:bù
+U+4E0D	kTang	*biət biət
+U+4E0D	kVietnamese	bất
+U+4E0D	kXHC1983	0085.150:bú 0087.100:bù
+U+4E1C	kCantonese	dung1
+U+4E1C	kDefinition	east, eastern, eastward
+U+4E1C	kHanyuPinlu	dōng(1601)
+U+4E1C	kMandarin	dōng
+U+4E1C	kTGHZ2013	078.030:dōng
+U+4E1C	kXHC1983	0257.020:dōng
+U+4E24	kCantonese	loeng5
+U+4E24	kDefinition	two, both, pair, couple; ounce
+U+4E24	kHanyuPinlu	liǎng(3229)
+U+4E24	kJapanese	リョウ
+U+4E24	kJapaneseKun	FUTATSU
+U+4E24	kJapaneseOn	RYOU
+U+4E24	kKorean	LYANG
+U+4E24	kMandarin	liǎng
+U+4E24	kTGHZ2013	221.080:liǎng
+U+4E24	kXHC1983	0707.060:liǎng
+U+4E2A	kCantonese	go3
+U+4E2A	kDefinition	numerary adjunct, piece; single
+U+4E2A	kFanqie	古賀
+U+4E2A	kHanyuPinlu	gè(11693) ge(1891) gě(18)
+U+4E2A	kHanyuPinyin	10103.010:gè,gàn
+U+4E2A	kJapanese	カ コ カン
+U+4E2A	kJapaneseKun	KO HI
+U+4E2A	kJapaneseOn	KA KO
+U+4E2A	kKorean	KAY KA
+U+4E2A	kMandarin	gè
+U+4E2A	kTGHZ2013	111.100:gě 111.160:gè
+U+4E2A	kVietnamese	cá
+U+4E2A	kXHC1983	0373.090:gě 0373.120:gè
+U+4E2D	kCantonese	zung1
+U+4E2D	kDefinition	central; center, middle; in the midst of; hit (target); attain
+U+4E2D	kFanqie	陟弓 陟仲
+U+4E2D	kHangul	중:0E
+U+4E2D	kHanyuPinlu	zhōng(4875) zhòng(66)
+U+4E2D	kHanyuPinyin	10028.100:zhōng,zhòng
+U+4E2D	kJapanese	チュウ チュ なか あたる あてる うち
+U+4E2D	kJapaneseKun	NAKA UCHI ATARU
+U+4E2D	kJapaneseOn	CHUU
+U+4E2D	kKorean	CWUNG
+U+4E2D	kMandarin	zhōng
+U+4E2D	kSMSZD2003Readings	zhōng粵zung1
+U+4E2D	kTGHZ2013	480.020:zhōng 481.040:zhòng
+U+4E2D	kTang	*djiùng djiung
+U+4E2D	kVietnamese	trung
+U+4E2D	kXHC1983	1494.100:zhōng 1501.040:zhòng
+U+4E3A	kCantonese	wai4
+U+4E3A	kDefinition	do, handle, govern, act; be
+U+4E3A	kHanyuPinlu	wèi(3962) wéi(2433)
+U+4E3A	kJapanese	イ なす
+U+4E3A	kMandarin	wèi
+U+4E3A	kTGHZ2013	381.170:wéi 383.210:wèi
+U+4E3A	kXHC1983	1192.070:wéi 1199.040:wèi
+U+4E3B	kCantonese	zyu2
+U+4E3B	kDefinition	master, chief owner; host; lord
+U+4E3B	kFanqie	之庾
+U+4E3B	kHangul	주:0E
+U+4E3B	kHanyuPinlu	zhǔ(6884)
+U+4E3B	kHanyuPinyin	10044.030:zhǔ,zhù
+U+4E3B	kJapanese	シュ ス ぬし おも あるじ おもに おもな つかさどる
+U+4E3B	kJapaneseKun	NUSHI OMO ARUJI
+U+4E3B	kJapaneseOn	SHU SU
+U+4E3B	kKorean	CWU
+U+4E3B	kMandarin	zhǔ
+U+4E3B	kSMSZD2003Readings	zhǔ粵zyu2
+U+4E3B	kTGHZ2013	484.160:zhǔ
+U+4E3B	kTang	*jiǒ jiǒ
+U+4E3B	kVietnamese	chúa
+U+4E3B	kXHC1983	1510.020:zhǔ
+U+4E48	kCantonese	maa1
+U+4E48	kDefinition	interrogative particle; small
+U+4E48	kHanyuPinlu	me(8053)
+U+4E48	kHanyuPinyin	10033.020:yāo,mó,ma,me
+U+4E48	kJapanese	ヨウ
+U+4E48	kJapaneseOn	EU
+U+4E48	kKorean	YO
+U+4E48	kMandarin	me yāo
+U+4E48	kTGHZ2013	245.150:me
+U+4E48	kTang	qeu
+U+4E48	kXHC1983	0758.081,0758.091:ma 0770.150:me 1340.041:yāo
+U+4E4B	kCantonese	zi1
+U+4E4B	kDefinition	marks preceding phrase as modifier of following phrase; it, him her, them; go to
+U+4E4B	kFanqie	止而
+U+4E4B	kHangul	지:0E
+U+4E4B	kHanyuPinlu	zhī(2282)
+U+4E4B	kHanyuPinyin	10043.010:zhī,zhū,zhì
+U+4E4B	kJapanese	シ の これ ゆく おいて この
+U+4E4B	kJapaneseKun	YUKU KORE NO
+U+4E4B	kJapaneseOn	SHI
+U+4E4B	kKorean	CI
+U+4E4B	kMandarin	zhī
+U+4E4B	kSMSZD2003Readings	zhī粵zi1
+U+4E4B	kTGHZ2013	474.090:zhī
+U+4E4B	kTang	*jiə jiə
+U+4E4B	kVietnamese	chi
+U+4E4B	kXHC1983	1478.080:zhī
+U+4E50	kCantonese	lok6
+U+4E50	kDefinition	happy, glad; enjoyable; music
+U+4E50	kHanyuPinlu	lè(283) yuè(54)
+U+4E50	kMandarin	lè
+U+4E50	kTGHZ2013	212.030:lè 453.020:yuè
+U+4E50	kXHC1983	0683.040:lè 1430.060:yuè
+U+4E5F	kCantonese	jaa5
+U+4E5F	kDefinition	also; classical final particle of strong affirmation or identity
+U+4E5F	kFanqie	羊者
+U+4E5F	kHangul	야:0E
+U+4E5F	kHanyuPinlu	yě(7359)
+U+4E5F	kHanyuPinyin	10050.050:yí,yě
+U+4E5F	kJapanese	ヤ エ イ なり や か また
+U+4E5F	kJapaneseKun	NARI MATA
+U+4E5F	kJapaneseOn	YA
+U+4E5F	kKorean	YA
+U+4E5F	kMandarin	yě
+U+4E5F	kSMSZD2003Readings	yě粵jaa5
+U+4E5F	kTGHZ2013	429.110:yě
+U+4E5F	kTang	iǎ
+U+4E5F	kVietnamese	dã
+U+4E5F	kXHC1983	1347.010:yě
+U+4E86	kCantonese	liu5
+U+4E86	kDefinition	to finish; particle of completed action
+U+4E86	kFanqie	盧鳥
+U+4E86	kHangul	료:0E 요:0
+U+4E86	kHanyuPinlu	le(30101) liǎo(654) liào(19)
+U+4E86	kHanyuPinyin	10048.060:liǎo,le,liào
+U+4E86	kJapanese	リョウ おえる おわる ついに
+U+4E86	kJapaneseKun	OWARU TSUINI
+U+4E86	kJapaneseOn	RYOU
+U+4E86	kKorean	LYO
+U+4E86	kMandarin	le
+U+4E86	kSMSZD2003Readings	liǎo粵liu5 le粵liu5
+U+4E86	kTGHZ2013	212.080:le 223.010,223.020:liǎo
+U+4E86	kTang	*leǔ leǔ
+U+4E86	kVietnamese	liễu
+U+4E86	kXHC1983	0684.060:le 0711.150:liǎo 0712.070:liào
+U+4E8B	kCantonese	si6
+U+4E8B	kDefinition	affair, matter, business; to serve; accident, incident
+U+4E8B	kFanqie	側吏 鉏吏
+U+4E8B	kHangul	사:0E
+U+4E8B	kHanyuPinlu	shì(3356) shi(210)
+U+4E8B	kHanyuPinyin	10023.030:shì,zì
+U+4E8B	kJapanese	ジ ズ シ こと つかう つかえる
+U+4E8B	kJapaneseKun	KOTO TSUKAU KOTOTOSURU
+U+4E8B	kJapaneseOn	JI SHI
+U+4E8B	kKorean	SA
+U+4E8B	kMandarin	shì
+U+4E8B	kSMSZD2003Readings	shì粵si6
+U+4E8B	kTGHZ2013	337.020:shì
+U+4E8B	kTang	*jrhiə̀ jrhiə̀
+U+4E8B	kVietnamese	sự
+U+4E8B	kXHC1983	1051.040:shì
+U+4E8E	kCantonese	jyu1
+U+4E8E	kDefinition	in, on, at; go to; surname
+U+4E8E	kFanqie	羽俱
+U+4E8E	kHangul	우:0E
+U+4E8E	kHanyuPinlu	yú(3483)
+U+4E8E	kHanyuPinyin	10004.050:yú,wéi,yū,xū
+U+4E8E	kJapanese	ウ キョ コ ク ああ おいて ここに に より いわく を
+U+4E8E	kJapaneseKun	KOKONI YUKU
+U+4E8E	kJapaneseOn	U KU
+U+4E8E	kKorean	WU
+U+4E8E	kMandarin	yú
+U+4E8E	kSMSZD2003Readings	yú粵jyu1
+U+4E8E	kTGHZ2013	445.170:yú
+U+4E8E	kTang	*hio hio
+U+4E8E	kVietnamese	vu
+U+4E8E	kXHC1983	1406.080:yú
+U+4E9B	kCantonese	se1
+U+4E9B	kDefinition	little, few; rather, somewhat
+U+4E9B	kFanqie	寫邪 蘇計 蘇箇
+U+4E9B	kHangul	사:0N
+U+4E9B	kHanyuPinlu	xiē(3689)
+U+4E9B	kHanyuPinyin	21441.080:suò,xiē,suō
+U+4E9B	kJapanese	サ シャ セイ サイ いささか
+U+4E9B	kJapaneseKun	ISASAKA
+U+4E9B	kJapaneseOn	SA SHA
+U+4E9B	kKorean	SA
+U+4E9B	kMandarin	xiē
+U+4E9B	kSMSZD2003Readings	xiē粵se1
+U+4E9B	kTGHZ2013	404.140:xiē
+U+4E9B	kVietnamese	ta
+U+4E9B	kXHC1983	1273.040:xiē
+U+4EB2	kCantonese	can1
+U+4EB2	kDefinition	relatives, parents; intimate the hazel nut or filbert tree a thorny tree
+U+4EB2	kHanyuPinlu	qīn(1029) qin(428)
+U+4EB2	kJapanese	シン ヨウ
+U+4EB2	kMandarin	qīn
+U+4EB2	kTGHZ2013	302.030:qīn 304.140:qìng
+U+4EB2	kXHC1983	0925.030:qīn 0936.070:qìng
+U+4EBA	kCantonese	jan4
+U+4EBA	kDefinition	man; people; mankind; someone else
+U+4EBA	kFanqie	如鄰
+U+4EBA	kHangul	인:0E
+U+4EBA	kHanyuPinlu	rén(16866) ren(280)
+U+4EBA	kHanyuPinyin	10101.100:rén
+U+4EBA	kJapanese	ジン ニン ひと
+U+4EBA	kJapaneseKun	HITO
+U+4EBA	kJapaneseOn	JIN NIN
+U+4EBA	kKorean	IN
+U+4EBA	kMandarin	rén
+U+4EBA	kSMSZD2003Readings	rén粵jan4
+U+4EBA	kTGHZ2013	313.110:rén
+U+4EBA	kTang	*njin njin
+U+4EBA	kVietnamese	nhân
+U+4EBA	kXHC1983	0959.010:rén
+U+4EC0	kCantonese	sap6
+U+4EC0	kDefinition	file of ten soldiers; mixed, miscellaneous
+U+4EC0	kFanqie	是執
+U+4EC0	kHangul	십:0N 집:0N
+U+4EC0	kHanyuPinlu	shén(4045) shen(17)
+U+4EC0	kHanyuPinyin	10108.020:shí,shén
+U+4EC0	kJapanese	ジュウ シュウ
+U+4EC0	kJapaneseKun	KUMI TOU MAJIRU
+U+4EC0	kJapaneseOn	SHUU JUU
+U+4EC0	kKorean	SIP CIP
+U+4EC0	kMandarin	shén
+U+4EC0	kSMSZD2003Readings	shí粵sap6 shí粵zaap6 shén粵sam6
+U+4EC0	kTGHZ2013	331.050:shén 334.170:shí
+U+4EC0	kVietnamese	thập
+U+4EC0	kXHC1983	1021.010:shén 1038.020:shí
+U+4ECA	kCantonese	gam1
+U+4ECA	kDefinition	now, today, modern era
+U+4ECA	kFanqie	居吟
+U+4ECA	kHangul	금:0E
+U+4ECA	kHanyuPinlu	jīn(1239)
+U+4ECA	kHanyuPinyin	10105.050:jīn
+U+4ECA	kJapanese	コン キン いま
+U+4ECA	kJapaneseKun	IMA
+U+4ECA	kJapaneseOn	KON KIN
+U+4ECA	kKorean	KUM
+U+4ECA	kMandarin	jīn
+U+4ECA	kSMSZD2003Readings	jīn粵gam1
+U+4ECA	kTGHZ2013	175.130:jīn
+U+4ECA	kTang	*gyim gyim
+U+4ECA	kVietnamese	kim
+U+4ECA	kXHC1983	0585.050:jīn
+U+4ECE	kCantonese	cung4
+U+4ECE	kDefinition	from, by, since, whence, through
+U+4ECE	kFanqie	疾容
+U+4ECE	kHanyuPinlu	cóng(3708) cōng(25)
+U+4ECE	kJapanese	ショウ ジュウ
+U+4ECE	kJapaneseKun	SHITAGAU YORI
+U+4ECE	kJapaneseOn	JUU SHOU JU
+U+4ECE	kKorean	CONG
+U+4ECE	kMandarin	cóng
+U+4ECE	kTGHZ2013	056.140:cóng
+U+4ECE	kXHC1983	0177.100:cōng 0178.090:cóng
+U+4ED6	kCantonese	taa1
+U+4ED6	kDefinition	other, another; he, she, it
+U+4ED6	kFanqie	託何
+U+4ED6	kHangul	타:0E
+U+4ED6	kHanyuPinlu	tā(16038)
+U+4ED6	kHanyuPinyin	10115.060:tā,tuó
+U+4ED6	kJapanese	タ ほか
+U+4ED6	kJapaneseKun	HOKA
+U+4ED6	kJapaneseOn	TA
+U+4ED6	kKorean	THA
+U+4ED6	kMandarin	tā
+U+4ED6	kSMSZD2003Readings	tā粵taa1
+U+4ED6	kTGHZ2013	355.010:tā
+U+4ED6	kTang	*tɑ tɑ
+U+4ED6	kVietnamese	tha
+U+4ED6	kXHC1983	1106.010:tā
+U+4EE5	kCantonese	ji5
+U+4EE5	kDefinition	by means of; thereby, therefore; consider as; in order to
+U+4EE5	kFanqie	羊己
+U+4EE5	kHangul	이:0E
+U+4EE5	kHanyuPinlu	yǐ(6111)
+U+4EE5	kHanyuPinyin	10105.070:yǐ,sì
+U+4EE5	kJapanese	イ シ ジ おもう すでに はなはだ ひきいる もちいる もって ゆえに
+U+4EE5	kJapaneseKun	OMOU YUENI MOTTE
+U+4EE5	kJapaneseOn	I
+U+4EE5	kKorean	I
+U+4EE5	kMandarin	yǐ
+U+4EE5	kSMSZD2003Readings	yǐ,ǐ粵ji5
+U+4EE5	kTGHZ2013	432.190:yǐ
+U+4EE5	kTang	*iə̌ iə̌
+U+4EE5	kXHC1983	1365.020:yǐ
+U+4EEC	kCantonese	mun4
+U+4EEC	kDefinition	adjunct pronoun indicate plural
+U+4EEC	kHanyuPinlu	men(14950)
+U+4EEC	kMandarin	men
+U+4EEC	kTGHZ2013	247.070:mén 247.150:men
+U+4EEC	kXHC1983	0777.030:men
+U+4EF6	kCantonese	gin6
+U+4EF6	kDefinition	numerary adjunct for article; matter
+U+4EF6	kFanqie	其輦
+U+4EF6	kHangul	건:0E
+U+4EF6	kHanyuPinlu	jiàn(1163)
+U+4EF6	kHanyuPinyin	10122.030:jiàn,móu
+U+4EF6	kJapanese	ケン くだり くだん
+U+4EF6	kJapaneseKun	KUDARI KUDAN
+U+4EF6	kJapaneseOn	KEN
+U+4EF6	kKorean	KEN
+U+4EF6	kMandarin	jiàn
+U+4EF6	kSMSZD2003Readings	jiàn粵gin6
+U+4EF6	kTGHZ2013	165.050:jiàn
+U+4EF6	kVietnamese	kiện
+U+4EF6	kXHC1983	0557.040:jiàn
+U+4EFB	kCantonese	jam6
+U+4EFB	kDefinition	trust to, rely on, appoint; to bear, duty, office; allow
+U+4EFB	kFanqie	如林 汝鴆
+U+4EFB	kHangul	임:0E
+U+4EFB	kHanyuPinlu	rèn(1235)
+U+4EFB	kHanyuPinyin	10122.060:rèn,rén,lìn
+U+4EFB	kJapanese	ニン ジン まかせる まかす たえる になう
+U+4EFB	kJapaneseKun	MAKASERU NINAU TAERU
+U+4EFB	kJapaneseOn	NIN
+U+4EFB	kKorean	IM
+U+4EFB	kMandarin	rèn
+U+4EFB	kSMSZD2003Readings	rèn粵jam6
+U+4EFB	kTGHZ2013	314.030:rén 314.110:rèn
+U+4EFB	kTang	*njim njim
+U+4EFB	kVietnamese	nhậm
+U+4EFB	kXHC1983	0964.020:rén 0965.100:rèn
+U+4F19	kCantonese	fo2
+U+4F19	kDefinition	companion, colleague; utensils
+U+4F19	kHanyuPinlu	huǒ(402) huo(117)
+U+4F19	kHanyuPinyin	10126.030:huǒ,huo
+U+4F19	kJapanese	カ
+U+4F19	kJapaneseKun	HI HO
+U+4F19	kJapaneseOn	KA
+U+4F19	kKorean	HWA
+U+4F19	kMandarin	huǒ
+U+4F19	kSMSZD2003Readings	huǒ粵fo2
+U+4F19	kTGHZ2013	151.030,151.040:huǒ
+U+4F19	kXHC1983	0514.020:huǒ
+U+4F1A	kCantonese	wui6
+U+4F1A	kDefinition	assemble, meet together; meeting
+U+4F1A	kHangul	회:N
+U+4F1A	kHanyuPinlu	huì(6866) kuài(9)
+U+4F1A	kJapanese	カイ エ カツ あう え
+U+4F1A	kJapaneseKun	AU ATSUMARU
+U+4F1A	kJapaneseOn	KAI E
+U+4F1A	kKorean	HOY KOY
+U+4F1A	kMandarin	huì
+U+4F1A	kTGHZ2013	148.140:huì 200.140:kuài
+U+4F1A	kVietnamese	hội
+U+4F1A	kXHC1983	0505.010:huì 0656.100:kuài
+U+4F46	kCantonese	daan6
+U+4F46	kDefinition	only; but, however, yet, still
+U+4F46	kFanqie	徒干 徒旱 徒案
+U+4F46	kHangul	단:0E
+U+4F46	kHanyuPinlu	dàn(2345)
+U+4F46	kHanyuPinyin	10132.040:tǎn,dàn,yàn
+U+4F46	kJapanese	タン ただし ただ
+U+4F46	kJapaneseKun	TADASHI TADA
+U+4F46	kJapaneseOn	TAN DAN
+U+4F46	kKorean	TAN
+U+4F46	kMandarin	dàn
+U+4F46	kSMSZD2003Readings	dàn粵daan6
+U+4F46	kTGHZ2013	065.080:dàn
+U+4F46	kTang	dhɑ̀n
+U+4F46	kXHC1983	0213.010:dàn
+U+4F4D	kCantonese	wai6
+U+4F4D	kDefinition	throne; position, post; rank, status; seat
+U+4F4D	kFanqie	于愧
+U+4F4D	kHangul	위:0E
+U+4F4D	kHanyuPinlu	wèi(1252)
+U+4F4D	kHanyuPinyin	10138.030:wèi,lì
+U+4F4D	kJapanese	イ くらい
+U+4F4D	kJapaneseKun	KURAI KURAISURU
+U+4F4D	kJapaneseOn	I
+U+4F4D	kKorean	WI
+U+4F4D	kMandarin	wèi
+U+4F4D	kSMSZD2003Readings	wèi粵wai6
+U+4F4D	kTGHZ2013	384.010:wèi
+U+4F4D	kTang	hyuɛ̀
+U+4F4D	kVietnamese	vị
+U+4F4D	kXHC1983	1201.060:wèi
+U+4F4F	kCantonese	zyu6
+U+4F4F	kDefinition	reside, live at, dwell, lodge; stop
+U+4F4F	kFanqie	持遇 中句
+U+4F4F	kHangul	주:0E
+U+4F4F	kHanyuPinlu	zhù(1793)
+U+4F4F	kHanyuPinyin	10137.090:zhù
+U+4F4F	kJapanese	ジュウ チュ ジュ すむ すまう とどまる
+U+4F4F	kJapaneseKun	SUMU TODOMARU YAMU
+U+4F4F	kJapaneseOn	JUU
+U+4F4F	kKorean	CWU
+U+4F4F	kMandarin	zhù
+U+4F4F	kSMSZD2003Readings	zhù粵zyu6
+U+4F4F	kTGHZ2013	485.070:zhù
+U+4F4F	kTang	*djhiò djhiò
+U+4F4F	kVietnamese	trú
+U+4F4F	kXHC1983	1514.010:zhù
+U+4F53	kCantonese	tai2
+U+4F53	kDefinition	body; group, class, body, unit; inferior
+U+4F53	kFanqie	蒲本
+U+4F53	kHangul	분:1N
+U+4F53	kHanyuPinlu	tǐ(1746)
+U+4F53	kHanyuPinyin	10130.010:bèn,cuì,tǐ
+U+4F53	kJapanese	タイ テイ ホン ボン からだ
+U+4F53	kJapaneseKun	KARADA
+U+4F53	kJapaneseOn	TEI TAI HON
+U+4F53	kKorean	PWUN CHEY
+U+4F53	kMandarin	tǐ
+U+4F53	kTGHZ2013	363.070:tī 364.100:tǐ
+U+4F53	kVietnamese	thể
+U+4F53	kXHC1983	1127.010:tī 1129.030:tǐ
+U+4F55	kCantonese	ho4
+U+4F55	kDefinition	what, why, where, which, how
+U+4F55	kFanqie	胡歌 胡可
+U+4F55	kHangul	하:0E
+U+4F55	kHanyuPinlu	hé(691)
+U+4F55	kHanyuPinyin	10130.040:hè,hé
+U+4F55	kJapanese	カ なに なん いくばく いずれ なんぞ
+U+4F55	kJapaneseKun	NANI NANZO IZUKU
+U+4F55	kJapaneseOn	KA GA
+U+4F55	kKorean	HA
+U+4F55	kMandarin	hé
+U+4F55	kSMSZD2003Readings	hé粵ho4
+U+4F55	kTGHZ2013	134.010:hé
+U+4F55	kTang	*hɑ hɑ
+U+4F55	kXHC1983	0450.020:hé
+U+4F5C	kCantonese	zok3
+U+4F5C	kDefinition	make; work; compose, write; act, perform
+U+4F5C	kFanqie	臧祚 則箇 則落
+U+4F5C	kHangul	작:0E
+U+4F5C	kHanyuPinlu	zuò(4832)
+U+4F5C	kHanyuPinyin	10134.060:zuò,zuō,zuó
+U+4F5C	kJapanese	サク サ ショ ソ つくる なす
+U+4F5C	kJapaneseKun	TSUKURU TSUKURI NASU
+U+4F5C	kJapaneseOn	SAKU SA
+U+4F5C	kKorean	CAK CWU
+U+4F5C	kMandarin	zuò
+U+4F5C	kSMSZD2003Readings	zuò粵zok3 zuō粵zok3
+U+4F5C	kTGHZ2013	496.130:zuō 497.010:zuò
+U+4F5C	kTang	*tzɑk tzɑk
+U+4F5C	kVietnamese	tác
+U+4F5C	kXHC1983	1550.030:zuō 1550.080:zuó 1553.030,1554.031:zuò
+U+4F60	kCantonese	nei5
+U+4F60	kDefinition	you, second person pronoun
+U+4F60	kFanqie	乃里
+U+4F60	kHanyuPinlu	nǐ(10944)
+U+4F60	kHanyuPinyin	10137.050:nǐ
+U+4F60	kJapanese	ジ ニ なんじ
+U+4F60	kJapaneseKun	NANJI
+U+4F60	kJapaneseOn	JI NI
+U+4F60	kKorean	NI
+U+4F60	kMandarin	nǐ
+U+4F60	kSMSZD2003Readings	nǐ粵nei5
+U+4F60	kTGHZ2013	265.090:nǐ
+U+4F60	kVietnamese	nể
+U+4F60	kXHC1983	0828.020:nǐ
+U+4FDD	kCantonese	bou2
+U+4FDD	kDefinition	protect, safeguard, defend, care
+U+4FDD	kFanqie	博抱
+U+4FDD	kHangul	보:0E
+U+4FDD	kHanyuPinlu	bǎo(852)
+U+4FDD	kHanyuPinyin	10160.040:bǎo
+U+4FDD	kJapanese	ホ ホウ たもつ やすんじる
+U+4FDD	kJapaneseKun	TAMOTSU YASUNJIRU
+U+4FDD	kJapaneseOn	HO HOU
+U+4FDD	kKorean	PO
+U+4FDD	kMandarin	bǎo
+U+4FDD	kSMSZD2003Readings	bǎo粵bou2
+U+4FDD	kTGHZ2013	012.140:bǎo
+U+4FDD	kTang	bɑǔ
+U+4FDD	kVietnamese	bảo
+U+4FDD	kXHC1983	0038.010:bǎo
+U+4FE1	kCantonese	seon3
+U+4FE1	kDefinition	trust, believe; letter
+U+4FE1	kFanqie	息晉
+U+4FE1	kHangul	신:0E
+U+4FE1	kHanyuPinlu	xìn(1068)
+U+4FE1	kHanyuPinyin	10165.010:xìn,shēn
+U+4FE1	kJapanese	シン たより まかせる まこと
+U+4FE1	kJapaneseKun	MAKOTO TAYORI MAKASERU
+U+4FE1	kJapaneseOn	SHIN
+U+4FE1	kKorean	SIN
+U+4FE1	kMandarin	xìn
+U+4FE1	kSMSZD2003Readings	xìn粵seon3
+U+4FE1	kTGHZ2013	407.190:xìn
+U+4FE1	kTang	*sìn
+U+4FE1	kVietnamese	tín
+U+4FE1	kXHC1983	1284.101,1284.110:xìn
+U+5011	kCantonese	mun4
+U+5011	kDefinition	adjunct pronoun indicate plural
+U+5011	kHangul	문:0N
+U+5011	kHanyuPinlu	men(14950)
+U+5011	kHanyuPinyin	10185.020:mèn,mén
+U+5011	kJapanese	モン ボン メン
+U+5011	kJapaneseKun	TOMOGARA
+U+5011	kJapaneseOn	MON
+U+5011	kKorean	MWUN
+U+5011	kMandarin	mén
+U+5011	kSMSZD2003Readings	men粵mun4 mén粵mun4
+U+5011	kVietnamese	món
+U+5019	kCantonese	hau6
+U+5019	kDefinition	wait; expect; visit; greet
+U+5019	kHangul	후:0E
+U+5019	kHanyuPinlu	hou(2060) hòu(300)
+U+5019	kHanyuPinyin	10178.050:hòu
+U+5019	kJapanese	コウ ゴ そうろう うかがう まつ さぶらう
+U+5019	kJapaneseKun	SOUROU UKAGAU SABURAU
+U+5019	kJapaneseOn	KOU
+U+5019	kKorean	HWU
+U+5019	kMandarin	hòu
+U+5019	kSMSZD2003Readings	hòu粵hau6
+U+5019	kTGHZ2013	139.140:hòu
+U+5019	kTang	*hòu
+U+5019	kVietnamese	hầu
+U+5019	kXHC1983	0467.080:hòu
+U+505A	kCantonese	zou6
+U+505A	kDefinition	work, make; act
+U+505A	kFanqie	臧祚 則箇
+U+505A	kHangul	주:0N
+U+505A	kHanyuPinlu	zuò(2166)
+U+505A	kHanyuPinyin	10186.180:zuò
+U+505A	kJapanese	サ なす
+U+505A	kJapaneseKun	TSUKURU NASU
+U+505A	kJapaneseOn	SAKU SA
+U+505A	kKorean	CWU CA
+U+505A	kMandarin	zuò
+U+505A	kSMSZD2003Readings	zuò粵zou6
+U+505A	kTGHZ2013	497.110:zuò
+U+505A	kXHC1983	1554.030:zuò
+U+50CF	kCantonese	zoeng6
+U+50CF	kDefinition	a picture, image, figure; to resemble
+U+50CF	kFanqie	徐兩
+U+50CF	kHangul	상:0E
+U+50CF	kHanyuPinlu	xiàng(233)
+U+50CF	kHanyuPinyin	10213.030:xiàng
+U+50CF	kJapanese	ゾウ ショウ ヨウ かたち かたどる
+U+50CF	kJapaneseKun	KATACHI KATADORU
+U+50CF	kJapaneseOn	ZOU SHOU
+U+50CF	kKorean	SANG
+U+50CF	kMandarin	xiàng
+U+50CF	kSMSZD2003Readings	xiàng粵zoeng6
+U+50CF	kTGHZ2013	402.050:xiàng
+U+50CF	kTang	*ziɑ̌ng ziɑ̌ng
+U+50CF	kVietnamese	tượng
+U+50CF	kXHC1983	1261.011,1262.010:xiàng
+U+513F	kCantonese	ji4
+U+513F	kDefinition	son, child; Kangxi radical 10
+U+513F	kFanqie	如鄰
+U+513F	kHangul	인:N
+U+513F	kHanyuPinlu	r(3254) ér(581)
+U+513F	kHanyuPinyin	10264.040:rén,ér
+U+513F	kJapanese	ジン ニン カイ ひとあし
+U+513F	kJapaneseKun	HITO NINNYOU
+U+513F	kJapaneseOn	JIN NIN KAI
+U+513F	kKorean	IN KWEY
+U+513F	kMandarin	ér
+U+513F	kSMSZD2003Readings	rén粵jan4
+U+513F	kTGHZ2013	088.080:ér
+U+513F	kXHC1983	0286.070:ér
+U+5148	kCantonese	sin1
+U+5148	kDefinition	first, former, previous
+U+5148	kFanqie	蘇前 蘇佃
+U+5148	kHangul	선:0E
+U+5148	kHanyuPinlu	xiān(1962)
+U+5148	kHanyuPinyin	10267.020:xiān
+U+5148	kJapanese	セン さき さきんずる まず
+U+5148	kJapaneseKun	SAKI SAKINJIRU MAZU
+U+5148	kJapaneseOn	SEN
+U+5148	kKorean	SEN
+U+5148	kMandarin	xiān
+U+5148	kSMSZD2003Readings	xiàn粵sin1
+U+5148	kTGHZ2013	397.040:xiān
+U+5148	kTang	*sen sen
+U+5148	kVietnamese	tiên
+U+5148	kXHC1983	1244.070:xiān
+U+514B	kCantonese	hak1
+U+514B	kDefinition	gram; overcome; transliteration
+U+514B	kFanqie	苦得
+U+514B	kHangul	극:0E
+U+514B	kHanyuPinlu	kè(172)
+U+514B	kHanyuPinyin	10269.040:kè
+U+514B	kJapanese	コク かつ よく よくする
+U+514B	kJapaneseKun	KATSU YOI YOKU
+U+514B	kJapaneseOn	KOKU
+U+514B	kKorean	KUK
+U+514B	kMandarin	kè
+U+514B	kSMSZD2003Readings	kè粵hak1
+U+514B	kTGHZ2013	196.060,196.070:kè
+U+514B	kTang	kək
+U+514B	kVietnamese	khắc
+U+514B	kXHC1983	0642.030:kè
+U+5168	kCantonese	cyun4
+U+5168	kDefinition	maintain, keep whole or intact
+U+5168	kFanqie	疾緣
+U+5168	kHangul	전:0E
+U+5168	kHanyuPinlu	quán(2824)
+U+5168	kHanyuPinyin	10115.080:quán
+U+5168	kJapanese	ゼン まったく まったい まっとうする
+U+5168	kJapaneseKun	MATTAKU MATTAI MATTOUSURU
+U+5168	kJapaneseOn	ZEN SEN
+U+5168	kKorean	CEN
+U+5168	kMandarin	quán
+U+5168	kSMSZD2003Readings	quán粵cyun4
+U+5168	kTGHZ2013	309.100:quán
+U+5168	kTang	*dzhiuɛn dzhiuɛn
+U+5168	kVietnamese	toàn
+U+5168	kXHC1983	0948.010:quán
+U+516C	kCantonese	gung1
+U+516C	kDefinition	fair, equitable; public; duke
+U+516C	kFanqie	古紅
+U+516C	kHangul	공:0E
+U+516C	kHanyuPinlu	gōng(1289)
+U+516C	kHanyuPinyin	10242.010:gōng
+U+516C	kJapanese	コウ ク ショウ シュ おおやけ きみ
+U+516C	kJapaneseKun	OOYAKE KIMI
+U+516C	kJapaneseOn	KOU
+U+516C	kKorean	KONG
+U+516C	kMandarin	gōng
+U+516C	kSMSZD2003Readings	gōng粵gung1
+U+516C	kTGHZ2013	113.150:gōng
+U+516C	kTang	*gung gung
+U+516C	kVietnamese	công
+U+516C	kXHC1983	0383.020:gōng
+U+5173	kCantonese	gwaan1
+U+5173	kDefinition	frontier pass; close; relation
+U+5173	kHanyuPinlu	guān(1758)
+U+5173	kJapanese	ショウ わらう えむ わらい え えみ
+U+5173	kMandarin	guān
+U+5173	kTGHZ2013	121.010:guān
+U+5173	kXHC1983	0407.020:guān
+U+5176	kCantonese	kei4
+U+5176	kDefinition	his, her, its, their; that
+U+5176	kFanqie	渠之 居之
+U+5176	kHangul	기:0E
+U+5176	kHanyuPinlu	qí(1458)
+U+5176	kHanyuPinyin	10245.010:jī,qí,jì
+U+5176	kJapanese	キ ギ それ その
+U+5176	kJapaneseKun	SONO SORE
+U+5176	kJapaneseOn	KI GI
+U+5176	kKorean	KI
+U+5176	kMandarin	qí
+U+5176	kSMSZD2003Readings	qí粵kei4 jī粵gei1
+U+5176	kTGHZ2013	291.050:qí
+U+5176	kTang	*ghiə ghiə
+U+5176	kVietnamese	kì
+U+5176	kXHC1983	0519.020:jī 0895.060:qí
+U+518D	kCantonese	zoi3
+U+518D	kDefinition	again, twice, re-
+U+518D	kFanqie	作代
+U+518D	kHangul	재:0E
+U+518D	kHanyuPinlu	zài(1697)
+U+518D	kHanyuPinyin	10018.010:zài
+U+518D	kJapanese	サイ サ ふたたび
+U+518D	kJapaneseKun	FUTATABI
+U+518D	kJapaneseOn	SAI SA
+U+518D	kKorean	CAY
+U+518D	kMandarin	zài
+U+518D	kSMSZD2003Readings	zài粵zoi3
+U+518D	kTGHZ2013	457.030:zài
+U+518D	kTang	*tzə̀i tzə̀i
+U+518D	kVietnamese	tái
+U+518D	kXHC1983	1437.070:zài
+U+51C6	kCantonese	zeon2
+U+51C6	kDefinition	approve, allow, permit; in accord
+U+51C6	kFanqie	之尹
+U+51C6	kHangul	준:0N
+U+51C6	kHanyuPinlu	zhǔn(897)
+U+51C6	kHanyuPinyin	10299.040:zhǔn
+U+51C6	kJapanese	ジュン シュン ジュ なぞらえる
+U+51C6	kJapaneseKun	NAZORAERU
+U+51C6	kJapaneseOn	JUN SHUN
+U+51C6	kKorean	CWUN
+U+51C6	kMandarin	zhǔn
+U+51C6	kSMSZD2003Readings	zhǔn粵zeon2
+U+51C6	kTGHZ2013	489.050,489.060:zhǔn
+U+51C6	kVietnamese	chốn
+U+51C6	kXHC1983	1525.150:zhǔn
+U+51E0	kCantonese	gei1
+U+51E0	kDefinition	small table
+U+51E0	kFanqie	市朱 居履
+U+51E0	kHangul	궤:1N
+U+51E0	kHanyuPinlu	jǐ(2523) jī(216)
+U+51E0	kHanyuPinyin	10275.190:jī,jǐ
+U+51E0	kJapanese	キ きにょう つくえ
+U+51E0	kJapaneseKun	TSUKUE
+U+51E0	kJapaneseOn	KI
+U+51E0	kKorean	KWEY
+U+51E0	kMandarin	jǐ
+U+51E0	kSMSZD2003Readings	jī粵gei1
+U+51E0	kTGHZ2013	153.010,153.020:jī 156.190:jǐ
+U+51E0	kTang	gyǐ
+U+51E0	kVietnamese	kỉ
+U+51E0	kXHC1983	0521.050:jī 0531.040:jǐ
+U+51FA	kCantonese	ceot1
+U+51FA	kDefinition	go out, send out; stand; produce
+U+51FA	kFanqie	尺類 赤律
+U+51FA	kHangul	출:0E
+U+51FA	kHanyuPinlu	chū(6753)
+U+51FA	kHanyuPinyin	10307.080:chū
+U+51FA	kJapanese	シュツ スイ シュチ でる だす
+U+51FA	kJapaneseKun	DERU DASU
+U+51FA	kJapaneseOn	SHUTSU SUI
+U+51FA	kKorean	CHWUL CHWU
+U+51FA	kMandarin	chū
+U+51FA	kSMSZD2003Readings	chū粵ceot1
+U+51FA	kTGHZ2013	049.070,049.080:chū
+U+51FA	kTang	*chuit
+U+51FA	kVietnamese	xuất
+U+51FA	kXHC1983	0155.030:chū
+U+5206	kCantonese	fan1
+U+5206	kDefinition	divide; small unit of time etc.
+U+5206	kFanqie	府文 扶問
+U+5206	kHangul	분:0E
+U+5206	kHanyuPinlu	fēn(2405) fèn(559) fen(532)
+U+5206	kHanyuPinyin	10321.030:fēn,fèn,fén,bàn
+U+5206	kJapanese	ブン フン ブ わける わかれる わかる わかつ
+U+5206	kJapaneseKun	WAKERU WAKARU WAKARERU
+U+5206	kJapaneseOn	BUN FUN BU
+U+5206	kKorean	PWUN PHWUN
+U+5206	kMandarin	fēn
+U+5206	kSMSZD2003Readings	fēn粵fan1 fēn粵fan6 fèn粵fan6
+U+5206	kTGHZ2013	096.010:fēn 097.010:fèn
+U+5206	kTang	*biən bhiə̀n
+U+5206	kVietnamese	phân
+U+5206	kXHC1983	0318.040:fēn 0324.040,0324.071:fèn
+U+5207	kCantonese	cit3
+U+5207	kDefinition	cut, mince, slice, carve
+U+5207	kFanqie	七計 千結
+U+5207	kHangul	절:0E 체:0N
+U+5207	kHanyuPinlu	qiè(998) qiē(70)
+U+5207	kHanyuPinyin	10320.050:qiē,qiè,qì
+U+5207	kJapanese	セツ サイ セチ セイ きる きれる きり きれ
+U+5207	kJapaneseKun	KIRU KIRE KIRI
+U+5207	kJapaneseOn	SETSU SAI
+U+5207	kKorean	CEL CHEY
+U+5207	kMandarin	qiè
+U+5207	kSMSZD2003Readings	qiē粵cit3 qiè粵cit3 qiè粵cai3
+U+5207	kTGHZ2013	301.020:qiē 301.060:qiè
+U+5207	kTang	tset
+U+5207	kVietnamese	thiết
+U+5207	kXHC1983	0923.050:qiē 0924.080:qiè
+U+521A	kCantonese	gong1
+U+521A	kDefinition	hard, tough, rigid, strong
+U+521A	kHanyuPinlu	gāng(873)
+U+521A	kMandarin	gāng
+U+521A	kTGHZ2013	107.140:gāng
+U+521A	kXHC1983	0360.070:gāng
+U+5229	kCantonese	lei6
+U+5229	kDefinition	gains, advantage, profit, merit
+U+5229	kFanqie	力至
+U+5229	kHangul	리:0E 이:0
+U+5229	kHanyuPinlu	lì(1593) li(16)
+U+5229	kHanyuPinyin	10329.020:lì
+U+5229	kJapanese	リ きく するどい とし
+U+5229	kJapaneseKun	KIKU YOI SURUDOI
+U+5229	kJapaneseOn	RI
+U+5229	kKorean	LI
+U+5229	kMandarin	lì
+U+5229	kSMSZD2003Readings	lì粵lei6
+U+5229	kTGHZ2013	217.090:lì
+U+5229	kTang	*lì
+U+5229	kVietnamese	lợi
+U+5229	kXHC1983	0697.200:lì
+U+522B	kCantonese	bit6
+U+522B	kDefinition	separate, other; do not
+U+522B	kHanyuPinlu	bié(2043) biè(14)
+U+522B	kHanyuPinyin	10328.130:bié,biè
+U+522B	kJapanese	ベツ ヘツ わかれる
+U+522B	kJapaneseKun	WAKARERU WAKERU WAKARE
+U+522B	kJapaneseOn	BETSU BECHI
+U+522B	kKorean	PYEL
+U+522B	kMandarin	bié
+U+522B	kTGHZ2013	023.120:bié 024.010:biè
+U+522B	kXHC1983	0073.070:bié 0074.020:biè
+U+5230	kCantonese	dou3
+U+5230	kDefinition	go to, arrive, been to
+U+5230	kFanqie	都導
+U+5230	kHangul	도:0E
+U+5230	kHanyuPinlu	dào(10331) dao(18)
+U+5230	kHanyuPinyin	10334.030:dào
+U+5230	kJapanese	トウ いたる
+U+5230	kJapaneseKun	ITARU
+U+5230	kJapaneseOn	TOU
+U+5230	kKorean	TO
+U+5230	kMandarin	dào
+U+5230	kSMSZD2003Readings	dào粵dou3
+U+5230	kTGHZ2013	068.090:dào
+U+5230	kTang	*dɑ̀u
+U+5230	kVietnamese	đáo
+U+5230	kXHC1983	0221.040:dào
+U+524D	kCantonese	cin4
+U+524D	kDefinition	in front, forward; preceding
+U+524D	kFanqie	昨先
+U+524D	kHangul	전:0E
+U+524D	kHanyuPinlu	qián(3617)
+U+524D	kHanyuPinyin	10248.040:qián,jiǎn
+U+524D	kJapanese	ゼン セン まえ さき すすむ
+U+524D	kJapaneseKun	MAE SUSUMU
+U+524D	kJapaneseOn	ZEN SEN
+U+524D	kKorean	CEN
+U+524D	kMandarin	qián
+U+524D	kSMSZD2003Readings	qián粵cin4
+U+524D	kTGHZ2013	296.080:qián
+U+524D	kTang	*dzhen
+U+524D	kVietnamese	tiền
+U+524D	kXHC1983	0911.010:qián
+U+529B	kCantonese	lik6
+U+529B	kDefinition	power, capability, influence; Kangxi radical 19
+U+529B	kFanqie	林直
+U+529B	kHangul	력:0E 역:0
+U+529B	kHanyuPinlu	lì(2488) li(97)
+U+529B	kHanyuPinyin	10364.040:lì
+U+529B	kJapanese	リョク リキ ちから つとめる りきむ
+U+529B	kJapaneseKun	CHIKARA TSUTOMERU RIKIMU
+U+529B	kJapaneseOn	RYOKU RIKI
+U+529B	kKorean	LYEK
+U+529B	kMandarin	lì
+U+529B	kSMSZD2003Readings	lì粵lik6
+U+529B	kTGHZ2013	216.120:lì
+U+529B	kTang	*liək
+U+529B	kVietnamese	lực
+U+529B	kXHC1983	0699.040:lì
+U+529E	kCantonese	baan6
+U+529E	kDefinition	manage, do, handle; deal with
+U+529E	kHanyuPinlu	bàn(1187)
+U+529E	kJapanese	ベン ヘン
+U+529E	kJapaneseOn	HEN
+U+529E	kMandarin	bàn
+U+529E	kTGHZ2013	010.070:bàn
+U+529E	kXHC1983	0033.030:bàn
+U+52A0	kCantonese	gaa1
+U+52A0	kDefinition	add to, increase, augment
+U+52A0	kFanqie	古牙
+U+52A0	kHangul	가:0E
+U+52A0	kHanyuPinlu	jiā(1861)
+U+52A0	kHanyuPinyin	10366.010:jiā
+U+52A0	kJapanese	カ ケ くわえる くわわる くわえて
+U+52A0	kJapaneseKun	KUWAERU KUWAWARU KUWAETE
+U+52A0	kJapaneseOn	KA
+U+52A0	kKorean	KA
+U+52A0	kMandarin	jiā
+U+52A0	kSMSZD2003Readings	jiā粵gaa1
+U+52A0	kTGHZ2013	160.040:jiā
+U+52A0	kTang	ga
+U+52A0	kVietnamese	gia
+U+52A0	kXHC1983	0540.040:jiā
+U+52A8	kCantonese	dung6
+U+52A8	kDefinition	move, happen; movement, action
+U+52A8	kHanyuPinlu	dòng(5030)
+U+52A8	kMandarin	dòng
+U+52A8	kTGHZ2013	078.130:dòng
+U+52A8	kXHC1983	0259.050:dòng
+U+533B	kCantonese	ji1
+U+533B	kDefinition	cure, heal; doctor, medical
+U+533B	kFanqie	於計
+U+533B	kHangul	예:N 의:N
+U+533B	kHanyuPinlu	yī(460)
+U+533B	kHanyuPinyin	10085.030:yì,yī
+U+533B	kJapanese	イ エイ いやす くすし
+U+533B	kJapaneseKun	IYASU KUSUSHI
+U+533B	kJapaneseOn	I
+U+533B	kKorean	YEY UY
+U+533B	kMandarin	yī
+U+533B	kSMSZD2003Readings	yì粵ai3
+U+533B	kTGHZ2013	430.180:yī
+U+533B	kXHC1983	1359.050:yī
+U+53BB	kCantonese	heoi3
+U+53BB	kDefinition	go away, leave, depart
+U+53BB	kFanqie	羌舉 丘倨
+U+53BB	kHangul	거:0E
+U+53BB	kHanyuPinlu	qù(7347)
+U+53BB	kHanyuPinyin	10384.080:qù,qū
+U+53BB	kJapanese	キョ コ ク さる
+U+53BB	kJapaneseKun	SARU
+U+53BB	kJapaneseOn	KYO KO
+U+53BB	kKorean	KE
+U+53BB	kMandarin	qù
+U+53BB	kSMSZD2003Readings	qù粵heoi3
+U+53BB	kTGHZ2013	308.230:qù
+U+53BB	kTang	*kiù
+U+53BB	kVietnamese	khứ
+U+53BB	kXHC1983	0946.040:qù
+U+53C8	kCantonese	jau6
+U+53C8	kDefinition	and, also, again, in addition
+U+53C8	kFanqie	于救
+U+53C8	kHangul	우:0E
+U+53C8	kHanyuPinlu	yòu(4892)
+U+53C8	kHanyuPinyin	10390.010:yòu
+U+53C8	kJapanese	ユウ ウ また
+U+53C8	kJapaneseKun	MATA
+U+53C8	kJapaneseOn	YUU
+U+53C8	kKorean	WU
+U+53C8	kMandarin	yòu
+U+53C8	kSMSZD2003Readings	yòu粵jau6
+U+53C8	kTGHZ2013	444.170:yòu
+U+53C8	kTang	*hiòu
+U+53C8	kVietnamese	lại
+U+53C8	kXHC1983	1404.060:yòu
+U+53CB	kCantonese	jau5
+U+53CB	kDefinition	friend, companion; fraternity
+U+53CB	kFanqie	云久
+U+53CB	kHangul	우:0E
+U+53CB	kHanyuPinlu	you(437) yǒu(275)
+U+53CB	kHanyuPinyin	10391.010:yǒu
+U+53CB	kJapanese	ユウ ウ とも
+U+53CB	kJapaneseKun	TOMO
+U+53CB	kJapaneseOn	YUU
+U+53CB	kKorean	WU
+U+53CB	kMandarin	yǒu
+U+53CB	kSMSZD2003Readings	yǒu粵jau5
+U+53CB	kTGHZ2013	444.070:yǒu
+U+53CB	kTang	hiǒu
+U+53CB	kVietnamese	hữu
+U+53CB	kXHC1983	1404.020:yǒu
+U+53D1	kCantonese	faat3
+U+53D1	kDefinition	issue, dispatch, send out; hair
+U+53D1	kHanyuPinlu	fā(4834) fa(174) fà(80)
+U+53D1	kMandarin	fā
+U+53D1	kTGHZ2013	090.010:fā 090.100:fà
+U+53D1	kXHC1983	0292.010:fā 0297.040:fà
+U+53D7	kCantonese	sau6
+U+53D7	kDefinition	receive, accept, get; bear, stand
+U+53D7	kFanqie	殖酉
+U+53D7	kHangul	수:0E
+U+53D7	kHanyuPinlu	shòu(1082)
+U+53D7	kHanyuPinyin	10396.020:shòu,dào
+U+53D7	kJapanese	ジュ シュウ トウ うける うかる うけ
+U+53D7	kJapaneseKun	UKERU UKE
+U+53D7	kJapaneseOn	JU SHUU
+U+53D7	kKorean	SWU
+U+53D7	kMandarin	shòu
+U+53D7	kSMSZD2003Readings	shòu粵sau6
+U+53D7	kTGHZ2013	339.070:shòu
+U+53D7	kTang	*zhiǒu
+U+53D7	kVietnamese	thụ
+U+53D7	kXHC1983	1060.030:shòu
+U+53D8	kCantonese	bin3
+U+53D8	kDefinition	change, transform, alter; rebel
+U+53D8	kHanyuPinlu	biàn(1669)
+U+53D8	kJapaneseKun	KAWARU KAERU
+U+53D8	kJapaneseOn	HEN
+U+53D8	kKorean	PYEN
+U+53D8	kMandarin	biàn
+U+53D8	kTGHZ2013	021.170:biàn
+U+53D8	kXHC1983	0066.070:biàn
+U+53EA	kCantonese	zi2
+U+53EA	kDefinition	only, just, simply
+U+53EA	kFanqie	章移 諸氏
+U+53EA	kHangul	지:0E
+U+53EA	kHanyuPinlu	zhǐ(3118) zhī(749)
+U+53EA	kHanyuPinyin	10570.030:zhǐ,zhī
+U+53EA	kJapanese	シ シツ シチ ただ
+U+53EA	kJapaneseKun	TADA
+U+53EA	kJapaneseOn	SHI
+U+53EA	kKorean	CI
+U+53EA	kMandarin	zhǐ
+U+53EA	kSMSZD2003Readings	zhǐ粵zi2
+U+53EA	kTGHZ2013	475.020:zhī 476.130:zhǐ
+U+53EA	kTang	*jǐɛ
+U+53EA	kVietnamese	chỉ
+U+53EA	kXHC1983	1480.060:zhī 1486.140:zhǐ
+U+53EB	kCantonese	giu3
+U+53EB	kDefinition	cry, shout; hail, greet, call
+U+53EB	kFanqie	古弔
+U+53EB	kHangul	규:0E
+U+53EB	kHanyuPinlu	jiào(2238)
+U+53EB	kHanyuPinyin	10573.020:jiào
+U+53EB	kJapanese	キョウ さけぶ よぶ
+U+53EB	kJapaneseKun	SAKEBU
+U+53EB	kJapaneseOn	KYOU
+U+53EB	kKorean	KYU
+U+53EB	kMandarin	jiào
+U+53EB	kSMSZD2003Readings	jiào粵giu3
+U+53EB	kTGHZ2013	170.160:jiào
+U+53EB	kTang	gèu
+U+53EB	kVietnamese	khiếu
+U+53EB	kXHC1983	0572.050:jiào
+U+53EF	kCantonese	ho2
+U+53EF	kDefinition	may, can, -able; possibly
+U+53EF	kFanqie	枯我
+U+53EF	kHangul	가:0E
+U+53EF	kHanyuPinlu	kě(6054)
+U+53EF	kHanyuPinyin	10567.070:kě,gē,kè
+U+53EF	kJapanese	カ コク べし よい
+U+53EF	kJapaneseKun	YOI BESHI BAKARI
+U+53EF	kJapaneseOn	KA KOKU
+U+53EF	kKorean	KA KUK
+U+53EF	kMandarin	kě
+U+53EF	kSMSZD2003Readings	kě粵ho2 kè粵hak1
+U+53EF	kTGHZ2013	195.190:kě 196.050:kè
+U+53EF	kTang	*kɑ̌
+U+53EF	kVietnamese	khả
+U+53EF	kXHC1983	0640.020:kě 0643.020:kè
+U+5403	kCantonese	hek3
+U+5403	kDefinition	eat; drink; suffer, endure, bear
+U+5403	kFanqie	居乙
+U+5403	kHangul	흘:0N
+U+5403	kHanyuPinlu	chī(1684)
+U+5403	kHanyuPinyin	10579.050:chī,qī
+U+5403	kJapanese	キツ ケツ コチ どもる
+U+5403	kJapaneseKun	DOMORU
+U+5403	kJapaneseOn	KITSU
+U+5403	kKorean	HUL
+U+5403	kMandarin	chī
+U+5403	kSMSZD2003Readings	chī粵hek3 chī,jī粵gat1,kek3
+U+5403	kTGHZ2013	045.010:chī
+U+5403	kVietnamese	khật
+U+5403	kXHC1983	0141.070:chī
+U+5408	kCantonese	hap6
+U+5408	kDefinition	combine, unite, join; gather
+U+5408	kFanqie	侯閤 古沓
+U+5408	kHangul	합:0E
+U+5408	kHanyuPinlu	hé(1585)
+U+5408	kHanyuPinyin	10581.010:hé,gě
+U+5408	kJapanese	ゴウ ガッ カッ コウ あう あわす あわせる
+U+5408	kJapaneseKun	AU AWASERU
+U+5408	kJapaneseOn	GOU KATSU GATSU
+U+5408	kKorean	HAP KAP
+U+5408	kMandarin	hé
+U+5408	kSMSZD2003Readings	hé粵hap6 hé粵ho4 gě粵gap3
+U+5408	kTGHZ2013	111.110:gě 133.160,133.170:hé
+U+5408	kTang	*hop
+U+5408	kVietnamese	hợp
+U+5408	kXHC1983	0373.080:gě 0451.060:hé
+U+540C	kCantonese	tung4
+U+540C	kDefinition	same, similar; together with
+U+540C	kFanqie	徒紅
+U+540C	kHangul	동:0E
+U+540C	kHanyuPinlu	tóng(4634) tong(34) tòng(17)
+U+540C	kHanyuPinyin	10578.010:tóng,tòng
+U+540C	kJapanese	ドウ トウ ズ おなじ ともに
+U+540C	kJapaneseKun	ONAJI TOMONI TOMONISURU
+U+540C	kJapaneseOn	DOU TOU
+U+540C	kKorean	TONG
+U+540C	kMandarin	tóng
+U+540C	kSMSZD2003Readings	tóng粵tung4 tòng粵tung4
+U+540C	kTGHZ2013	369.040:tóng 370.190:tòng
+U+540C	kTang	*dhung
+U+540C	kVietnamese	đồng
+U+540C	kXHC1983	1151.060:tóng 1155.060:tòng
+U+540D	kCantonese	ming4
+U+540D	kDefinition	name, rank, title, position
+U+540D	kFanqie	武并
+U+540D	kHangul	명:0E
+U+540D	kHanyuPinlu	míng(767)
+U+540D	kHanyuPinyin	10582.060:míng,mìng
+U+540D	kJapanese	メイ ミョウ ベイ な なづける なのる
+U+540D	kJapaneseKun	NA NANORU NAZUKERU
+U+540D	kJapaneseOn	MEI MYOU
+U+540D	kKorean	MYENG
+U+540D	kMandarin	míng
+U+540D	kSMSZD2003Readings	míng粵ming4
+U+540D	kTGHZ2013	254.110:míng
+U+540D	kTang	*miæng
+U+540D	kVietnamese	danh
+U+540D	kXHC1983	0795.030:míng
+U+540E	kCantonese	hau6
+U+540E	kDefinition	queen, empress, sovereign; (simp. for 後) behind, rear, after
+U+540E	kFanqie	胡口 胡遘
+U+540E	kHangul	후:0N
+U+540E	kHanyuPinlu	hòu(4342)
+U+540E	kHanyuPinyin	10580.010:hòu
+U+540E	kJapanese	コウ ゴ あと きさき のち
+U+540E	kJapaneseKun	KIMI KISAKI
+U+540E	kJapaneseOn	KOU GO
+U+540E	kKorean	HWU
+U+540E	kMandarin	hòu
+U+540E	kSMSZD2003Readings	hòu粵hau6
+U+540E	kTGHZ2013	139.070,139.080:hòu
+U+540E	kVietnamese	hậu
+U+540E	kXHC1983	0468.010:hòu
+U+5417	kCantonese	maa3
+U+5417	kDefinition	final interrogative particle
+U+5417	kHanyuPinlu	ma(1456) má(93)
+U+5417	kMandarin	ma
+U+5417	kTGHZ2013	240.070:má 240.110:mǎ 241.060:ma
+U+5417	kXHC1983	0755.030:má 0758.020:mǎ 0758.090:ma
+U+5427	kCantonese	baa6
+U+5427	kDefinition	emphatic final particle
+U+5427	kFanqie	普巴 伯加
+U+5427	kHanyuPinlu	ba(2073)
+U+5427	kHanyuPinyin	10596.060:bā,ba,pā
+U+5427	kJapanese	ハ ヘ
+U+5427	kJapaneseKun	OOKUCHINOSAMA
+U+5427	kJapaneseOn	HA HE
+U+5427	kKorean	PHA
+U+5427	kMandarin	ba
+U+5427	kSMSZD2003Readings	bā粵baa1 ba粵baa6
+U+5427	kTGHZ2013	006.070:bā 008.030:ba
+U+5427	kVietnamese	và
+U+5427	kXHC1983	0015.060:bā 0019.060:ba
+U+542C	kCantonese	ting1
+U+542C	kDefinition	hear; understand; obey, comply; one pound
+U+542C	kFanqie	宜引 牛謹
+U+542C	kHangul	은:1N
+U+542C	kHanyuPinlu	tīng(2028) ting(48)
+U+542C	kHanyuPinyin	10591.020:yǐn,yí,tīng
+U+542C	kJapanese	キン ギン テイ チョウ ギツ ゴチ ギ ゲ ポンド わらう
+U+542C	kJapaneseKun	WARAU PONDO
+U+542C	kJapaneseOn	KIN GIN
+U+542C	kKorean	UN
+U+542C	kMandarin	tīng
+U+542C	kTGHZ2013	367.140:tīng
+U+542C	kVietnamese	thính
+U+542C	kXHC1983	1145.030:tīng
+U+544A	kCantonese	gou3
+U+544A	kDefinition	tell, announce, inform; accuse
+U+544A	kFanqie	古到 古沃
+U+544A	kHangul	고:0E
+U+544A	kHanyuPinlu	gào(995)
+U+544A	kHanyuPinyin	10589.120:gào,jū,gù
+U+544A	kJapanese	コク コウ キク つげる
+U+544A	kJapaneseKun	TSUGERU
+U+544A	kJapaneseOn	KOKU KOU
+U+544A	kKorean	KO KOK
+U+544A	kMandarin	gào
+U+544A	kTGHZ2013	109.100:gào
+U+544A	kTang	*gɑ̀u
+U+544A	kXHC1983	0367.170:gào
+U+5458	kCantonese	jyun4
+U+5458	kDefinition	member; personnel, staff member
+U+5458	kHanyuPinlu	yuán(1766)
+U+5458	kMandarin	yuán
+U+5458	kTGHZ2013	451.010:yuán 455.010:yùn
+U+5458	kXHC1983	1423.060:yuán 1432.060:yún 1434.070:yùn
+U+5462	kCantonese	nai4
+U+5462	kDefinition	interrogative or emphatic final; (Cant.) this
+U+5462	kFanqie	女夷
+U+5462	kHangul	니:1N
+U+5462	kHanyuPinlu	ne(2307) ní(21)
+U+5462	kHanyuPinyin	10609.030:ní,nǐ,nī,ne
+U+5462	kJapanese	ジ ニ
+U+5462	kJapaneseOn	JI NI
+U+5462	kKorean	NI
+U+5462	kMandarin	ne
+U+5462	kSMSZD2003Readings	né粵nai4,nei4 ne粵ne1
+U+5462	kTGHZ2013	263.160:ne 264.120:ní
+U+5462	kVietnamese	nài
+U+5462	kXHC1983	0822.040:ne 0827.030:ní
+U+548C	kCantonese	wo4
+U+548C	kDefinition	harmony, peace; peaceful, calm
+U+548C	kFanqie	戶戈 胡卧
+U+548C	kHangul	화:0E
+U+548C	kHanyuPinlu	hé(9513) huo(38) he(24) hè(9)
+U+548C	kHanyuPinyin	10602.010:hè,hé,huò,huó,hú
+U+548C	kJapanese	ワ オ カ やわらぐ やわらげる なごむ なごやか あえる
+U+548C	kJapaneseKun	YAWARAGU NAGOMU NAGOYAKA
+U+548C	kJapaneseOn	WA KA
+U+548C	kKorean	HWA
+U+548C	kMandarin	hé
+U+548C	kSMSZD2003Readings	hé粵wo4 hè粵wo6 huó粵wo6 hú粵wu2
+U+548C	kTGHZ2013	134.020:hé 135.090:hè 140.100:hú 150.190:huó 151.090:huò 152.090:huo
+U+548C	kTang	*huɑ huɑ̀
+U+548C	kVietnamese	hoà
+U+548C	kXHC1983	0453.060:hé 0455.130:hè 0474.120:hú 0510.010:huó 0515.120:huò
+U+54E6	kCantonese	ngo4
+U+54E6	kDefinition	oh? really? is that so?
+U+54E6	kFanqie	五何
+U+54E6	kHangul	아:1N
+U+54E6	kHanyuPinlu	ó(98) ò(98) é(63)
+U+54E6	kHanyuPinyin	10630.150:é,ó
+U+54E6	kJapanese	ガ うたう よむ
+U+54E6	kJapaneseKun	UTAU
+U+54E6	kJapaneseOn	GA
+U+54E6	kKorean	A
+U+54E6	kMandarin	ó
+U+54E6	kSMSZD2003Readings	ó粵o4 ò粵o6 é粵ngo4
+U+54E6	kTGHZ2013	086.070:é 272.020:ó 272.030:ò
+U+54E6	kTang	ngɑ
+U+54E6	kVietnamese	nga
+U+54E6	kXHC1983	0282.090:é 0845.030:ó 0845.050:ò
+U+54EA	kCantonese	naa5
+U+54EA	kDefinition	which? where? how?
+U+54EA	kFanqie	奴可
+U+54EA	kHanyuPinlu	nǎ(1138) na(266)
+U+54EA	kHanyuPinyin	10623.070:nuó,na,nǎ,nǎi,nà,niè,né
+U+54EA	kJapanese	ダ ナ デツ ネチ
+U+54EA	kJapaneseOn	DA NA
+U+54EA	kKorean	NA
+U+54EA	kMandarin	nǎ
+U+54EA	kSMSZD2003Readings	nǎ粵naa5 něi粵naa1 né粵naa4
+U+54EA	kTGHZ2013	260.060:nǎ 261.020:na 263.140:né
+U+54EA	kVietnamese	ná
+U+54EA	kXHC1983	0811.090:nǎ 0813.040:na 0814.010:nǎi 0821.040:né 0822.050:něi
+U+554A	kCantonese	aa1
+U+554A	kDefinition	exclamatory particle
+U+554A	kFanqie	烏何
+U+554A	kHangul	아:N
+U+554A	kHanyuPinlu	a(1102) ā(404)
+U+554A	kHanyuPinyin	10634.180:è,ā,á,ǎ,à,a
+U+554A	kJapanese	ア
+U+554A	kJapaneseKun	KOE
+U+554A	kJapaneseOn	A
+U+554A	kKorean	A
+U+554A	kMandarin	ā
+U+554A	kSMSZD2003Readings	ā粵aa1 á粵aa2 ǎ粵aa2 à粵aa3 a粵aa3
+U+554A	kTGHZ2013	001.030:ā 001.060:á 001.070:ǎ 001.080:à 001.090:a
+U+554A	kVietnamese	à
+U+554A	kXHC1983	0002.010:ā 0002.050:á 0002.060:ǎ 0002.070:à 0002.080:a
+U+559C	kCantonese	hei2
+U+559C	kDefinition	like, love, enjoy; joyful thing
+U+559C	kFanqie	虚里
+U+559C	kHangul	희:0E
+U+559C	kHanyuPinlu	xǐ(459)
+U+559C	kHanyuPinyin	10649.020:xǐ,xī,chì
+U+559C	kJapanese	キ シ よろこぶ
+U+559C	kJapaneseKun	YOROKOBU YOROKOBI
+U+559C	kJapaneseOn	KI SHI
+U+559C	kKorean	HUY
+U+559C	kMandarin	xǐ
+U+559C	kSMSZD2003Readings	xǐ粵hei2
+U+559C	kTGHZ2013	394.150:xǐ
+U+559C	kTang	*xiə̌
+U+559C	kVietnamese	hỉ
+U+559C	kXHC1983	1233.080:xǐ
+U+55EF	kCantonese	ng6
+U+55EF	kDefinition	final particle
+U+55EF	kHanyuPinlu	ń(48) ň(48) ǹ(48) ńg(48) ňg(48) ǹg(48)
+U+55EF	kHanyuPinyin	10668.030:ńg,ń,ňg,ň,ǹg,ǹ
+U+55EF	kMandarin	ǹg en
+U+55EF	kSMSZD2003Readings	ń,ńg粵ng2 ň,ňg粵ng2 ǹ,ǹg粵ng6
+U+55EF	kTGHZ2013	264.050:ńg 264.060:ňg 264.070:ǹg
+U+55EF	kXHC1983	0811.010:ń 0811.020:ň 0811.030:ǹ 0826.010:ńg 0826.020:ňg 0826.030:ǹg
+U+563F	kCantonese	hei1
+U+563F	kDefinition	be silent, be quiet
+U+563F	kFanqie	呼北
+U+563F	kHangul	묵:1N
+U+563F	kHanyuPinlu	hēi(76)
+U+563F	kHanyuPinyin	10684.010:mò,mù,hēi
+U+563F	kJapanese	モク ボク コク だまる
+U+563F	kJapaneseKun	SHIZUKA DAMARU AGIMUKU
+U+563F	kJapaneseOn	BOKU MOKU KOKU
+U+563F	kKorean	MWUK
+U+563F	kMandarin	hēi
+U+563F	kSMSZD2003Readings	hèi粵hei1
+U+563F	kTGHZ2013	136.010:hēi
+U+563F	kXHC1983	0458.010:hēi 0804.010:mò
+U+5662	kCantonese	jyu2
+U+5662	kDefinition	moan; interjection for pain, sad
+U+5662	kFanqie	於武 於六
+U+5662	kHanyuPinlu	ō(103)
+U+5662	kHanyuPinyin	10685.020:yǔ,yù,ào,ō
+U+5662	kJapanese	ウ ク イク ユウ
+U+5662	kJapaneseKun	UMEKU
+U+5662	kJapaneseOn	IKU U KU IU
+U+5662	kKorean	WUK WU
+U+5662	kMandarin	ō
+U+5662	kSMSZD2003Readings	yǔ粵jyu2 ō粵o1
+U+5662	kTGHZ2013	272.010:ō
+U+5662	kXHC1983	0845.010:ō
+U+56DE	kCantonese	wui4
+U+56DE	kDefinition	return, turn around; a time
+U+56DE	kFanqie	戶恢
+U+56DE	kHangul	회:0E
+U+56DE	kHanyuPinlu	huí(2949)
+U+56DE	kHanyuPinyin	10712.020:huí
+U+56DE	kJapanese	カイ エ ウイ まわる まわす かえる たがう
+U+56DE	kJapaneseKun	MAWASU MAWARU KAERU
+U+56DE	kJapaneseOn	KAI E
+U+56DE	kKorean	HOY
+U+56DE	kMandarin	huí
+U+56DE	kSMSZD2003Readings	huí粵wui4
+U+56DE	kTGHZ2013	148.020,148.030:huí
+U+56DE	kTang	*huəi
+U+56DE	kVietnamese	hồi
+U+56DE	kXHC1983	0500.060:huí
+U+56E0	kCantonese	jan1
+U+56E0	kDefinition	cause, reason; by; because (of)
+U+56E0	kFanqie	於眞
+U+56E0	kHangul	인:0E
+U+56E0	kHanyuPinlu	yīn(1919)
+U+56E0	kHanyuPinyin	10711.090:yīn
+U+56E0	kJapanese	イン よる ちなみ ちなむ よって
+U+56E0	kJapaneseKun	YORU CHINAMU YOTTE
+U+56E0	kJapaneseOn	IN
+U+56E0	kKorean	IN
+U+56E0	kMandarin	yīn
+U+56E0	kSMSZD2003Readings	yīn粵jan1
+U+56E0	kTGHZ2013	436.070:yīn
+U+56E0	kTang	*qin
+U+56E0	kVietnamese	nhân
+U+56E0	kXHC1983	1375.010:yīn
+U+56FD	kCantonese	gwok3
+U+56FD	kDefinition	nation, country, nation-state
+U+56FD	kHangul	국:N
+U+56FD	kHanyuPinlu	guó(6416)
+U+56FD	kJapanese	コク くに
+U+56FD	kJapaneseKun	KUNI
+U+56FD	kJapaneseOn	KOKU
+U+56FD	kKorean	KWUK
+U+56FD	kMandarin	guó
+U+56FD	kTGHZ2013	126.080:guó
+U+56FD	kXHC1983	0423.010:guó
+U+570B	kCantonese	gwok3
+U+570B	kDefinition	nation, country, nation-state
+U+570B	kFanqie	古或
+U+570B	kHangul	국:0E
+U+570B	kHanyuPinlu	guó(6416)
+U+570B	kHanyuPinyin	10720.090:guó
+U+570B	kJapanese	コク くに
+U+570B	kJapaneseKun	KUNI
+U+570B	kJapaneseOn	KOKU
+U+570B	kKorean	KWUK
+U+570B	kMandarin	guó
+U+570B	kSMSZD2003Readings	guó粵gwok3
+U+570B	kTang	*guək
+U+570B	kVietnamese	quốc
+U+570B	kXHC1983	0423.011:guó
+U+5728	kCantonese	zoi6
+U+5728	kDefinition	be at, in, on; consist in, rest
+U+5728	kFanqie	昨宰 昨代
+U+5728	kHangul	재:0E
+U+5728	kHanyuPinlu	zài(19364)
+U+5728	kHanyuPinyin	10418.070:zài
+U+5728	kJapanese	ザイ ゼ サイ ある います
+U+5728	kJapaneseKun	ARU IMASU
+U+5728	kJapaneseOn	ZAI
+U+5728	kKorean	CAY
+U+5728	kMandarin	zài
+U+5728	kSMSZD2003Readings	zài粵zoi6
+U+5728	kTGHZ2013	457.040:zài
+U+5728	kTang	*dzhə̌i
+U+5728	kVietnamese	tại
+U+5728	kXHC1983	1438.010:zài
+U+5730	kCantonese	dei6
+U+5730	kDefinition	earth; soil, ground; region
+U+5730	kFanqie	徒四
+U+5730	kHangul	지:0E
+U+5730	kHanyuPinlu	de(7394) dì(4976)
+U+5730	kHanyuPinyin	10420.120:dì,de
+U+5730	kJapanese	チ ジ つち
+U+5730	kJapaneseKun	TSUCHI
+U+5730	kJapaneseOn	CHI JI
+U+5730	kKorean	CI
+U+5730	kMandarin	de dì
+U+5730	kSMSZD2003Readings	dì粵dei6 de粵dei6
+U+5730	kTGHZ2013	069.070:de 072.060:dì
+U+5730	kTang	*dhì
+U+5730	kVietnamese	địa
+U+5730	kXHC1983	0224.030:de 0235.050:dì
+U+573A	kCantonese	coeng4
+U+573A	kDefinition	open space, field, market
+U+573A	kHanyuPinlu	chǎng(773) cháng(141)
+U+573A	kMandarin	chǎng
+U+573A	kTGHZ2013	038.120:cháng 039.050:chǎng
+U+573A	kXHC1983	0123.020:cháng 0123.050:chǎng
+U+58EB	kCantonese	si6
+U+58EB	kDefinition	scholar, gentleman; soldier
+U+58EB	kFanqie	鉏里
+U+58EB	kHangul	사:0E
+U+58EB	kHanyuPinlu	shì(516) shi(69)
+U+58EB	kHanyuPinyin	10416.010:shì
+U+58EB	kJapanese	シ ジ さむらい
+U+58EB	kJapaneseKun	SAMURAI
+U+58EB	kJapaneseOn	SHI JI
+U+58EB	kKorean	SA
+U+58EB	kMandarin	shì
+U+58EB	kSMSZD2003Readings	shì粵si6
+U+58EB	kTGHZ2013	336.070:shì
+U+58EB	kTang	*jrhiə̌
+U+58EB	kVietnamese	sĩ
+U+58EB	kXHC1983	1049.080:shì
+U+5904	kCantonese	cyu3
+U+5904	kDefinition	place, locale; department
+U+5904	kHanyuPinlu	chù(661) chǔ(357) chu(149)
+U+5904	kMandarin	chù
+U+5904	kTGHZ2013	050.090:chǔ 050.190:chù
+U+5904	kXHC1983	0160.100:chǔ 0161.110:chù
+U+5907	kCantonese	bei6
+U+5907	kDefinition	prepare, ready, perfect
+U+5907	kHanyuPinlu	bèi(784)
+U+5907	kJapanese	リュウ ヒ ビ
+U+5907	kMandarin	bèi
+U+5907	kTGHZ2013	014.110:bèi
+U+5907	kXHC1983	0047.030:bèi
+U+5916	kCantonese	ngoi6
+U+5916	kDefinition	out, outside, external; foreign
+U+5916	kFanqie	五會
+U+5916	kHangul	외:0E
+U+5916	kHanyuPinlu	wài(2233)
+U+5916	kHanyuPinyin	20860.010:wài
+U+5916	kJapanese	ガイ ゲ ウイ ガツ ガチ そと ほか はずす はずれる
+U+5916	kJapaneseKun	SOTO HOKA HAZUSU
+U+5916	kJapaneseOn	GAI GE
+U+5916	kKorean	OY
+U+5916	kMandarin	wài
+U+5916	kSMSZD2003Readings	wài粵ngoi6
+U+5916	kTGHZ2013	378.020:wài
+U+5916	kTang	*nguɑ̀i
+U+5916	kVietnamese	ngoại
+U+5916	kXHC1983	1178.020:wài
+U+591A	kCantonese	do1
+U+591A	kDefinition	much, many; more than, over
+U+591A	kFanqie	得何
+U+591A	kHangul	다:0E
+U+591A	kHanyuPinlu	duō(5568)
+U+591A	kHanyuPinyin	20862.020:duō
+U+591A	kJapanese	タ おおい まさに まさる
+U+591A	kJapaneseKun	OOI MASARU MASANI
+U+591A	kJapaneseOn	TA
+U+591A	kKorean	TA
+U+591A	kMandarin	duō
+U+591A	kSMSZD2003Readings	duō粵do1
+U+591A	kTGHZ2013	084.060:duō
+U+591A	kTang	*dɑ
+U+591A	kVietnamese	đa
+U+591A	kXHC1983	0278.060:duō
+U+5927	kCantonese	daai6
+U+5927	kDefinition	big, great, vast, large, high
+U+5927	kFanqie	徒蓋 唐佐
+U+5927	kHangul	대:0E
+U+5927	kHanyuPinlu	dà(11596) dài(177)
+U+5927	kHanyuPinyin	10520.010:dà,dài,tài
+U+5927	kJapanese	ダイ タイ タ ダ おお おおきい おおいに はなはだ
+U+5927	kJapaneseKun	OOKII HAJIME OOINI
+U+5927	kJapaneseOn	TAI DAI TA
+U+5927	kKorean	TAY THAY
+U+5927	kMandarin	dà
+U+5927	kSMSZD2003Readings	dà粵daai6 dài粵daai6 taì粵taai3
+U+5927	kTGHZ2013	062.050:dà 063.030:dài
+U+5927	kTang	*dhɑ̀i
+U+5927	kVietnamese	đại
+U+5927	kXHC1983	0194.010:dà 0205.010:dài
+U+5929	kCantonese	tin1
+U+5929	kDefinition	sky, heaven; god, celestial
+U+5929	kFanqie	他前
+U+5929	kHangul	천:0E
+U+5929	kHanyuPinlu	tiān(5162) tian(64)
+U+5929	kHanyuPinyin	10522.010:tiān
+U+5929	kJapanese	テン デン あめ あま そら
+U+5929	kJapaneseKun	AME SORA
+U+5929	kJapaneseOn	TEN
+U+5929	kKorean	CHEN
+U+5929	kMandarin	tiān
+U+5929	kSMSZD2003Readings	tiān粵tin1
+U+5929	kTGHZ2013	365.020:tiān
+U+5929	kTang	*ten
+U+5929	kVietnamese	thiên
+U+5929	kXHC1983	1131.050:tiān
+U+592A	kCantonese	taai3
+U+592A	kDefinition	very, too, much; big; extreme
+U+592A	kFanqie	他蓋
+U+592A	kHangul	태:0E
+U+592A	kHanyuPinlu	tài(1379) tai(337)
+U+592A	kHanyuPinyin	10524.010:tài,tā
+U+592A	kJapanese	タイ タ タツ タチ ふとい ふとる はなはだ はなはだしい
+U+592A	kJapaneseKun	FUTOI HANAHADA FUTORU
+U+592A	kJapaneseOn	TA TAI
+U+592A	kKorean	THAY
+U+592A	kMandarin	tài
+U+592A	kSMSZD2003Readings	tài粵taai3
+U+592A	kTGHZ2013	357.050:tài
+U+592A	kTang	*tɑ̀i
+U+592A	kVietnamese	thái
+U+592A	kXHC1983	1110.040:tài
+U+5931	kCantonese	sat1
+U+5931	kDefinition	lose; make mistake, neglect
+U+5931	kFanqie	式質
+U+5931	kHangul	실:0E
+U+5931	kHanyuPinlu	shī(525)
+U+5931	kHanyuPinyin	10525.010:shī,yì
+U+5931	kJapanese	シツ イツ シチ イチ うしなう
+U+5931	kJapaneseKun	USHINAU
+U+5931	kJapaneseOn	SHITSU ITSU
+U+5931	kKorean	SIL
+U+5931	kMandarin	shī
+U+5931	kSMSZD2003Readings	shī粵sat1
+U+5931	kTGHZ2013	333.120:shī
+U+5931	kTang	*shit
+U+5931	kVietnamese	thất
+U+5931	kXHC1983	1033.030:shī
+U+5934	kCantonese	tau4
+U+5934	kDefinition	head; top; chief, first; boss
+U+5934	kHanyuPinlu	tóu(3058) tou(715)
+U+5934	kMandarin	tóu
+U+5934	kTGHZ2013	371.020:tóu
+U+5934	kXHC1983	1156.030:tóu 1157.010:tou
+U+5973	kCantonese	neoi5
+U+5973	kDefinition	woman, girl; feminine; Kangxi radical 38; 10th lunar mansion, determinative star ε Aquarii (Albali)
+U+5973	kFanqie	尼吕 尼據
+U+5973	kHangul	녀:0E 여:0
+U+5973	kHanyuPinlu	nǚ(1129) nü(37)
+U+5973	kHanyuPinyin	21023.230:nǚ,nǜ,rǔ
+U+5973	kJapanese	ジョ ニョ ニョウ おんな め むすめ なんじ めあわせる
+U+5973	kJapaneseKun	ONNA ME MUSUME
+U+5973	kJapaneseOn	JO NYO NYOU
+U+5973	kKorean	NYE
+U+5973	kMandarin	nǚ
+U+5973	kSMSZD2003Readings	nǚ粵neoi5 nǜ粵neoi6
+U+5973	kTGHZ2013	270.160:nǚ
+U+5973	kTang	*niǔ *njiǔ
+U+5973	kVietnamese	nữa
+U+5973	kXHC1983	0842.010:nǚ
+U+5979	kCantonese	taa1
+U+5979	kDefinition	she, her
+U+5979	kHanyuPinlu	tā(4477)
+U+5979	kHanyuPinyin	21029.020:jiě,chí,tā
+U+5979	kJapanese	チ ジ シャ タ イ
+U+5979	kJapaneseKun	AZARU
+U+5979	kJapaneseOn	CHI JI SHA TA I
+U+5979	kMandarin	tā
+U+5979	kSMSZD2003Readings	tā粵taa1
+U+5979	kTGHZ2013	355.030:tā
+U+5979	kXHC1983	1106.020:tā
+U+597D	kCantonese	hou2
+U+597D	kDefinition	good, excellent, fine; well
+U+597D	kFanqie	呼晧 呼到
+U+597D	kHangul	호:0E
+U+597D	kHanyuPinlu	hǎo(6060) hāo(142) hào(115)
+U+597D	kHanyuPinyin	21028.010:hǎo,hào
+U+597D	kJapanese	コウ このむ すく よい よし
+U+597D	kJapaneseKun	KONOMU SUKU YOI
+U+597D	kJapaneseOn	KOU
+U+597D	kKorean	HO
+U+597D	kMandarin	hǎo
+U+597D	kSMSZD2003Readings	hǎo粵hou2 hào粵hou3
+U+597D	kTGHZ2013	132.140:hǎo 133.010:hào
+U+597D	kTang	*xɑ̀u *xɑ̌u
+U+597D	kVietnamese	háo
+U+597D	kXHC1983	0445.030:hǎo 0448.030:hào
+U+5982	kCantonese	jyu4
+U+5982	kDefinition	if, supposing; as if; like, as
+U+5982	kFanqie	人諸 人恕
+U+5982	kHangul	여:0E
+U+5982	kHanyuPinlu	rú(2323)
+U+5982	kHanyuPinyin	21025.090:rú
+U+5982	kJapanese	ジョ ニョ ごとくする ごとし しく もし ゆく
+U+5982	kJapaneseKun	GOTOKU SHIKU YUKU
+U+5982	kJapaneseOn	JO NYO
+U+5982	kKorean	YE
+U+5982	kMandarin	rú
+U+5982	kSMSZD2003Readings	rú粵jyu4
+U+5982	kTGHZ2013	316.110:rú
+U+5982	kTang	*njiu
+U+5982	kVietnamese	như
+U+5982	kXHC1983	0972.010:rú
+U+5988	kCantonese	maa1
+U+5988	kDefinition	mother, mama
+U+5988	kHanyuPinlu	mā(1288) ma(719)
+U+5988	kMandarin	mā
+U+5988	kTGHZ2013	240.040:mā
+U+5988	kXHC1983	0753.090:mā
+U+59B3	kCantonese	nei5
+U+59B3	kDefinition	you (female)
+U+59B3	kHanyuPinyin	21039.090:nǎi,nǐ
+U+59B3	kJapanese	ダイ ナイ
+U+59B3	kJapaneseKun	HAHA
+U+59B3	kJapaneseOn	DAI NAI DEI JI
+U+59B3	kMandarin	nǎi
+U+59B3	kSMSZD2003Readings	nǐ粵nei5
+U+59CB	kCantonese	ci2
+U+59CB	kDefinition	begin, start; then, only then
+U+59CB	kFanqie	詩止
+U+59CB	kHangul	시:0E
+U+59CB	kHanyuPinlu	shǐ(606)
+U+59CB	kHanyuPinyin	21041.120:shǐ
+U+59CB	kJapanese	シ はじめる はじまる はじめ はじめて
+U+59CB	kJapaneseKun	HAJIMERU HAJIME HAJIMARU
+U+59CB	kJapaneseOn	SHI
+U+59CB	kKorean	SI
+U+59CB	kMandarin	shǐ
+U+59CB	kSMSZD2003Readings	shǐ粵ci2
+U+59CB	kTGHZ2013	336.040:shǐ
+U+59CB	kTang	*shiə̌
+U+59CB	kVietnamese	thuỷ
+U+59CB	kXHC1983	1046.010:shǐ
+U+5B50	kCantonese	zi2
+U+5B50	kDefinition	offspring, child; fruit, seed of; first earthly branch
+U+5B50	kFanqie	即里
+U+5B50	kHangul	자:0E
+U+5B50	kHanyuPinlu	zi(6853) zǐ(1114)
+U+5B50	kHanyuPinyin	21006.060:zǐ,zi
+U+5B50	kJapanese	シ ス ジ こ ね
+U+5B50	kJapaneseKun	KO MI OTOKO
+U+5B50	kJapaneseOn	SHI SU
+U+5B50	kKorean	CA
+U+5B50	kMandarin	zǐ
+U+5B50	kSMSZD2003Readings	zǐ粵zi2
+U+5B50	kTGHZ2013	491.190:zǐ
+U+5B50	kTang	*tziə̌
+U+5B50	kVietnamese	tí
+U+5B50	kXHC1983	1531.040:zǐ
+U+5B66	kCantonese	hok6
+U+5B66	kDefinition	learning, knowledge; school
+U+5B66	kHangul	학:N
+U+5B66	kHanyuPinlu	xué(5640)
+U+5B66	kJapanese	ガク カク コウ キョウ まなぶ おしえる
+U+5B66	kJapaneseKun	MANABU
+U+5B66	kJapaneseOn	GAKU
+U+5B66	kKorean	HAK
+U+5B66	kMandarin	xué
+U+5B66	kTGHZ2013	416.090:xué
+U+5B66	kXHC1983	1308.120:xué
+U+5B69	kCantonese	haai4
+U+5B69	kDefinition	baby, child; children
+U+5B69	kFanqie	戶來
+U+5B69	kHangul	해:0N
+U+5B69	kHanyuPinlu	hái(1235)
+U+5B69	kHanyuPinyin	21015.110:hái
+U+5B69	kJapanese	ガイ カイ ちのみご
+U+5B69	kJapaneseKun	CHINOMIGO
+U+5B69	kJapaneseOn	KAI GAI
+U+5B69	kKorean	HAY
+U+5B69	kMandarin	hái
+U+5B69	kSMSZD2003Readings	hái粵haai4
+U+5B69	kTGHZ2013	128.100:hái
+U+5B69	kTang	həi
+U+5B69	kVietnamese	hài
+U+5B69	kXHC1983	0432.040:hái
+U+5B83	kCantonese	taa1
+U+5B83	kDefinition	it; other
+U+5B83	kFanqie	託何
+U+5B83	kHanyuPinlu	tā(2984)
+U+5B83	kHanyuPinyin	20910.030:tā,tuó,yí
+U+5B83	kJapanese	タ シャ ジャ へび
+U+5B83	kJapaneseKun	HEBI
+U+5B83	kJapaneseOn	TA SHA
+U+5B83	kMandarin	tā
+U+5B83	kSMSZD2003Readings	tā粵taa1 tā,tuō粵to1,taa1
+U+5B83	kTGHZ2013	355.020:tā
+U+5B83	kXHC1983	1106.030:tā
+U+5B89	kCantonese	on1
+U+5B89	kDefinition	peaceful, tranquil, quiet
+U+5B89	kFanqie	烏寒
+U+5B89	kHangul	안:0E
+U+5B89	kHanyuPinlu	ān(596)
+U+5B89	kHanyuPinyin	20913.090:ān
+U+5B89	kJapanese	アン やすい いずくに いずくにか いずくんぞ やすんじる
+U+5B89	kJapaneseKun	YASUI YASUNJIRU IZUKUNSO
+U+5B89	kJapaneseOn	AN
+U+5B89	kKorean	AN
+U+5B89	kMandarin	ān
+U+5B89	kSMSZD2003Readings	ān粵on1
+U+5B89	kTGHZ2013	003.060:ān
+U+5B89	kTang	*qɑn
+U+5B89	kVietnamese	an
+U+5B89	kXHC1983	0005.070:ān
+U+5B8C	kCantonese	jyun4
+U+5B8C	kDefinition	complete, finish, settle; whole
+U+5B8C	kFanqie	胡官
+U+5B8C	kHangul	완:0E
+U+5B8C	kHanyuPinlu	wán(1502)
+U+5B8C	kHanyuPinyin	20914.020:wán,kuān
+U+5B8C	kJapanese	カン ガン ゴツ ゴチ まったい まっとうする
+U+5B8C	kJapaneseKun	MATTAI MATTOUSURU
+U+5B8C	kJapaneseOn	KAN
+U+5B8C	kKorean	WAN
+U+5B8C	kMandarin	wán
+U+5B8C	kSMSZD2003Readings	wán粵jyun4
+U+5B8C	kTGHZ2013	378.130:wán
+U+5B8C	kTang	*huɑn
+U+5B8C	kVietnamese	hoàn
+U+5B8C	kXHC1983	1182.030:wán
+U+5B9A	kCantonese	ding6
+U+5B9A	kDefinition	decide, settle, fix
+U+5B9A	kFanqie	徒徑 丁定
+U+5B9A	kHangul	정:0E
+U+5B9A	kHanyuPinlu	dìng(2655)
+U+5B9A	kHanyuPinyin	20918.020:dìng
+U+5B9A	kJapanese	テイ ジョウ チョウ さだめる さだまる さだか
+U+5B9A	kJapaneseKun	SADAMERU SADAMARU SADAME
+U+5B9A	kJapaneseOn	TEI JOU
+U+5B9A	kKorean	CENG
+U+5B9A	kMandarin	dìng
+U+5B9A	kSMSZD2003Readings	dìng粵ding6
+U+5B9A	kTGHZ2013	077.090:dìng
+U+5B9A	kTang	*dhèng
+U+5B9A	kVietnamese	định
+U+5B9A	kXHC1983	0254.020:dìng
+U+5B9E	kCantonese	sat6
+U+5B9E	kDefinition	real, true; honest, sincere
+U+5B9E	kHanyuPinlu	shí(2729) shi(200)
+U+5B9E	kJapanese	ジツ みのる
+U+5B9E	kMandarin	shí
+U+5B9E	kTGHZ2013	335.030:shí
+U+5B9E	kXHC1983	1035.080:shí
+U+5BB6	kCantonese	gaa1
+U+5BB6	kDefinition	house, home, residence; family
+U+5BB6	kFanqie	古牙
+U+5BB6	kHangul	가:0E
+U+5BB6	kHanyuPinlu	jiā(4719) jia(461)
+U+5BB6	kHanyuPinyin	20930.150:jiā,jià,jia,jie,gū
+U+5BB6	kJapanese	カ ケ コ いえ や いえする うち
+U+5BB6	kJapaneseKun	IE YA UCHI
+U+5BB6	kJapaneseOn	KA KE KO
+U+5BB6	kKorean	KA
+U+5BB6	kMandarin	jiā
+U+5BB6	kSMSZD2003Readings	jiā粵gaa1 jie粵gaa3 gū粵gu1
+U+5BB6	kTGHZ2013	160.160,160.170:jiā 162.100:jia
+U+5BB6	kTang	*ga
+U+5BB6	kVietnamese	gia
+U+5BB6	kXHC1983	0537.020:jiā 0537.030:jia 0584.040:jie
+U+5BF9	kCantonese	deoi3
+U+5BF9	kDefinition	correct, right; facing, opposed
+U+5BF9	kHanyuPinlu	duì(5013)
+U+5BF9	kJapanese	タイ むかう
+U+5BF9	kJapaneseKun	MUKAU NARABU AITE
+U+5BF9	kJapaneseOn	TAI TSUI
+U+5BF9	kKorean	TAY
+U+5BF9	kMandarin	duì
+U+5BF9	kTGHZ2013	082.140:duì
+U+5BF9	kVietnamese	đối
+U+5BF9	kXHC1983	0273.090:duì
+U+5C06	kCantonese	zoeng1
+U+5C06	kDefinition	will, going to, future; general
+U+5C06	kHangul	장:N
+U+5C06	kHanyuPinlu	jiāng(1194) jiàng(42)
+U+5C06	kJapanese	ショウ ソウ うける おこなう はた ひきいる まさに もって
+U+5C06	kJapaneseKun	HIKIIRU MOTTE MASANI
+U+5C06	kJapaneseOn	SHOU SOU
+U+5C06	kKorean	CANG
+U+5C06	kMandarin	jiāng
+U+5C06	kTGHZ2013	166.150:jiāng 167.160:jiàng
+U+5C06	kXHC1983	0558.070:jiāng 0562.010:jiàng 0916.060:qiāng
+U+5C0F	kCantonese	siu2
+U+5C0F	kDefinition	small, tiny, insignificant
+U+5C0F	kFanqie	私兆
+U+5C0F	kHangul	소:0E
+U+5C0F	kHanyuPinlu	xiǎo(5435)
+U+5C0F	kHanyuPinyin	10560.120:xiǎo
+U+5C0F	kJapanese	ショウ ちいさい こ お すくない さ
+U+5C0F	kJapaneseKun	CHIISAI KO O
+U+5C0F	kJapaneseOn	SHOU
+U+5C0F	kKorean	SO
+U+5C0F	kMandarin	xiǎo
+U+5C0F	kSMSZD2003Readings	xiǎo粵siu2
+U+5C0F	kTGHZ2013	403.170:xiǎo
+U+5C0F	kTang	*siɛ̌u
+U+5C0F	kVietnamese	tiểu
+U+5C0F	kXHC1983	1265.120:xiǎo
+U+5C11	kCantonese	siu2
+U+5C11	kDefinition	few, less, inadequate
+U+5C11	kFanqie	書沼 失照
+U+5C11	kHangul	소:0E
+U+5C11	kHanyuPinlu	shǎo(1187) shao(362) shào(323)
+U+5C11	kHanyuPinyin	10561.020:shào,shǎo
+U+5C11	kJapanese	ショウ すくない すこし かく わかい
+U+5C11	kJapaneseKun	SUKUNAI SUKOSHI SHIBARAKU
+U+5C11	kJapaneseOn	SHOU
+U+5C11	kKorean	SO
+U+5C11	kMandarin	shǎo
+U+5C11	kSMSZD2003Readings	shǎo粵siu2 shào粵siu3
+U+5C11	kTGHZ2013	327.180:shǎo 328.010:shào
+U+5C11	kTang	*shiɛ̀u *shiɛ̌u
+U+5C11	kVietnamese	thiểu
+U+5C11	kXHC1983	1008.120:shǎo 1009.050:shào
+U+5C14	kCantonese	ji5
+U+5C14	kDefinition	you; that, those; final particle
+U+5C14	kFanqie	兒氏
+U+5C14	kHangul	이:1N
+U+5C14	kHanyuPinlu	ěr(26)
+U+5C14	kJapanese	ジ
+U+5C14	kJapaneseKun	NANJI SONO SHIKARI
+U+5C14	kJapaneseOn	JI NI
+U+5C14	kKorean	I
+U+5C14	kMandarin	ěr
+U+5C14	kTGHZ2013	088.140:ěr
+U+5C14	kVietnamese	nể
+U+5C14	kXHC1983	0288.050:ěr
+U+5C31	kCantonese	zau6
+U+5C31	kDefinition	just, simply; to come, go to; to approach, near
+U+5C31	kFanqie	疾僦
+U+5C31	kHangul	취:0E
+U+5C31	kHanyuPinlu	jiù(11223)
+U+5C31	kHanyuPinyin	10555.110:jiù
+U+5C31	kJapanese	シュウ ジュ つく つける なす なる ついて ついては
+U+5C31	kJapaneseKun	TSUKU
+U+5C31	kJapaneseOn	SHUU JU
+U+5C31	kKorean	CHWI
+U+5C31	kMandarin	jiù
+U+5C31	kSMSZD2003Readings	jiù粵zau6
+U+5C31	kTGHZ2013	182.210:jiù
+U+5C31	kTang	*dzhiòu
+U+5C31	kXHC1983	0606.070:jiù
+U+5DE5	kCantonese	gung1
+U+5DE5	kDefinition	labor, work; worker, laborer
+U+5DE5	kFanqie	古紅
+U+5DE5	kHangul	공:0E
+U+5DE5	kHanyuPinlu	gōng(5185)
+U+5DE5	kHanyuPinyin	10410.060:gōng
+U+5DE5	kJapanese	コウ ク たくみ つかさ わざ
+U+5DE5	kJapaneseKun	TAKUMI WAZA TSUKASA
+U+5DE5	kJapaneseOn	KOU KU
+U+5DE5	kKorean	KONG
+U+5DE5	kMandarin	gōng
+U+5DE5	kSMSZD2003Readings	gōng粵gung1
+U+5DE5	kTGHZ2013	113.130:gōng
+U+5DE5	kTang	gung
+U+5DE5	kVietnamese	công
+U+5DE5	kXHC1983	0378.120:gōng
+U+5DF1	kCantonese	gei2
+U+5DF1	kDefinition	self, oneself; personal, private; 6th heavenly stem
+U+5DF1	kFanqie	居里
+U+5DF1	kHangul	기:0E
+U+5DF1	kHanyuPinlu	jǐ(2585)
+U+5DF1	kHanyuPinyin	20983.050:jǐ,qǐ
+U+5DF1	kJapanese	コ キ イ おのれ つちのと すでに やむ のみ
+U+5DF1	kJapaneseKun	ONORE TSUCHINOTO
+U+5DF1	kJapaneseOn	KI KO
+U+5DF1	kKorean	KI
+U+5DF1	kMandarin	jǐ
+U+5DF1	kSMSZD2003Readings	jǐ粵gei2
+U+5DF1	kTGHZ2013	157.010:jǐ
+U+5DF1	kTang	giə̌
+U+5DF1	kVietnamese	kỉ
+U+5DF1	kXHC1983	0531.070:jǐ
+U+5DF2	kCantonese	ji5
+U+5DF2	kDefinition	already; finished; stop
+U+5DF2	kFanqie	羊己 羊吏
+U+5DF2	kHangul	이:0E
+U+5DF2	kHanyuPinlu	yǐ(2107)
+U+5DF2	kHanyuPinyin	20984.010:yǐ
+U+5DF2	kJapanese	イ シ コ キ すでに のみ はなはだ やむ やめる み おのれ
+U+5DF2	kJapaneseKun	SUDENI YAMU NOMI
+U+5DF2	kJapaneseOn	I
+U+5DF2	kKorean	I
+U+5DF2	kMandarin	yǐ
+U+5DF2	kSMSZD2003Readings	yǐ粵ji5
+U+5DF2	kTGHZ2013	432.180:yǐ
+U+5DF2	kTang	*iə̌
+U+5DF2	kVietnamese	dĩ
+U+5DF2	kXHC1983	1091.021:sì 1366.030:yǐ
+U+5E0C	kCantonese	hei1
+U+5E0C	kDefinition	rare; hope, expect, strive for
+U+5E0C	kFanqie	香衣
+U+5E0C	kHangul	희:0E
+U+5E0C	kHanyuPinlu	xī(321)
+U+5E0C	kHanyuPinyin	10731.190:xī
+U+5E0C	kJapanese	キ ケ こいねがう のぞむ まれ
+U+5E0C	kJapaneseKun	MARE KOINEGAU
+U+5E0C	kJapaneseOn	KI
+U+5E0C	kKorean	HUY
+U+5E0C	kMandarin	xī
+U+5E0C	kSMSZD2003Readings	xī粵hei1
+U+5E0C	kTGHZ2013	391.060:xī
+U+5E0C	kTang	xiəi
+U+5E0C	kVietnamese	hơi
+U+5E0C	kXHC1983	1230.050:xī
+U+5E26	kCantonese	daai3
+U+5E26	kDefinition	belt, girdle, band, strap, zone
+U+5E26	kHanyuPinlu	dài(1348)
+U+5E26	kJapanese	タイ おび
+U+5E26	kJapaneseKun	OBI OBIRU
+U+5E26	kJapaneseOn	TAI
+U+5E26	kKorean	TAY
+U+5E26	kMandarin	dài
+U+5E26	kTGHZ2013	063.120:dài
+U+5E26	kXHC1983	0204.070:dài
+U+5E2E	kCantonese	bong1
+U+5E2E	kDefinition	help, assist; defend; shoe upper
+U+5E2E	kHanyuPinlu	bāng(598)
+U+5E2E	kJapanese	ホウ
+U+5E2E	kJapaneseKun	TASUKERU
+U+5E2E	kJapaneseOn	HOU
+U+5E2E	kMandarin	bāng
+U+5E2E	kTGHZ2013	011.010:bāng
+U+5E2E	kXHC1983	0033.070:bāng
+U+5E38	kCantonese	soeng4
+U+5E38	kDefinition	common, normal, frequent, regular
+U+5E38	kFanqie	市羊
+U+5E38	kHangul	상:0E
+U+5E38	kHanyuPinlu	cháng(1760)
+U+5E38	kHanyuPinyin	10744.010:cháng
+U+5E38	kJapanese	ジョウ ショウ つね とこ つねに とこしえ とき
+U+5E38	kJapaneseKun	TSUNE TOKO TSUNENI
+U+5E38	kJapaneseOn	JOU SHOU
+U+5E38	kKorean	SANG
+U+5E38	kMandarin	cháng
+U+5E38	kSMSZD2003Readings	cháng粵soeng4
+U+5E38	kTGHZ2013	038.160:cháng
+U+5E38	kTang	*zhiɑng
+U+5E38	kVietnamese	thường
+U+5E38	kXHC1983	0120.150:cháng
+U+5E72	kCantonese	gon1
+U+5E72	kDefinition	oppose, offend; invade; dried
+U+5E72	kFanqie	古寒
+U+5E72	kHangul	간:0E
+U+5E72	kHanyuPinlu	gàn(1464) gān(482)
+U+5E72	kHanyuPinyin	10405.050:gān,gàn,àn
+U+5E72	kJapanese	カン ガン ほす ひる おかす たて もとめる
+U+5E72	kJapaneseKun	HOSU HIRU OKASU
+U+5E72	kJapaneseOn	KAN
+U+5E72	kKorean	KAN
+U+5E72	kMandarin	gàn
+U+5E72	kSMSZD2003Readings	gān粵gon1
+U+5E72	kTGHZ2013	105.130,105.140:gān 107.050:gàn
+U+5E72	kTang	*gɑn gɑn
+U+5E72	kVietnamese	can
+U+5E72	kXHC1983	0352.090:gān 0359.030:gàn
+U+5E74	kCantonese	nin4
+U+5E74	kDefinition	year; new-years; person's age
+U+5E74	kFanqie	奴顚
+U+5E74	kHangul	년:0E 연:0
+U+5E74	kHanyuPinlu	nián(5553)
+U+5E74	kHanyuPinyin	10037.060:nián,nìng
+U+5E74	kJapanese	ネン デン デイ ニョウ とし みのり よわい
+U+5E74	kJapaneseKun	TOSHI MINORU YOWAI
+U+5E74	kJapaneseOn	NEN
+U+5E74	kKorean	NYEN
+U+5E74	kMandarin	nián
+U+5E74	kSMSZD2003Readings	nián粵nin4
+U+5E74	kTGHZ2013	266.020:nián
+U+5E74	kTang	*nen
+U+5E74	kVietnamese	nên
+U+5E74	kXHC1983	0830.030:nián
+U+5E76	kCantonese	bing6
+U+5E76	kDefinition	combine, annex; also, what's more
+U+5E76	kFanqie	府盈 畀政
+U+5E76	kHangul	병:N
+U+5E76	kHanyuPinlu	bìng(1420)
+U+5E76	kJapanese	ヘイ ヒョウ あわせる ならぶ
+U+5E76	kJapaneseKun	AWASERU NARABU
+U+5E76	kJapaneseOn	HEI HYOU
+U+5E76	kKorean	PYENG
+U+5E76	kMandarin	bìng
+U+5E76	kSMSZD2003Readings	bīng粵bing1 bìng粵bing3
+U+5E76	kTGHZ2013	024.200:bīng 025.130:bìng
+U+5E76	kXHC1983	0076.010:bīng 0079.010:bìng
+U+5E94	kCantonese	jing3
+U+5E94	kDefinition	should, ought to, must
+U+5E94	kHanyuPinlu	yīng(1045) yìng(400) ying(213)
+U+5E94	kMandarin	yīng
+U+5E94	kTGHZ2013	438.150:yīng 440.150:yìng
+U+5E94	kXHC1983	1383.050:yīng 1388.040:yìng
+U+5F00	kCantonese	hoi1
+U+5F00	kDefinition	open; initiate, begin, start
+U+5F00	kHanyuPinlu	kāi(3483)
+U+5F00	kJapanese	カイ ひらく
+U+5F00	kMandarin	kāi
+U+5F00	kTGHZ2013	191.080:kāi
+U+5F00	kXHC1983	0626.050:kāi
+U+5F53	kCantonese	dong1
+U+5F53	kDefinition	bear, accept, undertake; just
+U+5F53	kHanyuPinlu	dāng(2483) dàng(474) dang(40)
+U+5F53	kJapanese	トウ あたる あてる
+U+5F53	kJapaneseKun	ATARU ATERU ATE
+U+5F53	kJapaneseOn	TOU
+U+5F53	kKorean	TANG
+U+5F53	kMandarin	dāng
+U+5F53	kTGHZ2013	066.060,066.070:dāng 067.020:dàng
+U+5F53	kXHC1983	0213.040:dāng 0216.040:dàng
+U+5F88	kCantonese	han2
+U+5F88	kDefinition	very, quite, much
+U+5F88	kFanqie	胡墾
+U+5F88	kHangul	흔:1N
+U+5F88	kHanyuPinlu	hěn(3637)
+U+5F88	kHanyuPinyin	20822.010:hěn
+U+5F88	kJapanese	コン ゴン もとる
+U+5F88	kJapaneseKun	MOTORU
+U+5F88	kJapaneseOn	KON
+U+5F88	kKorean	HUN
+U+5F88	kMandarin	hěn
+U+5F88	kSMSZD2003Readings	hěn粵han2
+U+5F88	kTGHZ2013	136.050:hěn
+U+5F88	kXHC1983	0458.030:hěn
+U+5F97	kCantonese	dak1
+U+5F97	kDefinition	obtain, get, gain, acquire
+U+5F97	kFanqie	多則
+U+5F97	kHangul	득:0E
+U+5F97	kHanyuPinlu	de(5096) dé(1496) děi(637)
+U+5F97	kHanyuPinyin	20828.030:dé,děi,dé,de
+U+5F97	kJapanese	トク える うる
+U+5F97	kJapaneseKun	ERU URU
+U+5F97	kJapaneseOn	TOKU
+U+5F97	kKorean	TUK
+U+5F97	kMandarin	dé
+U+5F97	kSMSZD2003Readings	dé粵dak1 děi粵dak1 de粵dak1
+U+5F97	kTGHZ2013	069.040:dé 069.090:de 069.110:děi
+U+5F97	kTang	*dək
+U+5F97	kVietnamese	đắc
+U+5F97	kXHC1983	0223.030:dé 0225.010:de 0225.040:děi
+U+5FB7	kCantonese	dak1
+U+5FB7	kDefinition	ethics, morality, virtue
+U+5FB7	kFanqie	多則
+U+5FB7	kHangul	덕:0E
+U+5FB7	kHanyuPinlu	dé(97)
+U+5FB7	kHanyuPinyin	20841.170:dé
+U+5FB7	kJapanese	トク チ
+U+5FB7	kJapaneseKun	OSHIE
+U+5FB7	kJapaneseOn	TOKU
+U+5FB7	kKorean	TEK
+U+5FB7	kMandarin	dé
+U+5FB7	kSMSZD2003Readings	dé粵dak1
+U+5FB7	kTGHZ2013	069.060:dé
+U+5FB7	kTang	dək
+U+5FB7	kVietnamese	đức
+U+5FB7	kXHC1983	0224.010:dé
+U+5FC3	kCantonese	sam1
+U+5FC3	kDefinition	heart; mind, intelligence; soul; 5th lunar mansion, determinative star α Scorpii (Antares)
+U+5FC3	kFanqie	息林
+U+5FC3	kHangul	심:0E
+U+5FC3	kHanyuPinlu	xīn(3357) xin(11)
+U+5FC3	kHanyuPinyin	42267.010:xīn
+U+5FC3	kJapanese	シン こころ
+U+5FC3	kJapaneseKun	KOKORO
+U+5FC3	kJapaneseOn	SHIN
+U+5FC3	kKorean	SIM
+U+5FC3	kMandarin	xīn
+U+5FC3	kSMSZD2003Readings	xīn粵sam1
+U+5FC3	kTGHZ2013	406.250:xīn
+U+5FC3	kTang	*sim
+U+5FC3	kVietnamese	tâm
+U+5FC3	kXHC1983	1278.100:xīn
+U+5FC5	kCantonese	bit1
+U+5FC5	kDefinition	surely, most certainly; must
+U+5FC5	kFanqie	卑吉
+U+5FC5	kHangul	필:0E
+U+5FC5	kHanyuPinlu	bì(1102)
+U+5FC5	kHanyuPinyin	42267.020:bì
+U+5FC5	kJapanese	ヒツ ヘツ ヘチ ヒチ かならず
+U+5FC5	kJapaneseKun	KANARAZU
+U+5FC5	kJapaneseOn	HITSU
+U+5FC5	kKorean	PHIL
+U+5FC5	kMandarin	bì
+U+5FC5	kSMSZD2003Readings	bì粵bit1
+U+5FC5	kTGHZ2013	018.080:bì
+U+5FC5	kTang	*bit
+U+5FC5	kVietnamese	tất
+U+5FC5	kXHC1983	0059.020:bì
+U+5FEB	kCantonese	faai3
+U+5FEB	kDefinition	rapid, quick, speedy, fast; soon
+U+5FEB	kFanqie	苦夬
+U+5FEB	kHangul	쾌:0E
+U+5FEB	kHanyuPinlu	kuài(1536) kuai(77)
+U+5FEB	kHanyuPinyin	42278.110:kuài
+U+5FEB	kJapanese	カイ ケ こころよい
+U+5FEB	kJapaneseKun	KOKOROYOI
+U+5FEB	kJapaneseOn	KAI
+U+5FEB	kKorean	KHWAY
+U+5FEB	kMandarin	kuài
+U+5FEB	kSMSZD2003Readings	kuài粵faai3
+U+5FEB	kTGHZ2013	200.160:kuài
+U+5FEB	kTang	kuài
+U+5FEB	kVietnamese	khoái
+U+5FEB	kXHC1983	0657.080:kuài
+U+600E	kCantonese	zam2
+U+600E	kDefinition	what? why? how?
+U+600E	kHanyuPinlu	zěn(2090)
+U+600E	kHanyuPinyin	42280.100:zěn
+U+600E	kJapanese	ソ シン ソウ いかで
+U+600E	kJapaneseKun	IKADE
+U+600E	kJapaneseOn	SHIN SO
+U+600E	kMandarin	zěn
+U+600E	kSMSZD2003Readings	zěn粵zam2
+U+600E	kTGHZ2013	461.010:zěn
+U+600E	kVietnamese	chẩn
+U+600E	kXHC1983	1445.080:zěn
+U+601D	kCantonese	si1
+U+601D	kDefinition	think, consider, ponder; final particle
+U+601D	kFanqie	息兹 相吏
+U+601D	kHangul	사:0E
+U+601D	kHanyuPinlu	sī(1305) si(331)
+U+601D	kHanyuPinyin	42280.040:sī,sāi
+U+601D	kJapanese	シ サイ おもう おもい
+U+601D	kJapaneseKun	OMOU OMOI
+U+601D	kJapaneseOn	SHI
+U+601D	kKorean	SA
+U+601D	kMandarin	sī
+U+601D	kSMSZD2003Readings	sī粵si1 sī,sì粵si3,si1 sāi粵soi1
+U+601D	kTGHZ2013	346.040:sī
+U+601D	kTang	*siə siə̀
+U+601D	kVietnamese	tư
+U+601D	kXHC1983	0981.080:sāi 1084.160:sī
+U+6027	kCantonese	sing3
+U+6027	kDefinition	nature, character, sex
+U+6027	kFanqie	息正
+U+6027	kHangul	성:0E
+U+6027	kHanyuPinlu	xìng(1374) xing(11)
+U+6027	kHanyuPinyin	42286.040:xìng
+U+6027	kJapanese	セイ ショウ さが たち
+U+6027	kJapaneseKun	SAGA TACHI
+U+6027	kJapaneseOn	SEI SHOU
+U+6027	kKorean	SENG
+U+6027	kMandarin	xìng
+U+6027	kSMSZD2003Readings	xìng粵sing3
+U+6027	kTGHZ2013	409.150:xìng
+U+6027	kTang	*siɛ̀ng
+U+6027	kVietnamese	tính
+U+6027	kXHC1983	1292.090:xìng
+U+603B	kCantonese	zung2
+U+603B	kDefinition	collect; overall, altogether
+U+603B	kHanyuPinlu	zǒng(1599)
+U+603B	kMandarin	zǒng
+U+603B	kTGHZ2013	493.080:zǒng
+U+603B	kXHC1983	1540.030:zǒng
+U+60C5	kCantonese	cing4
+U+60C5	kDefinition	feeling, sentiment, emotion
+U+60C5	kFanqie	疾盈
+U+60C5	kHangul	정:0E
+U+60C5	kHanyuPinlu	qíng(1700) qing(491)
+U+60C5	kHanyuPinyin	42312.130:qíng
+U+60C5	kJapanese	ジョウ セイ なさけ こころ まこと
+U+60C5	kJapaneseKun	NASAKE KOKORO OMOMUKI
+U+60C5	kJapaneseOn	JOU SEI
+U+60C5	kKorean	CENG
+U+60C5	kMandarin	qíng
+U+60C5	kSMSZD2003Readings	qíng粵cing4
+U+60C5	kTGHZ2013	304.030:qíng
+U+60C5	kTang	*dzhiɛng
+U+60C5	kVietnamese	tình
+U+60C5	kXHC1983	0934.040:qíng
+U+60F3	kCantonese	soeng2
+U+60F3	kDefinition	think, speculate, plan, consider
+U+60F3	kFanqie	息兩
+U+60F3	kHangul	상:0E
+U+60F3	kHanyuPinlu	xiǎng(4640)
+U+60F3	kHanyuPinyin	42320.110:xiǎng
+U+60F3	kJapanese	ソウ ソ ショウ おもい おもう
+U+60F3	kJapaneseKun	OMOU OMOI
+U+60F3	kJapaneseOn	SOU SO
+U+60F3	kKorean	SANG
+U+60F3	kMandarin	xiǎng
+U+60F3	kSMSZD2003Readings	xiǎng粵soeng2
+U+60F3	kTGHZ2013	401.150:xiǎng
+U+60F3	kTang	*siɑ̌ng
+U+60F3	kVietnamese	tưởng
+U+60F3	kXHC1983	1258.070:xiǎng
+U+610F	kCantonese	ji3
+U+610F	kDefinition	thought, idea, opinion; think
+U+610F	kFanqie	於記
+U+610F	kHangul	의:0E
+U+610F	kHanyuPinlu	yì(2098) yi(450)
+U+610F	kHanyuPinyin	42323.030:yì,yī
+U+610F	kJapanese	イ ヨク ヨイ うたがう おもい おもう こころ
+U+610F	kJapaneseKun	KOKORO OMOI OMOU
+U+610F	kJapaneseOn	I
+U+610F	kKorean	UY
+U+610F	kMandarin	yì
+U+610F	kSMSZD2003Readings	yì粵ji3
+U+610F	kTGHZ2013	435.110:yì
+U+610F	kTang	qiə̀
+U+610F	kVietnamese	ý
+U+610F	kXHC1983	1366.070:yì
+U+611F	kCantonese	gam2
+U+611F	kDefinition	feel, perceive, emotion
+U+611F	kFanqie	古禫
+U+611F	kHangul	감:0E
+U+611F	kHanyuPinlu	gǎn(978)
+U+611F	kHanyuPinyin	42321.020:gǎn,hàn
+U+611F	kJapanese	カン コン ゴン
+U+611F	kJapaneseKun	KANJIRU
+U+611F	kJapaneseOn	KAN
+U+611F	kKorean	KAM
+U+611F	kMandarin	gǎn
+U+611F	kSMSZD2003Readings	gǎn粵gam2
+U+611F	kTGHZ2013	106.180:gǎn
+U+611F	kTang	*gǒm
+U+611F	kVietnamese	cảm
+U+611F	kXHC1983	0357.040:gǎn
+U+6210	kCantonese	sing4
+U+6210	kDefinition	completed, finished, fixed
+U+6210	kFanqie	是征
+U+6210	kHangul	성:0EN
+U+6210	kHanyuPinlu	chéng(4462) cheng(17)
+U+6210	kHanyuPinyin	21399.010:chéng
+U+6210	kJapanese	セイ ジョウ なる なす たいらげる
+U+6210	kJapaneseKun	NARU TAIRAGERU NASU
+U+6210	kJapaneseOn	SEI JOU
+U+6210	kKorean	SENG
+U+6210	kMandarin	chéng
+U+6210	kSMSZD2003Readings	chéng粵sing4
+U+6210	kTGHZ2013	043.090:chéng
+U+6210	kTang	*zhiɛng
+U+6210	kVietnamese	thành
+U+6210	kXHC1983	0135.080:chéng
+U+6211	kCantonese	ngo5
+U+6211	kDefinition	our, us, i, me, my, we
+U+6211	kFanqie	五可
+U+6211	kHangul	아:0E
+U+6211	kHanyuPinlu	wǒ(23213)
+U+6211	kHanyuPinyin	21401.020:wǒ
+U+6211	kJapanese	ガ われ わ わが
+U+6211	kJapaneseKun	WARE WA
+U+6211	kJapaneseOn	GA
+U+6211	kKorean	A
+U+6211	kMandarin	wǒ
+U+6211	kSMSZD2003Readings	wǒ粵ngo5
+U+6211	kTGHZ2013	387.070:wǒ
+U+6211	kTang	*ngɑ̌
+U+6211	kVietnamese	ngã
+U+6211	kXHC1983	1209.070:wǒ
+U+6216	kCantonese	waak6
+U+6216	kDefinition	or, either, else; perhaps, maybe
+U+6216	kFanqie	胡國
+U+6216	kHangul	혹:0E
+U+6216	kHanyuPinlu	huò(1133)
+U+6216	kHanyuPinyin	21402.080:yù,huò
+U+6216	kJapanese	ワク コク ヨク イキ ある あるいは
+U+6216	kJapaneseKun	ARU ARUIHA
+U+6216	kJapaneseOn	WAKU IKI
+U+6216	kKorean	HOK
+U+6216	kMandarin	huò
+U+6216	kSMSZD2003Readings	huò粵waak6
+U+6216	kTGHZ2013	151.080:huò
+U+6216	kTang	*huək
+U+6216	kVietnamese	hoặc
+U+6216	kXHC1983	0515.090:huò
+U+6240	kCantonese	so2
+U+6240	kDefinition	place, location; numerary adjunct
+U+6240	kFanqie	踈舉
+U+6240	kHangul	소:0E
+U+6240	kHanyuPinlu	suǒ(2517)
+U+6240	kHanyuPinyin	32259.010:suǒ
+U+6240	kJapanese	ショ ところ がり
+U+6240	kJapaneseKun	TOKORO
+U+6240	kJapaneseOn	SHO SO
+U+6240	kKorean	SO
+U+6240	kMandarin	suǒ
+U+6240	kSMSZD2003Readings	suǒ粵so2
+U+6240	kTGHZ2013	354.020:suǒ
+U+6240	kTang	*shriǔ
+U+6240	kVietnamese	sỡ
+U+6240	kXHC1983	1104.030:suǒ
+U+624B	kCantonese	sau2
+U+624B	kDefinition	hand
+U+624B	kFanqie	書九
+U+624B	kHangul	수:0E
+U+624B	kHanyuPinlu	shǒu(2615) shou(12)
+U+624B	kHanyuPinyin	31824.010:shǒu
+U+624B	kJapanese	シュ シュウ て た
+U+624B	kJapaneseKun	TE TEZUKARA
+U+624B	kJapaneseOn	SHU
+U+624B	kKorean	SWU
+U+624B	kMandarin	shǒu
+U+624B	kSMSZD2003Readings	shǒu粵sau2
+U+624B	kTGHZ2013	339.020:shǒu
+U+624B	kTang	*shiǒu
+U+624B	kVietnamese	thủ
+U+624B	kXHC1983	1057.030:shǒu
+U+624D	kCantonese	coi4
+U+624D	kDefinition	talent, ability; just, only
+U+624D	kFanqie	昨哉
+U+624D	kHangul	재:0E
+U+624D	kHanyuPinlu	cái(2108) cai(33)
+U+624D	kHanyuPinyin	31824.020:cái,zāi
+U+624D	kJapanese	サイ ザイ わずかに ざえ
+U+624D	kJapaneseKun	WAZUKANI ZAE
+U+624D	kJapaneseOn	SAI ZAI
+U+624D	kKorean	CAY
+U+624D	kMandarin	cái
+U+624D	kSMSZD2003Readings	cái粵coi4
+U+624D	kTGHZ2013	030.050,030.060:cái
+U+624D	kTang	*dzhəi
+U+624D	kVietnamese	tài
+U+624D	kXHC1983	0099.010:cái
+U+6253	kCantonese	daa2
+U+6253	kDefinition	strike, hit, beat; fight; attack
+U+6253	kFanqie	德冷 都挺
+U+6253	kHangul	타:0E
+U+6253	kHanyuPinlu	dǎ(2250) da(15)
+U+6253	kHanyuPinyin	31825.050:dǎ,dá
+U+6253	kJapanese	ダ タ テイ チョウ うつ
+U+6253	kJapaneseKun	UTSU DAUSU UCHI
+U+6253	kJapaneseOn	DA TEI
+U+6253	kKorean	THA CENG
+U+6253	kMandarin	dǎ
+U+6253	kSMSZD2003Readings	dǎ粵daa2 dá粵daa1
+U+6253	kTGHZ2013	061.080:dá 062.040:dǎ
+U+6253	kTang	děng
+U+6253	kVietnamese	đả
+U+6253	kXHC1983	0189.090:dá 0190.020:dǎ
+U+627E	kCantonese	zaau2
+U+627E	kDefinition	search, seek, look for; find
+U+627E	kFanqie	側絞
+U+627E	kHangul	조:1N
+U+627E	kHanyuPinlu	zhǎo(1043)
+U+627E	kHanyuPinyin	31835.040:huá,zhǎo
+U+627E	kJapanese	カ ゲ ソウ
+U+627E	kJapaneseKun	SAOSASU TAZUNERU
+U+627E	kJapaneseOn	KA GE SOU
+U+627E	kKorean	CO
+U+627E	kMandarin	zhǎo
+U+627E	kSMSZD2003Readings	zhǎo粵zaau2
+U+627E	kTGHZ2013	468.020:zhǎo
+U+627E	kVietnamese	quơ
+U+627E	kXHC1983	1460.020:zhǎo
+U+628A	kCantonese	baa2
+U+628A	kDefinition	hold, take; guard; regard as
+U+628A	kFanqie	愽下
+U+628A	kHangul	파:0E
+U+628A	kHanyuPinlu	bǎ(5330)
+U+628A	kHanyuPinyin	31845.040:bǎ,bà,pá
+U+628A	kJapanese	ハ ヘ ベ たば つか とる わ
+U+628A	kJapaneseKun	TSUKA
+U+628A	kJapaneseOn	HA
+U+628A	kKorean	PHA
+U+628A	kMandarin	bǎ
+U+628A	kSMSZD2003Readings	bǎ粵baa2 bà粵baa2
+U+628A	kTGHZ2013	007.060:bǎ 007.110:bà
+U+628A	kTang	*bǎ
+U+628A	kVietnamese	bã
+U+628A	kXHC1983	0017.020:bǎ 0019.030:bà
+U+62B1	kCantonese	pou5
+U+62B1	kDefinition	embrace, hold in arms, enfold
+U+62B1	kFanqie	薄浩
+U+62B1	kHangul	포:0E
+U+62B1	kHanyuPinlu	bào(293)
+U+62B1	kHanyuPinyin	31856.040:bào,pāo,pǒu
+U+62B1	kJapanese	ホウ だく いだく かかえる
+U+62B1	kJapaneseKun	IDAKU DAKU KAKAERU
+U+62B1	kJapaneseOn	HOU
+U+62B1	kKorean	PHO
+U+62B1	kMandarin	bào
+U+62B1	kSMSZD2003Readings	bào粵pou5
+U+62B1	kTGHZ2013	013.060:bào
+U+62B1	kTang	*bhɑ̌u
+U+62B1	kVietnamese	bão
+U+62B1	kXHC1983	0043.030:bào
+U+62C9	kCantonese	laai1
+U+62C9	kDefinition	pull, drag; seize, hold; lengthen
+U+62C9	kFanqie	盧合
+U+62C9	kHangul	납:0 랍:0N
+U+62C9	kHanyuPinlu	lā(657) la(12)
+U+62C9	kHanyuPinyin	31857.030:lā,lá,lǎ,là,la
+U+62C9	kJapanese	ラ ロウ ラツ くだく ひしぐ
+U+62C9	kJapaneseKun	KUDAKU
+U+62C9	kJapaneseOn	RATSU ROU
+U+62C9	kKorean	LAP
+U+62C9	kMandarin	lā
+U+62C9	kSMSZD2003Readings	lā粵laai1 lá粵laat6 lá粵laa1
+U+62C9	kTGHZ2013	206.020:lā 206.060:lá
+U+62C9	kVietnamese	lấp
+U+62C9	kXHC1983	0666.020:lā 0668.010:lá 0668.050:lǎ 0669.070:là
+U+62FF	kCantonese	naa4
+U+62FF	kDefinition	take, hold, grasp; bring; with
+U+62FF	kFanqie	女加
+U+62FF	kHangul	나:0N
+U+62FF	kHanyuPinlu	ná(1125)
+U+62FF	kHanyuPinyin	31864.030:ná
+U+62FF	kJapanese	ナ ダ つかむ
+U+62FF	kJapaneseKun	HIKU
+U+62FF	kJapaneseOn	DA NA
+U+62FF	kKorean	NA
+U+62FF	kMandarin	ná
+U+62FF	kSMSZD2003Readings	ná粵naa4
+U+62FF	kTGHZ2013	260.030:ná
+U+62FF	kVietnamese	nã
+U+62FF	kXHC1983	0811.060:ná
+U+63A5	kCantonese	zip3
+U+63A5	kDefinition	receive; continue; catch; connect
+U+63A5	kFanqie	即葉
+U+63A5	kHangul	접:0E
+U+63A5	kHanyuPinlu	jiē(1295)
+U+63A5	kHanyuPinyin	31905.010:jiē,xié,shà,chā
+U+63A5	kJapanese	セツ ショウ キョウ ソウ つぐ まじわる
+U+63A5	kJapaneseKun	TSUGU MAJIWARU
+U+63A5	kJapaneseOn	SETSU
+U+63A5	kKorean	CEP
+U+63A5	kMandarin	jiē
+U+63A5	kSMSZD2003Readings	jiē粵zip3
+U+63A5	kTGHZ2013	172.030:jiē
+U+63A5	kTang	*tziɛp
+U+63A5	kVietnamese	tiếp
+U+63A5	kXHC1983	0574.020:jiē
+U+653E	kCantonese	fong3
+U+653E	kDefinition	put, release, free, liberate
+U+653E	kFanqie	分网 甫妄
+U+653E	kHangul	방:0E
+U+653E	kHanyuPinlu	fàng(2045)
+U+653E	kHanyuPinyin	21451.110:fàng,fǎng,fāng
+U+653E	kJapanese	ホウ ボウ はなす はなつ はなれる おく ほしいまま ゆるす
+U+653E	kJapaneseKun	HANASU HANATSU YURUSU
+U+653E	kJapaneseOn	HOU
+U+653E	kKorean	PANG
+U+653E	kMandarin	fàng
+U+653E	kSMSZD2003Readings	fàng粵fong3
+U+653E	kTGHZ2013	094.010:fàng
+U+653E	kTang	*biɑ̀ng
+U+653E	kVietnamese	phóng
+U+653E	kXHC1983	0310.040:fàng
+U+65AF	kCantonese	si1
+U+65AF	kDefinition	this, thus, such; to lop off; emphatic particle
+U+65AF	kFanqie	息移
+U+65AF	kHangul	사:0E
+U+65AF	kHanyuPinlu	sī(77)
+U+65AF	kHanyuPinyin	32025.060:sī,shǐ
+U+65AF	kJapanese	シ ソ かく この これ ここに
+U+65AF	kJapaneseKun	KONO KORE KAKU
+U+65AF	kJapaneseOn	SHI
+U+65AF	kKorean	SA
+U+65AF	kMandarin	sī
+U+65AF	kSMSZD2003Readings	sī粵si1
+U+65AF	kTGHZ2013	346.070:sī
+U+65AF	kTang	*siɛ
+U+65AF	kXHC1983	1084.090:sī
+U+65B0	kCantonese	san1
+U+65B0	kDefinition	new, recent, fresh, modern
+U+65B0	kFanqie	息鄰
+U+65B0	kHangul	신:0E
+U+65B0	kHanyuPinlu	xīn(1919)
+U+65B0	kHanyuPinyin	32026.210:xīn
+U+65B0	kJapanese	シン あたらしい あらた にい あら さら
+U+65B0	kJapaneseKun	ATARASHII ARATA NII
+U+65B0	kJapaneseOn	SHIN
+U+65B0	kKorean	SIN
+U+65B0	kMandarin	xīn
+U+65B0	kSMSZD2003Readings	xīn粵san1
+U+65B0	kTGHZ2013	407.110:xīn
+U+65B0	kTang	*sin
+U+65B0	kVietnamese	tân
+U+65B0	kXHC1983	1282.030:xīn
+U+65B9	kCantonese	fong1
+U+65B9	kDefinition	a square, rectangle; a region; local
+U+65B9	kFanqie	符方 府良
+U+65B9	kHangul	방:0E
+U+65B9	kHanyuPinlu	fāng(2781) fang(733)
+U+65B9	kHanyuPinyin	32172.010:fāng,fáng,fǎng,páng,wǎng,fēng
+U+65B9	kJapanese	ホウ ボウ モウ かた あたる くらべる ならべる まさに
+U+65B9	kJapaneseKun	KATA NARABERU KURABERU
+U+65B9	kJapaneseOn	HOU
+U+65B9	kKorean	PANG
+U+65B9	kMandarin	fāng
+U+65B9	kSMSZD2003Readings	fāng粵fong1
+U+65B9	kTGHZ2013	092.130:fāng
+U+65B9	kTang	*biɑng
+U+65B9	kVietnamese	phương
+U+65B9	kXHC1983	0305.070:fāng
+U+65E0	kCantonese	mou4
+U+65E0	kDefinition	negative, no, not; Kangxi radical 71
+U+65E0	kFanqie	武夫 莫胡
+U+65E0	kHangul	무:0N
+U+65E0	kHanyuPinlu	wú(1997)
+U+65E0	kJapanese	ム ブ ボ モ ない
+U+65E0	kJapaneseKun	NAI
+U+65E0	kJapaneseOn	BU MU
+U+65E0	kKorean	MWU
+U+65E0	kMandarin	wú
+U+65E0	kTGHZ2013	255.110:mó 388.100:wú
+U+65E0	kXHC1983	0799.060:mó 1212.050:wú
+U+65E9	kCantonese	zou2
+U+65E9	kDefinition	early; soon; morning
+U+65E9	kFanqie	子晧
+U+65E9	kHangul	조:0E
+U+65E9	kHanyuPinlu	zǎo(1022)
+U+65E9	kHanyuPinyin	21483.060:zǎo
+U+65E9	kJapanese	ソウ サッ サ はやい はやまる はやめる つとに さ
+U+65E9	kJapaneseKun	HAYAI HAYA SA
+U+65E9	kJapaneseOn	SOU SATSU
+U+65E9	kKorean	CO
+U+65E9	kMandarin	zǎo
+U+65E9	kSMSZD2003Readings	zǎo粵zou2
+U+65E9	kTGHZ2013	459.020:zǎo
+U+65E9	kTang	*tzɑ̌u
+U+65E9	kVietnamese	tảo
+U+65E9	kXHC1983	1441.060:zǎo
+U+65F6	kCantonese	si4
+U+65F6	kDefinition	time, season; era, age, period
+U+65F6	kHanyuPinlu	shí(6805)
+U+65F6	kJapanese	ジ とき
+U+65F6	kMandarin	shí
+U+65F6	kTGHZ2013	335.010:shí
+U+65F6	kXHC1983	1041.060:shí
+U+660E	kCantonese	ming4
+U+660E	kDefinition	bright, light, brilliant; clear
+U+660E	kFanqie	武兵
+U+660E	kHangul	명:0E
+U+660E	kHanyuPinlu	míng(1887) ming(96)
+U+660E	kHanyuPinyin	21491.080:míng,mèng
+U+660E	kJapanese	メイ ミョウ ミン ベイ ボウ あかり あかるい あかるむ あからむ あきらか あける あく あくる あかす ひかり
+U+660E	kJapaneseKun	AKARUI AKIRAKA AKERU
+U+660E	kJapaneseOn	MEI MYOU
+U+660E	kKorean	MYENG
+U+660E	kMandarin	míng
+U+660E	kSMSZD2003Readings	míng粵ming4
+U+660E	kTGHZ2013	254.120:míng
+U+660E	kTang	*miæng
+U+660E	kVietnamese	minh
+U+660E	kXHC1983	0793.060:míng
+U+662F	kCantonese	si6
+U+662F	kDefinition	indeed, yes, right; to be; demonstrative pronoun, this, that
+U+662F	kFanqie	承紙
+U+662F	kHangul	시:0E
+U+662F	kHanyuPinlu	shì(27098) shi(1032)
+U+662F	kHanyuPinyin	21497.050:shì,tí
+U+662F	kJapanese	ゼ ジ ダイ テイ シ ここ この これ ただしい
+U+662F	kJapaneseKun	KORE KONO KOKO
+U+662F	kJapaneseOn	ZE SHI
+U+662F	kKorean	SI
+U+662F	kMandarin	shì
+U+662F	kSMSZD2003Readings	shì粵si6
+U+662F	kTGHZ2013	337.100:shì
+U+662F	kTang	*zhiɛ̌
+U+662F	kVietnamese	thị
+U+662F	kXHC1983	1052.050:shì
+U+665A	kCantonese	maan5
+U+665A	kDefinition	night, evening; late
+U+665A	kFanqie	無遠
+U+665A	kHangul	만:E
+U+665A	kHanyuPinlu	wǎn(729)
+U+665A	kHanyuPinyin	21514.040:wǎn
+U+665A	kJapanese	バン マン くれ
+U+665A	kJapaneseKun	KURE OSOI
+U+665A	kJapaneseOn	BAN
+U+665A	kKorean	MAN
+U+665A	kMandarin	wǎn
+U+665A	kSMSZD2003Readings	wǎn粵maan5
+U+665A	kTGHZ2013	379.060:wǎn
+U+665A	kTang	*miæ̌n
+U+665A	kVietnamese	vãn
+U+665A	kXHC1983	1184.080:wǎn
+U+66F4	kCantonese	gang1
+U+66F4	kDefinition	more, still further, much more; to change, alter
+U+66F4	kFanqie	古行 古孟
+U+66F4	kHangul	갱:0E 경:0N
+U+66F4	kHanyuPinlu	gèng(1405) gēng(27)
+U+66F4	kHanyuPinyin	10020.020:gēng,gèng
+U+66F4	kJapanese	コウ キョウ さら ふける ふかす あらためる かえる かわる こもごも さらに
+U+66F4	kJapaneseKun	SARA FUKERU ARATAMERU
+U+66F4	kJapaneseOn	KOU
+U+66F4	kKorean	KYENG KAYNG
+U+66F4	kMandarin	gèng
+U+66F4	kSMSZD2003Readings	gēng粵gang1 gèng粵gang3
+U+66F4	kTGHZ2013	112.090:gēng 113.110:gèng
+U+66F4	kTang	*gæng gæ̀ng
+U+66F4	kVietnamese	canh cành cánh ngạnh
+U+66F4	kXHC1983	0377.120:gēng 0378.110:gèng
+U+6700	kCantonese	zeoi3
+U+6700	kDefinition	most, extremely, exceedingly
+U+6700	kFanqie	祖外
+U+6700	kHangul	최:0E
+U+6700	kHanyuPinlu	zuì(2100)
+U+6700	kHanyuPinyin	21516.080:zuì,cuō
+U+6700	kJapanese	サイ サツ もっとも も
+U+6700	kJapaneseKun	MOTTOMO MO
+U+6700	kJapaneseOn	SAI
+U+6700	kKorean	CHOY
+U+6700	kMandarin	zuì
+U+6700	kSMSZD2003Readings	zuì粵zeoi3
+U+6700	kTGHZ2013	495.140:zuì
+U+6700	kTang	*tzuɑ̀i
+U+6700	kVietnamese	tối
+U+6700	kXHC1983	1548.060:zuì
+U+6709	kCantonese	jau5
+U+6709	kDefinition	have, own, possess; exist
+U+6709	kFanqie	云久
+U+6709	kHangul	유:0E
+U+6709	kHanyuPinlu	yǒu(17798)
+U+6709	kHanyuPinyin	32041.050:yǒu,yòu,wěi
+U+6709	kJapanese	ユウ ウ ある たもつ また
+U+6709	kJapaneseKun	ARU MOTSU TAMOTSU
+U+6709	kJapaneseOn	YUU U
+U+6709	kKorean	YU
+U+6709	kMandarin	yǒu
+U+6709	kSMSZD2003Readings	yǒu粵jau5 yòu粵jau6
+U+6709	kTGHZ2013	444.080:yǒu
+U+6709	kTang	*hiǒu
+U+6709	kVietnamese	hữu
+U+6709	kXHC1983	1400.110:yǒu 1405.030:yòu
+U+670B	kCantonese	pang4
+U+670B	kDefinition	friend, pal, acquaintance
+U+670B	kFanqie	步崩
+U+670B	kHangul	붕:0E
+U+670B	kHanyuPinlu	péng(514)
+U+670B	kHanyuPinyin	32050.060:péng
+U+670B	kJapanese	ホウ とも
+U+670B	kJapaneseKun	TOMO
+U+670B	kJapaneseOn	HOU
+U+670B	kKorean	PWUNG
+U+670B	kMandarin	péng
+U+670B	kSMSZD2003Readings	péng粵pang4
+U+670B	kTGHZ2013	279.030:péng
+U+670B	kTang	bhəng
+U+670B	kVietnamese	bằng
+U+670B	kXHC1983	0864.010:péng
+U+671B	kCantonese	mong6
+U+671B	kDefinition	to look at, look forward; to hope, expect
+U+671B	kFanqie	武方 巫放
+U+671B	kHangul	망:0E
+U+671B	kHanyuPinlu	wàng(1150) wang(29)
+U+671B	kHanyuPinyin	32080.020:wàng
+U+671B	kJapanese	ボウ モウ のぞむ のぞみ もち
+U+671B	kJapaneseKun	NOZOMU NOZOMI MOCHI
+U+671B	kJapaneseOn	BOU MOU
+U+671B	kKorean	MANG
+U+671B	kMandarin	wàng
+U+671B	kSMSZD2003Readings	wàng粵mong6
+U+671B	kTGHZ2013	381.030:wàng
+U+671B	kTang	*miɑng miɑ̀ng
+U+671B	kVietnamese	vọng
+U+671B	kXHC1983	1189.011,1189.040:wàng
+U+672C	kCantonese	bun2
+U+672C	kDefinition	root, origin, source; basis
+U+672C	kFanqie	布忖
+U+672C	kHangul	본:0E
+U+672C	kHanyuPinlu	běn(2326)
+U+672C	kHanyuPinyin	21151.010:běn,bēn
+U+672C	kJapanese	ホン もと
+U+672C	kJapaneseKun	MOTO
+U+672C	kJapaneseOn	HON
+U+672C	kKorean	PON
+U+672C	kMandarin	běn
+U+672C	kSMSZD2003Readings	běn粵bun2
+U+672C	kTGHZ2013	015.200:běn
+U+672C	kTang	*bə̌n
+U+672C	kVietnamese	bản
+U+672C	kXHC1983	0050.080:běn
+U+673A	kCantonese	gei1
+U+673A	kDefinition	desk; machine; moment
+U+673A	kFanqie	居夷 居履
+U+673A	kHangul	궤:0N
+U+673A	kHanyuPinlu	jī(2563)
+U+673A	kHanyuPinyin	21155.040:jī,wèi
+U+673A	kJapanese	キ ガイ つくえ
+U+673A	kJapaneseKun	TSUKUE
+U+673A	kJapaneseOn	KI
+U+673A	kKorean	KWEY
+U+673A	kMandarin	jī
+U+673A	kSMSZD2003Readings	jī粵gei1
+U+673A	kTGHZ2013	153.110:jī
+U+673A	kVietnamese	cơ
+U+673A	kXHC1983	0521.100:jī
+U+6740	kCantonese	saat3
+U+6740	kDefinition	kill, slaughter, murder; hurt
+U+6740	kHanyuPinlu	shā(275)
+U+6740	kJapanese	サツ
+U+6740	kMandarin	shā
+U+6740	kTGHZ2013	322.060:shā
+U+6740	kXHC1983	0992.040:shā
+U+6765	kCantonese	loi4
+U+6765	kDefinition	come, coming; return, returning
+U+6765	kHangul	래:N
+U+6765	kHanyuPinlu	lái(14549)
+U+6765	kJapanese	ライ くる きたる きたす
+U+6765	kJapaneseKun	KURU KITARU
+U+6765	kJapaneseOn	RAI
+U+6765	kMandarin	lái
+U+6765	kTGHZ2013	207.060:lái
+U+6765	kXHC1983	0669.120:lái
+U+679C	kCantonese	gwo2
+U+679C	kDefinition	fruit; result
+U+679C	kFanqie	古火
+U+679C	kHangul	과:0E
+U+679C	kHanyuPinlu	guǒ(1655)
+U+679C	kHanyuPinyin	21168.110:guǒ,luǒ,guàn
+U+679C	kJapanese	カ ワ ラ カン はたす はてる はて はたして
+U+679C	kJapaneseKun	HATASU KUDAMONO HATE
+U+679C	kJapaneseOn	KA RA
+U+679C	kKorean	KWA
+U+679C	kMandarin	guǒ
+U+679C	kSMSZD2003Readings	guǒ粵gwo2
+U+679C	kTGHZ2013	126.140:guǒ
+U+679C	kTang	*guɑ̌
+U+679C	kVietnamese	quả
+U+679C	kXHC1983	0426.090:guǒ
+U+67E5	kCantonese	caa4
+U+67E5	kDefinition	investigate, examine, seek into
+U+67E5	kFanqie	士佳 側加 鉏加
+U+67E5	kHanyuPinlu	chá(470)
+U+67E5	kHanyuPinyin	21181.070:chá,zhā,chái
+U+67E5	kJapanese	サ しらべる
+U+67E5	kJapaneseKun	SHIRABERU
+U+67E5	kJapaneseOn	SA
+U+67E5	kKorean	SA
+U+67E5	kMandarin	chá
+U+67E5	kSMSZD2003Readings	chá粵caa4 zhā粵zaa1
+U+67E5	kTGHZ2013	034.130:chá 461.190:zhā
+U+67E5	kVietnamese	tra
+U+67E5	kXHC1983	0113.030:chá 1447.030:zhā
+U+6837	kCantonese	joeng6
+U+6837	kDefinition	shape, form, pattern, style
+U+6837	kFanqie	與章 則郎 餘亮
+U+6837	kHanyuPinlu	yàng(4642)
+U+6837	kHanyuPinyin	21207.020:yáng,yàng
+U+6837	kJapanese	ヨウ ショウ ゾウ ソウ
+U+6837	kMandarin	yàng
+U+6837	kTGHZ2013	426.100:yàng
+U+6837	kXHC1983	1339.010:yàng
+U+6B21	kCantonese	ci3
+U+6B21	kDefinition	order, sequence; next
+U+6B21	kFanqie	七四
+U+6B21	kHangul	차:0E
+U+6B21	kHanyuPinlu	cì(1715)
+U+6B21	kHanyuPinyin	32133.020:cì,zī,cí
+U+6B21	kJapanese	ジ シ つぐ つぎ ついず やどる とまり やどり
+U+6B21	kJapaneseKun	TSUGU TSUGI TSUGINI
+U+6B21	kJapaneseOn	JI SHI
+U+6B21	kKorean	CHA
+U+6B21	kMandarin	cì
+U+6B21	kSMSZD2003Readings	cì粵ci3
+U+6B21	kTGHZ2013	055.180:cì
+U+6B21	kTang	tsì
+U+6B21	kVietnamese	thứ
+U+6B21	kXHC1983	0176.040:cì
+U+6B22	kCantonese	fun1
+U+6B22	kDefinition	happy, pleased, glad; joy; enjoy
+U+6B22	kHanyuPinlu	huan(252) huān(248)
+U+6B22	kMandarin	huān
+U+6B22	kTGHZ2013	144.040:huān
+U+6B22	kXHC1983	0488.070:huān
+U+6B63	kCantonese	zing3
+U+6B63	kDefinition	right, proper, correct
+U+6B63	kFanqie	諸盈 之盛
+U+6B63	kHangul	정:0E
+U+6B63	kHanyuPinlu	zhèng(2578) zheng(76) zhēng(24)
+U+6B63	kHanyuPinyin	21436.010:zhèng,zhēng
+U+6B63	kJapanese	セイ ショウ ただしい ただす まさ ただ まさに かみ たとい
+U+6B63	kJapaneseKun	TADASHII MASA TADASU
+U+6B63	kJapaneseOn	SEI SHOU
+U+6B63	kKorean	CENG
+U+6B63	kMandarin	zhèng
+U+6B63	kSMSZD2003Readings	zhèng粵zing3 zhēng粵zing1
+U+6B63	kTGHZ2013	473.010:zhēng 474.010:zhèng
+U+6B63	kTang	*jiɛ̀ng
+U+6B63	kVietnamese	chính
+U+6B63	kXHC1983	1471.020:zhēng 1474.030:zhèng
+U+6B64	kCantonese	ci2
+U+6B64	kDefinition	this, these; in this case, then
+U+6B64	kFanqie	雌氏
+U+6B64	kHangul	차:0E
+U+6B64	kHanyuPinlu	cǐ(1111)
+U+6B64	kHanyuPinyin	21438.030:cǐ
+U+6B64	kJapanese	シ これ ここ かく ここに この
+U+6B64	kJapaneseKun	KOKO KORE KONO
+U+6B64	kJapaneseOn	SHI
+U+6B64	kKorean	CHA
+U+6B64	kMandarin	cǐ
+U+6B64	kSMSZD2003Readings	cǐ粵ci2
+U+6B64	kTGHZ2013	055.140:cǐ
+U+6B64	kTang	*tsiɛ̌
+U+6B64	kVietnamese	thử
+U+6B64	kXHC1983	0175.020:cǐ
+U+6B7B	kCantonese	sei2
+U+6B7B	kDefinition	die; dead; death
+U+6B7B	kFanqie	息姊
+U+6B7B	kHangul	사:0E
+U+6B7B	kHanyuPinlu	sǐ(931)
+U+6B7B	kHanyuPinyin	21380.060:sǐ
+U+6B7B	kJapanese	シ しぬ
+U+6B7B	kJapaneseKun	SHINU
+U+6B7B	kJapaneseOn	SHI
+U+6B7B	kKorean	SA
+U+6B7B	kMandarin	sǐ
+U+6B7B	kSMSZD2003Readings	sǐ粵sei2
+U+6B7B	kTGHZ2013	346.180:sǐ
+U+6B7B	kTang	*sǐ
+U+6B7B	kVietnamese	tợ tử
+U+6B7B	kXHC1983	1087.030:sǐ
+U+6BCF	kCantonese	mui5
+U+6BCF	kDefinition	every, each
+U+6BCF	kFanqie	武罪 莫佩
+U+6BCF	kHangul	매:0E
+U+6BCF	kHanyuPinlu	měi(1245)
+U+6BCF	kHanyuPinyin	42381.020:měi
+U+6BCF	kJapanese	マイ バイ メ つね
+U+6BCF	kJapaneseKun	TSUNE
+U+6BCF	kJapaneseOn	MAI BAI
+U+6BCF	kKorean	MAY
+U+6BCF	kMandarin	měi
+U+6BCF	kSMSZD2003Readings	měi粵mui5
+U+6BCF	kTGHZ2013	246.130:měi
+U+6BCF	kTang	*mə̌i
+U+6BCF	kVietnamese	hỏi mỏi mọi mỗi mủ mủi mũi
+U+6BCF	kXHC1983	0774.030:měi
+U+6BD4	kCantonese	bei2
+U+6BD4	kDefinition	to compare, liken; comparison; than; hexagram ䷇
+U+6BD4	kFanqie	房脂 卑履 毗至 必至 毗必
+U+6BD4	kHangul	비:0E
+U+6BD4	kHanyuPinlu	bǐ(1774)
+U+6BD4	kHanyuPinyin	21415.080:bǐ,bì,pí,pǐ
+U+6BD4	kJapanese	ヒ ビ ヒツ ビチ くらべる ころ ころおい たぐう たぐえる ならび ならぶ ならべる
+U+6BD4	kJapaneseKun	KURABERU NARABU NARABERU
+U+6BD4	kJapaneseOn	HI
+U+6BD4	kKorean	PI
+U+6BD4	kMandarin	bǐ
+U+6BD4	kSMSZD2003Readings	bǐ粵bei2 bǐ,bì粵bei6,bei2
+U+6BD4	kTGHZ2013	017.130:bǐ
+U+6BD4	kTang	*bǐ bhi bì
+U+6BD4	kVietnamese	tỉ
+U+6BD4	kXHC1983	0056.030:bǐ
+U+6C14	kCantonese	hei3
+U+6C14	kDefinition	steam, vapor; Kangxi radical 84
+U+6C14	kFanqie	去旣
+U+6C14	kHanyuPinlu	qì(2211) qi(348)
+U+6C14	kHanyuPinyin	32010.010:qì,qǐ
+U+6C14	kJapanese	キ ケ キツ コチ きがまえ
+U+6C14	kJapaneseKun	IKI
+U+6C14	kJapaneseOn	KI KE
+U+6C14	kMandarin	qì
+U+6C14	kTGHZ2013	293.090:qì
+U+6C14	kXHC1983	0903.020:qì
+U+6CA1	kCantonese	mut6
+U+6CA1	kDefinition	not, have not, none; drown, sink
+U+6CA1	kHanyuPinlu	méi(5589) mò(44)
+U+6CA1	kHanyuPinyin	31570.070:mò,me,méi
+U+6CA1	kJapanese	ボツ モツ バイ マイ バ マ つきる しぬ おぼれる しずむ ぼっする
+U+6CA1	kJapaneseKun	SHIZUMU OBORERU SHINU
+U+6CA1	kJapaneseOn	BOTSU
+U+6CA1	kMandarin	méi
+U+6CA1	kTGHZ2013	245.160:méi 256.110:mò
+U+6CA1	kTang	*mət
+U+6CA1	kXHC1983	0770.160:méi 0804.060:mò
+U+6CD5	kCantonese	faat3
+U+6CD5	kDefinition	law, rule, regulation, statute; France, French
+U+6CD5	kFanqie	方乏
+U+6CD5	kHangul	법:0E
+U+6CD5	kHanyuPinlu	fǎ(2090) fa(130)
+U+6CD5	kHanyuPinyin	31579.040:fǎ
+U+6CD5	kJapanese	ホウ ハッ ホッ フラン のっとる のり おきて
+U+6CD5	kJapaneseKun	NORI OKITE NOTTORU
+U+6CD5	kJapaneseOn	HOU HATSU HOTSU
+U+6CD5	kKorean	PEP
+U+6CD5	kMandarin	fǎ
+U+6CD5	kSMSZD2003Readings	fǎ粵faat3
+U+6CD5	kTGHZ2013	090.080:fǎ
+U+6CD5	kTang	*biæp
+U+6CD5	kVietnamese	pháp
+U+6CD5	kXHC1983	0296.010:fǎ
+U+6D3B	kCantonese	wut6
+U+6D3B	kDefinition	live, exist, survive; lively
+U+6D3B	kFanqie	古活 戶括
+U+6D3B	kHangul	활:0E
+U+6D3B	kHanyuPinlu	huó(1755) huo(54)
+U+6D3B	kHanyuPinyin	31609.020:guō,huó
+U+6D3B	kJapanese	カツ ガチ いかす いきる よみがえる
+U+6D3B	kJapaneseKun	IKIRU YOMIGAERU
+U+6D3B	kJapaneseOn	KATSU
+U+6D3B	kKorean	HWAL KWAL
+U+6D3B	kMandarin	huó
+U+6D3B	kSMSZD2003Readings	huó粵wut6
+U+6D3B	kTGHZ2013	151.010:huó
+U+6D3B	kTang	huɑt
+U+6D3B	kVietnamese	hoạt
+U+6D3B	kXHC1983	0509.070:huó
+U+70B9	kCantonese	dim2
+U+70B9	kDefinition	dot, speck, spot; point, degree
+U+70B9	kHangul	점:0N
+U+70B9	kHanyuPinlu	diǎn(3816)
+U+70B9	kJapanese	テン セン タ
+U+70B9	kJapaneseKun	BOCHI
+U+70B9	kJapaneseOn	TEN
+U+70B9	kKorean	CEM
+U+70B9	kMandarin	diǎn
+U+70B9	kTGHZ2013	073.180:diǎn
+U+70B9	kVietnamese	điểm
+U+70B9	kXHC1983	0240.070:diǎn
+U+7136	kCantonese	jin4
+U+7136	kDefinition	yes, certainly; pledge, promise
+U+7136	kFanqie	如延
+U+7136	kHangul	연:0E
+U+7136	kHanyuPinlu	rán(3549) ran(84)
+U+7136	kHanyuPinyin	32213.050:rán
+U+7136	kJapanese	ゼン ネン しか しかして しからば しかり しかるに しかれども もえる
+U+7136	kJapaneseKun	MOERU SHIKAREDOMO SHIKASHITE
+U+7136	kJapaneseOn	ZEN NEN
+U+7136	kKorean	YEN
+U+7136	kMandarin	rán
+U+7136	kSMSZD2003Readings	rán粵jin4
+U+7136	kTGHZ2013	312.020:rán
+U+7136	kTang	*njiɛn
+U+7136	kVietnamese	nhiên
+U+7136	kXHC1983	0954.030:rán
+U+7231	kCantonese	oi3
+U+7231	kDefinition	love, be fond of, like
+U+7231	kHanyuPinlu	ài(1137)
+U+7231	kJapanese	アイ エ エン オン いつくしみ いつくしむ おしむ めでる
+U+7231	kMandarin	ài
+U+7231	kTGHZ2013	002.150:ài
+U+7231	kXHC1983	0004.110:ài
+U+7238	kCantonese	baa1
+U+7238	kDefinition	father, papa
+U+7238	kFanqie	捕可 必駕
+U+7238	kHangul	파:1N
+U+7238	kHanyuPinlu	bà(546) ba(429)
+U+7238	kHanyuPinyin	32039.050:bà
+U+7238	kJapanese	ハ バ ヘ ちち
+U+7238	kJapaneseOn	HA BA
+U+7238	kKorean	PHA
+U+7238	kMandarin	bà
+U+7238	kSMSZD2003Readings	bà粵baa1
+U+7238	kTGHZ2013	007.120:bà
+U+7238	kXHC1983	0019.050:bà
+U+7260	kCantonese	taa1
+U+7260	kDefinition	it; polled cattle
+U+7260	kHanyuPinyin	31803.010:tuó,tā
+U+7260	kJapanese	タ ダ
+U+7260	kJapaneseOn	TA DA
+U+7260	kMandarin	tā
+U+7260	kXHC1983	1106.031:tā
+U+7269	kCantonese	mat6
+U+7269	kDefinition	thing, substance, creature
+U+7269	kFanqie	文弗
+U+7269	kHangul	물:0E
+U+7269	kHanyuPinlu	wù(2422) wu(11)
+U+7269	kHanyuPinyin	31805.030:wù
+U+7269	kJapanese	ブツ モツ モチ もの
+U+7269	kJapaneseKun	MONO
+U+7269	kJapaneseOn	MOTSU BUTSU
+U+7269	kKorean	MWUL
+U+7269	kMandarin	wù
+U+7269	kSMSZD2003Readings	wù粵mat6
+U+7269	kTGHZ2013	390.050:wù
+U+7269	kTang	*miət
+U+7269	kVietnamese	vật
+U+7269	kXHC1983	1224.110:wù
+U+7279	kCantonese	dak6
+U+7279	kDefinition	special, unique, distinguished
+U+7279	kFanqie	徒得
+U+7279	kHangul	특:0E
+U+7279	kHanyuPinlu	tè(1099)
+U+7279	kHanyuPinyin	31808.110:tè
+U+7279	kJapanese	トク ドク ことに ひとり
+U+7279	kJapaneseKun	OUSHI HITORI KOTONI
+U+7279	kJapaneseOn	TOKU DOKU
+U+7279	kKorean	THUK
+U+7279	kMandarin	tè
+U+7279	kSMSZD2003Readings	tè粵dak6
+U+7279	kTGHZ2013	362.110:tè
+U+7279	kTang	dhək
+U+7279	kVietnamese	đặc
+U+7279	kXHC1983	1124.020:tè
+U+73A9	kCantonese	wun6
+U+73A9	kDefinition	play with, joke, enjoy
+U+73A9	kFanqie	五換
+U+73A9	kHangul	완:0N
+U+73A9	kHanyuPinlu	wán(222)
+U+73A9	kHanyuPinyin	21103.040:wán
+U+73A9	kJapanese	ガン もてあそぶ
+U+73A9	kJapaneseKun	MOTEASOBU
+U+73A9	kJapaneseOn	GAN
+U+73A9	kKorean	WAN
+U+73A9	kMandarin	wán
+U+73A9	kSMSZD2003Readings	wán粵waan2 wán,wàn粵wun6 wán粵waan4
+U+73A9	kTGHZ2013	378.140:wán
+U+73A9	kTang	nguɑ̀n
+U+73A9	kVietnamese	ngoạn
+U+73A9	kXHC1983	1182.050:wán
+U+73B0	kCantonese	jin6
+U+73B0	kDefinition	appear, manifest, become visible
+U+73B0	kHanyuPinlu	xiàn(3900)
+U+73B0	kMandarin	xiàn
+U+73B0	kTGHZ2013	399.140:xiàn
+U+73B0	kXHC1983	1250.080:xiàn
+U+7406	kCantonese	lei5
+U+7406	kDefinition	reason, logic; manage
+U+7406	kFanqie	良士
+U+7406	kHangul	리:0E 이:0
+U+7406	kHanyuPinlu	lǐ(2282) li(140)
+U+7406	kHanyuPinyin	21115.130:lǐ
+U+7406	kJapanese	リ おさまる おさめる ことわり さとる すじ
+U+7406	kJapaneseKun	SUJI KOTOWARI OSAMERU
+U+7406	kJapaneseOn	RI
+U+7406	kKorean	LI
+U+7406	kMandarin	lǐ
+U+7406	kSMSZD2003Readings	lǐ粵lei5
+U+7406	kTGHZ2013	216.050:lǐ
+U+7406	kTang	*liə̌
+U+7406	kVietnamese	lí
+U+7406	kXHC1983	0694.030:lǐ
+U+751F	kCantonese	sang1
+U+751F	kDefinition	life, living, lifetime; birth
+U+751F	kFanqie	所庚 所敬
+U+751F	kHangul	생:0E
+U+751F	kHanyuPinlu	shēng(4790) sheng(1071)
+U+751F	kHanyuPinyin	42575.010:shēng
+U+751F	kJapanese	セイ ショウ ソウ いきる いかす いける うまれる うむ おう はえる はやす き なま うぶ
+U+751F	kJapaneseKun	HAERU OU UMARERU
+U+751F	kJapaneseOn	SEI SHOU
+U+751F	kKorean	SAYNG
+U+751F	kMandarin	shēng
+U+751F	kSMSZD2003Readings	shēng粵sang1,saang1
+U+751F	kTGHZ2013	332.060:shēng
+U+751F	kTang	*shræng
+U+751F	kVietnamese	sinh
+U+751F	kXHC1983	1024.010:shēng
+U+7528	kCantonese	jung6
+U+7528	kDefinition	use, employ, apply, operate; use
+U+7528	kFanqie	余頌
+U+7528	kHangul	용:0E
+U+7528	kHanyuPinlu	yòng(4975) yong(28)
+U+7528	kHanyuPinyin	10097.050:yòng
+U+7528	kJapanese	ヨウ ユ もちいる もって
+U+7528	kJapaneseKun	MOCHIIRU HATARAKI MOTTE
+U+7528	kJapaneseOn	YOU
+U+7528	kKorean	YONG
+U+7528	kMandarin	yòng
+U+7528	kSMSZD2003Readings	yòng粵jung6
+U+7528	kTGHZ2013	442.130:yòng
+U+7528	kTang	*iòng
+U+7528	kVietnamese	dụng
+U+7528	kXHC1983	1393.020:yòng
+U+7535	kCantonese	din6
+U+7535	kDefinition	electricity; electric; lightning
+U+7535	kHanyuPinlu	diàn(1775)
+U+7535	kMandarin	diàn
+U+7535	kTGHZ2013	074.030:diàn
+U+7535	kXHC1983	0243.060:diàn
+U+7537	kCantonese	naam4
+U+7537	kDefinition	male, man; son; baron; surname
+U+7537	kFanqie	那含
+U+7537	kHangul	남:0E
+U+7537	kHanyuPinlu	nán(249)
+U+7537	kHanyuPinyin	42529.050:nán
+U+7537	kJapanese	ダン ナン おとこ
+U+7537	kJapaneseKun	OTOKO
+U+7537	kJapaneseOn	DAN NAN
+U+7537	kKorean	NAM
+U+7537	kMandarin	nán
+U+7537	kSMSZD2003Readings	nán粵naam4
+U+7537	kTGHZ2013	261.160:nán
+U+7537	kTang	*nom
+U+7537	kVietnamese	nam
+U+7537	kXHC1983	0816.030:nán
+U+767D	kCantonese	baak6
+U+767D	kDefinition	white; pure, unblemished; bright
+U+767D	kFanqie	傍陌
+U+767D	kHangul	백:0E
+U+767D	kHanyuPinlu	bái(1055) bai(329)
+U+767D	kHanyuPinyin	42642.010:bái,bó
+U+767D	kJapanese	ハク ビャク ベ ハ ヒャク シ ジ しろ しら しろい しらげる しらむ もうす
+U+767D	kJapaneseKun	SHIRO SHIROI MOUSU
+U+767D	kJapaneseOn	HAKU BYAKU
+U+767D	kKorean	PAYK PAY
+U+767D	kMandarin	bái
+U+767D	kSMSZD2003Readings	bái粵baak6
+U+767D	kTGHZ2013	008.060:bái
+U+767D	kTang	*bhæk
+U+767D	kVietnamese	bạch
+U+767D	kXHC1983	0019.090:bái
+U+7684	kCantonese	dik1
+U+7684	kDefinition	possessive, adjectival suffix
+U+7684	kFanqie	都歷
+U+7684	kHangul	적:0E
+U+7684	kHanyuPinlu	de(75596) dì(157) dí(84)
+U+7684	kHanyuPinyin	42644.160:dì,dí,de
+U+7684	kJapanese	テキ チャク キョウ ギョウ まと あきらか
+U+7684	kJapaneseKun	MATO AKIRAKA
+U+7684	kJapaneseOn	TEKI
+U+7684	kKorean	CEK
+U+7684	kMandarin	de
+U+7684	kSMSZD2003Readings	dì粵dik1 dí粵dik1 de粵dik1
+U+7684	kTGHZ2013	069.080:de 070.170:dī 071.080:dí 072.100:dì
+U+7684	kTang	dek
+U+7684	kVietnamese	đích
+U+7684	kXHC1983	0224.040:de 0231.060:dí 0239.060:dì
+U+76F4	kCantonese	zik6
+U+76F4	kDefinition	straight, erect, vertical
+U+76F4	kFanqie	除力
+U+76F4	kHangul	직:0E
+U+76F4	kHanyuPinlu	zhí(1294)
+U+76F4	kHanyuPinyin	10061.070:zhí
+U+76F4	kJapanese	チョク ジキ チ ジ ただちに なおす なおる あたい あたる ただ なおい ひた
+U+76F4	kJapaneseKun	NAOSU TADACHINI NAOI
+U+76F4	kJapaneseOn	CHOKU JIKI
+U+76F4	kKorean	CIK
+U+76F4	kMandarin	zhí
+U+76F4	kSMSZD2003Readings	zhí粵zik6
+U+76F4	kTGHZ2013	476.010:zhí
+U+76F4	kTang	*djhiək *djhiə̀
+U+76F4	kXHC1983	1483.020:zhí
+U+76F8	kCantonese	soeng1
+U+76F8	kDefinition	mutual, reciprocal, each other
+U+76F8	kFanqie	息良 息亮
+U+76F8	kHangul	상:0E
+U+76F8	kHanyuPinlu	xiāng(1235) xiàng(114)
+U+76F8	kHanyuPinyin	42470.130:xiāng,xiàng
+U+76F8	kJapanese	ソウ ショウ ジョウ あい たすける みる
+U+76F8	kJapaneseKun	AI MIRU TASUKERU
+U+76F8	kJapaneseOn	SHOU SOU
+U+76F8	kKorean	SANG
+U+76F8	kMandarin	xiāng
+U+76F8	kSMSZD2003Readings	xiāng粵soeng1 xiāng,xiàng粵soeng3 xiàng粵soeng3
+U+76F8	kTGHZ2013	400.110:xiāng 402.020:xiàng
+U+76F8	kTang	*siɑng *siɑ̀ng
+U+76F8	kVietnamese	tương
+U+76F8	kXHC1983	1253.050:xiāng 1260.010:xiàng
+U+770B	kCantonese	hon1
+U+770B	kDefinition	look, see; examine, scrutinize
+U+770B	kFanqie	苦寒 苦旰
+U+770B	kHangul	간:0E
+U+770B	kHanyuPinlu	kàn(6042) kān(66)
+U+770B	kHanyuPinyin	42474.030:kàn,kān
+U+770B	kJapanese	カン みる
+U+770B	kJapaneseKun	MIRU
+U+770B	kJapaneseOn	KAN
+U+770B	kKorean	KAN
+U+770B	kMandarin	kàn
+U+770B	kSMSZD2003Readings	kàn粵hon3 kàn粵hon1 kān粵hon1
+U+770B	kTGHZ2013	192.150:kān 193.050:kàn
+U+770B	kTang	*kɑn kɑ̀n
+U+770B	kVietnamese	khan khán khản khăn khen khớn
+U+770B	kXHC1983	0632.020:kān 0633.060:kàn
+U+771F	kCantonese	zan1
+U+771F	kDefinition	real, actual, true, genuine
+U+771F	kFanqie	側鄰
+U+771F	kHangul	진:N
+U+771F	kHanyuPinlu	zhēn(2099)
+U+771F	kJapanese	シン ま まこと
+U+771F	kJapaneseKun	MAKOTO MAKOTONI MA
+U+771F	kJapaneseOn	SHIN
+U+771F	kMandarin	zhēn
+U+771F	kSMSZD2003Readings	zhēn粵zan1
+U+771F	kTGHZ2013	471.080:zhēn
+U+771F	kTang	*jin
+U+771F	kVietnamese	chân
+U+771F	kXHC1983	1466.110:zhēn
+U+7740	kCantonese	zoek6
+U+7740	kDefinition	make move, take action
+U+7740	kHangul	착:0E
+U+7740	kHanyuPinlu	zhe(10643) zháo(545) zhuó(125) zhāo(15)
+U+7740	kHanyuPinyin	53129.090:zhuó,zhāo,zháo,zhe
+U+7740	kJapanese	チャク ジャク きる きせる つく つける
+U+7740	kJapaneseKun	KIRU TSUKU
+U+7740	kJapaneseOn	CHAKU JAKU
+U+7740	kKorean	CHAK
+U+7740	kMandarin	zhe
+U+7740	kSMSZD2003Readings	zháo粵zoek6 zhāo粵zoek6 zhe粵zoek6
+U+7740	kTGHZ2013	467.160:zhāo 467.180:zháo 470.160:zhe 490.070:zhuó
+U+7740	kTang	*djiɑk djiɑk
+U+7740	kXHC1983	1458.010:zhāo 1459.020:zháo 1465.060:zhe 1527.030:zhuó
+U+77E5	kCantonese	zi1
+U+77E5	kDefinition	know, perceive, comprehend
+U+77E5	kFanqie	陟移
+U+77E5	kHangul	지:0E
+U+77E5	kHanyuPinlu	zhī(2483)
+U+77E5	kHanyuPinyin	42581.020:zhī,zhì
+U+77E5	kJapanese	チ しる
+U+77E5	kJapaneseKun	SHIRU SHIRASERU
+U+77E5	kJapaneseOn	CHI
+U+77E5	kKorean	CI
+U+77E5	kMandarin	zhī
+U+77E5	kSMSZD2003Readings	zhī粵zi1 zhì粵zi3
+U+77E5	kTGHZ2013	475.090:zhī
+U+77E5	kTang	*djiɛ
+U+77E5	kVietnamese	tri
+U+77E5	kXHC1983	1481.020:zhī
+U+786E	kCantonese	kok3
+U+786E	kDefinition	sure, certain; real, true
+U+786E	kFanqie	胡覺
+U+786E	kHangul	학:1N
+U+786E	kHanyuPinlu	què(927)
+U+786E	kHanyuPinyin	42434.110:què
+U+786E	kJapanese	カク たしか きそう
+U+786E	kJapaneseOn	KAKU GAKU
+U+786E	kKorean	HAK
+U+786E	kMandarin	què
+U+786E	kSMSZD2003Readings	què粵kok3
+U+786E	kTGHZ2013	311.040:què
+U+786E	kTang	hak
+U+786E	kXHC1983	0952.020:què
+U+7942	kCantonese	taa1
+U+7942	kDefinition	he (honorific form, generally used for the Abrahamic God)
+U+7942	kMandarin	tā
+U+79BB	kCantonese	lei4
+U+79BB	kDefinition	rare beast; strange; elegant
+U+79BB	kFanqie	呂支 丑知
+U+79BB	kHangul	리:1N
+U+79BB	kHanyuPinlu	lí(790)
+U+79BB	kHanyuPinyin	10287.110:chī,lí
+U+79BB	kJapanese	リ チ
+U+79BB	kJapaneseOn	CHI RI
+U+79BB	kKorean	LI
+U+79BB	kMandarin	lí
+U+79BB	kTGHZ2013	214.110:lí
+U+79BB	kVietnamese	le
+U+79BB	kXHC1983	0690.050:lí
+U+79CD	kCantonese	zung2
+U+79CD	kDefinition	seed; race, breed; to plant
+U+79CD	kFanqie	直弓
+U+79CD	kHanyuPinlu	zhǒng(3481) zhòng(285)
+U+79CD	kHanyuPinyin	42593.130:chóng,zhǒng,zhòng
+U+79CD	kJapanese	チュウ ジュ
+U+79CD	kJapaneseKun	OSANAI
+U+79CD	kJapaneseOn	CHUU
+U+79CD	kKorean	CHWUNG
+U+79CD	kMandarin	zhǒng
+U+79CD	kSMSZD2003Readings	chóng粵cung4
+U+79CD	kTGHZ2013	047.140:chóng 481.010:zhǒng 481.080:zhòng
+U+79CD	kXHC1983	0149.080:chóng 1500.030:zhǒng 1501.060:zhòng
+U+7B2C	kCantonese	dai6
+U+7B2C	kDefinition	sequence, number; grade, degree
+U+7B2C	kHangul	제:0E
+U+7B2C	kHanyuPinlu	dì(1765)
+U+7B2C	kHanyuPinyin	52959.090:dì
+U+7B2C	kJapanese	ダイ テイ ただ ついで やしき
+U+7B2C	kJapaneseKun	TSUIDE YASHIKI TADA
+U+7B2C	kJapaneseOn	DAI
+U+7B2C	kKorean	CEY
+U+7B2C	kMandarin	dì
+U+7B2C	kSMSZD2003Readings	dì粵dai6
+U+7B2C	kTGHZ2013	072.150:dì
+U+7B2C	kTang	*dhèi
+U+7B2C	kVietnamese	đậy đệ
+U+7B2C	kXHC1983	0234.010:dì
+U+7B49	kCantonese	dang2
+U+7B49	kDefinition	rank, grade; to wait; equal, “and so forth”
+U+7B49	kFanqie	多改 多肯
+U+7B49	kHangul	등:0E
+U+7B49	kHanyuPinlu	děng(2469)
+U+7B49	kHanyuPinyin	52962.010:děng
+U+7B49	kJapanese	トウ タイ ひとしい など ら
+U+7B49	kJapaneseKun	HITOSHII NADO RA
+U+7B49	kJapaneseOn	TOU
+U+7B49	kKorean	TUNG
+U+7B49	kMandarin	děng
+U+7B49	kSMSZD2003Readings	děng粵dang2
+U+7B49	kTGHZ2013	070.060:děng
+U+7B49	kTang	*də̌ng
+U+7B49	kVietnamese	đẳng
+U+7B49	kXHC1983	0227.011,0227.020:děng
+U+7B97	kCantonese	syun3
+U+7B97	kDefinition	count, calculate, figure; plan
+U+7B97	kFanqie	蘇管 蘇貫
+U+7B97	kHangul	산:0E
+U+7B97	kHanyuPinlu	suàn(933) suan(103)
+U+7B97	kHanyuPinyin	52981.080:suàn
+U+7B97	kJapanese	サン セン かず かぞえる
+U+7B97	kJapaneseKun	KAZOERU KAZU
+U+7B97	kJapaneseOn	SAN
+U+7B97	kKorean	SAN
+U+7B97	kMandarin	suàn
+U+7B97	kSMSZD2003Readings	suàn粵syun3
+U+7B97	kTGHZ2013	351.130:suàn
+U+7B97	kVietnamese	toán
+U+7B97	kXHC1983	1098.040:suàn
+U+7BA1	kCantonese	gun2
+U+7BA1	kDefinition	pipe, tube, duct; woodwind music
+U+7BA1	kFanqie	古滿
+U+7BA1	kHangul	관:0E
+U+7BA1	kHanyuPinlu	guǎn(981)
+U+7BA1	kHanyuPinyin	52986.050:guǎn
+U+7BA1	kJapanese	カン くだ ふえ
+U+7BA1	kJapaneseKun	KUDA FUE
+U+7BA1	kJapaneseOn	KAN
+U+7BA1	kKorean	KWAN
+U+7BA1	kMandarin	guǎn
+U+7BA1	kSMSZD2003Readings	guàn粵gun2
+U+7BA1	kTGHZ2013	121.140:guǎn
+U+7BA1	kTang	*guɑ̌n
+U+7BA1	kVietnamese	quản
+U+7BA1	kXHC1983	0409.080:guǎn
+U+7CFB	kCantonese	hai6
+U+7CFB	kDefinition	system; line, link, connection
+U+7CFB	kFanqie	胡計
+U+7CFB	kHangul	계:0E
+U+7CFB	kHanyuPinlu	xì(724) xi(643) jì(15)
+U+7CFB	kHanyuPinyin	53361.020:xì,jì
+U+7CFB	kJapanese	ケイ ゲイ かける すじ
+U+7CFB	kJapaneseKun	TSUNAGU
+U+7CFB	kJapaneseOn	KEI
+U+7CFB	kKorean	KYEY
+U+7CFB	kMandarin	xì
+U+7CFB	kSMSZD2003Readings	xì粵hai6
+U+7CFB	kTGHZ2013	158.020:jì 395.020,395.030,395.040,395.050:xì
+U+7CFB	kVietnamese	hệ
+U+7CFB	kXHC1983	0535.060:jì 1235.160:xì
+U+7ECF	kCantonese	ging1
+U+7ECF	kDefinition	classic works; pass through
+U+7ECF	kHanyuPinlu	jīng(2854) jing(1342)
+U+7ECF	kMandarin	jīng
+U+7ECF	kTGHZ2013	178.110:jīng 180.090:jìng
+U+7ECF	kXHC1983	0598.010:jīng 0604.030:jìng
+U+7ED3	kCantonese	git3
+U+7ED3	kDefinition	knot, tie; join, connect
+U+7ED3	kHanyuPinlu	jié(1419) jiē(91)
+U+7ED3	kMandarin	jié
+U+7ED3	kTGHZ2013	172.020:jiē 173.070:jié
+U+7ED3	kXHC1983	0573.110:jiē 0576.150:jié
+U+7ED9	kCantonese	kap1
+U+7ED9	kDefinition	give; by, for
+U+7ED9	kHanyuPinlu	gěi(2860) jǐ(80)
+U+7ED9	kMandarin	gěi
+U+7ED9	kTGHZ2013	112.010:gěi 157.060:jǐ
+U+7ED9	kXHC1983	0375.010:gěi 0531.100:jǐ
+U+7F8E	kCantonese	mei5
+U+7F8E	kDefinition	beautiful, pretty; pleasing
+U+7F8E	kFanqie	無鄙
+U+7F8E	kHangul	미:0E
+U+7F8E	kHanyuPinlu	měi(466)
+U+7F8E	kHanyuPinyin	53126.050:měi
+U+7F8E	kJapanese	ビ ミ うつくしい ほめる よい
+U+7F8E	kJapaneseKun	UTSUKUSHII YOI HOMERU
+U+7F8E	kJapaneseOn	BI MI
+U+7F8E	kKorean	MI
+U+7F8E	kMandarin	měi
+U+7F8E	kSMSZD2003Readings	měi粵mei5
+U+7F8E	kTGHZ2013	246.140:měi
+U+7F8E	kTang	*myǐ
+U+7F8E	kVietnamese	mỉ
+U+7F8E	kXHC1983	0773.080:měi
+U+8001	kCantonese	lou5
+U+8001	kDefinition	old, aged; experienced; Kangxi radical 125
+U+8001	kFanqie	盧晧
+U+8001	kHangul	노:0 로:0E
+U+8001	kHanyuPinlu	lǎo(3598)
+U+8001	kHanyuPinyin	42778.010:lǎo
+U+8001	kJapanese	ロウ おいる ふける おい
+U+8001	kJapaneseKun	OIRU FUKERU OI
+U+8001	kJapaneseOn	ROU
+U+8001	kKorean	LO
+U+8001	kMandarin	lǎo
+U+8001	kSMSZD2003Readings	lǎo粵lou5
+U+8001	kTGHZ2013	211.030:lǎo
+U+8001	kTang	*lɑ̌u
+U+8001	kVietnamese	lão
+U+8001	kXHC1983	0678.070:lǎo
+U+8005	kCantonese	ze2
+U+8005	kDefinition	that which; he who; those who
+U+8005	kFanqie	章也
+U+8005	kHangul	자:0E
+U+8005	kHanyuPinlu	zhě(1454)
+U+8005	kHanyuPinyin	42780.050:zhě
+U+8005	kJapanese	シャ もの
+U+8005	kJapaneseKun	MONO
+U+8005	kJapaneseOn	SHA
+U+8005	kKorean	CA
+U+8005	kMandarin	zhě
+U+8005	kSMSZD2003Readings	zhě粵ze2
+U+8005	kTGHZ2013	470.050:zhě
+U+8005	kTang	*jiǎ
+U+8005	kXHC1983	1464.090,1464.091*:zhě
+U+800C	kCantonese	ji4
+U+800C	kDefinition	and; and then; and yet; but; Kangxi radical 126
+U+800C	kFanqie	如之
+U+800C	kHangul	이:0E
+U+800C	kHanyuPinlu	ér(3483)
+U+800C	kHanyuPinyin	42810.010:ér,néng
+U+800C	kJapanese	ジ ドウ ノウ ニ しかして しかも しかれども すなわち なんじ しこうして
+U+800C	kJapaneseKun	SHIKOUSHITE SHIKASHITE SHIKAREDOMO
+U+800C	kJapaneseOn	JI NI
+U+800C	kKorean	I
+U+800C	kMandarin	ér
+U+800C	kSMSZD2003Readings	ér粵ji4
+U+800C	kTGHZ2013	088.090:ér
+U+800C	kTang	*njiə
+U+800C	kXHC1983	0286.010:ér
+U+80FD	kCantonese	nang4
+U+80FD	kDefinition	to be able; can, permitted to; ability
+U+80FD	kFanqie	奴來 奴登 奴等 奴代
+U+80FD	kHangul	능:0E
+U+80FD	kHanyuPinlu	néng(5594)
+U+80FD	kHanyuPinyin	32074.010:néng,tái,nái,nài,xióng
+U+80FD	kJapanese	ノウ ドウ ダイ ナイ タイ キュウ グ あたう たえる はたらき よくする
+U+80FD	kJapaneseKun	ATAU YOKUSURU
+U+80FD	kJapaneseOn	NOU DAI
+U+80FD	kKorean	NUNG NAY
+U+80FD	kMandarin	néng
+U+80FD	kSMSZD2003Readings	néng粵nang4
+U+80FD	kTGHZ2013	264.040:néng
+U+80FD	kTang	*nəng
+U+80FD	kVietnamese	năng
+U+80FD	kXHC1983	0825.040:néng
+U+81EA	kCantonese	zi6
+U+81EA	kDefinition	self, private, personal; from; Kangxi radical 132
+U+81EA	kFanqie	疾二
+U+81EA	kHangul	자:0E
+U+81EA	kHanyuPinlu	zì(4664)
+U+81EA	kHanyuPinyin	53046.010:zì
+U+81EA	kJapanese	ジ シ みずから おのずから より
+U+81EA	kJapaneseKun	MIZUKARA ONOZUKARA YORI
+U+81EA	kJapaneseOn	SHI JI
+U+81EA	kKorean	CA
+U+81EA	kMandarin	zì
+U+81EA	kSMSZD2003Readings	zì粵zi6
+U+81EA	kTGHZ2013	492.130:zì
+U+81EA	kTang	*dzhì
+U+81EA	kVietnamese	tự
+U+81EA	kXHC1983	1534.060:zì
+U+884C	kCantonese	hang4
+U+884C	kDefinition	go; walk; move, travel; circulate; Kangxi radical 144
+U+884C	kFanqie	胡郎 戶庚 下浪 下更
+U+884C	kHangul	항:0N 행:0E
+U+884C	kHanyuPinlu	xíng(2943) háng(218)
+U+884C	kHanyuPinyin	20811.060:háng,xìng,xíng,hàng,héng
+U+884C	kJapanese	コウ ギョウ アン ゴウ カン ガン いく ゆく おこなう まさに みち めぐる やる ゆくゆく
+U+884C	kJapaneseKun	IKU YUKU OKONAU
+U+884C	kJapaneseOn	KOU GYOU AN
+U+884C	kKorean	HAYNG HANG
+U+884C	kMandarin	xíng
+U+884C	kSMSZD2003Readings	xíng粵hang4 xíng,xìng粵hang6 háng粵hong4 háng粵hang4
+U+884C	kTGHZ2013	131.140:háng 136.100:héng 408.120:xíng
+U+884C	kTang	*hæng *hɑng
+U+884C	kVietnamese	hàng
+U+884C	kXHC1983	0442.080:háng 0443.050:hàng 0460.010:héng 1290.030:xíng
+U+8868	kCantonese	biu2
+U+8868	kDefinition	show, express, manifest, display
+U+8868	kFanqie	陂矯
+U+8868	kHangul	표:0E
+U+8868	kHanyuPinlu	biǎo(1608)
+U+8868	kHanyuPinyin	10021.120:biǎo
+U+8868	kJapanese	ヒョウ おもて あらわす あらわれる しるし
+U+8868	kJapaneseKun	OMOTE ARAWASU UWAGI
+U+8868	kJapaneseOn	HYOU
+U+8868	kKorean	PHYO
+U+8868	kMandarin	biǎo
+U+8868	kSMSZD2003Readings	biǎo粵biu2
+U+8868	kTGHZ2013	022.210,023.010:biǎo
+U+8868	kTang	*biɛ̌i
+U+8868	kVietnamese	biểu
+U+8868	kXHC1983	0071.130:biǎo
+U+88AB	kCantonese	bei6
+U+88AB	kDefinition	passive indicator 'by'; bedding
+U+88AB	kFanqie	皮彼 平義
+U+88AB	kHangul	피:0E
+U+88AB	kHanyuPinlu	bèi(1546)
+U+88AB	kHanyuPinyin	53085.110:bèi,bì,pī,pì
+U+88AB	kJapanese	ヒ ビ こうむる おおう きる かぶせる る らる
+U+88AB	kJapaneseKun	KOUMURU OOU KIRU
+U+88AB	kJapaneseOn	HI
+U+88AB	kKorean	PHI
+U+88AB	kMandarin	bèi
+U+88AB	kSMSZD2003Readings	bèi粵pei5 bèi粵bei6
+U+88AB	kTGHZ2013	014.160:bèi
+U+88AB	kTang	*bhyɛ̌
+U+88AB	kVietnamese	bị
+U+88AB	kXHC1983	0049.020:bèi
+U+897F	kCantonese	sai1
+U+897F	kDefinition	west(ern); westward; occident; Kangxi radical 146
+U+897F	kFanqie	先稽
+U+897F	kHangul	서:0E
+U+897F	kHanyuPinlu	xi(902) xī(738)
+U+897F	kHanyuPinyin	42805.020:xī
+U+897F	kJapanese	セイ サイ シ セン アク ヤク にし
+U+897F	kJapaneseKun	NISHI
+U+897F	kJapaneseOn	SEI SAI
+U+897F	kKorean	SE
+U+897F	kMandarin	xī
+U+897F	kSMSZD2003Readings	xī粵sai1
+U+897F	kTGHZ2013	391.030:xī
+U+897F	kTang	*sei
+U+897F	kVietnamese	tây
+U+897F	kXHC1983	1226.160:xī
+U+8981	kCantonese	jiu3
+U+8981	kDefinition	necessary, essential; necessity
+U+8981	kFanqie	於霄 於笑
+U+8981	kHangul	요:0E
+U+8981	kHanyuPinlu	yào(8645) yāo(456)
+U+8981	kHanyuPinyin	42805.080:yāo,yào,yǎo
+U+8981	kJapanese	ヨウ いる かなめ こし むかえる もとめる
+U+8981	kJapaneseKun	IRU MOTOMERU KANAME
+U+8981	kJapaneseOn	YOU
+U+8981	kKorean	YO
+U+8981	kMandarin	yào
+U+8981	kSMSZD2003Readings	yào粵jiu3 yāo粵jiu1
+U+8981	kTGHZ2013	427.050:yāo 428.120:yào
+U+8981	kTang	*qiɛ̀u
+U+8981	kVietnamese	yếu
+U+8981	kXHC1983	1339.040:yāo 1343.020:yào
+U+89C1	kCantonese	gin3
+U+89C1	kDefinition	see, observe, behold; perceive
+U+89C1	kHanyuPinlu	jiàn(2832) xiàn(446) jian(335)
+U+89C1	kMandarin	jiàn
+U+89C1	kTGHZ2013	165.040:jiàn 399.100:xiàn
+U+89C1	kXHC1983	0555.100:jiàn 1250.081:xiàn
+U+89C9	kCantonese	gok3
+U+89C9	kDefinition	to wake up from sleep; conscious
+U+89C9	kHanyuPinlu	jué(1032) jiào(179)
+U+89C9	kMandarin	jué
+U+89C9	kTGHZ2013	171.020:jiào 188.110:jué
+U+89C9	kXHC1983	0571.020:jiào 0618.110:jué
+U+89E3	kCantonese	gaai2
+U+89E3	kDefinition	loosen, unfasten, untie; explain; hexagram ䷧
+U+89E3	kFanqie	胡買 佳買 古隘 胡懈
+U+89E3	kHangul	해:0E
+U+89E3	kHanyuPinlu	jiě(1857)
+U+89E3	kHanyuPinyin	63925.100:jiě,jiè,xiè
+U+89E3	kJapanese	カイ ゲ とく とかす とける さとる
+U+89E3	kJapaneseKun	TOKU TOKERU SATORU
+U+89E3	kJapaneseOn	KAI GE
+U+89E3	kKorean	HAY KAY
+U+89E3	kMandarin	jiě
+U+89E3	kSMSZD2003Readings	jiě粵gaai2 jiè粵gaai3
+U+89E3	kTGHZ2013	174.040:jiě 175.070:jiè 406.100:xiè
+U+89E3	kTang	*gɛ̌i
+U+89E3	kVietnamese	giải
+U+89E3	kXHC1983	0581.010:jiě 0584.020:jiè 1277.160:xiè
+U+8B66	kCantonese	ging2
+U+8B66	kDefinition	guard, watch; alert, alarm
+U+8B66	kFanqie	居影
+U+8B66	kHangul	경:0E
+U+8B66	kHanyuPinlu	jǐng(198)
+U+8B66	kHanyuPinyin	64017.040:jǐng
+U+8B66	kJapanese	ケイ キョウ いましめ いましめる
+U+8B66	kJapaneseKun	IMASHIMERU IMASHIME
+U+8B66	kJapaneseOn	KEI KYOU
+U+8B66	kKorean	KYENG
+U+8B66	kMandarin	jǐng
+U+8B66	kSMSZD2003Readings	jǐng粵ging2
+U+8B66	kTGHZ2013	180.040:jǐng
+U+8B66	kTang	giæ̌ng
+U+8B66	kVietnamese	khểnh
+U+8B66	kXHC1983	0600.050:jǐng
+U+8BA1	kCantonese	gai3
+U+8BA1	kDefinition	plan, plot; stratagem; scheme
+U+8BA1	kHanyuPinlu	jì(1050) ji(58)
+U+8BA1	kMandarin	jì
+U+8BA1	kTGHZ2013	157.120:jì
+U+8BA1	kXHC1983	0532.060:jì
+U+8BA4	kCantonese	jing6
+U+8BA4	kDefinition	recognize, know, understand
+U+8BA4	kHanyuPinlu	rèn(1247)
+U+8BA4	kMandarin	rèn
+U+8BA4	kTGHZ2013	314.080:rèn
+U+8BA4	kXHC1983	0964.060:rèn
+U+8BA9	kCantonese	joeng6
+U+8BA9	kDefinition	allow, permit, yield, concede
+U+8BA9	kHanyuPinlu	ràng(974)
+U+8BA9	kMandarin	ràng
+U+8BA9	kTGHZ2013	313.010:ràng
+U+8BA9	kXHC1983	0955.160:ràng
+U+8BB0	kCantonese	gei3
+U+8BB0	kDefinition	record; keep in mind, remember
+U+8BB0	kHanyuPinlu	jì(866) ji(414)
+U+8BB0	kMandarin	jì
+U+8BB0	kTGHZ2013	157.130:jì
+U+8BB0	kXHC1983	0535.110:jì
+U+8BB8	kCantonese	heoi2
+U+8BB8	kDefinition	allow, permit; promise; betroth
+U+8BB8	kHanyuPinlu	xǔ(1465)
+U+8BB8	kMandarin	xǔ
+U+8BB8	kTGHZ2013	413.010:xǔ
+U+8BB8	kXHC1983	1301.080:xǔ
+U+8BC1	kCantonese	zing3
+U+8BC1	kDefinition	prove, confirm, verify; proof
+U+8BC1	kHanyuPinlu	zhèng(518)
+U+8BC1	kMandarin	zhèng
+U+8BC1	kTGHZ2013	474.020:zhèng
+U+8BC1	kXHC1983	1477.030:zhèng
+U+8BC9	kCantonese	sou3
+U+8BC9	kDefinition	accuse; sue; inform; narrate
+U+8BC9	kHanyuPinlu	su(552) sù(43)
+U+8BC9	kMandarin	sù
+U+8BC9	kTGHZ2013	350.050:sù
+U+8BC9	kXHC1983	1095.080:sù
+U+8BD5	kCantonese	si3
+U+8BD5	kDefinition	test, try, experiment
+U+8BD5	kHanyuPinlu	shì(374)
+U+8BD5	kMandarin	shì
+U+8BD5	kTGHZ2013	337.050:shì
+U+8BD5	kXHC1983	1048.020:shì
+U+8BDD	kCantonese	waa6
+U+8BDD	kDefinition	speech, talk, language; dialect
+U+8BDD	kHanyuPinlu	huà(2332) hua(32)
+U+8BDD	kMandarin	huà
+U+8BDD	kTGHZ2013	143.100:huà
+U+8BDD	kXHC1983	0484.040:huà
+U+8BE5	kCantonese	goi1
+U+8BE5	kDefinition	should, ought to, need to
+U+8BE5	kHanyuPinlu	gāi(1057)
+U+8BE5	kMandarin	gāi
+U+8BE5	kTGHZ2013	104.140:gāi
+U+8BE5	kXHC1983	0350.020:gāi
+U+8BF4	kCantonese	syut3
+U+8BF4	kDefinition	speak, say, talk; scold, upbraid
+U+8BF4	kHanyuPinlu	shuō(10245)
+U+8BF4	kMandarin	shuō
+U+8BF4	kTGHZ2013	344.140:shuì 345.070:shuō
+U+8BF4	kXHC1983	1080.010:shuì 1082.010:shuō 1428.010:yuè
+U+8BF7	kCantonese	cing2
+U+8BF7	kDefinition	ask, request; invite; please
+U+8BF7	kHanyuPinlu	qǐng(585)
+U+8BF7	kMandarin	qǐng
+U+8BF7	kTGHZ2013	304.110:qǐng
+U+8BF7	kXHC1983	0936.010:qǐng
+U+8C01	kCantonese	seoi4
+U+8C01	kDefinition	who? whom? whose? anyone?
+U+8C01	kHanyuPinlu	shuí(1065)
+U+8C01	kMandarin	shéi
+U+8C01	kTGHZ2013	329.160:shéi 344.120:shuí
+U+8C01	kXHC1983	1015.020:shéi 1074.030:shuí
+U+8C08	kCantonese	taam4
+U+8C08	kDefinition	talk; conversation; surname
+U+8C08	kHanyuPinlu	tán(693)
+U+8C08	kMandarin	tán
+U+8C08	kTGHZ2013	358.050:tán
+U+8C08	kXHC1983	1114.020:tán
+U+8C22	kCantonese	ze6
+U+8C22	kDefinition	thank; decline
+U+8C22	kHanyuPinlu	xiè(192) xie(97)
+U+8C22	kMandarin	xiè
+U+8C22	kTGHZ2013	406.090:xiè
+U+8C22	kXHC1983	1277.130:xiè
+U+8D70	kCantonese	zau2
+U+8D70	kDefinition	walk, go on foot; run; leave; Kangxi radical 156
+U+8D70	kFanqie	子苟 則候
+U+8D70	kHangul	주:0E
+U+8D70	kHanyuPinlu	zǒu(3176)
+U+8D70	kHanyuPinyin	53473.010:zǒu
+U+8D70	kJapanese	ソウ シュ はしる おもむく
+U+8D70	kJapaneseKun	HASHIRU
+U+8D70	kJapaneseOn	SOU SHU
+U+8D70	kKorean	CWU
+U+8D70	kMandarin	zǒu
+U+8D70	kSMSZD2003Readings	zǒu粵zau2
+U+8D70	kTGHZ2013	494.040:zǒu
+U+8D70	kTang	*tzǒu tzòu
+U+8D70	kVietnamese	tẩu
+U+8D70	kXHC1983	1542.080:zǒu
+U+8D77	kCantonese	hei2
+U+8D77	kDefinition	rise, stand up; go up; begin
+U+8D77	kFanqie	墟里
+U+8D77	kHangul	기:0E
+U+8D77	kHanyuPinlu	qǐ(5632)
+U+8D77	kHanyuPinyin	53476.020:qǐ
+U+8D77	kJapanese	キ おきる おこる おこす たつ
+U+8D77	kJapaneseKun	OKIRU OKORU TATSU
+U+8D77	kJapaneseOn	KI
+U+8D77	kKorean	KI
+U+8D77	kMandarin	qǐ
+U+8D77	kSMSZD2003Readings	qǐ粵hei2
+U+8D77	kTGHZ2013	293.050:qǐ
+U+8D77	kTang	*kiə̌
+U+8D77	kVietnamese	khởi
+U+8D77	kXHC1983	0899.070:qǐ
+U+8DDF	kCantonese	gan1
+U+8DDF	kDefinition	heel; to follow, accompany; with
+U+8DDF	kFanqie	古痕
+U+8DDF	kHangul	근:1N
+U+8DDF	kHanyuPinlu	gēn(1534)
+U+8DDF	kHanyuPinyin	63706.140:gēn
+U+8DDF	kJapanese	コン くびす
+U+8DDF	kJapaneseKun	KUBISU
+U+8DDF	kJapaneseOn	KON
+U+8DDF	kKorean	KUN
+U+8DDF	kMandarin	gēn
+U+8DDF	kSMSZD2003Readings	gēn粵gan1
+U+8DDF	kTGHZ2013	112.030:gēn
+U+8DDF	kVietnamese	ngấn
+U+8DDF	kXHC1983	0376.010:gēn
+U+8EAB	kCantonese	san1
+U+8EAB	kDefinition	body; trunk, hull; Kangxi radical 158
+U+8EAB	kFanqie	失人
+U+8EAB	kHangul	신:0E
+U+8EAB	kHanyuPinlu	shēn(2161)
+U+8EAB	kHanyuPinyin	63807.010:shēn,juān
+U+8EAB	kJapanese	シン ケン カン ゲン み みずから
+U+8EAB	kJapaneseKun	MI MIZUKARA
+U+8EAB	kJapaneseOn	SHIN KEN
+U+8EAB	kKorean	SIN
+U+8EAB	kMandarin	shēn
+U+8EAB	kSMSZD2003Readings	shēn粵san1 juān粵gyun1
+U+8EAB	kTGHZ2013	330.040:shēn
+U+8EAB	kTang	*shin
+U+8EAB	kVietnamese	thân
+U+8EAB	kXHC1983	1017.110:shēn
+U+8F66	kCantonese	ce1
+U+8F66	kDefinition	cart, vehicle; carry in cart
+U+8F66	kHanyuPinlu	chē(1893)
+U+8F66	kMandarin	chē
+U+8F66	kTGHZ2013	040.140:chē 183.050:jū
+U+8F66	kXHC1983	0129.040:chē 0609.080:jū
+U+8FB9	kCantonese	bin1
+U+8FB9	kDefinition	edge, margin, side, border
+U+8FB9	kHanyuPinlu	biān(2050) bian(356)
+U+8FB9	kJapanese	ヘン
+U+8FB9	kJapaneseKun	ATARI BE HOTORI
+U+8FB9	kJapaneseOn	HEN
+U+8FB9	kKorean	PYEN
+U+8FB9	kMandarin	biān
+U+8FB9	kTGHZ2013	020.140:biān
+U+8FB9	kXHC1983	0063.030:biān 0064.010:bian
+U+8FC7	kCantonese	gwo3
+U+8FC7	kDefinition	pass, pass through, go across
+U+8FC7	kHanyuPinlu	guò(5174) guo(1222)
+U+8FC7	kJapanese	カ すぎる
+U+8FC7	kMandarin	guò
+U+8FC7	kTGHZ2013	125.170:guō 126.200:guò
+U+8FC7	kVietnamese	quá
+U+8FC7	kXHC1983	0422.070:guō 0427.050:guò
+U+8FD8	kCantonese	waan4
+U+8FD8	kDefinition	still, yet, also, besides
+U+8FD8	kHanyuPinlu	hái(5894) huán(103)
+U+8FD8	kHanyuPinyin	63818.140:fú,huán,hái
+U+8FD8	kJapanese	カン かえる
+U+8FD8	kMandarin	hái
+U+8FD8	kTGHZ2013	128.090:hái 144.060:huán
+U+8FD8	kXHC1983	0432.050:hái 0489.090:huán
+U+8FD9	kCantonese	ze5
+U+8FD9	kDefinition	this, the, here
+U+8FD9	kHanyuPinlu	zhè(16714)
+U+8FD9	kJapanese	ゲン むかえる
+U+8FD9	kMandarin	zhè
+U+8FD9	kTGHZ2013	470.100:zhè
+U+8FD9	kXHC1983	1464.130:zhè 1466.010:zhèi
+U+8FDB	kCantonese	zeon3
+U+8FDB	kDefinition	advance, make progress, enter
+U+8FDB	kHanyuPinlu	jìn(3920)
+U+8FDB	kMandarin	jìn
+U+8FDB	kTGHZ2013	177.010:jìn
+U+8FDB	kXHC1983	0590.030:jìn
+U+9019	kCantonese	ze5
+U+9019	kDefinition	this, the, here
+U+9019	kFanqie	魚變
+U+9019	kHangul	저:0N
+U+9019	kHanyuPinlu	zhè(16714)
+U+9019	kHanyuPinyin	63844.050:yàn,zhè,zhèi
+U+9019	kJapanese	シャ ゲン ゴン はい はう むかえる
+U+9019	kJapaneseKun	HAU HAI MUKAERU
+U+9019	kJapaneseOn	GEN SHA
+U+9019	kKorean	CE EN
+U+9019	kMandarin	zhè
+U+9019	kSMSZD2003Readings	zhè粵ze5,ze3 zhèi粵ze5,ze3
+U+9019	kXHC1983	1464.131:zhè 1466.011:zhèi
+U+901A	kCantonese	tung1
+U+901A	kDefinition	pass through; common; communicate
+U+901A	kFanqie	他紅
+U+901A	kHangul	통:0E
+U+901A	kHanyuPinlu	tōng(1126) tòng(16)
+U+901A	kHanyuPinyin	63845.080:tōng
+U+901A	kJapanese	ツウ ツ トウ とおる とおす かよう つうじ
+U+901A	kJapaneseKun	TOORU KAYOU TOORI
+U+901A	kJapaneseOn	TSUU TSU TOU
+U+901A	kKorean	THONG
+U+901A	kMandarin	tōng
+U+901A	kSMSZD2003Readings	tōng粵tung1 tòng粵tung1
+U+901A	kTGHZ2013	369.010:tōng 370.210:tòng
+U+901A	kTang	*tung
+U+901A	kVietnamese	thông
+U+901A	kXHC1983	1147.180:tōng 1156.010:tòng
+U+9053	kCantonese	dou6
+U+9053	kDefinition	path, road, street; method, way
+U+9053	kFanqie	徒晧
+U+9053	kHangul	도:0E
+U+9053	kHanyuPinlu	dào(2324) dao(1654)
+U+9053	kHanyuPinyin	63864.010:dào,dǎo
+U+9053	kJapanese	ドウ トウ みち いう みちびく
+U+9053	kJapaneseKun	MICHI IU MICHIBIKU
+U+9053	kJapaneseOn	DOU TOU
+U+9053	kKorean	TO
+U+9053	kMandarin	dào
+U+9053	kSMSZD2003Readings	dào粵dou6
+U+9053	kTGHZ2013	068.140:dào
+U+9053	kTang	*dhɑ̀u *dhɑ̌u
+U+9053	kVietnamese	đạo
+U+9053	kXHC1983	0220.020:dào
+U+90A3	kCantonese	naa5
+U+90A3	kDefinition	that, that one, those
+U+90A3	kFanqie	諾何 奴可 奴箇
+U+90A3	kHangul	나:0E
+U+90A3	kHanyuPinlu	nà(7249)
+U+90A3	kHanyuPinyin	63760.040:nuó,nuò,nà,nèi,nǎ,něi,né,nuó,nā
+U+90A3	kJapanese	ナ ダ いかんぞ いずれ なんぞ
+U+90A3	kJapaneseKun	NANZO NANI
+U+90A3	kJapaneseOn	DA NA
+U+90A3	kKorean	NA
+U+90A3	kMandarin	nà
+U+90A3	kSMSZD2003Readings	nà粵naa5 nèi粵naa5 nā粵naa1
+U+90A3	kTGHZ2013	260.010:nā 260.070:nà
+U+90A3	kTang	*nɑ nɑ̌
+U+90A3	kVietnamese	na
+U+90A3	kXHC1983	0811.050:nā 0811.091:nǎ 0813.010:nà 0814.011:nǎi 0822.030:nè 0822.051:něi 0825.010:nèi
+U+90E8	kCantonese	bou6
+U+90E8	kDefinition	part, division, section
+U+90E8	kFanqie	裴古 蒲口
+U+90E8	kHangul	부:0E
+U+90E8	kHanyuPinlu	bù(2783)
+U+90E8	kHanyuPinyin	63780.090:bù,pǒu
+U+90E8	kJapanese	ブ ホ ホウ すべる わける べ
+U+90E8	kJapaneseKun	WAKERU SUBERU TSUKASA
+U+90E8	kJapaneseOn	BU HO HOU
+U+90E8	kKorean	PWU
+U+90E8	kMandarin	bù
+U+90E8	kSMSZD2003Readings	bù粵bou6
+U+90E8	kTGHZ2013	029.100:bù
+U+90E8	kTang	bhǒ
+U+90E8	kVietnamese	bộ
+U+90E8	kXHC1983	0087.040:bù
+U+90FD	kCantonese	dou1
+U+90FD	kDefinition	metropolis, capital; all, the whole; elegant, refined
+U+90FD	kFanqie	當孤
+U+90FD	kHangul	도:0E
+U+90FD	kHanyuPinlu	dōu(5680) dū(93)
+U+90FD	kHanyuPinyin	63776.070:dū,dōu
+U+90FD	kJapanese	ト ツ チョ みやこ すべて
+U+90FD	kJapaneseKun	MIYAKO SUBETE
+U+90FD	kJapaneseOn	TO TSU CHO
+U+90FD	kKorean	TO
+U+90FD	kMandarin	dōu dū
+U+90FD	kSMSZD2003Readings	dū粵dou1 dōu粵dou1
+U+90FD	kTGHZ2013	079.080:dōu 080.070:dū
+U+90FD	kTang	*do
+U+90FD	kVietnamese	đô
+U+90FD	kXHC1983	0261.110:dōu 0265.050:dū
+U+91CC	kCantonese	lei5
+U+91CC	kDefinition	unit of distance; village; lane; Kangxi radical 166
+U+91CC	kFanqie	良士
+U+91CC	kHangul	리:0E 이:0
+U+91CC	kHanyuPinlu	lǐ(8067) li(754)
+U+91CC	kHanyuPinyin	63680.010:lǐ
+U+91CC	kJapanese	リ さと
+U+91CC	kJapaneseKun	SATO
+U+91CC	kJapaneseOn	RI
+U+91CC	kKorean	LI
+U+91CC	kMandarin	lǐ
+U+91CC	kSMSZD2003Readings	lǐ粵lei5
+U+91CC	kTGHZ2013	215.210,215.220:lǐ
+U+91CC	kTang	*liə̌
+U+91CC	kVietnamese	lịa
+U+91CC	kXHC1983	0693.030:lǐ 0693.040:li
+U+91CD	kCantonese	cung5
+U+91CD	kDefinition	heavy, weighty; double
+U+91CD	kFanqie	直容 直隴 柱用
+U+91CD	kHangul	중:0E
+U+91CD	kHanyuPinlu	zhòng(1823) chóng(329)
+U+91CD	kHanyuPinyin	63680.020:zhòng,chóng,tóng
+U+91CD	kJapanese	ジュウ チョウ ジュ ズ トウ シュウ シュ え おもい かさねる かさなる おもんじる はばかる
+U+91CD	kJapaneseKun	OMOI KASANERU E
+U+91CD	kJapaneseOn	CHOU JUU
+U+91CD	kKorean	CWUNG
+U+91CD	kMandarin	zhòng
+U+91CD	kSMSZD2003Readings	zhòng粵cung5 zhòng粵zung6 chóng粵cung4
+U+91CD	kTGHZ2013	047.150:chóng 481.090:zhòng
+U+91CD	kTang	*djhiong *djhiǒng djhiòng
+U+91CD	kVietnamese	trọng
+U+91CD	kXHC1983	0149.100:chóng 1502.040:zhòng
+U+94B1	kCantonese	cin4
+U+94B1	kDefinition	money, currency, coins
+U+94B1	kHanyuPinlu	qián(817) qian(78)
+U+94B1	kMandarin	qián
+U+94B1	kTGHZ2013	296.100:qián
+U+94B1	kXHC1983	0914.020:qián
+U+9519	kCantonese	co3
+U+9519	kDefinition	error, blunder, mistake; wrong
+U+9519	kHanyuPinlu	cuò(815)
+U+9519	kMandarin	cuò
+U+9519	kTGHZ2013	060.080:cuò
+U+9519	kXHC1983	0186.070:cuò
+U+957F	kCantonese	coeng4
+U+957F	kDefinition	long; length; excel in; leader
+U+957F	kHanyuPinlu	zhǎng(1879) cháng(1179)
+U+957F	kMandarin	zhǎng
+U+957F	kTGHZ2013	038.110:cháng 466.110:zhǎng
+U+957F	kXHC1983	0121.040:cháng 1456.020:zhǎng
+U+95E8	kCantonese	mun4
+U+95E8	kDefinition	gate, door, entrance, opening
+U+95E8	kHanyuPinlu	mén(1633) men(20)
+U+95E8	kMandarin	mén
+U+95E8	kTGHZ2013	247.060:mén
+U+95E8	kXHC1983	0775.010:mén
+U+95EE	kCantonese	man6
+U+95EE	kDefinition	ask about, inquire after
+U+95EE	kHanyuPinlu	wèn(2838) wen(54)
+U+95EE	kMandarin	wèn
+U+95EE	kTGHZ2013	386.050:wèn
+U+95EE	kXHC1983	1207.040:wèn
+U+95F4	kCantonese	gaan1
+U+95F4	kDefinition	midpoint, space; place, locality
+U+95F4	kHanyuPinlu	jiān(2080) jian(37) jiàn(15)
+U+95F4	kMandarin	jiān
+U+95F4	kTGHZ2013	163.030:jiān 165.060:jiàn
+U+95F4	kXHC1983	0547.010:jiān 0554.010:jiàn
+U+961F	kCantonese	deoi6
+U+961F	kDefinition	team, group; army unit
+U+961F	kHanyuPinlu	duì(1474)
+U+961F	kMandarin	duì
+U+961F	kTGHZ2013	082.130:duì
+U+961F	kXHC1983	0276.020:duì
+U+96BE	kCantonese	naan4
+U+96BE	kDefinition	difficult, arduous, hard; unable
+U+96BE	kHanyuPinlu	nán(795) nan(344) nàn(82)
+U+96BE	kMandarin	nán
+U+96BE	kTGHZ2013	262.010:nán 262.080:nàn
+U+96BE	kXHC1983	0817.010:nán 0818.040:nàn
+U+9700	kCantonese	seoi1
+U+9700	kDefinition	need, require, must; hexagram ䷄
+U+9700	kFanqie	相俞
+U+9700	kHangul	수:0E 유:N
+U+9700	kHanyuPinlu	xū(750)
+U+9700	kHanyuPinyin	64062.020:xū,nuò,rú,ruǎn
+U+9700	kJapanese	ジュ シュ ゼン ネン ダン ナン ニュ まつ もとめる
+U+9700	kJapaneseKun	NURERU MATSU MOTOMERU
+U+9700	kJapaneseOn	JU
+U+9700	kKorean	SWU
+U+9700	kMandarin	xū
+U+9700	kSMSZD2003Readings	xū粵seoi1
+U+9700	kTGHZ2013	412.190:xū
+U+9700	kXHC1983	1299.040:xū
+U+975E	kCantonese	fei1
+U+975E	kDefinition	not, negative, non-; oppose; Kangxi radical 175
+U+975E	kFanqie	甫微
+U+975E	kHangul	비:0E
+U+975E	kHanyuPinlu	fēi(688)
+U+975E	kHanyuPinyin	64086.010:fēi,fěi
+U+975E	kJapanese	ヒ あらず そしる
+U+975E	kJapaneseKun	SORERU ARAZU
+U+975E	kJapaneseOn	HI
+U+975E	kKorean	PI
+U+975E	kMandarin	fēi
+U+975E	kSMSZD2003Readings	fēi粵fei1
+U+975E	kTGHZ2013	094.040:fēi
+U+975E	kTang	*biəi
+U+975E	kVietnamese	phi
+U+975E	kXHC1983	0312.010:fēi
+U+9762	kCantonese	min6
+U+9762	kDefinition	face; surface; plane; side, dimension; Kangxi radical 176
+U+9762	kFanqie	彌箭
+U+9762	kHangul	면:0E
+U+9762	kHanyuPinlu	miàn(3227) mian(1300)
+U+9762	kHanyuPinyin	74398.010:miàn
+U+9762	kJapanese	メン ベン おも おもて つら
+U+9762	kJapaneseKun	OMO OMOTE TSURA
+U+9762	kJapaneseOn	MEN BEN
+U+9762	kKorean	MYEN
+U+9762	kMandarin	miàn
+U+9762	kSMSZD2003Readings	miàn粵min6
+U+9762	kTGHZ2013	251.220,252.010:miàn
+U+9762	kTang	*miɛ̀n
+U+9762	kXHC1983	0786.060:miàn
+U+9898	kCantonese	tai4
+U+9898	kDefinition	forehead; title, headline; theme
+U+9898	kHanyuPinlu	tí(1649)
+U+9898	kMandarin	tí
+U+9898	kTGHZ2013	364.060:tí
+U+9898	kXHC1983	1127.100:tí
+U+9A6C	kCantonese	maa5
+U+9A6C	kDefinition	horse; surname; Kangxi radical 187
+U+9A6C	kHanyuPinlu	mǎ(891)
+U+9A6C	kMandarin	mǎ
+U+9A6C	kTGHZ2013	240.100:mǎ
+U+9A6C	kXHC1983	0755.040:mǎ
+U+9AD8	kCantonese	gou1
+U+9AD8	kDefinition	high, tall; lofty, elevated; Kangxi radical 189
+U+9AD8	kFanqie	古勞
+U+9AD8	kHangul	고:0E
+U+9AD8	kHanyuPinlu	gāo(3057)
+U+9AD8	kHanyuPinyin	74593.010:gāo,gào
+U+9AD8	kJapanese	コウ たかい たか たかまる たかめる
+U+9AD8	kJapaneseKun	TAKAI TAKAMARU TAKASA
+U+9AD8	kJapaneseOn	KOU
+U+9AD8	kKorean	KO
+U+9AD8	kMandarin	gāo
+U+9AD8	kSMSZD2003Readings	gāo粵gou1
+U+9AD8	kTGHZ2013	108.120:gāo
+U+9AD8	kTang	*gɑu
+U+9AD8	kVietnamese	cao
+U+9AD8	kXHC1983	0363.030:gāo
