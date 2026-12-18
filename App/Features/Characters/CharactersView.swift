@@ -3,7 +3,6 @@ import SwiftUI
 
 struct CharactersView: View {
     @Environment(AppEnvironment.self) private var environment
-    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var model = ItemListViewModel(kind: .character)
     @State private var selection: Selection?
     @State private var detailFailed = false
@@ -29,8 +28,9 @@ struct CharactersView: View {
                 ScrollView {
                     resultContent(columns: columnCount)
                         .padding(.horizontal, Theme.Space.xl)
-                        .padding(.bottom, Theme.Space.sm)
                 }
+                // Search can extend the scroll content beneath the tab's Study button.
+                .contentMargins(.bottom, resultsBottomMargin, for: .scrollContent)
                 .scrollDismissesKeyboard(.interactively)
                 .id(model.filter)
                 .accessibilityIdentifier("characters-results")
@@ -52,7 +52,8 @@ struct CharactersView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if model.hasLoaded && model.searchTerm.isEmpty && !model.loadFailed {
-                legend
+                StatusKey()
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Theme.Space.xl)
                     .padding(.vertical, Theme.Space.sm)
                     .background(Theme.background)
@@ -62,6 +63,7 @@ struct CharactersView: View {
         .task(id: model.searchRequest) { await model.search(in: environment.content) }
         .sheet(item: $selection) { selection in
             CharacterDetailView(item: selection.item, state: selection.state)
+                .rubyPreferences(from: environment.settings)
         }
         .alert("Couldn’t open this card", isPresented: $detailFailed) {
             Button("OK", role: .cancel) {}
@@ -107,27 +109,31 @@ struct CharactersView: View {
         }
     }
 
+    private static let filterOrder: [ItemListViewModel.Filter] = [.all, .new, .learning, .learned]
+
     private var filters: some View {
-        Grid(horizontalSpacing: Theme.Space.xs, verticalSpacing: Theme.Space.xs) {
-            if typeSize.isAccessibilitySize {
-                GridRow {
-                    segment(.all)
-                    segment(.learned)
-                }
-                GridRow {
-                    segment(.learning)
-                    segment(.new)
-                }
-            } else {
-                GridRow {
-                    ForEach(ItemListViewModel.Filter.allCases) { filter in
-                        segment(filter)
-                    }
-                }
-            }
+        FilterFlow(spacing: Theme.Space.xs + Theme.Space.ruby) {
+            ForEach(Self.filterOrder, content: segment)
         }
-        .padding(3)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func title(_ filter: ItemListViewModel.Filter) -> String {
+        switch filter {
+        case .all: "All"
+        case .new: StatusKind.new.title
+        case .learning: StatusKind.inProgress.title
+        case .learned: StatusKind.learned.title
+        }
+    }
+
+    private func kind(_ filter: ItemListViewModel.Filter) -> StatusKind? {
+        switch filter {
+        case .all: nil
+        case .new: .new
+        case .learning: .inProgress
+        case .learned: .learned
+        }
     }
 
     private func segment(_ filter: ItemListViewModel.Filter) -> some View {
@@ -135,36 +141,47 @@ struct CharactersView: View {
         return Button {
             model.filter = filter
         } label: {
-            VStack(spacing: Theme.Space.ruby) {
-                Text(filter.rawValue)
-                    .font(Theme.caption.weight(.semibold))
-                Text(model.count(filter), format: .number)
-                    .font(Theme.smallCaption.monospacedDigit())
+            HStack(spacing: Theme.Space.xs + Theme.Space.ruby) {
+                if let kind = kind(filter) {
+                    StatusMark(kind: kind, size: Theme.Size.statusDot - 2)
+                        .accessibilityHidden(true)
+                }
+                Text("\(title(filter)) \(model.count(filter).formatted())")
+                    .font(Theme.caption.weight(selected ? .semibold : .medium))
+                    .monospacedDigit()
             }
-            .foregroundStyle(selected ? Theme.primaryText : Theme.secondaryText)
+            .foregroundStyle(selected ? Theme.background : Theme.primaryText)
             .multilineTextAlignment(.center)
+            .padding(.horizontal, filter == .all ? Theme.Space.md : Theme.Space.sm + Theme.Space.ruby)
             .padding(.vertical, Theme.Space.xs)
-            .frame(minWidth: Theme.Size.touchTarget, maxWidth: .infinity, minHeight: Theme.Size.touchTarget)
-            .background {
-                if selected {
-                    RoundedRectangle(cornerRadius: Theme.Radius.cell)
-                        .fill(Theme.background)
-                        .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
+            .frame(minWidth: Theme.Size.touchTarget, minHeight: 34)
+            .background(selected ? Theme.primaryText : Theme.background, in: .capsule)
+            .overlay {
+                if !selected {
+                    Capsule().strokeBorder(Theme.line)
                 }
             }
+            .frame(minHeight: Theme.Size.touchTarget)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(filter.rawValue)
+        .accessibilityLabel(title(filter))
         .accessibilityValue(model.count(filter).formatted())
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("characters-filter-\(filter.rawValue.lowercased())")
     }
 
+    @ScaledMetric(relativeTo: .body) private var minimumTileWidth: CGFloat = 72
+
+    private var resultsBottomMargin: CGFloat {
+        guard !model.searchTerm.isEmpty else { return Theme.Space.sm }
+        return Theme.Size.button + 3 * Theme.Space.sm
+    }
+
     private var columnCount: Int {
         let gridWidth = width - 2 * Theme.Space.xl
-        let sixColumns = 6 * Theme.Size.touchTarget + 5 * Theme.Space.sm
-        return gridWidth >= sixColumns && typeSize < .xxLarge ? 6 : 5
+        let fitting = Int((gridWidth + Theme.Space.sm) / (minimumTileWidth + Theme.Space.sm))
+        return min(4, max(2, fitting))
     }
 
     @ViewBuilder private func resultContent(columns: Int) -> some View {
@@ -208,32 +225,50 @@ struct CharactersView: View {
         }
     }
 
-    private var legend: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Theme.Space.lg) { legendLabels }
-                .fixedSize()
-            VStack(alignment: .leading, spacing: Theme.Space.xs) { legendLabels }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var legendLabels: some View {
-        ForEach([CardStatus.learned, .learning, .new], id: \.self) { status in
-            let dot = StatusDot(status: status)
-            HStack(spacing: Theme.Space.xs + Theme.Space.ruby) {
-                dot.accessibilityHidden(true)
-                Text(dot.title)
-                    .font(Theme.smallCaption)
-                    .foregroundStyle(Theme.secondaryText)
-            }
-        }
-    }
-
     private func open(_ id: ItemID) {
         guard let item = environment.content.item(id) else {
             detailFailed = true
             return
         }
         selection = Selection(item: item, state: model.state(for: id))
+    }
+}
+
+private struct FilterFlow: Layout {
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let frames = frames(for: subviews, maxWidth: proposal.width ?? .infinity)
+        return CGSize(width: frames.map(\.maxX).max() ?? 0, height: frames.map(\.maxY).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (subview, frame) in zip(subviews, frames(for: subviews, maxWidth: bounds.width)) {
+            subview.place(
+                at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                anchor: .topLeading, proposal: ProposedViewSize(frame.size)
+            )
+        }
+    }
+
+    private func frames(for subviews: Subviews, maxWidth: CGFloat) -> [CGRect] {
+        var frames: [CGRect] = []
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+
+        for subview in subviews {
+            let idealWidth = subview.sizeThatFits(.unspecified).width
+            let size = subview.sizeThatFits(ProposedViewSize(width: min(idealWidth, maxWidth), height: nil))
+            if x > 0, x + size.width > maxWidth {
+                x = 0
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
+            x += size.width + spacing
+            rowHeight = max(rowHeight, size.height)
+        }
+        return frames
     }
 }

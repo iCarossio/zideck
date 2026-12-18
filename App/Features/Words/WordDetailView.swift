@@ -22,7 +22,7 @@ struct WordDetailView: View {
             header
             metadata
             Divider()
-            CardBackView(item: item)
+            CardBackView(item: item, showsParts: true)
             actions
         }
         .background(Theme.background.ignoresSafeArea())

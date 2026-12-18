@@ -24,17 +24,28 @@ struct SessionView: View {
                 IntroductionView(item: item, settings: model.settings) {
                     Task { await model.gotIt() }
                 }
+                .environment(\.autoplaysSessionPronunciation, model.typesAnswers)
                 .disabled(model.isBusy)
-            case let .front(item):
-                CardFrontView(
-                    item: item, pinyin: $model.pinyin, meaning: $model.meaning, canCheck: model.canCheck,
-                    check: { Task { await model.reveal() } }, skip: { Task { await model.reveal(skipped: true) } },
-                    field: $field
-                )
-                .disabled(model.isBusy)
+            case let .front(item), let .flipped(item):
+                if model.typesAnswers {
+                    CardFrontView(
+                        item: item, status: model.status, pinyin: $model.pinyin, meaning: $model.meaning,
+                        canCheck: model.canCheck, check: { Task { await model.reveal() } },
+                        skip: { Task { await model.reveal(skipped: true) } }, field: $field
+                    )
+                    .disabled(model.isBusy)
+                } else {
+                    FlipCardView(
+                        item: item, status: model.status, settings: model.settings, isRevealed: model.isFlipped,
+                        intervals: model.intervals, reveal: { Task { await model.reveal() } },
+                        useTyping: model.useTyping, grade: { rating in Task { await model.commit(selfRating: rating) } }
+                    )
+                    .id(item.id)
+                    .disabled(model.isBusy)
+                }
             case let .back(item, verdict):
                 CardBackView(item: item, settings: model.settings, review: .init(
-                    pinyin: model.pinyin, meaning: model.meaning, verdict: verdict, intervals: model.intervals,
+                    status: model.status, pinyin: model.pinyin, meaning: model.meaning, verdict: verdict, intervals: model.intervals,
                     rating: $model.rating, flagged: model.flagged, overrideMeaning: model.overrideMeaning,
                     flag: { Task { await model.flag() } }, commit: { Task { await model.commit() } }
                 ))
@@ -56,10 +67,12 @@ struct SessionView: View {
             }
         }
         .background {
-            StudyKeyboard(submit: keyboardSubmit, grade: keyboardGrade)
-                .frame(width: 0, height: 0)
+            if model.typesAnswers {
+                StudyKeyboard(submit: keyboardSubmit, grade: keyboardGrade)
+                    .frame(width: 0, height: 0)
+            }
         }
-        .background(Theme.background.ignoresSafeArea())
+        .background(ground.ignoresSafeArea())
         .foregroundStyle(Theme.primaryText)
         .interactiveDismissDisabled()
         .task { await model.open(using: environment) }
@@ -69,7 +82,7 @@ struct SessionView: View {
                 return
             }
             await Task.yield()
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, frontID != nil else { return }
             field = .pinyin
         }
         .onChange(of: completedReviewSession) { _, completed in
@@ -86,8 +99,17 @@ struct SessionView: View {
     }
 
     private var frontID: ItemID? {
-        guard case let .front(item) = model.phase else { return nil }
+        guard model.typesAnswers, case let .front(item) = model.phase else { return nil }
         return item.id
+    }
+
+    private var ground: Color {
+        switch model.phase {
+        case .front where !model.typesAnswers, .flipped:
+            return Theme.surface
+        default:
+            return Theme.background
+        }
     }
 
     private var completedReviewSession: Bool {
@@ -96,18 +118,20 @@ struct SessionView: View {
     }
 
     private var keyboardSubmit: (() -> Void)? {
-        switch model.phase {
+        guard model.typesAnswers else { return nil }
+        return switch model.phase {
         case .loading: nil
         case .introduction: { Task { await model.gotIt() } }
         case .front: field == nil ? { field = .pinyin } : nil
         case .back: { Task { await model.commit() } }
+        case .flipped: nil
         case .complete: { dismiss() }
         case .failed: { Task { await model.load() } }
         }
     }
 
     private var keyboardGrade: ((Rating) -> Void)? {
-        guard case .back = model.phase else { return nil }
+        guard model.typesAnswers, case .back = model.phase else { return nil }
         return { rating in
             if !model.isBusy { model.rating = rating }
         }
@@ -133,7 +157,7 @@ struct SessionView: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     Capsule()
-                        .fill(Theme.surface)
+                        .fill(ground == Theme.surface ? Theme.line : Theme.surface)
                         .accessibilityElement(children: .ignore)
                         .accessibilityIdentifier("session-progress-track")
                     Capsule()

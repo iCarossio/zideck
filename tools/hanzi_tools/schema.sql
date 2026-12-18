@@ -76,6 +76,17 @@ CREATE TABLE sentence (
     es TEXT NOT NULL
 );
 
+CREATE TABLE sentence_token (
+    word_id INTEGER NOT NULL REFERENCES sentence(word_id) ON DELETE CASCADE,
+    position INTEGER NOT NULL CHECK (position >= 0),
+    start INTEGER NOT NULL CHECK (start >= 0),
+    text TEXT NOT NULL CHECK (length(text) > 0),
+    item_kind TEXT NOT NULL CHECK (item_kind IN ('word', 'character', 'punctuation')),
+    item_id INTEGER,
+    CHECK ((item_kind = 'punctuation') = (item_id IS NULL)),
+    PRIMARY KEY (word_id, position)
+);
+
 CREATE TABLE meta (
     key TEXT NOT NULL PRIMARY KEY,
     value TEXT NOT NULL

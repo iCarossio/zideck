@@ -40,6 +40,7 @@ struct CategoriesView: View {
         .task(id: [environment.progressRevision, retry]) { await load() }
         .fullScreenCover(item: $selection) { category in
             CategoryView(category: category)
+                .rubyPreferences(from: environment.settings)
         }
     }
 

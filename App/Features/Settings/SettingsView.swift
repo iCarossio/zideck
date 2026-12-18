@@ -10,6 +10,7 @@ struct SettingsView: View {
     }
 
     @Environment(AppEnvironment.self) private var environment
+    @Environment(\.colorScheme) private var colorScheme
     @State private var couldNotLoad = false
     @State private var retry = 0
     @State private var counts: (reviews: Int, flags: Int)?
@@ -107,14 +108,48 @@ struct SettingsView: View {
         let settings = Binding(get: { environment.settings ?? saved }, set: save)
         return Form {
             Section {
+                toggle("Type answers", detail: Text("Off: no keyboard. Flip the card and grade yourself."),
+                       isOn: settings.typeAnswers, identifier: "settings-type-answers")
+            } header: {
+                compactHeader("Study")
+            }
+            Section {
+                toggle("Show pinyin", detail: Text("Pinyin above each character"),
+                       isOn: settings.showPinyin, identifier: "settings-show-pinyin")
+                toggle("Group words", detail: Text("Characters of one word sit together  ")
+                    + Text(verbatim: "我\u{00A0}是\u{00A0}学生").foregroundStyle(Theme.primaryText),
+                       isOn: settings.groupWords, identifier: "settings-group-words")
+                toggle("Tone colours", detail: toneKey, isOn: settings.toneColours, identifier: "settings-tone-colours")
+            } header: {
+                compactHeader("Display")
+            }
+            Section {
+                MeaningLanguageRows(languages: settings.displayLangs, rowBackground: rowBackground)
+            } header: {
+                compactHeader("Meaning languages")
+            } footer: {
+                MeaningLanguageRows.footer
+                    .font(Theme.smallCaption)
+            }
+            Section {
+                NavigationLink {
+                    DisplayLanguagesView(languages: settings.displayLangs)
+                } label: {
+                    Text("Add or remove languages")
+                        .frame(minHeight: Theme.Size.touchTarget)
+                }
+                .accessibilityIdentifier("settings-display-languages")
+                .listRowBackground(rowBackground)
+            }
+            Section {
                 DailyLimitRow("New characters per day", value: settings.newCharactersPerDay, maximum: 50,
                               identifier: "settings-character-limit")
-                    .listRowBackground(Theme.surface)
+                    .listRowBackground(rowBackground)
                 DailyLimitRow("New words per day", value: settings.newWordsPerDay, maximum: 100,
                               identifier: "settings-word-limit")
-                    .listRowBackground(Theme.surface)
+                    .listRowBackground(rowBackground)
             } header: {
-                Text("Study")
+                Text("Daily limits")
             } footer: {
                 let counts = environment.content.counts
                 ViewThatFits(in: .horizontal) {
@@ -127,29 +162,11 @@ struct SettingsView: View {
                 .foregroundStyle(Theme.secondaryText)
             }
             ReminderSection()
-            Section("Display") {
-                NavigationLink {
-                    DisplayLanguagesView(languages: settings.displayLangs)
-                } label: {
-                    VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                        Text("Card languages")
-                        Text(saved.displayLangs.map(\.settingsName).formatted(.list(type: .and)))
-                            .font(Theme.caption)
-                            .foregroundStyle(Theme.secondaryText)
-                    }
-                    .frame(minHeight: Theme.Size.touchTarget)
-                }
-                .accessibilityIdentifier("settings-display-languages")
-                .listRowBackground(Theme.surface)
-                Toggle("Tone colours", isOn: settings.toneColours)
-                    .frame(minHeight: Theme.Size.touchTarget)
-                    .listRowBackground(Theme.surface)
-            }
             Section("Pronunciation") {
                 Text("Standard Putonghua is used for automatic playback and the main play button.")
                     .font(Theme.caption)
                     .foregroundStyle(Theme.secondaryText)
-                    .listRowBackground(Theme.surface)
+                    .listRowBackground(rowBackground)
                 variant("Erhua 儿", detail: "Adds an r sound to the end of a word. 一点 becomes 一点儿.", variety: .erhua, settings: settings)
                 variant("Full tones", detail: "Uses a full tone on a normally neutral syllable. 朋友 péngyou becomes péngyǒu.", variety: .fullTone, settings: settings)
                 variant("Taiwan readings 台", detail: "Shows readings standard in Taiwan. 垃圾 lājī is lèsè in Taiwan.", variety: .taiwan, settings: settings)
@@ -160,34 +177,76 @@ struct SettingsView: View {
                     Label("Export progress", systemImage: "square.and.arrow.up")
                         .frame(minHeight: Theme.Size.touchTarget)
                 }
-                .listRowBackground(Theme.surface)
+                .listRowBackground(rowBackground)
                 Button {
                     showingImporter = true
                 } label: {
                     Label("Import progress", systemImage: "square.and.arrow.down")
                         .frame(minHeight: Theme.Size.touchTarget)
                 }
-                .listRowBackground(Theme.surface)
+                .listRowBackground(rowBackground)
                 if countsFailed {
                     Button("Retry progress counts") { countsRetry += 1 }
                         .frame(minHeight: Theme.Size.touchTarget)
-                        .listRowBackground(Theme.surface)
+                        .listRowBackground(rowBackground)
                 } else if let counts {
                     LabeledContent("Reviews", value: counts.reviews.formatted())
-                        .listRowBackground(Theme.surface)
+                        .listRowBackground(rowBackground)
                     LabeledContent("Flags", value: counts.flags.formatted())
-                        .listRowBackground(Theme.surface)
+                        .listRowBackground(rowBackground)
                 } else {
                     ProgressView("Loading counts…")
-                        .listRowBackground(Theme.surface)
+                        .listRowBackground(rowBackground)
                 }
             }
             SettingsAboutSection(bundle: environment.bundle, meta: environment.content.meta, counts: environment.content.counts)
         }
         .scrollContentBackground(.hidden)
-        .listSectionMargins(.horizontal, Theme.Space.xl)
+        .background(colorScheme == .dark ? Theme.background : Theme.surface)
+        .listSectionMargins(.horizontal, Theme.Space.lg)
+        .listSectionSpacing(Theme.Space.xs)
+        .environment(\.defaultMinListHeaderHeight, 0)
         .tint(Theme.accent)
         .disabled(busy)
+    }
+
+    private var rowBackground: Color {
+        colorScheme == .dark ? Theme.surface : Theme.background
+    }
+
+    private func compactHeader(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(Theme.smallCaption.weight(.semibold))
+            .textCase(.uppercase)
+            .tracking(0.6)
+            .foregroundStyle(Theme.secondaryText)
+            .padding(.leading, Theme.Space.lg)
+    }
+
+    /// The tone colour key: each tone number and syllable in its own colour, the neutral tone last.
+    private var toneKey: Text {
+        let samples = ["1\u{00A0}mā", "2\u{00A0}má", "3\u{00A0}mǎ", "4\u{00A0}mà", "ma"]
+        return samples.enumerated().reduce(Text("Pinyin colour = tone:")) { key, sample in
+            key + Text(verbatim: "  ") + Text(verbatim: sample.element).fontWeight(.semibold)
+                .foregroundStyle(Theme.tone(sample.offset + 1))
+        }
+    }
+
+    private func toggle(_ title: LocalizedStringKey, detail: Text, isOn: Binding<Bool>, identifier: String) -> some View {
+        Toggle(isOn: isOn) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                detail
+                    .font(Theme.smallCaption)
+                    .foregroundStyle(Theme.secondaryText)
+            }
+        }
+        .frame(minHeight: Theme.Size.touchTarget)
+        .listRowInsets(.init(top: 2, leading: Theme.Space.lg, bottom: 2, trailing: Theme.Space.lg))
+        .accessibilityLabel(Text(title))
+        .accessibilityHint(detail)
+        .accessibilityIdentifier(identifier)
+        .listRowBackground(rowBackground)
     }
 
     private func variant(
@@ -205,20 +264,7 @@ struct SettingsView: View {
                 settings.wrappedValue = changed
             }
         )
-        return Toggle(isOn: enabled) {
-            VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                Text(title)
-                Text(detail)
-                    .font(Theme.caption)
-                    .foregroundStyle(Theme.secondaryText)
-            }
-            .padding(.vertical, Theme.Space.xs)
-        }
-        .frame(minHeight: Theme.Size.touchTarget)
-        .accessibilityLabel(Text(title))
-        .accessibilityHint(Text(detail))
-        .accessibilityIdentifier("settings-variant-\(variety.rawValue)")
-        .listRowBackground(Theme.surface)
+        return toggle(title, detail: Text(detail), isOn: enabled, identifier: "settings-variant-\(variety.rawValue)")
     }
 
     private func save(_ settings: UserSettings) {

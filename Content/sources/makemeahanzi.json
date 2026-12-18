@@ -1,0 +1,20 @@
+{
+  "name": "Make Me a Hanzi",
+  "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/dictionary.txt",
+  "upstream_url": "https://github.com/skishore/makemeahanzi",
+  "filename": "dictionary-bddc96d.txt",
+  "revision": "bddc96d41bef78427ed0e034e9f7e31d71fd1b92",
+  "sha256": "744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203",
+  "licence": "LGPL-3.0-or-later",
+  "licence_url": "https://www.gnu.org/licenses/lgpl-3.0.html",
+  "licence_evidence": {
+    "quote": "You can redistribute and/or modify dictionary.txt under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the license, or (at your option) any later version.",
+    "where": "https://github.com/skishore/makemeahanzi/blob/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/COPYING"
+  },
+  "credit": "dictionary.txt by Shaunak Kishore, derived from Unihan and CJKlib.",
+  "role": "Character decompositions, definitions and etymologies for deck and example characters. Content/parts.sqlite stores ordered leaves and their meanings in char_part(char, position, part, meaning) and the characters' own definitions in char_def(char, meaning). The raw dictionary stays in the tools cache.",
+  "rebuild_command": "cd tools && uv run python -m hanzi_tools.parts",
+  "extraction_script": "https://github.com/iCarossio/hanzi/blob/main/tools/hanzi_tools/parts.py",
+  "shipped": true,
+  "non_commercial": false
+}

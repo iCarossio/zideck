@@ -12,10 +12,10 @@ struct WordRow: View {
 
     var body: some View {
         let row = entry.row
-        let dot = StatusDot(status: entry.status)
+        let kind = StatusKind(entry.status)
         let ruby = RubyText(
             units: RubyText.units(for: row.text, pinyinMarks: row.primaryPinyinMarks),
-            size: .row, toneColours: settings.toneColours
+            size: .row
         )
         let gloss = row.primaryGloss[settings.displayLangs.first ?? .en] ?? row.primaryGloss[.en] ?? ""
 
@@ -38,7 +38,8 @@ struct WordRow: View {
                         .font(Theme.smallCaption)
                         .foregroundStyle(Theme.secondaryText)
                 }
-                dot
+                StatusMark(kind: kind)
+                    .accessibilityHidden(true)
             }
             .padding(.vertical, Theme.Space.sm)
             .frame(minHeight: Theme.Size.touchTarget)
@@ -46,7 +47,7 @@ struct WordRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(row.text), \(row.primaryPinyinMarks), \(gloss)")
-        .accessibilityValue(accessibilityStatus(dot))
+        .accessibilityValue(accessibilityStatus(kind))
         .accessibilityIdentifier("word-\(row.text)")
         .task(id: entry.id) {
             let content = environment.content
@@ -70,8 +71,10 @@ struct WordRow: View {
         }
     }
 
-    private func accessibilityStatus(_ dot: StatusDot) -> String {
-        let status = "Rank \(entry.row.rank.formatted()), \(locked ? "Locked" : dot.title)"
-        return englishOnly ? "\(status), English only" : status
+    private func accessibilityStatus(_ kind: StatusKind) -> String {
+        var parts = ["Rank \(entry.row.rank.formatted())", kind.title]
+        if locked { parts.append("Locked") }
+        if englishOnly { parts.append("English only") }
+        return parts.joined(separator: ", ")
     }
 }

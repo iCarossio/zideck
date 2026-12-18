@@ -193,7 +193,9 @@ final class ContentStoreTests: XCTestCase {
                 XCTAssertFalse(store.search(gloss, kind: .word).isEmpty)
             }
         }
-        XCTAssertEqual(early.sentence, sentence)
+        XCTAssertEqual(early.sentence?.hanzi, sentence?.hanzi)
+        XCTAssertEqual(early.sentence?.pinyinMarks, sentence?.pinyinMarks)
+        XCTAssertEqual(early.sentence?.translations, sentence?.translations)
         XCTAssertEqual(Set(late.glosses.map(\.lang)), [.en])
         XCTAssertFalse(late.hasTranslations)
         XCTAssertNil(late.sentence)
@@ -215,5 +217,18 @@ final class ContentStoreTests: XCTestCase {
             let savedKey = try XCTUnwrap(saved?.item)
             XCTAssertEqual(store.item(savedKey)?.id, key)
         }
+    }
+
+    func testSentenceLoadsTokensInOrderWithStableItemIDs() throws {
+        let url = repo.appendingPathComponent("Content/content.sqlite")
+        let store = try ContentStore(path: url.path)
+        let word = ItemID(kind: .word, key: "我们")
+        let sentence = try XCTUnwrap(store.item(word)?.sentence)
+        XCTAssertEqual(sentence.tokens, [
+            SentenceToken(text: "我们", start: 0, itemID: word),
+            SentenceToken(text: "走", start: 2, itemID: ItemID(kind: .character, key: "走")),
+            SentenceToken(text: "吧", start: 3, itemID: ItemID(kind: .character, key: "吧")),
+            SentenceToken(text: "。", start: 4),
+        ])
     }
 }

@@ -281,7 +281,27 @@ public struct ContentStore: Sendable {
                 return try Sentence(
                     hanzi: row.decode(forColumn: "hanzi"),
                     pinyinMarks: row.decode(forColumn: "pinyin_marks"),
-                    translations: translations
+                    translations: translations,
+                    tokens: readSentenceTokens(db, rowID: rowID)
+                )
+            }
+    }
+
+    private static func readSentenceTokens(_ db: Database, rowID: Int64) throws -> [SentenceToken] {
+        guard try db.tableExists("sentence_token") else { return [] }
+        return try Row.fetchAll(db, sql: """
+            SELECT t.text, t.start, t.item_kind, coalesce(w.word, c.char) AS item_key
+            FROM sentence_token AS t
+            LEFT JOIN word AS w ON t.item_kind = 'word' AND w.id = t.item_id AND w.is_card = 1
+            LEFT JOIN character AS c ON t.item_kind = 'character' AND c.id = t.item_id
+            WHERE t.word_id = ? ORDER BY t.position
+            """, arguments: [rowID]).map { row in
+                let kind = ItemKind(rawValue: try row.decode(forColumn: "item_kind"))
+                let key: String? = try row.decode(forColumn: "item_key")
+                return try SentenceToken(
+                    text: row.decode(forColumn: "text"),
+                    start: row.decode(forColumn: "start"),
+                    itemID: kind.flatMap { kind in key.map { ItemID(kind: kind, key: $0) } }
                 )
             }
     }

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct CharacterGrid: View {
     private static let sectionSize = 100
+    private static let hanzi = Font.custom("PingFangSC-Regular", size: 32, relativeTo: .body)
 
     let entries: [ItemListViewModel.Entry]
     let deckCount: Int
@@ -10,6 +11,9 @@ struct CharacterGrid: View {
     let showsSections: Bool
     let columns: Int
     let open: (ItemID) -> Void
+
+    @ScaledMetric(relativeTo: .body) private var tileHeight: CGFloat = 84
+    @Environment(\.rubyPreferences) private var preferences
 
     var body: some View {
         LazyVGrid(
@@ -54,38 +58,51 @@ struct CharacterGrid: View {
     }
 
     private func cell(_ entry: ItemListViewModel.Entry) -> some View {
-        let dot = StatusDot(status: entry.status)
-        let ink = entry.status == .learned ? Theme.onAccent : Theme.primaryText
+        let kind = StatusKind(entry.status)
         return Button {
             open(entry.id)
         } label: {
-            RoundedRectangle(cornerRadius: Theme.Radius.cell)
-                .fill(dot.fill)
-                .strokeBorder(Theme.line, lineWidth: entry.status == .new ? 1 : 0)
-                .aspectRatio(1, contentMode: .fit)
-                .frame(minHeight: Theme.Size.touchTarget)
-                .overlay {
-                    Text(entry.row.text)
-                        .font(Theme.hanziCell)
-                        .foregroundStyle(ink)
+            VStack(spacing: 0) {
+                if preferences.showPinyin {
+                    Text(entry.row.primaryPinyinMarks)
+                        .font(Theme.interval)
+                        .foregroundStyle(Theme.secondaryText)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.65)
+                        .minimumScaleFactor(0.7)
                 }
-                .overlay(alignment: .topTrailing) {
-                    dot
-                        .overlay {
-                            RoundedRectangle(cornerRadius: Theme.Radius.dot)
-                                .strokeBorder(ink.opacity(0.6), lineWidth: 1.5)
-                        }
-                        .scaleEffect(0.6)
-                        .padding(2)
-                        .accessibilityHidden(true)
-                }
-                .contentShape(.rect)
+                Text(entry.row.text)
+                    .font(Self.hanzi)
+                    .foregroundStyle(Theme.primaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+            }
+            .padding(.horizontal, Theme.Space.xs)
+            .padding(.top, Theme.Space.md)
+            .padding(.bottom, Theme.Space.xs)
+            .frame(maxWidth: .infinity, minHeight: tileHeight)
+            .background(kind == .learned ? Theme.accentTint.opacity(0.4) : Theme.background,
+                        in: .rect(cornerRadius: Theme.Radius.field))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.Radius.field).strokeBorder(Theme.line)
+            }
+            .overlay(alignment: .topLeading) {
+                Text(entry.row.rank, format: .number)
+                    .font(Theme.interval)
+                    .foregroundStyle(Theme.secondaryText)
+                    .lineLimit(1)
+                    .padding(.top, Theme.Space.xs + Theme.Space.ruby)
+                    .padding(.leading, Theme.Space.sm)
+            }
+            .overlay(alignment: .topTrailing) {
+                StatusMark(kind: kind)
+                    .padding(Theme.Space.sm)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(entry.row.text)
-        .accessibilityValue("Rank \(entry.row.rank.formatted()), \(dot.title)")
+        .accessibilityValue("Rank \(entry.row.rank.formatted()), \(kind.title)")
         .accessibilityIdentifier("character-\(entry.row.text)")
     }
 }

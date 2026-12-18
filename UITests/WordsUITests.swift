@@ -202,8 +202,9 @@ final class WordsUITests: XCTestCase {
         let app = launch(missingRecording ? ["-seedProgress", "-noSynthesis"] : ["-seedProgress"])
         app.tabBars.firstMatch.buttons["Settings"].tap()
         let languages = element("settings-display-languages", app: app)
-        XCTAssertTrue(languages.waitForExistence(timeout: 10))
-        if !languages.isHittable { app.collectionViews.firstMatch.swipeUp() }
+        let form = app.collectionViews.firstMatch
+        XCTAssertTrue(form.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !languages.isHittable { form.swipeUp() }
         languages.tap()
         let spanish = app.buttons["Add Spanish"]
         XCTAssertTrue(spanish.waitForExistence(timeout: 5))
@@ -357,9 +358,13 @@ final class WordsUITests: XCTestCase {
     private func reveal(_ targets: [XCUIElement], in scroll: XCUIElement) {
         let viewport = scroll.frame
         let center = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        for _ in 0..<4 {
+        // Drag until the targets fit or the content stops moving: the word parts above the
+        // examples make the distance depend on the word, so no fixed number of drags fits all.
+        var previous = CGRect.null
+        for _ in 0..<12 {
             let bounds = targets.reduce(CGRect.null) { $0.union($1.frame) }
-            if viewport.contains(bounds) { return }
+            if viewport.contains(bounds) || bounds == previous { break }
+            previous = bounds
             let top = bounds.minY - viewport.minY
             let bottom = viewport.maxY - bounds.maxY
             let distance = top < 0 ? max(35, 12 - top) : min(-35, bottom - 12)

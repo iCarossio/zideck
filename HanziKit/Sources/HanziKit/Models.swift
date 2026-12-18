@@ -89,16 +89,47 @@ public struct ExampleWord: Sendable, Codable, Hashable {
     }
 }
 
+/// A word, character, or punctuation mark in an example sentence.
+public struct SentenceToken: Sendable, Codable, Hashable {
+    public var text: String
+    /// Zero-based Unicode scalar offset in the sentence.
+    public var start: Int
+    public var itemID: ItemID?
+
+    public init(text: String, start: Int, itemID: ItemID? = nil) {
+        self.text = text
+        self.start = start
+        self.itemID = itemID
+    }
+}
+
 /// An example sentence shown on the back of a word card.
 public struct Sentence: Sendable, Codable, Hashable {
     public var hanzi: String
     public var pinyinMarks: String
     public var translations: [Lang: String]
+    public var tokens: [SentenceToken]
 
-    public init(hanzi: String, pinyinMarks: String, translations: [Lang: String]) {
+    public init(
+        hanzi: String,
+        pinyinMarks: String,
+        translations: [Lang: String],
+        tokens: [SentenceToken] = []
+    ) {
         self.hanzi = hanzi
         self.pinyinMarks = pinyinMarks
         self.translations = translations
+        self.tokens = tokens
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            hanzi: container.decode(String.self, forKey: .hanzi),
+            pinyinMarks: container.decode(String.self, forKey: .pinyinMarks),
+            translations: container.decode([Lang: String].self, forKey: .translations),
+            tokens: container.decodeIfPresent([SentenceToken].self, forKey: .tokens) ?? []
+        )
     }
 }
 
@@ -322,9 +353,10 @@ public enum FieldVerdict: String, CaseIterable, Sendable, Codable, Hashable {
     case correct
     case partial
     case wrong
+    case selfRated
 }
 
-/// Combined evaluation of a learner's typed pinyin and meaning answers.
+/// Combined verdict for a learner's pinyin and meaning fields.
 public struct AnswerVerdict: Sendable, Codable, Hashable {
     public var pinyin: FieldVerdict
     public var meaning: FieldVerdict
@@ -347,7 +379,7 @@ public struct AnswerVerdict: Sendable, Codable, Hashable {
         self.matchedPronunciation = matchedPronunciation
     }
 
-    /// Preselected grade per PLAN.md Spec 3:
+    /// Preselected grade for typed answers per PLAN.md Spec 3:
     /// correct + correct = good, correct + partial = hard, anything else = again.
     public var rating: Rating {
         switch (pinyin, meaning) {
@@ -365,18 +397,26 @@ public struct AnswerVerdict: Sendable, Codable, Hashable {
 public struct UserSettings: Sendable, Codable, Hashable {
     public var newCharactersPerDay: Int
     public var newWordsPerDay: Int
+    /// Meaning languages in display order. Grading accepts every language whatever the order.
     public var displayLangs: [Lang]
     public var toneColours: Bool
     public var enabledVarieties: Set<Variety>
     public var desiredRetention: Double
+    /// Off: the card has no answer fields; the learner flips it and grades themselves.
+    public var typeAnswers: Bool
+    public var showPinyin: Bool
+    public var groupWords: Bool
 
     public init(
         newCharactersPerDay: Int = 10,
         newWordsPerDay: Int = 20,
         displayLangs: [Lang] = [.fr, .en],
-        toneColours: Bool = false,
+        toneColours: Bool = true,
         enabledVarieties: Set<Variety> = [],
-        desiredRetention: Double = 0.9
+        desiredRetention: Double = 0.9,
+        typeAnswers: Bool = true,
+        showPinyin: Bool = true,
+        groupWords: Bool = true
     ) {
         self.newCharactersPerDay = newCharactersPerDay
         self.newWordsPerDay = newWordsPerDay
@@ -384,6 +424,32 @@ public struct UserSettings: Sendable, Codable, Hashable {
         self.toneColours = toneColours
         self.enabledVarieties = enabledVarieties
         self.desiredRetention = desiredRetention
+        self.typeAnswers = typeAnswers
+        self.showPinyin = showPinyin
+        self.groupWords = groupWords
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case newCharactersPerDay, newWordsPerDay, displayLangs, toneColours, enabledVarieties, desiredRetention
+        case typeAnswers, showPinyin, groupWords
+    }
+
+    /// Settings saved by build 102 and earlier have no `typeAnswers`, `showPinyin` or `groupWords`;
+    /// they take the defaults. Keys added later must be decoded the same way.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let defaults = UserSettings()
+        self.init(
+            newCharactersPerDay: try container.decode(Int.self, forKey: .newCharactersPerDay),
+            newWordsPerDay: try container.decode(Int.self, forKey: .newWordsPerDay),
+            displayLangs: try container.decode([Lang].self, forKey: .displayLangs),
+            toneColours: try container.decodeIfPresent(Bool.self, forKey: .toneColours) ?? defaults.toneColours,
+            enabledVarieties: try container.decode(Set<Variety>.self, forKey: .enabledVarieties),
+            desiredRetention: try container.decode(Double.self, forKey: .desiredRetention),
+            typeAnswers: try container.decodeIfPresent(Bool.self, forKey: .typeAnswers) ?? defaults.typeAnswers,
+            showPinyin: try container.decodeIfPresent(Bool.self, forKey: .showPinyin) ?? defaults.showPinyin,
+            groupWords: try container.decodeIfPresent(Bool.self, forKey: .groupWords) ?? defaults.groupWords
+        )
     }
 }
 

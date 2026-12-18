@@ -22,8 +22,20 @@ final class TodayViewModel {
         }
 
         func canStart(_ kind: ItemKind) -> Bool {
-            let deck = kind == .character ? characters : words
+            let deck = summary(kind)
             return deck.hasResumableWork || deck.due > 0 || deck.newAvailable > 0
+        }
+
+        func summary(_ kind: ItemKind) -> SessionEngine.Summary {
+            kind == .character ? characters : words
+        }
+
+        /// Rough study time for a deck's queue, in whole minutes: about 25 seconds per review
+        /// and 36 seconds per new card (its introduction plus the first typed answer).
+        func estimatedMinutes(_ kind: ItemKind) -> Int {
+            let deck = summary(kind)
+            let seconds = deck.due * 25 + deck.newAvailable * 36
+            return seconds == 0 ? 0 : max(1, Int((Double(seconds) / 60).rounded()))
         }
 
         var refreshDate: Date? {

@@ -42,6 +42,7 @@ cd tools
 uv run python -m hanzi_tools.verify_gloss
 uv run python -m hanzi_tools.merge_gloss --rebuild
 uv run python -m hanzi_tools.merge_categories
+uv run python -m hanzi_tools.tokens
 uv run python -m hanzi_tools.lexicon
 cd ..
 scripts/check.sh kpi-content

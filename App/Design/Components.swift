@@ -75,34 +75,17 @@ struct GradeButton: View {
     private var shape: RoundedRectangle { .rect(cornerRadius: Theme.Radius.field) }
 }
 
+/// A status mark for a stored card state; StatusMark draws it.
 struct StatusDot: View {
     let status: CardStatus
 
     var body: some View {
-        RoundedRectangle(cornerRadius: Theme.Radius.dot)
-            .fill(fill)
-            .strokeBorder(Theme.line, lineWidth: status == .new ? 1 : 0)
-            .frame(width: Theme.Size.statusDot, height: Theme.Size.statusDot)
-            .accessibilityLabel(title)
+        StatusMark(kind: kind)
     }
 
-    var title: String {
-        switch status {
-        case .new: "New"
-        case .learning: "Learning"
-        case .review: "Review"
-        case .learned: "Learned"
-        case .lapsed: "Lapsed"
-        }
-    }
+    var kind: StatusKind { StatusKind(status) }
 
-    var fill: Color {
-        switch status {
-        case .new: Theme.background
-        case .learning, .review, .lapsed: Theme.accentTint
-        case .learned: Theme.accentFill
-        }
-    }
+    var title: String { kind.title }
 }
 
 struct AudioButton: View {
@@ -209,6 +192,7 @@ struct VerdictBadge: View {
         case .correct: "Correct"
         case .partial: "Close"
         case .wrong: "Incorrect"
+        case .selfRated: "Self-rated"
         }
     }
 
@@ -217,6 +201,7 @@ struct VerdictBadge: View {
         case .correct: ("checkmark", Theme.success)
         case .partial: ("minus", Theme.warning)
         case .wrong: ("xmark", Theme.error)
+        case .selfRated: ("person", Theme.secondaryText)
         }
         return Image(systemName: appearance.symbol)
             .font(Theme.verdictIcon)

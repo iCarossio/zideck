@@ -12,20 +12,20 @@ final class EndToEndUITests: XCTestCase {
     func testCharacterDaySurvivesRelaunch() throws {
         continueAfterFailure = false
         let content = try bundledContent()
-        let app = launch(reset: true)
-        let start = app.buttons["Start session"]
-        XCTAssertTrue(start.waitForExistence(timeout: 10))
-        start.tap()
+        var app = launch(reset: true)
+        startCharacters(in: app)
 
-        let gotIt = app.buttons["Got it"]
-        let pinyinField = app.textFields["session-pinyin"]
-        let done = app.buttons["Done"]
         var answers: [String: Recorded] = [:]
         var order: [String] = []
         var overrode = false
+        var relaunched = false
+        var resumedAnswer = false
         var sawEnd = false
 
         for step in 0..<80 {
+            let gotIt = app.buttons["Got it"]
+            let pinyinField = app.textFields["session-pinyin"]
+            let done = app.buttons["Done"]
             guard waitForStep(app: app, gotIt: gotIt, pinyin: pinyinField, done: done) else {
                 XCTFail("Session stopped after \(step) steps with \(order.count) introductions")
                 return
@@ -47,10 +47,21 @@ final class EndToEndUITests: XCTestCase {
                 continue
             }
             if pinyinField.exists {
+                if overrode && !relaunched {
+                    // Quit mid-session and resume, so the pinyin to meaning handoff is also checked after a relaunch.
+                    app.terminate()
+                    app = launch(reset: false)
+                    XCTAssertTrue(app.staticTexts["today-characters-resume"].waitForExistence(timeout: 10))
+                    startCharacters(in: app)
+                    relaunched = true
+                    continue
+                }
                 let character = app.buttons["session-prompt"].label
                 let recorded = try XCTUnwrap(answers[character], "Quiz for \(character) before its introduction")
                 let wrong = !overrode
-                answer(recorded, wrongMeaning: wrong, in: app)
+                let capture = wrong ? "e2e-meaning-focus" : (relaunched && !resumedAnswer ? "e2e-meaning-focus-relaunched" : nil)
+                answer(recorded, wrongMeaning: wrong, in: app, capture: capture)
+                if relaunched { resumedAnswer = true }
                 let verdict = app.descendants(matching: .any)["session-meaning-verdict"]
                 XCTAssertTrue(verdict.waitForExistence(timeout: 10))
                 if wrong {
@@ -80,9 +91,10 @@ final class EndToEndUITests: XCTestCase {
         XCTAssertTrue(sawEnd)
         XCTAssertEqual(order.count, 10)
         XCTAssertTrue(overrode)
+        XCTAssertTrue(resumedAnswer, "No card answered after the mid-session relaunch")
         XCTAssertEqual(app.staticTexts["session-summary-new"].value as? String, "10")
         attach("e2e-end", app: app)
-        done.tap()
+        app.buttons["Done"].tap()
 
         assertNoNewCharacters(in: app)
         attach("e2e-today", app: app)
@@ -199,13 +211,31 @@ final class EndToEndUITests: XCTestCase {
             .filter { $0.isLetter || $0.isWhitespace }
     }
 
-    private func answer(_ recorded: Recorded, wrongMeaning: Bool, in app: XCUIApplication) {
+    private func startCharacters(in app: XCUIApplication) {
+        let start = app.buttons["today-start-characters"]
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+    }
+
+    private func answer(_ recorded: Recorded, wrongMeaning: Bool, in app: XCUIApplication, capture: String? = nil) {
         let pinyin = app.textFields["session-pinyin"]
         XCTAssertTrue(pinyin.waitForExistence(timeout: 5))
         pinyin.tap()
         pinyin.typeText(recorded.pinyin + "\n")
         let meaning = wrongMeaning ? "volcano" : recorded.meaning
-        app.textFields["session-meaning"].typeText(meaning + "\n")
+        let meaningField = app.textFields["session-meaning"]
+        waitForKeyboardFocus(meaningField)
+        if let capture { attach(capture, app: app) }
+        meaningField.typeText(meaning + "\n")
+    }
+
+    /// Return on pinyin hands the keyboard to the meaning field; typing before the handoff lands fails.
+    private func waitForKeyboardFocus(_ field: XCUIElement) {
+        let focused = NSPredicate { element, _ in
+            (element as? XCUIElement)?.value(forKey: "hasKeyboardFocus") as? Bool == true
+        }
+        let expectation = XCTNSPredicateExpectation(predicate: focused, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 5), .completed, "\(field.identifier) has no keyboard focus")
     }
 
     private func assertNoNewCharacters(in app: XCUIApplication) {

@@ -9,9 +9,14 @@ final class SettingsUITests: XCTestCase {
         waitForValue("10", in: newCharacters)
         openSettings(app)
 
+        assertFirstSettingsViewport(in: app, languages: [.fr, .en])
+        for identifier in Self.displayToggles {
+            XCTAssertEqual(app.switches[identifier].value as? String, "1", identifier)
+        }
+
         let decrement = app.buttons["Decrease new characters per day"]
         let limit = app.staticTexts["settings-character-limit"]
-        XCTAssertTrue(decrement.waitForExistence(timeout: 10))
+        reveal(decrement, in: app)
         for value in (5...9).reversed() {
             decrement.tap()
             waitForValue(String(value), in: limit)
@@ -22,7 +27,6 @@ final class SettingsUITests: XCTestCase {
             reveal(toggle, in: app)
             XCTAssertEqual(toggle.value as? String, "0")
         }
-
         app.tabBars.firstMatch.buttons["Today"].tap()
         waitForValue("5", in: newCharacters)
     }
@@ -96,7 +100,7 @@ final class SettingsUITests: XCTestCase {
         try requireCaptureConfiguration()
         let app = launch()
         openSettings(app)
-        XCTAssertTrue(app.buttons["Decrease new characters per day"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.switches["settings-type-answers"].waitForExistence(timeout: 10))
         attach("settings-1", app)
 
         let attributions = app.descendants(matching: .any)["settings-attributions"].firstMatch
@@ -121,8 +125,179 @@ final class SettingsUITests: XCTestCase {
         languages.tap()
         XCTAssertTrue(app.buttons["Add Spanish"].waitForExistence(timeout: 10))
         attach("card-languages", app)
-        app.buttons["Edit"].tap()
-        attach("card-languages-edit", app)
+    }
+
+    /// K3, K4, K6: the new switches start on and persist, and dragging English above French reorders the
+    /// meanings on the card back and in the list details, across a relaunch.
+    func testLanguageOrderAndSwitchesPersistAcrossRelaunch() throws {
+        let bundle = Bundle(for: SettingsUITests.self)
+        let url = try XCTUnwrap(bundle.url(forResource: "content", withExtension: "sqlite"))
+        let item = try XCTUnwrap(ContentStore(path: url.path).characters(range: 1...1).first)
+        let meanings = try [Lang.en, .fr].map { language in
+            try XCTUnwrap(item.primaryGloss[language])
+        }
+        XCTAssertNotEqual(meanings[0], meanings[1])
+
+        let app = launch(["-uiTestingPersistent", "-resetStore"])
+        openSettings(app)
+        XCTAssertTrue(app.switches["settings-type-answers"].waitForExistence(timeout: 10))
+        attach("settings", app)
+
+        let manageLanguages = app.descendants(matching: .any)["settings-display-languages"].firstMatch
+        reveal(manageLanguages, in: app)
+        manageLanguages.tap()
+        app.buttons["Add Spanish"].tap()
+        app.navigationBars["Meaning languages"].buttons.firstMatch.tap()
+        app.collectionViews.firstMatch.swipeDown()
+        assertFirstSettingsViewport(in: app, languages: [.fr, .en, .es])
+
+        let english = app.descendants(matching: .any)["settings-language-en"]
+        let french = app.descendants(matching: .any)["settings-language-fr"]
+        XCTAssertEqual(french.value as? String, "1 of 3")
+        english.press(
+            forDuration: 1, thenDragTo: french, withVelocity: .slow, thenHoldForDuration: 0.5
+        )
+        waitForValue("1 of 3", in: english)
+        waitForValue("2 of 3", in: french)
+        attach("meaning-languages", app)
+
+        revealStudyCard(item.text, in: app)
+        assertMeaningOrder(meanings, in: app)
+        attach("card-back-english-first", app)
+        app.buttons["Close session"].tap()
+
+        openDetail(item.text, in: app)
+        assertMeaningOrder(meanings, in: app)
+        app.buttons["Close details"].tap()
+
+        openSettings(app)
+        for identifier in Self.displayToggles {
+            let toggle = app.switches[identifier]
+            reveal(toggle, in: app, movingDown: false)
+            XCTAssertEqual(toggle.value as? String, "1", identifier)
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            waitForValue("0", in: toggle)
+        }
+        app.terminate()
+
+        let reopened = launch(["-uiTestingPersistent"])
+        openSettings(reopened)
+        for identifier in Self.displayToggles {
+            let toggle = reopened.switches[identifier]
+            reveal(toggle, in: reopened)
+            XCTAssertEqual(toggle.value as? String, "0", identifier)
+        }
+        let reopenedEnglish = reopened.descendants(matching: .any)["settings-language-en"]
+        reveal(reopenedEnglish, in: reopened)
+        XCTAssertEqual(reopenedEnglish.value as? String, "1 of 3")
+
+        let typeAnswers = reopened.switches["settings-type-answers"]
+        reveal(typeAnswers, in: reopened, movingDown: false)
+        typeAnswers.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        waitForValue("1", in: typeAnswers)
+        revealStudyCard(item.text, in: reopened)
+        assertMeaningOrder(meanings, in: reopened)
+        reopened.buttons["Close session"].tap()
+        openDetail(item.text, in: reopened)
+        assertMeaningOrder(meanings, in: reopened)
+        // R2-17: the details popover follows the saved order too.
+        reopened.buttons["\(item.text), show details"].tap()
+        let popover = reopened.descendants(matching: .any)["word-details"]
+        XCTAssertTrue(popover.waitForExistence(timeout: 10))
+        assertMeaningOrder(meanings, in: popover)
+    }
+
+    private static let displayToggles = [
+        "settings-type-answers", "settings-show-pinyin", "settings-group-words", "settings-tone-colours"
+    ]
+
+    private func assertFirstSettingsViewport(in app: XCUIApplication, languages: [Lang]) {
+        let footer = app.staticTexts[
+            "Drag to reorder. The first language is shown first on cards and in details. Every language listed is accepted as an answer."
+        ]
+        let rows = Self.displayToggles.map { app.switches[$0] } + languages.map {
+            app.descendants(matching: .any)["settings-language-\($0.rawValue)"]
+        } + [footer]
+        XCTAssertTrue(rows[0].waitForExistence(timeout: 10))
+        let top = app.navigationBars["Settings"].frame.maxY
+        let bottom = app.buttons["Study characters"].frame.minY
+        for row in rows {
+            XCTAssertTrue(row.exists, row.debugDescription)
+            XCTAssertGreaterThanOrEqual(row.frame.minY, top, row.debugDescription)
+            XCTAssertLessThanOrEqual(row.frame.maxY, bottom, row.debugDescription)
+        }
+    }
+
+    private func revealStudyCard(_ character: String, in app: XCUIApplication) {
+        app.tabBars.firstMatch.buttons["Today"].tap()
+        app.buttons["today-start-characters"].tap()
+        let gotIt = app.buttons["Got it"]
+        let prompt = app.buttons["session-prompt"]
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@ OR identifier == %@", "Got it", "session-prompt"))
+            .firstMatch.waitForExistence(timeout: 10))
+        while gotIt.exists { gotIt.tap() }
+        XCTAssertEqual(prompt.label, character)
+        app.buttons["session-skip"].tap()
+    }
+
+    private func openDetail(_ character: String, in app: XCUIApplication) {
+        app.tabBars.firstMatch.buttons["Characters"].tap()
+        let cell = app.buttons["character-\(character)"]
+        XCTAssertTrue(cell.waitForExistence(timeout: 10))
+        cell.tap()
+    }
+
+    private func assertMeaningOrder(_ meanings: [String], in app: XCUIElement) {
+        let texts = meanings.map { app.staticTexts[$0].firstMatch }
+        for text in texts {
+            XCTAssertTrue(text.waitForExistence(timeout: 10), app.debugDescription)
+        }
+        XCTAssertLessThan(texts[0].frame.minY, texts[1].frame.minY)
+    }
+
+    func testCaptureCharacterPartsAttributions() throws {
+        try requireCaptureConfiguration()
+        let app = launch()
+        openSettings(app)
+        let attributions = app.descendants(matching: .any)["settings-attributions"].firstMatch
+        let studyButton = app.buttons["Study characters"]
+        for _ in 0..<12 {
+            if attributions.exists, attributions.frame.minY < studyButton.frame.minY { break }
+            scroll(in: app)
+        }
+        XCTAssertTrue(attributions.isHittable)
+        // The study button can cover the lower part of the last Settings row.
+        let frame = attributions.frame
+        let visibleHeight = min(frame.maxY, studyButton.frame.minY) - frame.minY
+        XCTAssertGreaterThan(visibleHeight, 0)
+        attributions.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: frame.width / 2, dy: visibleHeight / 2))
+            .tap()
+        XCTAssertTrue(app.staticTexts["audio-cmn"].waitForExistence(timeout: 10))
+
+        let sources = [
+            ("CJKVI IDS (CHISE IDS)", "GPL-2.0 (CHISE IDS terms)"),
+            ("Make Me a Hanzi", "LGPL-3.0-or-later"),
+        ]
+        let details = sources.flatMap { name, licence in
+            let row = app.cells.containing(.staticText, identifier: name).firstMatch
+            return [row.staticTexts[name], row.staticTexts[licence]]
+                + ["Source", "Licence", "Extraction script"].map { row.descendants(matching: .any)[$0].firstMatch }
+        }
+        let list = app.collectionViews.firstMatch
+        let navigationBar = app.navigationBars.firstMatch
+        let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.63))
+        let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.53))
+        for _ in 0..<18 {
+            let top = navigationBar.frame.maxY
+            let bottom = studyButton.frame.minY - 8
+            if details.allSatisfy({ $0.exists && $0.frame.minY >= top && $0.frame.maxY <= bottom }) {
+                attach("attributions-parts-sources", app)
+                return
+            }
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        XCTFail("Could not show the character parts sources and their links. \(app.debugDescription)")
     }
 
     func testCaptureImportConfirmation() throws {
@@ -297,10 +472,10 @@ final class SettingsUITests: XCTestCase {
         )
     }
 
-    private func launch() -> XCUIApplication {
+    private func launch(_ arguments: [String] = ["-uiTesting"]) -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = arguments + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         return app
     }
@@ -319,7 +494,14 @@ final class SettingsUITests: XCTestCase {
     private func reveal(_ element: XCUIElement, in app: XCUIApplication, movingDown: Bool = true) {
         for _ in 0..<12 {
             if isClearOfBars(element, in: app) { return }
-            scroll(in: app, movingDown: movingDown)
+            // A loaded row's position decides the direction; the default only applies to rows not loaded yet.
+            var down = movingDown
+            if element.exists {
+                let midY = element.frame.midY
+                if midY > app.buttons["Study characters"].frame.minY - 8 { down = true }
+                if midY < app.navigationBars.firstMatch.frame.maxY + 8 { down = false }
+            }
+            scroll(in: app, movingDown: down)
         }
         XCTAssertTrue(isClearOfBars(element, in: app), element.debugDescription)
     }

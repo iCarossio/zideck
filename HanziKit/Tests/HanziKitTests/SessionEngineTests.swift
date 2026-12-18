@@ -581,6 +581,71 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(accentVerdict.rating, .again)
     }
 
+    func testSelfGradesPersistChosenRatingAndScheduleTheCard() async throws {
+        for rating in Rating.allCases {
+            let stores = try stores()
+            let engine = stores.engine()
+            let card = try item(stores, "你")
+            let scope = SessionScope.cards([card.id], ignoreLock: false)
+            try await engine.start(kind: .character, scope: scope)
+            let intro = try await engine.next()
+            XCTAssertEqual(intro, .introduce(card))
+            let quiz = try await engine.next()
+            XCTAssertEqual(quiz, .quiz(card))
+
+            // Switching to self-grading must discard even answers already checked on this quiz.
+            _ = await engine.answer(item: card, pinyin: "ni3", meaning: "you")
+            let before = try await stores.progress.state(for: card.id)
+            let now = stores.clock.now
+            let expected = LearningSteps().next(state: try XCTUnwrap(before), rating: rating, now: now)
+            let intervals = try await engine.gradeIntervals(for: card)
+            XCTAssertEqual(intervals[rating], expected.due.timeIntervalSince(now), "\(rating)")
+            try await engine.selfGrade(rating)
+
+            let reviews = try await stores.reviews()
+            XCTAssertEqual(reviews.count, 1, "\(rating)")
+            let log = try XCTUnwrap(reviews.first)
+            XCTAssertEqual(log.rating, rating)
+            XCTAssertEqual(log.pinyinInput, "")
+            XCTAssertEqual(log.meaningInput, "")
+            XCTAssertEqual(log.pinyinVerdict, .selfRated)
+            XCTAssertEqual(log.meaningVerdict, .selfRated)
+            XCTAssertFalse(log.overridden)
+            XCTAssertEqual(log.stateBefore, before)
+            XCTAssertEqual(log.stateAfter, expected)
+            let saved = try await stores.progress.state(for: card.id)
+            XCTAssertEqual(saved, expected, "\(rating)")
+
+            let resumed = stores.engine()
+            try await resumed.start(kind: .character, scope: scope)
+            let progress = await resumed.sessionProgress()
+            XCTAssertEqual(progress.total, 1)
+            XCTAssertEqual(progress.done, rating == .again ? 0 : 1)
+            XCTAssertEqual(progress.again, rating == .again ? 1 : 0)
+            if rating == .again {
+                let retry = try await resumed.next()
+                XCTAssertEqual(retry, .quiz(card))
+            }
+        }
+    }
+
+    func testSelfGradeRefusesIntroduction() async throws {
+        let stores = try stores()
+        let engine = stores.engine()
+        let card = try item(stores, "你")
+        try await engine.start(kind: .character, scope: .cards([card.id], ignoreLock: false))
+        let intro = try await engine.next()
+        XCTAssertEqual(intro, .introduce(card))
+        do {
+            try await engine.selfGrade(.easy)
+            XCTFail("An introduction was graded")
+        } catch let error as SessionEngineError {
+            XCTAssertEqual(error, .quizNotPresented(card.id))
+        }
+        let reviews = try await stores.reviews()
+        XCTAssertTrue(reviews.isEmpty)
+    }
+
     func testMarkKnownOverrideAndFlagPersistAcrossDatabaseReopen() async throws {
         let directory = try scratchDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }

@@ -117,7 +117,7 @@ final class CategoriesUITests: XCTestCase {
         open(category, in: relaunched)
         let reviewed = relaunched.buttons["word-\(gradedWord)"]
         XCTAssertTrue(reviewed.waitForExistence(timeout: 5))
-        XCTAssertEqual(status(of: reviewed), "Review")
+        XCTAssertEqual(status(of: reviewed), "In progress")
 
         relaunched.buttons["Back to categories"].tap()
         relaunched.buttons["All words"].tap()
@@ -126,7 +126,7 @@ final class CategoriesUITests: XCTestCase {
         learning.tap()
         XCTAssertTrue(learning.isSelected)
         XCTAssertTrue(reviewed.waitForExistence(timeout: 10))
-        XCTAssertEqual(status(of: reviewed), "Review")
+        XCTAssertEqual(status(of: reviewed), "In progress")
     }
 
     func testDailyLimitDisablesCategoryStudy() throws {
@@ -181,8 +181,9 @@ final class CategoriesUITests: XCTestCase {
 
         app.tabBars.firstMatch.buttons["Settings"].tap()
         let languages = app.descendants(matching: .any)["settings-display-languages"].firstMatch
-        XCTAssertTrue(languages.waitForExistence(timeout: 10))
-        if !languages.isHittable { app.swipeUp() }
+        let form = app.collectionViews.firstMatch
+        XCTAssertTrue(form.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !languages.isHittable { form.swipeUp() }
         languages.tap()
         let addSpanish = app.buttons["Add Spanish"]
         XCTAssertTrue(addSpanish.waitForExistence(timeout: 5))

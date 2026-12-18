@@ -3,6 +3,132 @@ import XCTest
 
 final class SessionUITests: XCTestCase {
     @MainActor
+    func testFlipSessionStoresAllFourGradesWithoutKeyboard() async throws {
+        continueAfterFailure = false
+        let initial = launch(reset: true)
+        let store = try persistentProgressStore()
+        var settings = try await store.loadSettings()
+        settings.typeAnswers = false
+        settings.newCharactersPerDay = 5
+        try await store.save(settings: settings)
+        initial.terminate()
+
+        let app = launch(reset: false)
+        app.buttons["today-start-characters"].tap()
+        let gotIt = app.buttons["Got it"]
+        XCTAssertTrue(gotIt.waitForExistence(timeout: 5))
+
+        let show = app.buttons["Show answer"]
+        let done = app.buttons["Done"]
+        let prompt = app.staticTexts["session-prompt"]
+        let progress = app.staticTexts["session-progress"]
+        let playback = app.descendants(matching: .any)["debug-audio-state"]
+        let firstGrades: [Rating] = [.again, .hard, .good, .easy, .easy]
+        let gradeLabels: [Rating: String] = [.again: "Didn't know", .hard: "Hard", .good: "Knew it", .easy: "Easy"]
+        var introductions = 0
+        var passed: Set<String> = []
+        var presentations: [(item: String, rating: Rating)] = []
+        for index in 0..<10 {
+            while gotIt.exists {
+                XCTAssertLessThan(introductions, 5)
+                XCTAssertEqual(app.keyboards.count, 0)
+                gotIt.tap()
+                introductions += 1
+            }
+            if done.exists { break }
+            XCTAssertTrue(show.exists || show.waitForExistence(timeout: 5))
+            XCTAssertEqual(progress.label, "\(passed.count) of 5")
+            XCTAssertEqual(app.keyboards.count, 0)
+            XCTAssertFalse(app.textFields["session-pinyin"].exists)
+            XCTAssertFalse(app.textFields["session-meaning"].exists)
+            let item = prompt.label
+            if index == 0 {
+                XCTAssertTrue((playback.value as? String ?? "").isEmpty)
+                XCTAssertFalse(app.buttons["Play pronunciation"].exists)
+                attach("flip-front", app: app)
+            }
+
+            try tapWithoutQuiescence(show, app: app)
+            try await sampleKeyboard(in: app, expectedVisible: false)
+            let rating = index < firstGrades.count ? firstGrades[index] : .easy
+            let grade = app.buttons[try XCTUnwrap(gradeLabels[rating])]
+            XCTAssertTrue(grade.exists || grade.waitForExistence(timeout: 5))
+            if index == 0 {
+                for label in gradeLabels.values {
+                    let button = app.buttons[label]
+                    XCTAssertTrue(button.isHittable)
+                    XCTAssertFalse((button.value as? String ?? "").isEmpty)
+                }
+                let played = XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "value ENDSWITH '|file' OR value ENDSWITH '|synthesis'"),
+                    object: playback
+                )
+                XCTAssertEqual(XCTWaiter.wait(for: [played], timeout: 5), .completed)
+                XCTAssertTrue(app.buttons["Play pronunciation"].exists)
+                attach("flip-back", app: app)
+            }
+            presentations.append((item, rating))
+            if rating != .again { passed.insert(item) }
+            grade.tap()
+            XCTAssertEqual(app.keyboards.count, 0)
+        }
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        XCTAssertEqual(introductions, 5)
+        XCTAssertEqual(passed.count, 5)
+        XCTAssertGreaterThan(presentations.count, 5)
+        XCTAssertEqual(progress.label, "5 of 5")
+
+        struct Export: Decodable {
+            struct Review: Decodable { let log: ReviewLog }
+            let reviewLog: [Review]
+        }
+        let logs = try JSONDecoder().decode(Export.self, from: await store.exportJSON()).reviewLog.map(\.log)
+        XCTAssertEqual(logs.map(\.item.key), presentations.map(\.item))
+        XCTAssertEqual(logs.map(\.rating), presentations.map(\.rating))
+        for log in logs {
+            XCTAssertEqual(log.pinyinInput, "")
+            XCTAssertEqual(log.meaningInput, "")
+            XCTAssertEqual(log.pinyinVerdict, .selfRated)
+            XCTAssertEqual(log.meaningVerdict, .selfRated)
+        }
+    }
+
+    @MainActor
+    func testFlippedWordKeepsStatusAndHonoursShowPinyin() async throws {
+        continueAfterFailure = false
+        let initial = launch(reset: true)
+        let store = try persistentProgressStore()
+        var settings = try await store.loadSettings()
+        settings.typeAnswers = false
+        settings.showPinyin = false
+        try await store.save(settings: settings)
+        // Due on the app's test clock.
+        let now = Date(timeIntervalSince1970: 1_765_800_000)
+        try await store.save(state: CardState(
+            item: ItemID(kind: .word, key: "我们"), status: .review, stability: 2, difficulty: 5,
+            due: now.addingTimeInterval(-3_600), lastReview: now.addingTimeInterval(-2 * 86_400), reps: 2
+        ))
+        initial.terminate()
+
+        let app = launch(reset: false)
+        app.buttons["today-start-words"].tap()
+        let show = app.buttons["Show answer"]
+        XCTAssertTrue(show.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["session-prompt"].label, "我们")
+        let status = app.descendants(matching: .any)["session-status"]
+        let frontStatus = status.label
+        XCTAssertTrue(frontStatus.contains("In progress"), frontStatus)
+        show.tap()
+
+        let reading = app.staticTexts["session-reading"]
+        XCTAssertTrue(reading.waitForExistence(timeout: 5))
+        XCTAssertEqual(reading.label, "wǒ men")
+        XCTAssertEqual(app.descendants(matching: .any)["session-ruby"].value as? String ?? "", "")
+        XCTAssertEqual(status.label, frontStatus)
+        attach("flip-word-pinyin-off", app: app)
+    }
+
+    @MainActor
     func testSessionProgressCountsFirstPasses() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -11,7 +137,7 @@ final class SessionUITests: XCTestCase {
         let track = app.otherElements["session-progress-track"]
         let fill = app.otherElements["session-progress-fill"]
         let prompt = app.buttons["session-prompt"]
-        let start = app.buttons["Start session"]
+        let start = app.buttons["today-start-characters"]
 
         for passes in [true, false] {
             let total = passes ? 2 : 1
@@ -77,7 +203,7 @@ final class SessionUITests: XCTestCase {
         XCTAssertTrue(decrease.waitForExistence(timeout: 10))
         for _ in 3..<UserSettings().newCharactersPerDay { decrease.tap() }
         app.tabBars.firstMatch.buttons["Today"].tap()
-        app.buttons["Start session"].tap()
+        app.buttons["today-start-characters"].tap()
 
         let prompt = app.buttons["session-prompt"]
         let pinyin = app.textFields["session-pinyin"]
@@ -153,7 +279,7 @@ final class SessionUITests: XCTestCase {
         app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
-        let start = app.buttons["Start session"]
+        let start = app.buttons["today-start-characters"]
         XCTAssertTrue(start.waitForExistence(timeout: 10))
         start.tap()
         XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 5))
@@ -168,27 +294,8 @@ final class SessionUITests: XCTestCase {
 
         let next = keyboard.buttons["Next:"]
         let nextKey = next.exists ? next : keyboard.buttons["next"]
-        let nextCenter = nextKey.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        // XCTest also waits for quiescence after coordinate taps by default.
-        let selector = NSSelectorFromString("_performWithInteractionOptions:block:")
-        let implementation = try XCTUnwrap(app.method(for: selector))
-        typealias PerformInteraction = @convention(c) (XCUIApplication, Selector, UInt32, @convention(block) () -> Void) -> Void
-        let skipPostEventQuiescence: UInt32 = 1 << 1
-        unsafeBitCast(implementation, to: PerformInteraction.self)(app, selector, skipPostEventQuiescence) {
-            nextCenter.tap()
-        }
-        let clock = ContinuousClock()
-        let startSampling = clock.now
-        var previousSample = startSampling
-        for sample in 0...30 {
-            try await clock.sleep(until: startSampling + .milliseconds(50 * sample))
-            let keyboardCount = app.keyboards.count
-            let sampledAt = clock.now
-            let gap = previousSample.duration(to: sampledAt)
-            XCTAssertLessThanOrEqual(gap, .milliseconds(150), "Keyboard sample \(sample) took \(gap) since the previous sample")
-            XCTAssertGreaterThan(keyboardCount, 0, "Keyboard missing at sample \(sample)")
-            previousSample = sampledAt
-        }
+        try tapWithoutQuiescence(nextKey, app: app)
+        try await sampleKeyboard(in: app, expectedVisible: true, maxGap: .milliseconds(150))
         XCTAssertEqual(meaning.value(forKey: "hasKeyboardFocus") as? Bool, true)
         XCTAssertEqual(pinyin.value as? String, "ni")
         attach("front-keyboard-up", app: app)
@@ -200,6 +307,38 @@ final class SessionUITests: XCTestCase {
         aboveKeyboard.press(forDuration: 0.05, thenDragTo: keyboardBottom)
         XCTAssertTrue(keyboard.waitForNonExistence(timeout: 5))
         attach("front-keyboard-down", app: app)
+    }
+
+    @MainActor
+    private func tapWithoutQuiescence(_ element: XCUIElement, app: XCUIApplication) throws {
+        let center = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        // XCTest also waits for quiescence after coordinate taps by default.
+        let selector = NSSelectorFromString("_performWithInteractionOptions:block:")
+        let implementation = try XCTUnwrap(app.method(for: selector))
+        typealias PerformInteraction = @convention(c) (XCUIApplication, Selector, UInt32, @convention(block) () -> Void) -> Void
+        let skipPostEventQuiescence: UInt32 = 1 << 1
+        unsafeBitCast(implementation, to: PerformInteraction.self)(app, selector, skipPostEventQuiescence) {
+            center.tap()
+        }
+    }
+
+    @MainActor
+    private func sampleKeyboard(in app: XCUIApplication, expectedVisible: Bool, maxGap: Duration? = nil) async throws {
+        let keyboard = app.keyboards.firstMatch
+        let clock = ContinuousClock()
+        let startSampling = clock.now
+        var previousSample = startSampling
+        for sample in 0...30 {
+            try await clock.sleep(until: startSampling + .milliseconds(50 * sample))
+            let isVisible = keyboard.exists
+            let sampledAt = clock.now
+            if let maxGap {
+                let gap = previousSample.duration(to: sampledAt)
+                XCTAssertLessThanOrEqual(gap, maxGap, "Keyboard sample \(sample) took \(gap) since the previous sample")
+            }
+            XCTAssertEqual(isVisible, expectedVisible, "Unexpected keyboard state at sample \(sample)")
+            previousSample = sampledAt
+        }
     }
 
     @MainActor
@@ -241,7 +380,7 @@ final class SessionUITests: XCTestCase {
         app.launchArguments = ["-uiTesting"]
         app.launch()
 
-        let start = app.buttons["Start session"]
+        let start = app.buttons["today-start-characters"]
         XCTAssertTrue(start.waitForExistence(timeout: 10))
         pressReturn(in: app)
         let gotIt = app.buttons["Got it"]
@@ -276,8 +415,10 @@ final class SessionUITests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["session-summary-reviewed"].value as? String, "10")
         pressReturn(in: app)
-        XCTAssertTrue(app.buttons["Start word session"].waitForExistence(timeout: 5))
-        XCTAssertFalse(start.exists)
+        XCTAssertTrue(app.buttons["today-start-words"].waitForExistence(timeout: 5))
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        expectation(for: NSPredicate(format: "isEnabled == false"), evaluatedWith: start)
+        waitForExpectations(timeout: 5)
     }
 
     @MainActor
@@ -291,7 +432,7 @@ final class SessionUITests: XCTestCase {
     func testCharacterSession() throws {
         continueAfterFailure = false
         let app = launch(reset: true)
-        app.buttons["Start session"].tap()
+        app.buttons["today-start-characters"].tap()
 
         let ruby = app.descendants(matching: .any)["session-ruby"]
         let gotIt = app.buttons["Got it"]
@@ -311,9 +452,12 @@ final class SessionUITests: XCTestCase {
         XCTAssertTrue(keyboard.waitForExistence(timeout: 5))
         XCTAssertTrue(keyboard.frame.minY >= prompt.frame.maxY)
         attach("front-keyboard", app: app)
-        pinyin.typeText("de\n")
+        pinyin.typeText("de")
+        pressReturn(in: pinyin)
         let meaning = app.textFields["session-meaning"]
-        meaning.typeText("of\n")
+        waitForKeyboardFocus(meaning)
+        meaning.typeText("of")
+        pressReturn(in: meaning)
 
         let pinyinVerdict = verdict("pinyin", app: app)
         let meaningVerdict = verdict("meaning", app: app)
@@ -376,6 +520,13 @@ final class SessionUITests: XCTestCase {
                 XCTAssertEqual(ruby.value as? String, "yī")
                 XCTAssertTrue(pinyinVerdict.label.contains("Tone: yāo"))
                 _ = waitForAudio("syl/yi1", element: playback)
+                // The details of the tone correction show the reading it displays.
+                correctedRuby.buttons["一, show details"].tap()
+                let heading = app.descendants(matching: .any)["word-details-heading"]
+                XCTAssertTrue(heading.waitForExistence(timeout: 5))
+                XCTAssertEqual(heading.value as? String, "yāo")
+                app.descendants(matching: .any)["word-details"].buttons["Close details"].tap()
+                XCTAssertTrue(heading.waitForNonExistence(timeout: 5))
                 checkedAlternateTone = true
             } else {
                 app.buttons["session-skip"].tap()
@@ -406,13 +557,83 @@ final class SessionUITests: XCTestCase {
         }
         attach("end", app: app)
         done.tap()
-        XCTAssertTrue(app.buttons["Start word session"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Start session"].exists)
+        XCTAssertTrue(app.buttons["today-start-words"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["today-start-characters"].isEnabled)
         app.terminate()
 
         let reopened = launch(reset: false)
         let progress = reopened.descendants(matching: .any)["debug-progress-summary"]
         waitForValue("introduced=10;flags=1;overrides=1", element: progress)
+    }
+
+    @MainActor
+    func testStatusChipsMatchStoredStates() async throws {
+        continueAfterFailure = false
+        let app = launch(reset: true)
+        let store = try persistentProgressStore()
+        // The app's test clock; the due Learned card comes first, then the due review card, then new cards.
+        let now = Date(timeIntervalSince1970: 1_765_800_000)
+        let learned = ItemID(kind: .character, key: "的")
+        try await store.save(state: CardState(
+            item: learned, status: .learned, stability: 30, difficulty: 5,
+            due: now.addingTimeInterval(-7_200), lastReview: now.addingTimeInterval(-30 * 86_400), reps: 4
+        ))
+        try await store.save(state: CardState(
+            item: ItemID(kind: .character, key: "我"), status: .review, stability: 2, difficulty: 5,
+            due: now.addingTimeInterval(-3_600), lastReview: now.addingTimeInterval(-2 * 86_400), reps: 2
+        ))
+        app.buttons["today-start-characters"].tap()
+        let prompt = app.buttons["session-prompt"]
+        let chip = app.descendants(matching: .any)["session-status"]
+        let keyboard = app.keyboards.firstMatch
+
+        // A miss on the Learned card, then two passes; each chip is compared on the front and on the back.
+        var studied: [String] = []
+        for (rating, expected) in [("Again", "Learned"), ("Good", "In progress"), ("Easy", "In progress"), (nil, nil)] {
+            advanceIntroductions(app)
+            XCTAssertTrue(prompt.waitForExistence(timeout: 10))
+            let character = prompt.label
+            let stored = try await statusTitle(store.state(for: ItemID(kind: .character, key: character))?.status)
+            if let expected { XCTAssertEqual(stored, expected, character) }
+            XCTAssertTrue(chip.waitForExistence(timeout: 5))
+            XCTAssertEqual(chip.label, stored, character)
+            XCTAssertEqual(chip.value as? String, "character")
+            XCTAssertLessThanOrEqual(chip.frame.maxY, prompt.frame.minY)
+            guard let rating else { break }
+            if studied.isEmpty {
+                XCTAssertEqual(character, learned.key)
+                XCTAssertTrue(keyboard.waitForExistence(timeout: 5))
+                for element in [chip, prompt, app.buttons["Check"], app.buttons["session-skip"]] {
+                    XCTAssertLessThanOrEqual(element.frame.maxY, keyboard.frame.minY)
+                }
+                attach("status-front", app: app)
+            } else if studied.count == 1 {
+                attach("status-front-in-progress", app: app)
+            }
+            studied.append(character)
+            app.buttons["session-skip"].tap()
+            let grade = app.buttons[rating]
+            XCTAssertTrue(grade.waitForExistence(timeout: 5))
+            XCTAssertEqual(chip.label, stored, character)
+            XCTAssertLessThanOrEqual(chip.frame.maxY, app.descendants(matching: .any)["session-ruby"].frame.minY)
+            assertGradesVisible(app)
+            XCTAssertTrue(app.buttons["I was right"].isHittable)
+            XCTAssertTrue(app.buttons["Flag this card"].isHittable)
+            if rating == "Again" { attach("status-back", app: app) }
+            grade.tap()
+            app.buttons["Continue"].tap()
+        }
+        let missed = try await statusTitle(store.state(for: learned)?.status)
+        XCTAssertEqual(missed, "In progress")
+        app.buttons["Close session"].tap()
+
+        app.tabBars.firstMatch.buttons["Characters"].tap()
+        for character in studied {
+            let cell = app.buttons["character-\(character)"]
+            XCTAssertTrue(cell.waitForExistence(timeout: 10))
+            let stored = try await statusTitle(store.state(for: ItemID(kind: .character, key: character))?.status)
+            XCTAssertTrue((cell.value as? String)?.hasSuffix(", \(stored)") == true, character)
+        }
     }
 
     @MainActor
@@ -462,7 +683,7 @@ final class SessionUITests: XCTestCase {
         let app = launch(reset: false)
         let ruby = app.descendants(matching: .any)["session-ruby"]
 
-        app.buttons["Start session"].tap()
+        app.buttons["today-start-characters"].tap()
         answer("xing2", "to walk", app: app)
         XCTAssertTrue(ruby.waitForExistence(timeout: 5))
         XCTAssertEqual(ruby.label, "行")
@@ -535,6 +756,31 @@ final class SessionUITests: XCTestCase {
         return app
     }
 
+    private func persistentProgressStore() throws -> ProgressStore {
+        // On the simulator, the runner and app have sibling data containers.
+        let containers = URL(fileURLWithPath: NSHomeDirectory()).deletingLastPathComponent()
+        let directories = try FileManager.default.contentsOfDirectory(at: containers, includingPropertiesForKeys: nil)
+        let container = try XCTUnwrap(directories.first { directory in
+            let metadata = directory.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
+            guard let data = try? Data(contentsOf: metadata),
+                  let properties = try? PropertyListSerialization.propertyList(from: data, format: nil)
+                    as? [String: Any] else { return false }
+            return properties["MCMMetadataIdentifier"] as? String == "tech.escape.hanzi"
+        }, "Hanzi simulator data container")
+        let path = container.appendingPathComponent("Library/Application Support/Hanzi/UITesting/progress.sqlite").path
+        XCTAssertTrue(FileManager.default.fileExists(atPath: path), path)
+        return try ProgressStore(path: path)
+    }
+
+    /// The status title a mark shows for a stored state: In progress covers learning, review and lapsed.
+    private func statusTitle(_ status: CardStatus?) -> String {
+        switch status {
+        case nil, .new: "New"
+        case .learning, .review, .lapsed: "In progress"
+        case .learned: "Learned"
+        }
+    }
+
     @MainActor
     private func advanceIntroductions(_ app: XCUIApplication) {
         let gotIt = app.buttons["Got it"]
@@ -549,8 +795,22 @@ final class SessionUITests: XCTestCase {
         let pinyinField = app.textFields["session-pinyin"]
         XCTAssertTrue(pinyinField.waitForExistence(timeout: 5))
         pinyinField.tap()
-        pinyinField.typeText(pinyin + "\n")
-        app.textFields["session-meaning"].typeText(meaning + "\n")
+        pinyinField.typeText(pinyin)
+        pressReturn(in: pinyinField)
+        let meaningField = app.textFields["session-meaning"]
+        waitForKeyboardFocus(meaningField)
+        meaningField.typeText(meaning)
+        pressReturn(in: meaningField)
+    }
+
+    /// Return on pinyin hands the keyboard to the meaning field; typing before the handoff lands fails.
+    @MainActor
+    private func waitForKeyboardFocus(_ field: XCUIElement) {
+        let focused = NSPredicate { element, _ in
+            (element as? XCUIElement)?.value(forKey: "hasKeyboardFocus") as? Bool == true
+        }
+        let expectation = XCTNSPredicateExpectation(predicate: focused, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 5), .completed, "\(field.identifier) has no keyboard focus")
     }
 
     @MainActor

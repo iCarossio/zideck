@@ -8,6 +8,7 @@ struct SentenceSection: View {
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.keepsWholeCardRows) private var keepsWholeRows
 
     var body: some View {
         let compact = typeSize <= .large
@@ -16,9 +17,10 @@ struct SentenceSection: View {
             pinyinMarks: sentence.pinyinMarks, audioKey: "sent/\(word.key)"
         )
 
+        // The wireframe's examples: a heading, then each sentence row above a divider.
         VStack(alignment: .leading, spacing: compact ? Theme.Space.xs : Theme.Space.sm) {
             HStack {
-                Text("Example")
+                Text("Examples")
                     .font(Theme.caption.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)
@@ -29,19 +31,23 @@ struct SentenceSection: View {
                     Task { await environment.audio.play(reading, text: sentence.hanzi) }
                 }
             }
-            RubyText(sentence: sentence, toneColours: settings.toneColours, highlighting: word.key)
-                .accessibilityIdentifier("session-sentence")
-            SessionExampleTranslations(values: sentence.translations, displayLangs: settings.displayLangs)
-            if let playback = environment.audio.lastPlayback, playback.key == reading.audioKey {
-                PlaybackMark(source: playback.source)
+            .wholeCardRow()
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                RubyText(sentence: sentence, highlighting: word.key)
+                    .accessibilityIdentifier("session-sentence")
+                    .wholeCardRow()
+                SessionExampleTranslations(values: sentence.translations, displayLangs: settings.displayLangs)
+                if let playback = environment.audio.lastPlayback, playback.key == reading.audioKey {
+                    PlaybackMark(source: playback.source)
+                        .wholeCardRow()
+                }
+            }
+            .padding(.bottom, compact ? Theme.Space.xs : Theme.Space.sm)
+            if !keepsWholeRows {
+                Divider()
             }
         }
-        .padding(.horizontal, Theme.Space.md)
-        .padding(.vertical, compact ? Theme.Space.sm : Theme.Space.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay {
-            RoundedRectangle(cornerRadius: Theme.Radius.button).strokeBorder(Theme.line)
-        }
     }
 }
 
@@ -60,6 +66,7 @@ struct SessionExampleTranslations: View {
                     .font(index == 0 ? Theme.detail.weight(.medium) : Theme.caption)
                     .foregroundStyle(index == 0 ? Theme.primaryText : Theme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
+                    .wholeCardRow()
             }
         }
     }

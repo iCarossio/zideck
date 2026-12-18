@@ -100,6 +100,7 @@ struct WordsView: View {
         .task(id: searchRequest) { await search(searchRequest) }
         .sheet(item: $selection) { selection in
             WordDetailView(item: selection.item, state: selection.state, missing: selection.missing)
+                .rubyPreferences(from: environment.settings)
         }
         .alert("Couldn’t open this card", isPresented: $detailFailed) {
             Button("OK", role: .cancel) {}

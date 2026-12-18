@@ -7,6 +7,7 @@ struct CardFrontView: View {
     }
 
     let item: Item
+    let status: StatusKind
     @Binding var pinyin: String
     @Binding var meaning: String
     let canCheck: Bool
@@ -30,10 +31,8 @@ struct CardFrontView: View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: field == nil ? Theme.Space.lg : Theme.Space.xs) {
-                    VStack(spacing: field == nil ? Theme.Space.md : 0) {
-                        Text(item.id.kind == .character ? "Character · rank \(item.rank)" : "Word · rank \(item.rank)")
-                            .font(Theme.caption.weight(.medium))
-                            .foregroundStyle(Theme.secondaryText)
+                    VStack(spacing: field == nil ? Theme.Space.md : Theme.Space.xs) {
+                        StatusChip(kind: status, itemKind: item.id.kind)
                         if englishOnly {
                             Text("English only")
                                 .font(Theme.caption)
@@ -120,5 +119,53 @@ struct CardFrontView: View {
                         .frame(height: 1)
                 }
         }
+    }
+}
+
+/// The stored status of the card being studied, shown above the prompt and above the answer.
+struct StatusChip: View {
+    /// #FEF3E2 from the approved wireframe in light; a faint amber over the dark background.
+    private static let inProgressFill = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(StatusMark.inProgressColor).withAlphaComponent(0.2)
+            : UIColor(red: 0xFE / 255, green: 0xF3 / 255, blue: 0xE2 / 255, alpha: 1)
+    })
+
+    let kind: StatusKind
+    let itemKind: ItemKind
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var tint: Color {
+        switch kind {
+        case .new: Theme.secondaryText
+        case .inProgress: colorScheme == .dark ? Theme.warning : StatusMark.inProgressColor
+        case .learned: Theme.accent
+        }
+    }
+
+    private var fill: Color {
+        switch kind {
+        case .new: Theme.surface
+        case .inProgress: Self.inProgressFill
+        case .learned: Theme.accentTint
+        }
+    }
+
+    var body: some View {
+        let noun = itemKind == .character ? "character" : "word"
+        HStack(spacing: Theme.Space.xs + Theme.Space.ruby) {
+            StatusMark(kind: kind, size: Theme.Size.statusDot - 2)
+            Text("\(kind.title) · \(noun)")
+                .foregroundStyle(tint)
+        }
+        .font(Theme.smallCaption.weight(.semibold))
+        .padding(.horizontal, Theme.Space.md - Theme.Space.ruby)
+        .padding(.vertical, Theme.Space.xs)
+        .background(fill, in: .capsule)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(kind.title)
+        .accessibilityValue(noun)
+        .accessibilityIdentifier("session-status")
     }
 }

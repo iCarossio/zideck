@@ -38,10 +38,13 @@ final class SmokeUITests: XCTestCase {
             XCTAssertTrue(tab.isSelected)
             XCTAssertTrue(app.staticTexts[title].exists)
             if let count {
-                let expected = count.formatted(.number.locale(locale))
-                XCTAssertTrue(app.staticTexts[expected].waitForExistence(timeout: 5))
+                let expected = app.staticTexts[count.formatted(.number.locale(locale))]
+                // The v2 Settings shows the offline card count under Daily limits, below the first screen.
+                let list = app.collectionViews.firstMatch
+                for _ in 0..<4 where !expected.waitForExistence(timeout: 2) { list.swipeUp() }
+                XCTAssertTrue(expected.waitForExistence(timeout: 5))
             } else {
-                XCTAssertTrue(app.buttons["Start session"].waitForExistence(timeout: 5))
+                XCTAssertTrue(app.buttons["today-start-characters"].waitForExistence(timeout: 5))
             }
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.name = title.lowercased()

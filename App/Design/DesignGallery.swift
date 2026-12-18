@@ -8,6 +8,7 @@ struct DesignGallery: View {
         case sentence = "Sentence"
         case controls = "Controls"
         case states = "States"
+        case details = "Details"
     }
 
     @State private var page: Page = .ruby
@@ -16,6 +17,8 @@ struct DesignGallery: View {
     @State private var samples: Samples?
     @State private var libraryFailed = false
     @State private var variantUnavailable = false
+    @State private var selectedDetails: WordDetailsSubject?
+    @State private var detailsSettings = UserSettings()
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.lg) {
@@ -44,6 +47,8 @@ struct DesignGallery: View {
                         controls
                     case .states:
                         states
+                    case .details:
+                        if let samples { detailsSamples(samples) }
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -270,10 +275,72 @@ struct DesignGallery: View {
         }
     }
 
+    private func detailsSamples(_ samples: Samples) -> some View {
+        let library = samples.detailsLibrary
+        let englishFirst = detailsSettings.displayLangs.first == .en
+        return VStack(alignment: .leading, spacing: Theme.Space.lg) {
+            Button(englishFirst ? "English first" : "French first") {
+                Task {
+                    var settings = detailsSettings
+                    settings.displayLangs = englishFirst ? [.fr, .en] : [.en, .fr]
+                    if (try? await library.progress.save(settings: settings)) != nil {
+                        detailsSettings = settings
+                    }
+                }
+            }
+            .padding(.vertical, Theme.Space.md)
+            .accessibilityIdentifier("details-gallery-language-order")
+
+            HStack(spacing: Theme.Space.sm) {
+                detailsButton("学生", subject: .card(ItemID(kind: .word, key: "学生")), library: library)
+                detailsButton("什么", subject: .card(ItemID(kind: .word, key: "什么")), library: library)
+                detailsButton("好", subject: .card(samples.character.id), library: library)
+                detailsButton("一", subject: .card(ItemID(kind: .character, key: "一")), library: library)
+            }
+            HStack(spacing: Theme.Space.sm) {
+                ForEach(samples.detailsExamples, id: \.word) { example in
+                    detailsButton(example.word, subject: .example(example), library: library)
+                }
+            }
+
+            if let sentence = samples.detailsSentence,
+               let token = sentence.tokens.first, let id = token.itemID,
+               let syllable = RubyText.units(for: sentence.hanzi, pinyinMarks: sentence.pinyinMarks).first?.pinyin {
+                HStack(spacing: Theme.Space.sm) {
+                    detailsButton(token.text, subject: .card(id, syllables: [syllable]), library: library)
+                    Text(sentence.hanzi).font(Theme.detail).foregroundStyle(Theme.secondaryText)
+                }
+            }
+        }
+    }
+
+    private func detailsButton(
+        _ text: String, subject: WordDetailsSubject, library: WordDetailsModel.Library
+    ) -> some View {
+        Button {
+            selectedDetails = subject
+        } label: {
+            Text(text)
+                .font(Theme.hanziRow)
+                .padding(.horizontal, Theme.Space.sm)
+                .frame(minWidth: Theme.Size.touchTarget, minHeight: Theme.Size.touchTarget)
+                .background(selectedDetails == subject ? Theme.accentTint : Theme.surface,
+                            in: .rect(cornerRadius: Theme.Radius.cell))
+        }
+        .buttonStyle(.plain)
+        .wordDetails(item: subject, isPresented: Binding(
+            get: { selectedDetails == subject },
+            set: { if !$0 && selectedDetails == subject { selectedDetails = nil } }
+        ), library: library)
+    }
+
     private struct Samples {
         let character: Item
         let word: Item
         let longWord: Item
+        let detailsLibrary: WordDetailsModel.Library
+        let detailsExamples: [ExampleWord]
+        let detailsSentence: Sentence?
         private let audio: AudioPlayer
 
         @MainActor
@@ -288,7 +355,14 @@ struct DesignGallery: View {
             self.character = character
             self.word = word
             self.longWord = longWord
-            audio = AudioPlayer(library: AudioLibrary(root: resources.appendingPathComponent("Audio")))
+            let audioLibrary = AudioLibrary(root: resources.appendingPathComponent("Audio"))
+            audio = AudioPlayer(library: audioLibrary)
+            detailsLibrary = WordDetailsModel.Library(
+                content: content, progress: try ProgressStore(), audio: AudioPlayer(library: audioLibrary),
+                bundle: .main
+            )
+            detailsExamples = content.item(ItemID(kind: .character, key: "吗"))?.examples ?? []
+            detailsSentence = content.item(ItemID(kind: .word, key: "打破"))?.sentence
         }
 
         @MainActor

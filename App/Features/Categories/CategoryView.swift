@@ -63,10 +63,12 @@ struct CategoryView: View {
         .fullScreenCover(isPresented: $studying, onDismiss: environment.studyDidDismiss) {
             if let deck {
                 SessionView(kind: .word, scope: deck.scope)
+                    .rubyPreferences(from: environment.settings)
             }
         }
         .sheet(item: $selection) { item in
             WordDetailView(item: item, state: states[item.id], missing: [])
+                .rubyPreferences(from: environment.settings)
         }
         .alert("Couldn’t open this card", isPresented: $detailFailed) {
             Button("OK", role: .cancel) {}

@@ -23,12 +23,19 @@ final class ModelsTests: XCTestCase {
             (.correct, .correct, .good),
             (.correct, .partial, .hard),
             (.correct, .wrong, .again),
+            (.correct, .selfRated, .again),
             (.partial, .correct, .again),
             (.partial, .partial, .again),
             (.partial, .wrong, .again),
+            (.partial, .selfRated, .again),
             (.wrong, .correct, .again),
             (.wrong, .partial, .again),
             (.wrong, .wrong, .again),
+            (.wrong, .selfRated, .again),
+            (.selfRated, .correct, .again),
+            (.selfRated, .partial, .again),
+            (.selfRated, .wrong, .again),
+            (.selfRated, .selfRated, .again),
         ]
 
         XCTAssertEqual(
@@ -54,9 +61,26 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(settings.newCharactersPerDay, 10)
         XCTAssertEqual(settings.newWordsPerDay, 20)
         XCTAssertEqual(settings.displayLangs, [.fr, .en])
-        XCTAssertFalse(settings.toneColours)
+        XCTAssertTrue(settings.toneColours)
         XCTAssertTrue(settings.enabledVarieties.isEmpty)
         XCTAssertEqual(settings.desiredRetention, 0.9, accuracy: 1e-12)
+        XCTAssertTrue(settings.typeAnswers)
+        XCTAssertTrue(settings.showPinyin)
+        XCTAssertTrue(settings.groupWords)
+    }
+
+    func testUserSettingsSavedByBuild102DecodeWithNewDefaults() throws {
+        // The settings JSON build 102 writes: no typeAnswers, showPinyin or groupWords keys.
+        let saved = Data("""
+            {"newCharactersPerDay":7,"newWordsPerDay":12,"displayLangs":["en","es"],"toneColours":false,\
+            "enabledVarieties":["erhua"],"desiredRetention":0.9}
+            """.utf8)
+        let settings = try JSONDecoder().decode(UserSettings.self, from: saved)
+
+        XCTAssertEqual(settings, UserSettings(
+            newCharactersPerDay: 7, newWordsPerDay: 12, displayLangs: [.en, .es], toneColours: false,
+            enabledVarieties: [.erhua], desiredRetention: 0.9, typeAnswers: true, showPinyin: true, groupWords: true
+        ))
     }
 
     func testItemStandardPronunciationsOrderingWithPolyphone() {
@@ -611,9 +635,12 @@ final class ModelsTests: XCTestCase {
             newCharactersPerDay: 15,
             newWordsPerDay: 25,
             displayLangs: [.fr, .en, .es],
-            toneColours: true,
+            toneColours: false,
             enabledVarieties: [.erhua, .taiwan],
-            desiredRetention: 0.85
+            desiredRetention: 0.85,
+            typeAnswers: false,
+            showPinyin: false,
+            groupWords: false
         )
         XCTAssertEqual(try roundTrip(customSettings), customSettings)
     }

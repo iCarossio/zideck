@@ -20,20 +20,23 @@ final class CharactersUITests: XCTestCase {
 
         filter("Learned", app: app).tap()
         XCTAssertTrue(cell(rows[0].text, app: app).exists)
+        XCTAssertEqual(cell(rows[0].text, app: app).value as? String, "Rank \(rows[0].rank), Learned")
         XCTAssertFalse(cell(rows[20].text, app: app).exists)
         attach("learned", app: app)
 
         filter("Learning", app: app).tap()
         XCTAssertFalse(cell(rows[0].text, app: app).exists)
-        for (index, status) in [(20, "Learning"), (24, "Review"), (27, "Lapsed")] {
+        // Learning, review and lapsed cards all show In progress.
+        for index in [20, 24, 27] {
             let item = cell(rows[index].text, app: app)
             XCTAssertTrue(item.exists)
-            XCTAssertEqual(item.value as? String, "Rank \(rows[index].rank), \(status)")
+            XCTAssertEqual(item.value as? String, "Rank \(rows[index].rank), In progress")
         }
         attach("learning", app: app)
 
         filter("New", app: app).tap()
         XCTAssertTrue(cell(rows[30].text, app: app).exists)
+        XCTAssertEqual(cell(rows[30].text, app: app).value as? String, "Rank \(rows[30].rank), New")
         XCTAssertFalse(cell(rows[20].text, app: app).exists)
         attach("new", app: app)
         cell(rows[30].text, app: app).tap()
@@ -92,7 +95,8 @@ final class CharactersUITests: XCTestCase {
 
     func testSearchAppliesStatusFilterBeforeResultLimit() throws {
         let query = "a"
-        let unfiltered = try bundledDeck().search(query, kind: .character)
+        let database = try bundledDeck()
+        let unfiltered = database.search(query, kind: .character)
         XCTAssertEqual(unfiltered.count, 100)
         XCTAssertFalse(unfiltered.contains { $0.text == "日" })
 
@@ -112,11 +116,23 @@ final class CharactersUITests: XCTestCase {
         search.typeKey("\n", modifierFlags: [])
         let results = app.scrollViews["characters-results"]
         // The bundled glosses decide how many seeded matches come first: scroll until it shows.
+        // Slow swipes stop without a fling, so a tile cannot pass the viewport between two checks.
         for _ in 0..<12 where !matchBeyondLimit.isHittable {
-            results.swipeUp()
+            results.swipeUp(velocity: .slow)
         }
         XCTAssertTrue(matchBeyondLimit.isHittable)
-        XCTAssertEqual(matchBeyondLimit.value as? String, "Rank 104, Learning")
+        XCTAssertEqual(matchBeyondLimit.value as? String, "Rank 104, In progress")
+
+        let last = try XCTUnwrap(database.characters(range: 190...190).first)
+        let lastTile = cell(last.text, app: app)
+        let study = app.buttons["Study characters"]
+        for _ in 0..<12 where !lastTile.exists || lastTile.frame.maxY > study.frame.minY {
+            results.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(lastTile.isHittable)
+        XCTAssertTrue(results.frame.contains(lastTile.frame))
+        XCTAssertLessThanOrEqual(lastTile.frame.maxY, study.frame.minY)
+        attach("filtered-search-end", app: app)
 
         filter("New", app: app).tap()
         XCTAssertTrue(newMatch.waitForExistence(timeout: 5))
@@ -154,7 +170,7 @@ final class CharactersUITests: XCTestCase {
         XCTAssertTrue(learning.waitForExistence(timeout: 5))
         learning.tap()
         XCTAssertTrue(cell(first, app: app).waitForExistence(timeout: 5))
-        XCTAssertEqual(cell(first, app: app).value as? String, "Rank 1, Review")
+        XCTAssertEqual(cell(first, app: app).value as? String, "Rank 1, In progress")
         assertCount("10", in: "Learning", app: app)
     }
 
@@ -179,7 +195,7 @@ final class CharactersUITests: XCTestCase {
             predicate: NSPredicate(format: "value == %@", "introduced=0;flags=1;overrides=0"), object: progress
         )
         XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 5), .completed)
-        let start = reopened.buttons["Start session"]
+        let start = reopened.buttons["today-start-characters"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
         let quiz = reopened.buttons["session-prompt"]

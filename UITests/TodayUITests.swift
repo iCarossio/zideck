@@ -3,6 +3,41 @@ import XCTest
 
 @MainActor
 final class TodayUITests: XCTestCase {
+    func testDueCountAgreesWithReviewLabel() async throws {
+        continueAfterFailure = false
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "content", withExtension: "sqlite"))
+        let content = try ContentStore(path: url.path)
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTestingPersistent", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments.append("-resetStore")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["today-study"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launchArguments.removeLast()
+
+        let progress = try persistentProgressStore()
+        let words = content.words(range: 1...100).prefix(2)
+        XCTAssertEqual(words.count, 2)
+        let characters = Set(words.flatMap { content.characterIDs(ofWord: $0.id) })
+        let dueCharacter = try XCTUnwrap(characters.min(by: { $0.key < $1.key }))
+        let reviewed = Date(timeIntervalSince1970: 1_765_800_000 - 86_400)
+        for id in words.map(\.id) + Array(characters) {
+            try await progress.save(state: CardState(
+                item: id, status: .review, stability: 3, difficulty: 5,
+                due: id.kind == .word || id == dueCharacter ? reviewed : .distantFuture,
+                lastReview: reviewed, reps: 1
+            ))
+        }
+
+        app.launch()
+        XCTAssertTrue(app.staticTexts["today-study"].waitForExistence(timeout: 10))
+        for (deck, count, label) in [("characters", 1, "review due"), ("words", 2, "reviews due")] {
+            let id = "\(deck)-due"
+            assertMetric(id, count, in: app)
+            XCTAssertEqual(app.staticTexts["today-\(id)"].label, label)
+        }
+    }
+
     func testResumesWordRetryBeforeItIsDue() async throws {
         continueAfterFailure = false
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "content", withExtension: "sqlite"))
@@ -14,6 +49,14 @@ final class TodayUITests: XCTestCase {
         app.tabBars.firstMatch.buttons["Settings"].tap()
         let decrease = app.buttons["Decrease new characters per day"]
         XCTAssertTrue(decrease.waitForExistence(timeout: 10))
+        // The stepper sits below the display settings, under the bottom study button.
+        let list = app.collectionViews.firstMatch
+        let studyButton = app.buttons["Study characters"]
+        for _ in 0..<8 where !(decrease.isHittable && decrease.frame.maxY < studyButton.frame.minY) {
+            list.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.75))
+                .press(forDuration: 0.05, thenDragTo: list.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.32)))
+        }
+        XCTAssertLessThan(decrease.frame.maxY, studyButton.frame.minY)
         for _ in 3..<UserSettings().newCharactersPerDay { decrease.tap() }
         app.tabBars.firstMatch.buttons["Today"].tap()
 
@@ -75,7 +118,10 @@ final class TodayUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [refreshed], timeout: 10), .completed)
         try await assertProgress("words", kind: .word, store: progress, in: app)
         assertMetric("words-due", 0, in: app)
-        XCTAssertFalse(app.staticTexts["Done for today"].exists)
+        XCTAssertEqual(app.staticTexts["today-words-resume"].label, "Session in progress")
+        XCTAssertFalse(app.staticTexts["today-words-next-review"].exists)
+        XCTAssertEqual(startWords.label, "Resume")
+        XCTAssertTrue(startWords.isEnabled)
         if !startWords.isHittable { app.scrollViews.firstMatch.swipeUp() }
         attach("today-word-retry", in: app)
         startWords.tap()
@@ -92,8 +138,8 @@ final class TodayUITests: XCTestCase {
         app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
-        let startCharacters = app.buttons["Start session"]
-        let startWords = app.buttons["Start word session"]
+        let startCharacters = app.buttons["today-start-characters"]
+        let startWords = app.buttons["today-start-words"]
         XCTAssertTrue(startCharacters.waitForExistence(timeout: 10))
         assertMetric("characters-due", 0, in: app)
         assertMetric("characters-new", 10, in: app)
@@ -101,11 +147,19 @@ final class TodayUITests: XCTestCase {
         assertMetric("words-new", 0, in: app)
         assertMetric("streak", 0, in: app)
         XCTAssertTrue(app.staticTexts["Locked until you learn more characters"].exists)
-        XCTAssertFalse(startWords.exists)
+        XCTAssertFalse(startWords.isEnabled)
+        XCTAssertEqual(startWords.label, "Study words")
         for deck in ["characters", "words"] {
             let count = app.staticTexts["today-\(deck)-learned"]
             XCTAssertEqual(count.label, "0 learned · 0 in progress")
         }
+        XCTAssertEqual(startCharacters.label, "Study characters")
+        let order = [
+            app.staticTexts["today-streak"], app.staticTexts["today-characters-learned"],
+            app.staticTexts["today-words-learned"], app.staticTexts["today-study"],
+            app.staticTexts["today-characters-new"], startCharacters, app.staticTexts["today-words-new"],
+        ].map(\.frame.minY)
+        XCTAssertEqual(order, order.sorted(), "Progress and the streak come before the study cards")
         attach("today-fresh", in: app)
 
         startCharacters.tap()
@@ -122,7 +176,9 @@ final class TodayUITests: XCTestCase {
         XCTAssertFalse(eligibleWords.isEmpty)
         let scroll = app.scrollViews.firstMatch
         XCTAssertTrue(startWords.waitForExistence(timeout: 5))
-        XCTAssertFalse(startCharacters.exists)
+        XCTAssertFalse(startCharacters.isEnabled)
+        XCTAssertEqual(startWords.label, "Study words")
+        XCTAssertTrue(app.staticTexts["today-characters-next-review"].label.hasPrefix("Nothing due. Next review in "))
         assertMetric("characters-due", 0, in: app)
         assertMetric("characters-new", 0, in: app)
         assertMetric("words-new", eligibleWords.count, in: app)
@@ -136,18 +192,20 @@ final class TodayUITests: XCTestCase {
         XCTAssertEqual(card.label, eligibleWords.first?.text)
         finish(eligibleWords.count, in: app)
 
-        let done = app.staticTexts["Done for today"]
-        XCTAssertTrue(done.waitForExistence(timeout: 5))
-        let nextReview = app.staticTexts["today-next-review"]
-        XCTAssertTrue(nextReview.label.hasPrefix("Next review: "))
+        let nextReview = app.staticTexts["today-words-next-review"]
+        XCTAssertTrue(nextReview.waitForExistence(timeout: 5))
+        for deck in ["characters", "words"] {
+            XCTAssertTrue(app.staticTexts["today-\(deck)-next-review"].label.hasPrefix("Nothing due. Next review in "))
+        }
         assertMetric("characters-due", 0, in: app)
         assertMetric("characters-new", 0, in: app)
         assertMetric("words-due", 0, in: app)
         assertMetric("words-new", 0, in: app)
         assertMetric("streak", 1, in: app)
-        XCTAssertFalse(startCharacters.exists)
-        XCTAssertFalse(startWords.exists)
+        XCTAssertFalse(startCharacters.isEnabled)
+        XCTAssertFalse(startWords.isEnabled)
         XCTAssertFalse(app.staticTexts["Locked until you learn more characters"].exists)
+        XCTAssertLessThan(startWords.frame.maxY, app.tabBars.firstMatch.frame.minY, "Both study buttons clear the tab bar")
         attach("today-done", in: app)
     }
 

@@ -13,7 +13,7 @@ struct IntroductionView: View {
                     Text("New \(item.id.kind == .character ? "character" : "word")")
                         .font(Theme.caption.weight(.semibold))
                         .foregroundStyle(Theme.secondaryText)
-                    SessionPronunciation(item: item, toneColours: settings.toneColours)
+                    SessionPronunciation(item: item)
                     VariantButtons(item: item, enabledVarieties: settings.enabledVarieties)
                     SessionGlosses(item: item, displayLangs: settings.displayLangs)
                     SessionExamples(item: item, settings: settings)

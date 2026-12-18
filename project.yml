@@ -31,6 +31,8 @@ targets:
         buildPhase: resources
       - path: Content/content.sqlite
         buildPhase: resources
+      - path: Content/parts.sqlite
+        buildPhase: resources
       - path: Content/lexicon.sqlite
         buildPhase: resources
         optional: true

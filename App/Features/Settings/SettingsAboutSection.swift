@@ -43,11 +43,38 @@ private struct AttributionsView: View {
         let licence: String
         let credit: String
         let shipped: Bool
+        let url: URL?
+        let upstreamURL: URL?
+        let licenceURL: URL?
+        let extractionScript: URL?
+
+        enum CodingKeys: String, CodingKey {
+            case name, licence, credit, shipped, url
+            case upstreamURL = "upstream_url"
+            case licenceURL = "licence_url"
+            case extractionScript = "extraction_script"
+        }
+
+        /// Links shown under the credit: the project page, the licence text and the extraction script.
+        var links: [(title: String, url: URL)] {
+            [("Source", upstreamURL ?? url), ("Licence", licenceURL), ("Extraction script", extractionScript)]
+                .compactMap { title, url in url.map { (title, $0) } }
+        }
     }
 
     let bundle: Bundle
     @State private var sources: [Source]?
     @State private var failed = false
+
+    private func links(of source: Source) -> some View {
+        ForEach(source.links, id: \.title) { link in
+            Link(link.title, destination: link.url)
+                .buttonStyle(.borderless)
+                .font(Theme.detail.weight(.medium))
+                .foregroundStyle(Theme.accent)
+                .frame(minHeight: Theme.Size.touchTarget, alignment: .leading)
+        }
+    }
 
     var body: some View {
         Group {
@@ -68,6 +95,10 @@ private struct AttributionsView: View {
                                 Text(source.credit)
                                     .font(Theme.detail)
                                     .foregroundStyle(Theme.secondaryText)
+                                ViewThatFits(in: .horizontal) {
+                                    HStack(spacing: Theme.Space.lg) { links(of: source) }
+                                    VStack(alignment: .leading, spacing: 0) { links(of: source) }
+                                }
                             }
                             .fixedSize(horizontal: false, vertical: true)
                             .padding(.vertical, Theme.Space.sm)

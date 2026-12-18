@@ -28,6 +28,7 @@ struct RootView: View {
         .fullScreenCover(item: $study, onDismiss: environment.studyDidDismiss) { request in
             SessionView(kind: request.kind)
                 .environment(environment)
+                .rubyPreferences(from: environment.settings)
                 #if DEBUG
                 .overlay(alignment: .topLeading) {
                     if environment.isUITesting {
@@ -38,6 +39,8 @@ struct RootView: View {
         }
         .environment(environment)
         .environment(reminder)
+        .rubyPreferences(from: environment.settings)
+        .task { try? await environment.loadSettings() }
         .onChange(of: scenePhase, initial: true) { _, phase in
             guard phase != .inactive else { return }
             reminder.reschedule(using: environment, inBackground: phase == .background)

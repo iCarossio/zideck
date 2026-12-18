@@ -389,10 +389,27 @@ public actor SessionEngine {
         rating: Rating,
         overridden: Bool
     ) throws {
+        try commit(id: item.id, verdict: verdict, rating: rating, overridden: overridden, inputs: inputs)
+    }
+
+    /// Grades the current quiz without matching or storing typed answers.
+    public func selfGrade(_ rating: Rating) throws {
+        guard let id = active?.checkpoint.current?.id else { throw SessionEngineError.sessionChanged }
+        let verdict = AnswerVerdict(pinyin: .selfRated, meaning: .selfRated)
+        try commit(id: id, verdict: verdict, rating: rating, overridden: false, inputs: nil)
+    }
+
+    private func commit(
+        id: ItemID,
+        verdict: AnswerVerdict,
+        rating: Rating,
+        overridden: Bool,
+        inputs: (pinyin: String, meaning: String)?
+    ) throws {
         guard var run = active else {
-            throw SessionEngineError.quizNotPresented(item.id)
+            throw SessionEngineError.quizNotPresented(id)
         }
-        let current = try presentedQuiz(for: item.id)
+        let current = try presentedQuiz(for: id)
         let now = clock.now
         let before = current.state
         let isKnownQuiz = current.kind == .knownQuiz
@@ -411,28 +428,28 @@ public actor SessionEngine {
             stateAfter: after
         )
 
-        let oldFollowUp = run.checkpoint.followUps.first { $0.id == item.id }
-        run.checkpoint.followUps.removeAll { $0.id == item.id }
-        run.checkpoint.known.removeAll { $0 == item.id }
+        let oldFollowUp = run.checkpoint.followUps.first { $0.id == id }
+        run.checkpoint.followUps.removeAll { $0.id == id }
+        run.checkpoint.known.removeAll { $0 == id }
         // Each short step may prompt one repeat per session. A further failure at
         // that step leaves it due at its scheduled time in a future session.
         if !isKnownQuiz, after.status == .learning || after.status == .lapsed {
             var retried = oldFollowUp?.retriedSteps ?? []
             if retried.insert(after.step).inserted {
-                run.checkpoint.followUps.append(.init(id: item.id, timing: .at(after.due), retriedSteps: retried))
+                run.checkpoint.followUps.append(.init(id: id, timing: .at(after.due), retriedSteps: retried))
             }
         }
         run.checkpoint.current = nil
-        run.states[item.id] = after
+        run.states[id] = after
         run.tally.reviewed += 1
         if rating == .again {
             run.tally.again += 1
         } else {
-            run.tally.unpassed.remove(item.id)
+            run.tally.unpassed.remove(id)
         }
         try persist(&run, update: .init(previous: before, state: after, log: log))
         active = run
-        inputs = nil
+        self.inputs = nil
     }
 
     private func presentedQuiz(for id: ItemID) throws -> SessionCheckpoint.Presentation {

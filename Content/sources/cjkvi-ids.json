@@ -1,0 +1,20 @@
+{
+  "name": "CJKVI IDS (CHISE IDS)",
+  "url": "https://raw.githubusercontent.com/cjkvi/cjkvi-ids/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+  "upstream_url": "https://github.com/cjkvi/cjkvi-ids",
+  "filename": "ids-86b4d16.txt",
+  "revision": "86b4d16159f0079437870408f0ca186e529015db",
+  "sha256": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+  "licence": "GPL-2.0 (CHISE IDS terms)",
+  "licence_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+  "licence_evidence": {
+    "quote": "'ids.txt' is derived from [CHISE project](http://www.chise.org/). License follows their terms. 'ids-ext-cde.txt' is not directly based on [CHISE project](http://www.chise.org/), and is not restricted to GPLv2 license.",
+    "where": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/README.md#licenses"
+  },
+  "credit": "Copyright 2014–2017 CJKVI Database. Based on the CHISE IDS Database.",
+  "role": "Fallback decompositions when Make Me a Hanzi has no usable breakdown. Content/parts.sqlite stores ordered leaves and their meanings in char_part(char, position, part, meaning) alongside each character's own definition in char_def(char, meaning). The raw IDS file stays in the tools cache.",
+  "rebuild_command": "cd tools && uv run python -m hanzi_tools.parts",
+  "extraction_script": "https://github.com/iCarossio/hanzi/blob/main/tools/hanzi_tools/parts.py",
+  "shipped": true,
+  "non_commercial": false
+}

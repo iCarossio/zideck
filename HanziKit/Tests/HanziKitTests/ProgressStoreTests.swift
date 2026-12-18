@@ -162,7 +162,7 @@ final class ProgressStoreTests: XCTestCase {
         var update = state
         update.status = .review
         try await source.save(state: update, log: niReview(before: nil, after: update, overridden: true))
-        try await source.save(settings: UserSettings(toneColours: true))
+        try await source.save(settings: UserSettings(toneColours: false))
         let json = try await source.exportJSON()
         do {
             try await store.importJSON(json)
@@ -210,7 +210,10 @@ final class ProgressStoreTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: directory) }
         let path = directory.appendingPathComponent("progress.sqlite").path
         let clock = TestClock(now: now)
-        let settings = UserSettings(toneColours: true, enabledVarieties: [.taiwan], desiredRetention: 0.85)
+        let settings = UserSettings(
+            toneColours: false, enabledVarieties: [.taiwan], desiredRetention: 0.85,
+            typeAnswers: false, showPinyin: false, groupWords: false
+        )
         let alreadyKnown = CardState(
             item: ni, status: .learned, stability: 26, difficulty: 3,
             due: now.addingTimeInterval(26 * 86_400), lastReview: now, reps: 1

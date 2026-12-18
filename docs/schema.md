@@ -92,6 +92,29 @@ The base build creates this table empty. The translation merge adds one row per 
 | `fr` | `TEXT` | French translation. |
 | `es` | `TEXT` | Spanish translation. |
 
+## `sentence_token`
+
+The base build creates this table empty. Build tokens after merging translations and categories. From the repository root, run the following commands in order.
+
+```sh
+cd tools
+uv run python -m hanzi_tools.verify_gloss
+uv run python -m hanzi_tools.merge_gloss --rebuild
+uv run python -m hanzi_tools.merge_categories
+uv run python -m hanzi_tools.tokens
+```
+
+The primary key is `(word_id, position)`. Read in `position` order. Tokens reproduce `sentence.hanzi` exactly and include the word card illustrated by the sentence. Multi-character deck words take precedence in forward longest-match order. If the card word is absent from that split, reserve its first occurrence and segment the text on each side. Each punctuation mark is a separate token. Rebuild the tokens after updating the sentences, since replacing a sentence deletes its old tokens.
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `word_id` | `INTEGER` | Foreign key to `sentence.word_id`. |
+| `position` | `INTEGER` | Zero-based token order within the sentence. |
+| `start` | `INTEGER` | Zero-based Unicode scalar offset in `sentence.hanzi`. |
+| `text` | `TEXT` | Exact text at that offset. |
+| `item_kind` | `TEXT` | `word`, `character`, or `punctuation`. |
+| `item_id` | Nullable `INTEGER` | Matching `word.id` for a multi-character deck word or `character.id` for a single deck character. NULL for punctuation. |
+
 ## `category`
 
 The base build creates this table empty. The category merge supplies the rows and links each word card with `word.category`.

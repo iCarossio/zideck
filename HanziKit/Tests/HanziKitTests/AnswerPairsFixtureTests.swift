@@ -128,7 +128,7 @@ final class AnswerPairsFixtureTests: XCTestCase {
         XCTAssertTrue(Set(tuning.map(\.item)).isDisjoint(with: Set(heldOut.map(\.item))))
 
         for lang in Lang.allCases {
-            for label in FieldVerdict.allCases {
+            for label in FieldVerdict.allCases where label != .selfRated {
                 let tuningCount = tuning.filter { $0.lang == lang && $0.label == label }.count
                 let heldOutCount = heldOut.filter { $0.lang == lang && $0.label == label }.count
                 XCTAssertGreaterThan(heldOutCount, 0, "\(lang.rawValue)/\(label.rawValue)")

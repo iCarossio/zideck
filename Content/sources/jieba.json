@@ -1,0 +1,19 @@
+{
+  "name": "jieba",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/1e20c89b66f56c9301b0feed211733ffaa1bd72a/jieba/dict.txt",
+  "upstream_url": "https://github.com/fxsjy/jieba",
+  "filename": "dict-1e20c89.txt",
+  "revision": "1e20c89b66f56c9301b0feed211733ffaa1bd72a",
+  "sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+  "licence": "MIT",
+  "licence_url": "https://github.com/fxsjy/jieba/blob/1e20c89b66f56c9301b0feed211733ffaa1bd72a/LICENSE",
+  "licence_evidence": {
+    "quote": "The MIT License (MIT)",
+    "where": "https://github.com/fxsjy/jieba/blob/1e20c89b66f56c9301b0feed211733ffaa1bd72a/LICENSE"
+  },
+  "licence_text": "The MIT License (MIT)\n\nCopyright (c) 2013 Sun Junyi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+  "credit": "jieba dictionary by Sun Junyi. Copyright (c) 2013 Sun Junyi. Licensed under MIT.",
+  "role": "Part-of-speech tags for words and characters, extracted by tools/hanzi_tools/pos.py into Content/parts.sqlite. The raw dictionary stays in the tools cache.",
+  "shipped": true,
+  "non_commercial": false
+}
