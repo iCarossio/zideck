@@ -4,13 +4,16 @@ import SwiftUI
 struct WordDetailsPopover: View {
     let subject: WordDetailsSubject
     var library: WordDetailsModel.Library?
+    let close: () -> Void
 
     @Environment(AppEnvironment.self) private var environment: AppEnvironment?
-    @Environment(\.dismiss) private var dismiss
+    @AccessibilityFocusState private var headingFocused: Bool
     @State private var model: WordDetailsModel?
     @State private var loadFailed = false
     @State private var audioUnavailable = false
     @State private var detailsHeight: CGFloat?
+    @State private var viewportHeight: CGFloat = 0
+    @State private var height: CGFloat = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.sm) {
@@ -26,6 +29,7 @@ struct WordDetailsPopover: View {
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
                 }
                 .frame(idealHeight: detailsHeight, maxHeight: detailsHeight)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
                 .scrollBounceBehavior(.basedOnSize)
                 .accessibilityIdentifier("word-details-scroll")
             } else {
@@ -39,6 +43,9 @@ struct WordDetailsPopover: View {
         }
         .foregroundStyle(Theme.primaryText)
         .padding(Theme.Space.lg)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        // The height the details need with nothing scrolled away, whatever room they are given.
+        .preference(key: WordDetailsHeightKey.self, value: height - viewportHeight + (model == nil ? 0 : detailsHeight ?? 0))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Word details")
         .accessibilityIdentifier("word-details")
@@ -47,10 +54,15 @@ struct WordDetailsPopover: View {
             loadFailed = false
             audioUnavailable = false
             detailsHeight = nil
+            viewportHeight = 0
             do {
                 guard let source else { throw CocoaError(.fileNoSuchFile) }
                 let loaded = try await WordDetailsModel(subject: subject, library: source)
-                if !Task.isCancelled { model = loaded }
+                if !Task.isCancelled {
+                    model = loaded
+                    // VoiceOver moves into the details when they open.
+                    headingFocused = true
+                }
             } catch {
                 if !Task.isCancelled { loadFailed = true }
             }
@@ -87,6 +99,7 @@ struct WordDetailsPopover: View {
         .accessibilityValue(model.syllables.joined(separator: " "))
         .accessibilityAddTraits(.isHeader)
         .accessibilityIdentifier("word-details-heading")
+        .accessibilityFocused($headingFocused)
     }
 
     private func colouredPinyin(_ syllables: [String]) -> AttributedString {
@@ -123,7 +136,7 @@ struct WordDetailsPopover: View {
     }
 
     private var closeButton: some View {
-        button("Close details", icon: "xmark", fill: Theme.surface, tint: Theme.secondaryText) { dismiss() }
+        button("Close details", icon: "xmark", fill: Theme.surface, tint: Theme.secondaryText, action: close)
     }
 
     private func button(
@@ -262,52 +275,37 @@ private struct WordDetailsPresentation: ViewModifier {
     var library: WordDetailsModel.Library?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var anchorView = UIView()
+    @AccessibilityFocusState private var wordFocused: Bool
+    @State private var id = UUID()
 
     func body(content: Content) -> some View {
+        presented(content)
+            .accessibilityFocused($wordFocused)
+            // VoiceOver returns to the word when its details close.
+            .onChange(of: isPresented) { wasPresented, presented in
+                if wasPresented && !presented { wordFocused = true }
+            }
+    }
+
+    @ViewBuilder
+    private func presented(_ content: Content) -> some View {
+        let binding = $isPresented
         if dynamicTypeSize >= .xxLarge {
             content.sheet(isPresented: $isPresented) {
-                details
+                WordDetailsPopover(subject: item, library: library) { binding.wrappedValue = false }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .presentationBackground(Theme.background)
             }
         } else {
-            let placement = popoverPlacement
-            content
-                .background { PopoverAnchor(view: anchorView).allowsHitTesting(false) }
-                .popover(isPresented: $isPresented, attachmentAnchor: .rect(.bounds), arrowEdge: placement.edge) {
-                    details
-                        .frame(idealWidth: 350, maxWidth: 358, maxHeight: placement.height)
-                        .presentationSizing(.fitted)
-                        .presentationBackground(Theme.background)
-                        .presentationCompactAdaptation(.popover)
-                }
+            // The nearest `wordDetailsHost()` draws the panel next to the word.
+            content.anchorPreference(key: WordDetailsRequestKey.self, value: .bounds) { anchor in
+                isPresented ? WordDetailsRequest(
+                    id: id, anchor: anchor, subject: item, library: library,
+                    close: { binding.wrappedValue = false }
+                ) : nil
+            }
         }
     }
-
-    private var popoverPlacement: (edge: Edge, height: CGFloat) {
-        let maximumHeight: CGFloat = 420
-        guard let window = anchorView.window else { return (.top, maximumHeight) }
-
-        let anchor = anchorView.convert(anchorView.bounds, to: window)
-        let safeArea = window.safeAreaLayoutGuide.layoutFrame
-        let above = anchor.minY - safeArea.minY
-        let below = safeArea.maxY - anchor.maxY
-        // Leave room for the system arrow and the gap around the popover.
-        let clearance = Theme.Space.xl
-        let opensBelow = below >= maximumHeight + clearance || below >= above
-        let availableHeight = (opensBelow ? below : above) - clearance
-        return (opensBelow ? .top : .bottom, min(maximumHeight, availableHeight))
-    }
-
-    private var details: some View { WordDetailsPopover(subject: item, library: library) }
-}
-
-private struct PopoverAnchor: UIViewRepresentable {
-    let view: UIView
-
-    func makeUIView(context: Context) -> UIView { view }
-    func updateUIView(_ uiView: UIView, context: Context) {}
 }
 
 extension View {

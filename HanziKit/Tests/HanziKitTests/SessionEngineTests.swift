@@ -332,6 +332,49 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(due, [.quiz(card)])
     }
 
+    /// Only a card rated Again earlier in the session comes back flagged, and the flag survives a relaunch.
+    func testRetryAfterMistakeFlagsOnlyACardMissedInThisSession() async throws {
+        for (rating, flagged): (Rating, Bool) in [(.again, true), (.good, false)] {
+            let stores = try stores()
+            let engine = stores.engine()
+            let card = try item(stores, "你")
+            let scope = SessionScope.cards([card.id], ignoreLock: false)
+            try await engine.start(kind: .character, scope: scope)
+            let introduction = try await engine.next()
+            XCTAssertEqual(introduction, .introduce(card))
+            let introduced = await engine.isRetryAfterMistake
+            XCTAssertFalse(introduced)
+            let first = try await engine.next()
+            XCTAssertEqual(first, .quiz(card))
+            let firstSight = await engine.isRetryAfterMistake
+            XCTAssertFalse(firstSight)
+            try await commit(engine, card, rating: rating)
+
+            let retry = try await engine.next()
+            XCTAssertEqual(retry, .quiz(card))
+            let returning = await engine.isRetryAfterMistake
+            XCTAssertEqual(returning, flagged, "\(rating)")
+
+            let relaunched = stores.engine()
+            try await relaunched.start(kind: .character, scope: scope)
+            let resumed = try await relaunched.next()
+            XCTAssertEqual(resumed, .quiz(card))
+            let resumedFlag = await relaunched.isRetryAfterMistake
+            XCTAssertEqual(resumedFlag, flagged, "\(rating) after relaunch")
+
+            // Another scope starts a new session: the pending review carries over, the miss does not.
+            let rescoped = stores.engine()
+            try await rescoped.start(kind: .character, scope: .all)
+            let carried = try await rescoped.next()
+            XCTAssertEqual(carried, .quiz(card))
+            let carriedFlag = await rescoped.isRetryAfterMistake
+            XCTAssertFalse(carriedFlag, "\(rating) in another session")
+            try await commit(rescoped, card, rating: .easy)
+            let after = await rescoped.isRetryAfterMistake
+            XCTAssertFalse(after)
+        }
+    }
+
     func testOneAndTenMinuteRetriesTakePriorityWhenTheirDelayElapses() async throws {
         for (rating, delay): (Rating, TimeInterval) in [(.again, 60), (.good, 600)] {
             let stores = try stores()

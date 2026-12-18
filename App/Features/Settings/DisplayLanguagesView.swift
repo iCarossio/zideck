@@ -1,7 +1,7 @@
 import HanziKit
 import SwiftUI
 
-/// Adds and removes meaning languages. The chosen ones keep their numbered, draggable rows here too.
+/// Adds, removes and orders meaning languages: the only place where the chosen ones can be dragged.
 struct DisplayLanguagesView: View {
     @Binding var languages: [Lang]
 

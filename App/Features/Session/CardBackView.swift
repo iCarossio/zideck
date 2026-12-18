@@ -24,7 +24,6 @@ struct CardBackView: View {
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var showsRubyDetails = false
 
     private var compactWordBack: Bool {
         item.id.kind == .word && item.hasTranslations && item.sentence != nil && typeSize <= .large
@@ -66,15 +65,6 @@ struct CardBackView: View {
             }
         }
         .background(Theme.background)
-        .overlay {
-            if showsRubyDetails && typeSize < .xxLarge {
-                Theme.background
-                    .ignoresSafeArea(edges: .bottom)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-        }
-        .onPreferenceChange(RubyDetailsPresentedKey.self) { showsRubyDetails = $0 }
         .task {
             if settings == nil {
                 try? await environment.loadSettings()

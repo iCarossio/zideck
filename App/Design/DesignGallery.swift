@@ -58,6 +58,7 @@ struct DesignGallery: View {
             .id(page)
         }
         .padding(.top, Theme.Space.sm)
+        .wordDetailsHost()
         .background(Theme.background.ignoresSafeArea())
         .tint(Theme.accent)
         .task {

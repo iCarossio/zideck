@@ -178,8 +178,17 @@ final class DetailsUITests: XCTestCase {
         attach("card-front", app: app)
 
         app.buttons["session-skip"].tap()
-        XCTAssertEqual(open(app.buttons["\(character.text), show details"], in: app).label, character.text)
-        closePopover(in: app)
+        let characterButton = app.buttons["\(character.text), show details"]
+        XCTAssertEqual(open(characterButton, in: app).label, character.text)
+        // A tap outside the panel, here on Continue, closes it and does not reach the button under it.
+        let panel = popover(in: app)
+        let continueButton = app.buttons["Continue"].frame
+        let outside = CGPoint(x: continueButton.midX, y: continueButton.midY)
+        XCTAssertFalse(panel.frame.contains(outside))
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: outside.x, dy: outside.y)).tap()
+        XCTAssertTrue(panel.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(characterButton.exists)
+        XCTAssertFalse(characterButton.isSelected)
         XCTAssertEqual(element("session-example-status-\(example.word)", in: app).label, "New")
         XCTAssertEqual(open(app.buttons["\(example.word), show details"], in: app).label, example.word)
         attach("common-word-popover", app: app)
@@ -193,6 +202,9 @@ final class DetailsUITests: XCTestCase {
         XCTAssertTrue(element("word-details-status-\(character.text)", in: app).waitForExistence(timeout: 5))
         XCTAssertFalse(popover(in: app).exists, "The parts tree is on the page")
         attach("character-page-parts", app: app)
+        _ = open(app.buttons["\(example.word), show details"], in: app)
+        attach("character-page-popover", app: app)
+        closePopover(in: app)
         app.buttons["Close details"].tap()
 
         let repeated = try XCTUnwrap(content.words(range: 1...content.counts.words).lazy

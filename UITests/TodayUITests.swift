@@ -49,14 +49,14 @@ final class TodayUITests: XCTestCase {
         app.tabBars.firstMatch.buttons["Settings"].tap()
         let decrease = app.buttons["Decrease new characters per day"]
         XCTAssertTrue(decrease.waitForExistence(timeout: 10))
-        // The stepper sits below the display settings, under the bottom study button.
+        // The stepper sits below the display settings, under the tab bar.
         let list = app.collectionViews.firstMatch
-        let studyButton = app.buttons["Study characters"]
-        for _ in 0..<8 where !(decrease.isHittable && decrease.frame.maxY < studyButton.frame.minY) {
+        let tabBar = app.tabBars.firstMatch
+        for _ in 0..<8 where !(decrease.isHittable && decrease.frame.maxY < tabBar.frame.minY) {
             list.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.75))
                 .press(forDuration: 0.05, thenDragTo: list.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.32)))
         }
-        XCTAssertLessThan(decrease.frame.maxY, studyButton.frame.minY)
+        XCTAssertLessThan(decrease.frame.maxY, tabBar.frame.minY)
         for _ in 3..<UserSettings().newCharactersPerDay { decrease.tap() }
         app.tabBars.firstMatch.buttons["Today"].tap()
 

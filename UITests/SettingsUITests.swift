@@ -143,14 +143,11 @@ final class SettingsUITests: XCTestCase {
         XCTAssertTrue(app.switches["settings-type-answers"].waitForExistence(timeout: 10))
         attach("settings", app)
 
+        // The order changes only on the languages screen; the main screen shows it in the row's value.
         let manageLanguages = app.descendants(matching: .any)["settings-display-languages"].firstMatch
         reveal(manageLanguages, in: app)
         manageLanguages.tap()
         app.buttons["Add Spanish"].tap()
-        app.navigationBars["Meaning languages"].buttons.firstMatch.tap()
-        app.collectionViews.firstMatch.swipeDown()
-        assertFirstSettingsViewport(in: app, languages: [.fr, .en, .es])
-
         let english = app.descendants(matching: .any)["settings-language-en"]
         let french = app.descendants(matching: .any)["settings-language-fr"]
         XCTAssertEqual(french.value as? String, "1 of 3")
@@ -160,6 +157,9 @@ final class SettingsUITests: XCTestCase {
         waitForValue("1 of 3", in: english)
         waitForValue("2 of 3", in: french)
         attach("meaning-languages", app)
+        app.navigationBars["Meaning languages"].buttons.firstMatch.tap()
+        app.collectionViews.firstMatch.swipeDown()
+        assertFirstSettingsViewport(in: app, languages: [.en, .fr, .es])
 
         revealStudyCard(item.text, in: app)
         assertMeaningOrder(meanings, in: app)
@@ -187,9 +187,9 @@ final class SettingsUITests: XCTestCase {
             reveal(toggle, in: reopened)
             XCTAssertEqual(toggle.value as? String, "0", identifier)
         }
-        let reopenedEnglish = reopened.descendants(matching: .any)["settings-language-en"]
-        reveal(reopenedEnglish, in: reopened)
-        XCTAssertEqual(reopenedEnglish.value as? String, "1 of 3")
+        let reopenedLanguages = reopened.descendants(matching: .any)["settings-display-languages"].firstMatch
+        reveal(reopenedLanguages, in: reopened, movingDown: false)
+        assertLanguagesRow([.en, .fr, .es], in: reopened)
 
         let typeAnswers = reopened.switches["settings-type-answers"]
         reveal(typeAnswers, in: reopened, movingDown: false)
@@ -211,21 +211,40 @@ final class SettingsUITests: XCTestCase {
         "settings-type-answers", "settings-show-pinyin", "settings-group-words", "settings-tone-colours"
     ]
 
+    /// The display switches and the Languages row fit the first screen. The main screen has no study
+    /// button and no draggable language rows: the order is set on the languages screen only.
     private func assertFirstSettingsViewport(in app: XCUIApplication, languages: [Lang]) {
-        let footer = app.staticTexts[
-            "Drag to reorder. The first language is shown first on cards and in details. Every language listed is accepted as an answer."
-        ]
-        let rows = Self.displayToggles.map { app.switches[$0] } + languages.map {
-            app.descendants(matching: .any)["settings-language-\($0.rawValue)"]
-        } + [footer]
+        let rows = Self.displayToggles.map { app.switches[$0] }
+            + [app.descendants(matching: .any)["settings-display-languages"].firstMatch]
         XCTAssertTrue(rows[0].waitForExistence(timeout: 10))
         let top = app.navigationBars["Settings"].frame.maxY
-        let bottom = app.buttons["Study characters"].frame.minY
+        let bottom = app.tabBars.firstMatch.frame.minY
         for row in rows {
             XCTAssertTrue(row.exists, row.debugDescription)
             XCTAssertGreaterThanOrEqual(row.frame.minY, top, row.debugDescription)
             XCTAssertLessThanOrEqual(row.frame.maxY, bottom, row.debugDescription)
         }
+        assertLanguagesRow(languages, in: app)
+        XCTAssertFalse(app.buttons["Study characters"].exists)
+        for language in Lang.allCases {
+            XCTAssertFalse(app.descendants(matching: .any)["settings-language-\(language.rawValue)"].exists, language.rawValue)
+        }
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Drag to reorder'")).firstMatch.exists)
+    }
+
+    private func assertLanguagesRow(_ languages: [Lang], in app: XCUIApplication) {
+        let names = languages.map { language in
+            switch language {
+            case .fr: "French"
+            case .en: "English"
+            case .es: "Spanish"
+            }
+        }.joined(separator: ", ")
+        let row = app.descendants(matching: .any)["settings-display-languages"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        let value = NSPredicate(format: "label CONTAINS %@ OR value == %@", names, names)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: value, object: row)], timeout: 10),
+                       .completed, row.debugDescription)
     }
 
     private func revealStudyCard(_ character: String, in app: XCUIApplication) {
@@ -260,15 +279,15 @@ final class SettingsUITests: XCTestCase {
         let app = launch()
         openSettings(app)
         let attributions = app.descendants(matching: .any)["settings-attributions"].firstMatch
-        let studyButton = app.buttons["Study characters"]
+        let tabBar = app.tabBars.firstMatch
         for _ in 0..<12 {
-            if attributions.exists, attributions.frame.minY < studyButton.frame.minY { break }
+            if attributions.exists, attributions.frame.minY < tabBar.frame.minY { break }
             scroll(in: app)
         }
         XCTAssertTrue(attributions.isHittable)
-        // The study button can cover the lower part of the last Settings row.
+        // The tab bar can cover the lower part of the last Settings row.
         let frame = attributions.frame
-        let visibleHeight = min(frame.maxY, studyButton.frame.minY) - frame.minY
+        let visibleHeight = min(frame.maxY, tabBar.frame.minY) - frame.minY
         XCTAssertGreaterThan(visibleHeight, 0)
         attributions.coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: frame.width / 2, dy: visibleHeight / 2))
@@ -290,7 +309,7 @@ final class SettingsUITests: XCTestCase {
         let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.53))
         for _ in 0..<18 {
             let top = navigationBar.frame.maxY
-            let bottom = studyButton.frame.minY - 8
+            let bottom = tabBar.frame.minY - 8
             if details.allSatisfy({ $0.exists && $0.frame.minY >= top && $0.frame.maxY <= bottom }) {
                 attach("attributions-parts-sources", app)
                 return
@@ -498,7 +517,7 @@ final class SettingsUITests: XCTestCase {
             var down = movingDown
             if element.exists {
                 let midY = element.frame.midY
-                if midY > app.buttons["Study characters"].frame.minY - 8 { down = true }
+                if midY > app.tabBars.firstMatch.frame.minY - 8 { down = true }
                 if midY < app.navigationBars.firstMatch.frame.maxY + 8 { down = false }
             }
             scroll(in: app, movingDown: down)
@@ -523,8 +542,8 @@ final class SettingsUITests: XCTestCase {
         guard element.isHittable else { return false }
         let frame = element.frame
         let navigationBar = app.navigationBars.firstMatch.frame
-        let studyButton = app.buttons["Study characters"].frame
-        return frame.midY >= navigationBar.maxY + 8 && frame.midY <= studyButton.minY - 8
+        let tabBar = app.tabBars.firstMatch.frame
+        return frame.midY >= navigationBar.maxY + 8 && frame.midY <= tabBar.minY - 8
     }
 
     private func scroll(in app: XCUIApplication, movingDown: Bool = true) {

@@ -76,9 +76,6 @@ struct RootView: View {
             }
             Tab("Settings", systemImage: "gearshape", value: Section.settings) {
                 SettingsView()
-                    .safeAreaInset(edge: .bottom) {
-                        studyButton("Study characters", kind: .character, in: .settings)
-                    }
             }
         }
         .tabViewStyle(.tabBarOnly)
@@ -98,6 +95,8 @@ struct RootView: View {
             guard let kind = today.snapshot?.startKind else { return nil }
             return { study = StudyRequest(kind: kind) }
         }
+        // Settings has no study button, so the keyboard shortcut starts nothing there either.
+        guard section != .settings else { return nil }
         return { study = StudyRequest(kind: section == .words ? .word : .character) }
     }
 }

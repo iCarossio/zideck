@@ -15,13 +15,14 @@ enum Theme {
     static let warning = adaptive(0x865400, 0xF3BE6E)
     static let error = adaptive(0xB42318, 0xFF9B91)
 
+    /// Pinyin tone colours: 1 green, 2 red, 3 purple, 4 blue; the neutral tone keeps the text colour.
     static func tone(_ number: Int) -> Color {
         switch number {
-        case 1: adaptive(0xB42318, 0xFF9B91)
-        case 2: adaptive(0x247145, 0x8AD7A1)
-        case 3: adaptive(0x235F9E, 0x99C8FF)
-        case 4: adaptive(0x7944A5, 0xD6B2FF)
-        default: secondaryText
+        case 1: adaptive(0x247145, 0x8AD7A1)
+        case 2: adaptive(0xB42318, 0xFF9B91)
+        case 3: adaptive(0x7944A5, 0xD6B2FF)
+        case 4: adaptive(0x235F9E, 0x99C8FF)
+        default: primaryText
         }
     }
 

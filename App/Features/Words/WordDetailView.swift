@@ -25,6 +25,8 @@ struct WordDetailView: View {
             CardBackView(item: item, showsParts: true)
             actions
         }
+        // The whole page hosts word details, so a tap anywhere outside the panel closes it.
+        .wordDetailsHost()
         .background(Theme.background.ignoresSafeArea())
         .foregroundStyle(Theme.primaryText)
         .alert("Couldn’t save this change", isPresented: Binding(

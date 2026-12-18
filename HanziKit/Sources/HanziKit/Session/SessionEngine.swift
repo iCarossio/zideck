@@ -187,6 +187,12 @@ public actor SessionEngine {
         let available = Set(rows.map(\.id))
         let storedCheckpoint = try restoredCheckpoint(kind: kind, scope: scope, saved: saved, available: available)
         var checkpoint = storedCheckpoint.session
+        let isSameSession = storedCheckpoint.tally?.scope == scope
+        if !isSameSession {
+            // Pending reviews carry over to a new session, but a miss belongs to the session it was made in.
+            for index in checkpoint.followUps.indices { checkpoint.followUps[index].afterMistake = nil }
+            checkpoint.current?.isRetryAfterMistake = nil
+        }
 
         let pending = Set(checkpoint.followUps.map(\.id) + checkpoint.known)
         let due = pickDueCards(
@@ -221,7 +227,7 @@ public actor SessionEngine {
             replayIntroduction: checkpoint.current?.kind == .introduction,
             tally: Tally(scope: scope)
         )
-        if let tally = storedCheckpoint.tally, tally.scope == scope {
+        if isSameSession, let tally = storedCheckpoint.tally {
             run.tally = tally
         } else {
             run.tally = Tally(scope: scope, planned: plannedCards(in: run, limit: limit))
@@ -314,7 +320,11 @@ public actor SessionEngine {
                 current = deferred
                 presented.deferredIntroduction = nil
             } else {
-                current = SessionCheckpoint.Presentation(kind: kind, state: state, shownAt: now)
+                let followUp = presented.checkpoint.followUps.first { $0.id == id }
+                current = SessionCheckpoint.Presentation(
+                    kind: kind, state: state, shownAt: now,
+                    isRetryAfterMistake: kind == .quiz && followUp?.afterMistake == true ? true : nil
+                )
                 presented.checkpoint.shown += 1
                 if kind == .introduction {
                     presented.checkpoint.followUps.append(.init(
@@ -346,6 +356,13 @@ public actor SessionEngine {
         active = nil
         inputs = nil
         return nil
+    }
+
+    /// Whether the presented quiz is a card rated Again earlier in this session and now shown again.
+    /// A card first seen in the session, or resumed from a stored learning state, is not.
+    public var isRetryAfterMistake: Bool {
+        guard let current = active?.checkpoint.current, current.kind != .introduction else { return false }
+        return current.isRetryAfterMistake == true
     }
 
     /// Counts each planned card at its first passing quiz answer.
@@ -436,7 +453,9 @@ public actor SessionEngine {
         if !isKnownQuiz, after.status == .learning || after.status == .lapsed {
             var retried = oldFollowUp?.retriedSteps ?? []
             if retried.insert(after.step).inserted {
-                run.checkpoint.followUps.append(.init(id: id, timing: .at(after.due), retriedSteps: retried))
+                run.checkpoint.followUps.append(.init(
+                    id: id, timing: .at(after.due), retriedSteps: retried, afterMistake: rating == .again ? true : nil
+                ))
             }
         }
         run.checkpoint.current = nil

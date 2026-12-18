@@ -116,30 +116,25 @@ struct SettingsView: View {
             Section {
                 toggle("Show pinyin", detail: Text("Pinyin above each character"),
                        isOn: settings.showPinyin, identifier: "settings-show-pinyin")
-                toggle("Group words", detail: Text("Characters of one word sit together  ")
-                    + Text(verbatim: "我\u{00A0}是\u{00A0}学生").foregroundStyle(Theme.primaryText),
+                toggle("Group words", detail: Text("Characters of one word sit together"),
+                       sample: Text(verbatim: "我\u{00A0}是\u{00A0}学生").foregroundStyle(Theme.primaryText),
                        isOn: settings.groupWords, identifier: "settings-group-words")
-                toggle("Tone colours", detail: toneKey, isOn: settings.toneColours, identifier: "settings-tone-colours")
+                toggle("Tone colours", detail: Text("Pinyin colour = tone"), sample: toneKey,
+                       isOn: settings.toneColours, identifier: "settings-tone-colours")
             } header: {
                 compactHeader("Display")
-            }
-            Section {
-                MeaningLanguageRows(languages: settings.displayLangs, rowBackground: rowBackground)
-            } header: {
-                compactHeader("Meaning languages")
-            } footer: {
-                MeaningLanguageRows.footer
-                    .font(Theme.smallCaption)
             }
             Section {
                 NavigationLink {
                     DisplayLanguagesView(languages: settings.displayLangs)
                 } label: {
-                    Text("Add or remove languages")
+                    LabeledContent("Languages", value: settings.wrappedValue.displayLangs.map(\.settingsName).joined(separator: ", "))
                         .frame(minHeight: Theme.Size.touchTarget)
                 }
                 .accessibilityIdentifier("settings-display-languages")
                 .listRowBackground(rowBackground)
+            } header: {
+                compactHeader("Meaning languages")
             }
             Section {
                 DailyLimitRow("New characters per day", value: settings.newCharactersPerDay, maximum: 50,
@@ -226,25 +221,35 @@ struct SettingsView: View {
     /// The tone colour key: each tone number and syllable in its own colour, the neutral tone last.
     private var toneKey: Text {
         let samples = ["1\u{00A0}mā", "2\u{00A0}má", "3\u{00A0}mǎ", "4\u{00A0}mà", "ma"]
-        return samples.enumerated().reduce(Text("Pinyin colour = tone:")) { key, sample in
-            key + Text(verbatim: "  ") + Text(verbatim: sample.element).fontWeight(.semibold)
-                .foregroundStyle(Theme.tone(sample.offset + 1))
+        return samples.enumerated().dropFirst().reduce(sample(samples[0], tone: 1)) { key, sample in
+            key + Text(verbatim: "   ") + self.sample(sample.element, tone: sample.offset + 1)
         }
     }
 
-    private func toggle(_ title: LocalizedStringKey, detail: Text, isOn: Binding<Bool>, identifier: String) -> some View {
+    private func sample(_ text: String, tone: Int) -> Text {
+        Text(verbatim: text).fontWeight(.semibold).foregroundStyle(Theme.tone(tone))
+    }
+
+    /// A switch with its title, a subtext, and an optional sample on a line of its own under the subtext.
+    private func toggle(
+        _ title: LocalizedStringKey, detail: Text, sample: Text? = nil, isOn: Binding<Bool>, identifier: String
+    ) -> some View {
         Toggle(isOn: isOn) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(title)
-                detail
-                    .font(Theme.smallCaption)
-                    .foregroundStyle(Theme.secondaryText)
+                VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                    detail
+                    sample
+                }
+                .font(Theme.detail)
+                .foregroundStyle(Theme.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(minHeight: Theme.Size.touchTarget)
-        .listRowInsets(.init(top: 2, leading: Theme.Space.lg, bottom: 2, trailing: Theme.Space.lg))
+        .listRowInsets(.init(top: 14, leading: Theme.Space.lg, bottom: 14, trailing: Theme.Space.lg))
         .accessibilityLabel(Text(title))
-        .accessibilityHint(detail)
+        .accessibilityHint(sample.map { detail + Text(verbatim: ", ") + $0 } ?? detail)
         .accessibilityIdentifier(identifier)
         .listRowBackground(rowBackground)
     }

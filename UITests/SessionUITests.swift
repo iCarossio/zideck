@@ -138,6 +138,7 @@ final class SessionUITests: XCTestCase {
         let fill = app.otherElements["session-progress-fill"]
         let prompt = app.buttons["session-prompt"]
         let start = app.buttons["today-start-characters"]
+        let mistake = app.staticTexts["session-previous-mistake"]
 
         for passes in [true, false] {
             let total = passes ? 2 : 1
@@ -161,6 +162,16 @@ final class SessionUITests: XCTestCase {
             for (index, rating) in (passes ? ["Again", "Easy", "Easy"] : ["Again", "Again"]).enumerated() {
                 XCTAssertTrue(prompt.waitForExistence(timeout: 5))
                 if passes && index == 0 { attach("before-miss", app: app) }
+                // The single card missed at its first sight comes back with the label above the bar.
+                if index == 0 {
+                    XCTAssertFalse(mistake.exists)
+                } else if !passes {
+                    XCTAssertTrue(mistake.waitForExistence(timeout: 5))
+                    XCTAssertEqual(mistake.label, "Previous mistake")
+                    XCTAssertLessThanOrEqual(mistake.frame.maxY, track.frame.minY)
+                    XCTAssertEqual(mistake.frame.minX, track.frame.minX, accuracy: 1)
+                    attach("previous-mistake", app: app)
+                }
                 app.buttons["session-skip"].tap()
                 let grade = app.buttons[rating]
                 XCTAssertTrue(grade.waitForExistence(timeout: 5))
@@ -654,23 +665,26 @@ final class SessionUITests: XCTestCase {
     }
 
     @MainActor
-    func testCharacterSessionLaunchesFromCharactersAndSettings() {
+    func testCharacterSessionLaunchesFromCharactersOnly() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting"]
         app.launch()
 
-        for title in ["Characters", "Settings"] {
-            let tab = app.tabBars.firstMatch.buttons[title]
-            XCTAssertTrue(tab.waitForExistence(timeout: 5))
-            tab.tap()
-            app.buttons["Study characters"].tap()
-            XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 5))
-            XCTAssertFalse(app.tabBars.firstMatch.isHittable)
-            app.buttons["Close session"].tap()
-            XCTAssertTrue(tab.waitForExistence(timeout: 5))
-            XCTAssertTrue(tab.isSelected)
-        }
+        let tab = app.tabBars.firstMatch.buttons["Characters"]
+        XCTAssertTrue(tab.waitForExistence(timeout: 5))
+        tab.tap()
+        app.buttons["Study characters"].tap()
+        XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.tabBars.firstMatch.isHittable)
+        app.buttons["Close session"].tap()
+        XCTAssertTrue(tab.waitForExistence(timeout: 5))
+        XCTAssertTrue(tab.isSelected)
+
+        // Settings has no study button (owner feedback 3).
+        app.tabBars.firstMatch.buttons["Settings"].tap()
+        XCTAssertTrue(app.switches["settings-type-answers"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Study characters"].exists)
     }
 
     @MainActor

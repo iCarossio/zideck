@@ -284,10 +284,10 @@ final class VariantsUITests: XCTestCase {
         openTab("Settings", in: app)
         let form = app.collectionViews.firstMatch
         XCTAssertTrue(form.waitForExistence(timeout: 5))
-        let study = app.buttons["Study characters"]
+        let tabBar = app.tabBars.firstMatch
         for variety in Variety.allCases where varieties.contains(variety) {
             let toggle = app.switches["settings-variant-\(variety.rawValue)"]
-            reveal(toggle, in: form, above: study.frame.minY)
+            reveal(toggle, in: form, above: tabBar.frame.minY)
             XCTAssertEqual(toggle.value as? String, "0")
             toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
             let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: toggle)

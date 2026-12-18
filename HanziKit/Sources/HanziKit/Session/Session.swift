@@ -64,6 +64,9 @@ struct SessionCheckpoint: Codable {
         let kind: Kind
         let state: CardState
         let shownAt: Date
+        /// Set when the card comes back through a follow-up added after an Again rating. Optional so
+        /// checkpoints saved before the flag existed still decode.
+        var isRetryAfterMistake: Bool?
 
         var id: ItemID { state.item }
 
@@ -81,6 +84,8 @@ struct SessionCheckpoint: Codable {
         let id: ItemID
         let timing: Timing
         var retriedSteps: Set<Int> = []
+        /// Whether the repeat was added after an Again rating, as opposed to a pass still in learning.
+        var afterMistake: Bool?
 
         var retryDate: Date? {
             if case let .at(due) = timing { return due }

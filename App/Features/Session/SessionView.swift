@@ -7,6 +7,14 @@ struct SessionView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var model: SessionViewModel
     @FocusState private var field: CardFrontView.Field?
+    /// Whether the card shown is a repeat after an Again rating, with the card it was read for.
+    @State private var retry: (card: CardKey, isAfterMistake: Bool)?
+
+    /// One showing of a quiz card. The reviewed count tells a repeat of the same card apart.
+    private struct CardKey: Equatable {
+        let item: ItemID
+        let reviewed: Int
+    }
 
     init(kind: ItemKind, scope: SessionScope = .all) {
         _model = State(initialValue: SessionViewModel(kind: kind, scope: scope))
@@ -66,6 +74,8 @@ struct SessionView: View {
                 .padding(Theme.Space.xl)
             }
         }
+        // The session card backs, typed and flipped, draw word details here.
+        .wordDetailsHost()
         .background {
             if model.typesAnswers {
                 StudyKeyboard(submit: keyboardSubmit, grade: keyboardGrade)
@@ -76,6 +86,12 @@ struct SessionView: View {
         .foregroundStyle(Theme.primaryText)
         .interactiveDismissDisabled()
         .task { await model.open(using: environment) }
+        .task(id: cardKey) {
+            guard let cardKey else { return }
+            let isAfterMistake = await environment.session.isRetryAfterMistake
+            guard !Task.isCancelled else { return }
+            retry = (cardKey, isAfterMistake)
+        }
         .task(id: frontID) {
             guard frontID != nil else {
                 field = nil
@@ -96,6 +112,20 @@ struct SessionView: View {
         } message: {
             Text(model.operationError ?? "")
         }
+    }
+
+    private var cardKey: CardKey? {
+        switch model.phase {
+        case let .front(item), let .flipped(item), let .back(item, _):
+            CardKey(item: item.id, reviewed: model.progress?.reviewed ?? 0)
+        default:
+            nil
+        }
+    }
+
+    private var showsPreviousMistake: Bool {
+        guard let retry, let cardKey else { return false }
+        return retry.card == cardKey && retry.isAfterMistake
     }
 
     private var frontID: ItemID? {
@@ -142,7 +172,26 @@ struct SessionView: View {
         let total = model.progress?.total ?? 0
         let fraction = total > 0 ? Double(done) / Double(total) : 0
         let percent = fraction.formatted(.percent.precision(.fractionLength(0...2)).rounded(rule: .down))
-        return HStack(spacing: Theme.Space.md) {
+        return VStack(alignment: .leading, spacing: 0) {
+            if showsPreviousMistake {
+                // Above the progress bar and aligned with its start; read before the card.
+                // Upper case on screen only: `textCase` would also upper-case the spoken label.
+                Text(String(localized: "Previous mistake").uppercased())
+                    .font(Theme.interval.bold())
+                    .tracking(0.8)
+                    .foregroundStyle(Theme.error)
+                    .padding(.leading, Theme.Size.touchTarget + Theme.Space.md)
+                    .padding(.top, Theme.Space.xs)
+                    .accessibilityLabel("Previous mistake")
+                    .accessibilityIdentifier("session-previous-mistake")
+            }
+            progressRow(done: done, total: total, fraction: fraction, percent: percent)
+        }
+        .padding(.horizontal, Theme.Space.lg + Theme.Space.xs)
+    }
+
+    private func progressRow(done: Int, total: Int, fraction: Double, percent: String) -> some View {
+        HStack(spacing: Theme.Space.md) {
             Button { dismiss() } label: {
                 Image(systemName: "xmark")
                     .font(Theme.verdictIcon)
@@ -176,7 +225,6 @@ struct SessionView: View {
                 .accessibilityValue("\(percent) complete")
                 .accessibilityIdentifier("session-progress")
         }
-        .padding(.horizontal, Theme.Space.lg + Theme.Space.xs)
     }
 
     private var endScreen: some View {
