@@ -13,7 +13,7 @@ struct TodayView: View {
     @State private var retry = 0
 
     let model: TodayViewModel
-    let start: (ItemKind) -> Void
+    let start: (ItemKind, Bool) -> Void
 
     var body: some View {
         ScrollView {
@@ -190,6 +190,7 @@ struct TodayView: View {
             status(deck, kind: kind)
             studyButton(kind, deck: deck, enabled: snapshot.canStart(kind))
                 .padding(.top, Theme.Space.xs)
+            reviewOnlyButton(kind, count: deck.reviewOnly, enabled: snapshot.canStart(kind, newCards: false))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Space.lg)
@@ -261,9 +262,9 @@ struct TodayView: View {
         let title = deck.hasResumableWork ? "Resume" : "Study \(name)"
         Group {
             if kind == .character {
-                PrimaryButton(title) { start(kind) }
+                PrimaryButton(title) { start(kind, true) }
             } else {
-                Button { start(kind) } label: {
+                Button { start(kind, true) } label: {
                     Text(title)
                         .font(Theme.button)
                         .foregroundStyle(Theme.accent)
@@ -283,6 +284,37 @@ struct TodayView: View {
         }
         .disabled(!enabled)
         .accessibilityIdentifier("today-start-\(name)")
+    }
+
+    private func reviewOnlyButton(_ kind: ItemKind, count: Int, enabled: Bool) -> some View {
+        let name = kind == .character ? "characters" : "words"
+        let tint = enabled ? Theme.accent : Theme.secondaryText
+        return Button { start(kind, false) } label: {
+            HStack(spacing: Theme.Space.sm) {
+                Text("Review only")
+                    .font(Theme.button)
+                    .multilineTextAlignment(.center)
+                Text(count, format: .number)
+                    .font(Theme.caption.weight(.semibold))
+                    .monospacedDigit()
+                    .padding(.horizontal, Theme.Space.sm)
+                    .background(enabled ? Theme.accentTint : Theme.surface, in: .capsule)
+            }
+            .foregroundStyle(tint)
+            .padding(.horizontal, Theme.Space.md)
+            .padding(.vertical, Theme.Space.xs)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.touchTarget)
+            .background {
+                RoundedRectangle(cornerRadius: Theme.Radius.button)
+                    .strokeBorder(enabled ? Theme.accent : Theme.line)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .accessibilityLabel("Review only")
+        .accessibilityValue(count.formatted())
+        .accessibilityIdentifier("today-review-only-\(name)")
     }
 
     private var loadError: some View {

@@ -20,9 +20,10 @@ struct WordDetailView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            metadata
             Divider()
-            CardBackView(item: item, showsParts: true)
+            CardBackView(item: item, showsParts: true) {
+                metadata
+            }
             actions
         }
         // The whole page hosts word details, so a tap anywhere outside the panel closes it.
@@ -60,43 +61,23 @@ struct WordDetailView: View {
     }
 
     private var metadata: some View {
-        let dot = StatusDot(status: status)
-        return VStack(alignment: .leading, spacing: Theme.Space.xs) {
+        VStack(alignment: .leading, spacing: Theme.Space.sm) {
             HStack(spacing: Theme.Space.md) {
                 Text("Rank \(item.rank.formatted())")
-                HStack(spacing: Theme.Space.xs + Theme.Space.ruby) {
-                    if locked {
-                        Label("Locked", systemImage: "lock.fill")
-                    } else {
-                        dot.accessibilityHidden(true)
-                        Text(dot.title)
-                    }
+                if locked {
+                    Label("Locked", systemImage: "lock.fill")
                 }
             }
+            LearningStatus(state: locked ? nil : state, now: environment.clock.now)
             if locked {
                 Text("Study these characters to unlock: \(missing.joined(separator: "、"))")
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("word-missing-characters")
             }
-            Text("Next review: \(nextReview)")
-                .accessibilityIdentifier("word-next-review")
-                .fixedSize(horizontal: false, vertical: true)
         }
         .font(Theme.caption)
         .foregroundStyle(Theme.secondaryText)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Theme.Space.xl)
-        .padding(.bottom, Theme.Space.md)
-    }
-
-    private var nextReview: String {
-        guard let state, state.status != .new else { return "Not scheduled" }
-        let now = environment.clock.now
-        guard state.due > now else { return "Due now" }
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .full
-        formatter.dateTimeStyle = .named
-        return formatter.localizedString(for: state.due, relativeTo: now)
     }
 
     private var actions: some View {

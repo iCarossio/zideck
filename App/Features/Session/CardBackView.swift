@@ -1,7 +1,7 @@
 import HanziKit
 import SwiftUI
 
-struct CardBackView: View {
+struct CardBackView<AfterMeaning: View>: View {
     struct Review {
         /// The stored status before this answer is graded.
         let status: StatusKind
@@ -17,13 +17,25 @@ struct CardBackView: View {
     }
 
     let item: Item
-    var settings: UserSettings? = nil
-    var review: Review? = nil
+    let settings: UserSettings?
+    let review: Review?
     /// The detail pages show the character parts tree under the meaning.
-    var showsParts = false
+    let showsParts: Bool
+    private let afterMeaning: AfterMeaning
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    init(
+        item: Item, settings: UserSettings? = nil, review: Review? = nil, showsParts: Bool = false,
+        @ViewBuilder afterMeaning: () -> AfterMeaning = { EmptyView() }
+    ) {
+        self.item = item
+        self.settings = settings
+        self.review = review
+        self.showsParts = showsParts
+        self.afterMeaning = afterMeaning()
+    }
 
     private var compactWordBack: Bool {
         item.id.kind == .word && item.hasTranslations && item.sentence != nil && typeSize <= .large
@@ -31,30 +43,47 @@ struct CardBackView: View {
 
     var body: some View {
         let preferences = settings ?? environment.settings ?? UserSettings()
-        let keepsWholeRows = item.id.kind == .word && review != nil
+        let keepsWholeRows = review != nil
+        let compactBack = compactWordBack || (item.id.kind == .character && review != nil)
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: compactWordBack ? Theme.Space.sm : Theme.Space.lg) {
+                VStack(alignment: .leading, spacing: compactBack ? Theme.Space.sm : Theme.Space.lg) {
                     if let review {
                         StatusChip(kind: review.status, itemKind: item.id.kind)
                             .wholeCardRow()
                     }
-                    SessionPronunciation(item: item, verdict: review?.verdict)
-                        .wholeCardRow()
-                    VariantButtons(item: item, enabledVarieties: preferences.enabledVarieties)
-                        .wholeCardRow()
-                    SessionGlosses(item: item, displayLangs: preferences.displayLangs)
+                    if review != nil {
+                        VStack(alignment: .leading, spacing: Theme.Space.sm) {
+                            SessionPronunciation(item: item, verdict: review?.verdict, inlineAudio: true)
+                                .wholeCardRow()
+                            SessionGlosses(
+                                item: item, displayLangs: preferences.displayLangs,
+                                emphasizesMeaning: true, verdict: review?.verdict
+                            )
+                        }
+                        VariantButtons(item: item, enabledVarieties: preferences.enabledVarieties)
+                            .wholeCardRow()
+                    } else {
+                        SessionPronunciation(item: item)
+                            .wholeCardRow()
+                        VariantButtons(item: item, enabledVarieties: preferences.enabledVarieties)
+                            .wholeCardRow()
+                        SessionGlosses(item: item, displayLangs: preferences.displayLangs)
+                        afterMeaning
+                    }
                     if showsParts {
                         WordPartsSection(item: item)
                     }
                     if let review {
                         verdicts(review)
                     }
-                    SessionExamples(item: item, settings: preferences)
+                    SessionExamples(
+                        item: item, settings: preferences, emphasizesMeaning: review != nil, verdict: review?.verdict
+                    )
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, Theme.Space.xl)
-                .padding(.vertical, compactWordBack ? Theme.Space.sm : Theme.Space.lg)
+                .padding(.vertical, compactBack ? Theme.Space.sm : Theme.Space.lg)
                 // The answer is shown, so every word and character opens its details.
                 .environment(\.showsWordDetails, true)
                 .environment(\.keepsWholeCardRows, keepsWholeRows)
@@ -73,12 +102,21 @@ struct CardBackView: View {
     }
 
     private func verdicts(_ review: Review) -> some View {
-        VStack(spacing: Theme.Space.sm) {
-            VerdictBadge(
-                review.verdict.pinyin, title: "Your pinyin",
-                answer: review.pinyin.isEmpty ? "—" : review.pinyin, note: review.verdict.note
-            )
-            .accessibilityIdentifier("session-pinyin-verdict")
+        let pinyinRow = typeSize >= .xxLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Space.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Space.sm))
+        return VStack(spacing: Theme.Space.sm) {
+            pinyinRow {
+                VerdictBadge(
+                    review.verdict.pinyin, title: "Your pinyin",
+                    answer: review.pinyin.isEmpty ? "—" : review.pinyin, note: review.verdict.note
+                )
+                .accessibilityIdentifier("session-pinyin-verdict")
+                if item.id.kind == .character, let corrected = review.verdict.alternateToneCorrection(for: item) {
+                    ToneCorrection(item: item, reading: corrected, mismatches: review.verdict.toneMismatchSyllables)
+                        .fixedSize(horizontal: true, vertical: false)
+                }
+            }
             .wholeCardRow()
             VerdictBadge(
                 review.verdict.meaning, title: "Your meaning",
@@ -138,6 +176,7 @@ struct CardBackView: View {
 extension EnvironmentValues {
     @Entry var autoplaysSessionPronunciation = true
     @Entry var keepsWholeCardRows = false
+    @Entry var allowsPartialCardRows = false
 }
 
 extension View {
@@ -148,6 +187,7 @@ extension View {
 
 private struct WholeCardRow: ViewModifier {
     @Environment(\.keepsWholeCardRows) private var keepsWholeRows
+    @Environment(\.allowsPartialCardRows) private var allowsPartialRows
 
     func body(content: Content) -> some View {
         content.visualEffect { effect, geometry in
@@ -155,7 +195,7 @@ private struct WholeCardRow: ViewModifier {
             let height = geometry.bounds(of: .scrollView(axis: .vertical))?.height ?? .infinity
             // A row that is taller than the viewport must remain readable as it scrolls past.
             let crossesBottom = row.height <= height && row.minY < height && row.maxY > height
-            return effect.opacity(keepsWholeRows && crossesBottom ? 0 : 1)
+            return effect.opacity(keepsWholeRows && !allowsPartialRows && crossesBottom ? 0 : 1)
         }
     }
 }
@@ -164,62 +204,51 @@ struct SessionPronunciation: View {
     let item: Item
     var verdict: AnswerVerdict? = nil
     var flipLayout = false
+    var inlineAudio = false
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.autoplaysSessionPronunciation) private var autoplays
     @Environment(\.rubyPreferences) private var preferences
+    @Environment(\.pixelLength) private var pixelLength
     @State private var showsDetails = false
 
     var body: some View {
         let standard = item.standardPronunciations
         let mainReading = standard.first
         let mismatches = verdict?.toneMismatchSyllables ?? []
-        let correctedReading = mismatches.isEmpty ? nil : verdict?.matchedPronunciation
+        let correctedReading = verdict?.toneCorrection
         VStack(alignment: .leading, spacing: Theme.Space.xs) {
-            HStack(alignment: .center, spacing: Theme.Space.lg) {
-                VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                    let others = standard.dropFirst().filter { $0 != correctedReading }
-                    if flipLayout, item.id.kind == .character, let mainReading {
-                        flipCharacter(mainReading, others: others)
-                    } else {
+            let usesInlineAudio = inlineAudio || flipLayout
+            if usesInlineAudio, item.id.kind == .character {
+                characterHeader(mainReading, highlightsTone: correctedReading == mainReading && !mismatches.isEmpty)
+            } else {
+                HStack(alignment: usesInlineAudio ? .top : .center, spacing: Theme.Space.sm) {
+                    VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                        if flipLayout, !preferences.showPinyin, let mainReading {
+                            Text(mainReading.pinyinMarks.isEmpty ? Pinyin.marks(mainReading.pinyin) : mainReading.pinyinMarks)
+                                .font(Theme.pinyinWord)
+                                .foregroundStyle(Theme.secondaryText)
+                                .accessibilityIdentifier("session-reading")
+                        }
                         RubyText(
                             item: item,
                             toneMismatchSyllables: correctedReading == mainReading ? mismatches : []
                         )
                         .accessibilityIdentifier("session-ruby")
-                        if flipLayout, !preferences.showPinyin, let mainReading {
-                            Text(marks(mainReading))
-                                .font(Theme.pinyinWord)
-                                .foregroundStyle(Theme.secondaryText)
-                                .accessibilityIdentifier("session-reading")
-                        }
-                        if !others.isEmpty {
-                            Text("Also \(others.map(\.pinyinMarks).joined(separator: " · "))")
-                                .font(Theme.caption)
-                                .foregroundStyle(Theme.secondaryText)
+                        AlternateReadings(item: item, excluding: correctedReading)
+                    }
+                    if !usesInlineAudio { Spacer(minLength: 0) }
+                    if mainReading != nil {
+                        if usesInlineAudio {
+                            inlineAudioButton
+                        } else {
+                            AudioButton(action: playPronunciation)
                         }
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if !standard.isEmpty {
-                    AudioButton {
-                        Task { await environment.audio.play(item) }
-                    }
-                }
             }
-            if let reading = standard.first, let playback = environment.audio.lastPlayback,
-               playback.key == (reading.audioKey ?? "") {
-                PlaybackMark(source: playback.source)
-            }
-            if let correctedReading, correctedReading != mainReading {
-                Text("Tone correction")
-                    .font(Theme.caption)
-                    .foregroundStyle(Theme.secondaryText)
-                RubyText(
-                    item: item, pronunciation: correctedReading, size: .row,
-                    toneMismatchSyllables: mismatches
-                )
-                .accessibilityIdentifier("session-corrected-ruby")
+            if !usesInlineAudio {
+                SessionPlaybackMark(item: item)
             }
         }
         .task(id: item.id) {
@@ -227,47 +256,119 @@ struct SessionPronunciation: View {
         }
     }
 
-    private func marks(_ reading: Pronunciation) -> String {
-        reading.pinyinMarks.isEmpty ? Pinyin.marks(reading.pinyin) : reading.pinyinMarks
+    private func characterHeader(_ reading: Pronunciation?, highlightsTone: Bool) -> some View {
+        let marks = reading.map { $0.pinyinMarks.isEmpty ? Pinyin.marks($0.pinyin) : $0.pinyinMarks } ?? ""
+        let tone = Pinyin.normalize(marks).tones.first.flatMap { $0 } ?? 5
+        let colour = preferences.toneColours ? Theme.tone(tone) : Theme.primaryText
+        return HStack(spacing: Theme.Space.lg) {
+            if flipLayout {
+                characterButton(marks)
+                    .accessibilityIdentifier("session-ruby")
+            } else {
+                characterButton(marks)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(item.text)
+                    .accessibilityValue(preferences.showPinyin ? marks : "")
+                    .accessibilityIdentifier("session-ruby")
+            }
+            if reading != nil {
+                HStack(spacing: Theme.Space.xs) {
+                    if preferences.showPinyin || flipLayout {
+                        Text(marks)
+                            .font(highlightsTone ? Theme.pinyinTitle.bold() : Theme.pinyinTitle)
+                            .foregroundStyle(highlightsTone ? Theme.error : colour)
+                            .underline(highlightsTone)
+                            .accessibilityIdentifier("session-reading")
+                    }
+                    inlineAudioButton
+                }
+            }
+        }
     }
 
-    private func flipCharacter(_ reading: Pronunciation, others: [Pronunciation]) -> some View {
-        let pinyin = marks(reading)
-        let tone = Pinyin.normalize(reading.pinyin).tones.first.flatMap { $0 } ?? 5
-        let ordinal = NumberFormatter.localizedString(from: NSNumber(value: tone), number: .ordinal)
-        let toneLabel = tone == 5 ? "Neutral tone" : "\(ordinal) tone"
-        let alternatives = others.map(\.pinyinMarks).joined(separator: " · ")
-        return Button { showsDetails = true } label: {
-            let glyph = Text(item.text).font(Theme.hanziTitle).fixedSize()
-            let reading = VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                Text(pinyin)
-                    .font(Theme.pinyinTitle.weight(.semibold))
-                    .foregroundStyle(preferences.toneColours ? Theme.tone(tone) : Theme.secondaryText)
-                Text(alternatives.isEmpty ? toneLabel : "\(toneLabel) · also \(alternatives)")
-                    .font(Theme.smallCaption)
-                    .foregroundStyle(Theme.secondaryText)
-                    // No ideal width: this line wraps, so only the glyph and the reading decide the layout.
-                    .frame(idealWidth: 0, maxWidth: .infinity, alignment: .leading)
-            }
-            .multilineTextAlignment(.leading)
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .lastTextBaseline, spacing: Theme.Space.lg) {
-                    glyph
-                    reading
-                }
-                VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                    glyph
-                    reading
-                }
-            }
-            .frame(minHeight: Theme.Size.touchTarget)
-            .contentShape(.rect)
+    private func characterButton(_ marks: String) -> some View {
+        Button { showsDetails = true } label: {
+            Text(item.text)
+                .font(Theme.hanziTitle)
+                .foregroundStyle(Theme.primaryText)
+                .frame(minWidth: Theme.Size.touchTarget, minHeight: Theme.Size.touchTarget)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(item.text), show details")
-        .accessibilityValue(pinyin)
-        .accessibilityIdentifier("session-ruby")
+        .accessibilityValue(flipLayout || preferences.showPinyin ? marks : "")
+        .accessibilityAddTraits(showsDetails ? .isSelected : [])
         .wordDetails(item: .card(item.id), isPresented: $showsDetails)
+    }
+
+    private var inlineAudioButton: some View {
+        // Leave one device pixel for accessibility frame rounding at fractional positions.
+        let target = Theme.Size.touchTarget + pixelLength
+        return Button(action: playPronunciation) {
+            Image(systemName: "speaker.wave.1")
+                .font(Theme.audioIcon)
+                .foregroundStyle(Theme.accent)
+                .frame(width: target, height: target)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Play pronunciation")
+    }
+
+    private func playPronunciation() {
+        Task { await environment.audio.play(item) }
+    }
+}
+
+private extension AnswerVerdict {
+    var toneCorrection: Pronunciation? {
+        toneMismatchSyllables.isEmpty ? nil : matchedPronunciation
+    }
+
+    func alternateToneCorrection(for item: Item) -> Pronunciation? {
+        guard let toneCorrection, toneCorrection != item.standardPronunciations.first else { return nil }
+        return toneCorrection
+    }
+}
+
+private struct SessionPlaybackMark: View {
+    let item: Item
+
+    @Environment(AppEnvironment.self) private var environment
+
+    var body: some View {
+        let mainReading = item.standardPronunciations.first
+        if let mainReading, let playback = environment.audio.lastPlayback,
+           playback.key == (mainReading.audioKey ?? "") {
+            PlaybackMark(source: playback.source)
+                .wholeCardRow()
+        }
+    }
+}
+
+private struct ToneCorrection: View {
+    let item: Item
+    let reading: Pronunciation
+    let mismatches: [Int]
+
+    var body: some View {
+        RubyText(item: item, pronunciation: reading, size: .row, toneMismatchSyllables: mismatches)
+            .accessibilityIdentifier("session-corrected-ruby")
+    }
+}
+
+private struct AlternateReadings: View {
+    let item: Item
+    let excluding: Pronunciation?
+
+    var body: some View {
+        let others = item.standardPronunciations.dropFirst().filter { $0 != excluding }
+        if !others.isEmpty {
+            Text("Also \(others.map(\.pinyinMarks).joined(separator: " · "))")
+                .font(Theme.caption)
+                .foregroundStyle(Theme.secondaryText)
+                .wholeCardRow()
+        }
     }
 }
 
@@ -294,6 +395,8 @@ struct SessionGlosses: View {
     let item: Item
     let displayLangs: [Lang]
     var flipLayout = false
+    var emphasizesMeaning = false
+    var verdict: AnswerVerdict? = nil
 
     var body: some View {
         let languages = orderedLanguages(displayLangs, available: Set(item.glosses.filter(\.isPrimary).map(\.lang)))
@@ -307,7 +410,7 @@ struct SessionGlosses: View {
         VStack(alignment: .leading, spacing: Theme.Space.xs) {
             if let primary = glosses.first {
                 Text(primary)
-                    .font(Theme.gloss)
+                    .font(emphasizesMeaning || flipLayout ? .largeTitle.weight(.semibold) : Theme.gloss)
                     .foregroundStyle(Theme.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
                     .wholeCardRow()
@@ -328,6 +431,18 @@ struct SessionGlosses: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .wholeCardRow()
                 }
+            }
+            if flipLayout || emphasizesMeaning {
+                SessionPlaybackMark(item: item)
+            }
+            if item.id.kind == .word, let verdict, let corrected = verdict.alternateToneCorrection(for: item) {
+                VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                    Text("Tone correction")
+                        .font(Theme.caption)
+                        .foregroundStyle(Theme.secondaryText)
+                    ToneCorrection(item: item, reading: corrected, mismatches: verdict.toneMismatchSyllables)
+                }
+                .wholeCardRow()
             }
             if item.id.kind == .word && !item.hasTranslations {
                 Text("English only")
@@ -365,6 +480,8 @@ struct SessionExamples: View {
     let item: Item
     let settings: UserSettings
     var flipLayout = false
+    var emphasizesMeaning = false
+    var verdict: AnswerVerdict? = nil
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.rubyPreferences) private var preferences
@@ -376,11 +493,15 @@ struct SessionExamples: View {
     var body: some View {
         let sentence = item.id.kind == .word && item.hasTranslations ? item.sentence : nil
         let examples = item.id.kind == .word ? [] : item.examples
-        if sentence != nil || !examples.isEmpty {
+        let showsAlternateReadings = item.id.kind == .character && (emphasizesMeaning || flipLayout)
+            && item.standardPronunciations.count > 1
+        if sentence != nil || !examples.isEmpty || showsAlternateReadings {
             VStack(alignment: .leading, spacing: Theme.Space.sm) {
                 if let sentence {
                     SentenceSection(word: item.id, sentence: sentence, settings: settings)
-                } else {
+                        // Keep the sentence visible as it scrolls past the grading bar.
+                        .environment(\.allowsPartialCardRows, true)
+                } else if !examples.isEmpty {
                     VStack(alignment: .leading, spacing: Theme.Space.ruby) {
                         heading("Common words")
                         ForEach(examples, id: \.word) { example in
@@ -389,7 +510,10 @@ struct SessionExamples: View {
                         }
                     }
                 }
-                if !flipLayout && preferences.showPinyin && preferences.toneColours {
+                if showsAlternateReadings {
+                    AlternateReadings(item: item, excluding: verdict?.toneCorrection)
+                }
+                if !flipLayout && preferences.showPinyin && preferences.toneColours && (sentence != nil || !examples.isEmpty) {
                     ToneColourKey()
                         .wholeCardRow()
                 }
@@ -415,7 +539,7 @@ struct SessionExamples: View {
 
     private func heading(_ title: String) -> some View {
         Text(title)
-            .font(Theme.caption.weight(.semibold))
+            .font((emphasizesMeaning || flipLayout ? Theme.smallCaption : Theme.caption).weight(.semibold))
             .textCase(.uppercase)
             .tracking(0.6)
             .foregroundStyle(Theme.secondaryText)
@@ -436,7 +560,11 @@ struct SessionExamples: View {
                 ExampleRowLayout(spacing: Theme.Space.lg, stackedSpacing: Theme.Space.xs) {
                     RubyText(units: units, size: .row, details: .example(example), detailsOpen: isOpen)
                         .accessibilityIdentifier("session-example-word")
-                    SessionExampleTranslations(values: example.gloss, displayLangs: settings.displayLangs)
+                    if emphasizesMeaning || flipLayout {
+                        secondaryTranslations(example.gloss)
+                    } else {
+                        SessionExampleTranslations(values: example.gloss, displayLangs: settings.displayLangs)
+                    }
                 }
                 Spacer(minLength: 0)
                 if let status = statuses[example.word] {
@@ -465,6 +593,24 @@ struct SessionExamples: View {
             }
         }
         .padding(.vertical, Theme.Space.xs)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("session-example-row-\(example.word)")
+        .wholeCardRow()
+    }
+
+    private func secondaryTranslations(_ values: [Lang: String]) -> some View {
+        var seen: Set<String> = []
+        let translations = orderedLanguages(settings.displayLangs, available: Set(values.keys))
+            .compactMap { values[$0] }
+            .filter { seen.insert($0).inserted }
+        return VStack(alignment: .leading, spacing: Theme.Space.ruby) {
+            ForEach(translations, id: \.self) { translation in
+                Text(translation)
+                    .font(Theme.caption)
+                    .foregroundStyle(Theme.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 

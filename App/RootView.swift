@@ -8,7 +8,13 @@ struct RootView: View {
 
     private struct StudyRequest: Identifiable {
         let kind: ItemKind
+        let newCards: Bool
         var id: ItemKind { kind }
+
+        init(kind: ItemKind, newCards: Bool = true) {
+            self.kind = kind
+            self.newCards = newCards
+        }
     }
 
     let environment: AppEnvironment
@@ -26,7 +32,7 @@ struct RootView: View {
                 .frame(width: 0, height: 0)
         }
         .fullScreenCover(item: $study, onDismiss: environment.studyDidDismiss) { request in
-            SessionView(kind: request.kind)
+            SessionView(kind: request.kind, newCards: request.newCards)
                 .environment(environment)
                 .rubyPreferences(from: environment.settings)
                 #if DEBUG
@@ -60,7 +66,9 @@ struct RootView: View {
     private var tabs: some View {
         TabView(selection: $section) {
             Tab("Today", systemImage: "clock", value: Section.today) {
-                TodayView(model: today) { study = StudyRequest(kind: $0) }
+                TodayView(model: today) { kind, newCards in
+                    study = StudyRequest(kind: kind, newCards: newCards)
+                }
             }
             Tab("Characters", systemImage: "square.grid.2x2", value: Section.characters) {
                 CharactersView()

@@ -22,6 +22,7 @@ public enum SessionScope: Sendable, Equatable {
 public struct Session: Sendable, Equatable {
     public let kind: ItemKind
     public let scope: SessionScope
+    public let newCards: Bool
 }
 
 public enum Step: Sendable, Equatable {
@@ -62,7 +63,7 @@ struct SessionCheckpoint: Codable {
         }
 
         let kind: Kind
-        let state: CardState
+        var state: CardState
         let shownAt: Date
         /// Set when the card comes back through a follow-up added after an Again rating. Optional so
         /// checkpoints saved before the flag existed still decode.

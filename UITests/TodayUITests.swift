@@ -16,15 +16,16 @@ final class TodayUITests: XCTestCase {
         app.launchArguments.removeLast()
 
         let progress = try persistentProgressStore()
-        let words = content.words(range: 1...100).prefix(2)
-        XCTAssertEqual(words.count, 2)
+        let words = content.words(range: 1...100).prefix(3)
+        XCTAssertEqual(words.count, 3)
+        let learningWord = try XCTUnwrap(words.last?.id)
         let characters = Set(words.flatMap { content.characterIDs(ofWord: $0.id) })
         let dueCharacter = try XCTUnwrap(characters.min(by: { $0.key < $1.key }))
         let reviewed = Date(timeIntervalSince1970: 1_765_800_000 - 86_400)
         for id in words.map(\.id) + Array(characters) {
             try await progress.save(state: CardState(
-                item: id, status: .review, stability: 3, difficulty: 5,
-                due: id.kind == .word || id == dueCharacter ? reviewed : .distantFuture,
+                item: id, status: id == learningWord ? .learning : .review, stability: 3, difficulty: 5,
+                due: (id.kind == .word && id != learningWord) || id == dueCharacter ? reviewed : .distantFuture,
                 lastReview: reviewed, reps: 1
             ))
         }
@@ -35,6 +36,44 @@ final class TodayUITests: XCTestCase {
             let id = "\(deck)-due"
             assertMetric(id, count, in: app)
             XCTAssertEqual(app.staticTexts["today-\(id)"].label, label)
+        }
+        attach("today-review-only", in: app)
+        let wordsReview = app.buttons["today-review-only-words"]
+        let charactersReview = app.buttons["today-review-only-characters"]
+        let tabBar = app.tabBars.firstMatch
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<4 where !wordsReview.isHittable || wordsReview.frame.maxY >= tabBar.frame.minY {
+            scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+                .press(forDuration: 0.05, thenDragTo: scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)))
+        }
+        XCTAssertLessThan(wordsReview.frame.maxY, tabBar.frame.minY)
+        XCTAssertTrue(charactersReview.isHittable)
+        XCTAssertGreaterThanOrEqual(charactersReview.frame.minY, scroll.frame.minY)
+        attach("today-review-only-decks", in: app)
+        for (deck, count) in [("characters", 1), ("words", 3)] {
+            let review = app.buttons["today-review-only-\(deck)"]
+            if !review.isHittable { app.scrollViews.firstMatch.swipeUp() }
+            XCTAssertTrue(review.isHittable)
+            XCTAssertTrue(review.isEnabled)
+            XCTAssertEqual(review.label, "Review only")
+            XCTAssertEqual(review.value as? String, count.formatted())
+            review.tap()
+
+            let skip = app.buttons["session-skip"]
+            XCTAssertTrue(skip.waitForExistence(timeout: 10))
+            XCTAssertFalse(app.buttons["Got it"].exists)
+            if deck == "characters" { attach("review-only-front", in: app) }
+            for _ in 0..<count {
+                XCTAssertTrue(skip.waitForExistence(timeout: 5))
+                skip.tap()
+                grade("Easy", in: app)
+            }
+            let done = app.buttons["Done"]
+            XCTAssertTrue(done.waitForExistence(timeout: 5))
+            XCTAssertEqual(app.staticTexts["session-summary-new"].value as? String, "0")
+            XCTAssertEqual(app.staticTexts["session-summary-reviewed"].value as? String, count.formatted())
+            if deck == "characters" { attach("review-only-complete", in: app) }
+            done.tap()
         }
     }
 
@@ -152,6 +191,9 @@ final class TodayUITests: XCTestCase {
         for deck in ["characters", "words"] {
             let count = app.staticTexts["today-\(deck)-learned"]
             XCTAssertEqual(count.label, "0 learned · 0 in progress")
+            let review = app.buttons["today-review-only-\(deck)"]
+            XCTAssertEqual(review.value as? String, "0")
+            XCTAssertFalse(review.isEnabled)
         }
         XCTAssertEqual(startCharacters.label, "Study characters")
         let order = [

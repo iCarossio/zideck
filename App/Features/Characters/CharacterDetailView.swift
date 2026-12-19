@@ -17,9 +17,10 @@ struct CharacterDetailView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            metadata
             Divider()
-            CardBackView(item: item, showsParts: true)
+            CardBackView(item: item, showsParts: true) {
+                metadata
+            }
             actions
         }
         // The whole page hosts word details, so a tap anywhere outside the panel closes it.
@@ -57,34 +58,13 @@ struct CharacterDetailView: View {
     }
 
     private var metadata: some View {
-        let dot = StatusDot(status: status)
-        return VStack(alignment: .leading, spacing: Theme.Space.xs) {
-            HStack(spacing: Theme.Space.md) {
-                Text("Rank \(item.rank.formatted())")
-                HStack(spacing: Theme.Space.xs + Theme.Space.ruby) {
-                    dot.accessibilityHidden(true)
-                    Text(dot.title)
-                }
-            }
-            Text("Next review: \(nextReview)")
-                .accessibilityIdentifier("character-next-review")
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Theme.Space.sm) {
+            Text("Rank \(item.rank.formatted())")
+            LearningStatus(state: state, now: environment.clock.now)
         }
         .font(Theme.caption)
         .foregroundStyle(Theme.secondaryText)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Theme.Space.xl)
-        .padding(.bottom, Theme.Space.md)
-    }
-
-    private var nextReview: String {
-        guard let state, state.status != .new else { return "Not scheduled" }
-        let now = environment.clock.now
-        guard state.due > now else { return "Due now" }
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .full
-        formatter.dateTimeStyle = .named
-        return formatter.localizedString(for: state.due, relativeTo: now)
     }
 
     private var actions: some View {

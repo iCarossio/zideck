@@ -15,7 +15,8 @@ struct FlipCardView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(spacing: 0) {
+        let flip = Motion.flip.resolve(reduceMotion: reduceMotion)
+        return VStack(spacing: 0) {
             if !isRevealed {
                 Label("No-keyboard mode · grade yourself", systemImage: "rectangle.portrait.and.arrow.right")
                     .font(Theme.smallCaption.weight(.semibold))
@@ -30,13 +31,13 @@ struct FlipCardView: View {
             ZStack {
                 if isRevealed {
                     raisedCard { back }
-                        .transition(faceTransition(from: -180))
+                        .transition(faceTransition(from: -180, motion: flip))
                 } else {
                     raisedCard { front }
-                        .transition(faceTransition(from: 180))
+                        .transition(faceTransition(from: 180, motion: flip))
                 }
             }
-            .animation(.easeInOut(duration: 0.35), value: isRevealed)
+            .animation(flip.animation, value: isRevealed)
             .padding(.vertical, Theme.Space.lg)
 
             if isRevealed { grading } else { frontActions }
@@ -156,7 +157,7 @@ struct FlipCardView: View {
             .background(highlighted ? Theme.accentFill : Theme.background, in: shape)
             .overlay { if !highlighted { shape.strokeBorder(Theme.line) } }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GradePressStyle())
         .accessibilityLabel(title)
         .accessibilityValue(interval)
     }
@@ -170,8 +171,8 @@ struct FlipCardView: View {
             .shadow(color: .black.opacity(0.08), radius: 12, y: 8)
     }
 
-    private func faceTransition(from angle: Double) -> AnyTransition {
-        if reduceMotion { return .opacity }
+    private func faceTransition(from angle: Double, motion: Motion.Resolved) -> AnyTransition {
+        guard motion.effect == .rotation else { return motion.transition }
         return .modifier(active: FlipRotation(angle: angle), identity: FlipRotation(angle: 0))
     }
 }

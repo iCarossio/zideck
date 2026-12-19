@@ -85,6 +85,14 @@ public struct ProgressStore: Sendable {
         migrator.registerMigration("v3") { db in
             try db.execute(sql: "CREATE INDEX review_log_reviewed_at ON review_log (reviewed_at)")
         }
+        migrator.registerMigration("v4") { db in
+            try db.execute(sql: """
+                CREATE TABLE review_only_checkpoint (
+                    item_kind TEXT NOT NULL PRIMARY KEY,
+                    payload BLOB NOT NULL
+                )
+                """)
+        }
         try migrator.migrate(database)
         self.database = database
         self.clock = clock
@@ -254,7 +262,7 @@ public struct ProgressStore: Sendable {
         try await database.read { db in try newCardsIntroduced(kind: kind, on: day, in: db) }
     }
 
-    func sessionProgress(kind: ItemKind, now: Date) throws -> SessionProgress {
+    func sessionProgress(kind: ItemKind, now: Date, newCards: Bool = true) throws -> SessionProgress {
         try database.read { db in
             let cards = try StoredCard.fetchAll(db, sql: """
                 SELECT * FROM card_state WHERE item_kind = ?
@@ -264,19 +272,20 @@ public struct ProgressStore: Sendable {
                 introducedCharacters: kind == .word ? Self.introducedCharacterIDs(in: db) : [],
                 introducedToday: newCardsIntroduced(kind: kind, on: now, in: db),
                 settings: Self.readSettings(db),
-                checkpoint: Self.sessionCheckpoint(kind: kind, in: db)
+                checkpoint: Self.sessionCheckpoint(kind: kind, newCards: newCards, in: db)
             )
         }
     }
 
     func saveSessionCheckpoint(
         kind: ItemKind,
+        newCards: Bool,
         replacing previous: Data?,
         with payload: Data,
         update: SessionCardUpdate? = nil
     ) throws {
         try database.write { db in
-            guard try Self.sessionCheckpoint(kind: kind, in: db) == previous else {
+            guard try Self.sessionCheckpoint(kind: kind, newCards: newCards, in: db) == previous else {
                 throw SessionEngineError.sessionChanged
             }
             if let update {
@@ -299,14 +308,20 @@ public struct ProgressStore: Sendable {
                 try update.log?.insert(db)
             }
             try db.execute(sql: """
-                INSERT INTO session_checkpoint (item_kind, payload) VALUES (?, ?)
+                INSERT INTO \(Self.checkpointTable(newCards: newCards)) (item_kind, payload) VALUES (?, ?)
                 ON CONFLICT (item_kind) DO UPDATE SET payload = excluded.payload
                 """, arguments: [kind, payload])
         }
     }
 
-    private static func sessionCheckpoint(kind: ItemKind, in db: Database) throws -> Data? {
-        try Data.fetchOne(db, sql: "SELECT payload FROM session_checkpoint WHERE item_kind = ?", arguments: [kind])
+    private static func checkpointTable(newCards: Bool) -> String {
+        newCards ? "session_checkpoint" : "review_only_checkpoint"
+    }
+
+    private static func sessionCheckpoint(kind: ItemKind, newCards: Bool, in db: Database) throws -> Data? {
+        try Data.fetchOne(db, sql: """
+            SELECT payload FROM \(checkpointTable(newCards: newCards)) WHERE item_kind = ?
+            """, arguments: [kind])
     }
 
     private static func introducedCharacterIDs(in db: Database) throws -> Set<ItemID> {
@@ -394,6 +409,7 @@ public struct ProgressStore: Sendable {
             if replacing {
                 try db.execute(sql: """
                     DELETE FROM session_checkpoint;
+                    DELETE FROM review_only_checkpoint;
                     DELETE FROM flag;
                     DELETE FROM review_log;
                     DELETE FROM card_state;

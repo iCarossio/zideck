@@ -62,7 +62,7 @@ final class CharactersUITests: XCTestCase {
         let ruby = app.descendants(matching: .any)["session-ruby"]
         XCTAssertEqual(ruby.label, "你")
         XCTAssertTrue(app.staticTexts["Rank 4"].exists)
-        XCTAssertTrue(app.staticTexts["character-next-review"].label.hasPrefix("Next review: in "))
+        XCTAssertEqual(app.staticTexts["next-review"].label, "Wed 14 Jan · in 30 days")
         XCTAssertFalse(app.buttons["I already know this"].exists)
         XCTAssertFalse(app.buttons["Continue"].exists)
         XCTAssertTrue(app.buttons["Flag this card"].isHittable)
@@ -175,13 +175,16 @@ final class CharactersUITests: XCTestCase {
     }
 
     func testDetailActionsSurviveRelaunch() throws {
-        let first = try XCTUnwrap(bundledDeck().characters(range: 1...1).first?.text)
+        let deck = try bundledDeck()
+        let row = try XCTUnwrap(deck.characters(range: 1...1).first)
+        let item = try XCTUnwrap(deck.item(row.id))
+        let first = item.text
         let app = launch(["-uiTestingPersistent", "-resetStore"])
         openCharacters(in: app)
         let firstCell = cell(first, app: app)
         XCTAssertTrue(firstCell.waitForExistence(timeout: 5))
         firstCell.tap()
-        XCTAssertTrue(app.staticTexts["Next review: Not scheduled"].waitForExistence(timeout: 5))
+        assertLearningStatus("New", progress: "Not studied yet.", next: nil, item: item, in: app)
         app.buttons["I already know this"].tap()
         XCTAssertTrue(app.buttons["First quiz queued"].waitForExistence(timeout: 5))
         app.buttons["Flag this card"].tap()
@@ -202,6 +205,34 @@ final class CharactersUITests: XCTestCase {
         XCTAssertTrue(quiz.waitForExistence(timeout: 5))
         XCTAssertEqual(quiz.label, first)
         XCTAssertFalse(reopened.buttons["Got it"].exists)
+    }
+
+    func testSeededLearningStatus() throws {
+        let deck = try bundledDeck()
+        let rows = deck.characters(range: 1...31)
+        let app = launch(["-seedProgress"])
+        openCharacters(in: app)
+
+        let cases: [(index: Int, filter: String, stage: String, progress: String, next: String?)] = [
+            (24, "Learning", "Reviewing", "Learned when you remember it for 21 days. Now: 5 days.",
+             "Sat 20 Dec · in 5 days"),
+            (20, "Learning", "Learning", "Learned when you remember it for 21 days. Now: 0 days.",
+             "Next: in 10 min"),
+            (27, "Learning", "Relearning", "Learned when you remember it for 21 days. Now: 2 days.",
+             "today"),
+            (0, "Learned", "Learned", "Learned. Memory: 30 days.", "Wed 14 Jan · in 30 days"),
+            (30, "New", "New", "Not studied yet.", nil),
+        ]
+        for scenario in cases {
+            let card = try XCTUnwrap(deck.item(rows[scenario.index].id))
+            filter(scenario.filter, app: app).tap()
+            let item = cell(card.text, app: app)
+            XCTAssertTrue(item.waitForExistence(timeout: 5))
+            item.tap()
+            assertLearningStatus(scenario.stage, progress: scenario.progress, next: scenario.next, item: card, in: app)
+            attach("character-\(scenario.stage.lowercased())", app: app)
+            app.buttons["Close details"].tap()
+        }
     }
 
     func testLongExampleWrapsInDetail() throws {
@@ -314,5 +345,40 @@ final class CharactersUITests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+}
+
+@MainActor
+func assertLearningStatus(
+    _ title: String, progress: String, next: String?, item: Item, in app: XCUIApplication,
+    file: StaticString = #filePath, line: UInt = #line
+) {
+    let stage = app.staticTexts["learning-stage"]
+    XCTAssertTrue(stage.waitForExistence(timeout: 5), file: file, line: line)
+    XCTAssertEqual(stage.label, title, file: file, line: line)
+    XCTAssertTrue(stage.isSelected, file: file, line: line)
+    XCTAssertEqual(app.staticTexts["learning-progress"].label, progress, file: file, line: line)
+    let scroll = app.scrollViews.firstMatch
+    let ruby = scroll.descendants(matching: .any)["session-ruby"]
+    let english = item.glosses.filter { $0.lang == .en && $0.isPrimary }.map(\.text).joined(separator: ", ")
+    let meaning = scroll.staticTexts[english].firstMatch
+    let rank = scroll.staticTexts["Rank \(item.rank.formatted())"]
+    let level = scroll.staticTexts.matching(NSPredicate(format: "label =[c] %@", "Learning level")).firstMatch
+    XCTAssertTrue(meaning.exists, file: file, line: line)
+    XCTAssertTrue(scroll.frame.contains(ruby.frame), file: file, line: line)
+    XCTAssertLessThanOrEqual(ruby.frame.maxY, meaning.frame.minY, file: file, line: line)
+    XCTAssertLessThanOrEqual(meaning.frame.maxY, rank.frame.minY, file: file, line: line)
+    XCTAssertLessThanOrEqual(rank.frame.maxY, level.frame.minY, file: file, line: line)
+    for label in ["New", "Learning", "Reviewing", "Learned"] {
+        let segment = scroll.staticTexts.matching(NSPredicate(format: "label == %@", label)).firstMatch
+        XCTAssertTrue(segment.exists, label, file: file, line: line)
+        XCTAssertEqual(segment.isSelected, label == title, label, file: file, line: line)
+        XCTAssertGreaterThanOrEqual(segment.frame.minY, level.frame.maxY, label, file: file, line: line)
+    }
+    let nextReview = app.staticTexts["next-review"]
+    if let next {
+        XCTAssertEqual(nextReview.label, next, file: file, line: line)
+    } else {
+        XCTAssertFalse(nextReview.exists, file: file, line: line)
     }
 }

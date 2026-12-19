@@ -1,9 +1,11 @@
 import HanziKit
 import SwiftUI
+import UIKit
 
 struct SessionView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(ReminderScheduler.self) private var reminder
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
     @State private var model: SessionViewModel
     @FocusState private var field: CardFrontView.Field?
@@ -11,68 +13,23 @@ struct SessionView: View {
     @State private var retry: (card: CardKey, isAfterMistake: Bool)?
 
     /// One showing of a quiz card. The reviewed count tells a repeat of the same card apart.
-    private struct CardKey: Equatable {
+    private struct CardKey: Hashable {
         let item: ItemID
         let reviewed: Int
     }
 
-    init(kind: ItemKind, scope: SessionScope = .all) {
-        _model = State(initialValue: SessionViewModel(kind: kind, scope: scope))
+    private enum Presentation: Hashable {
+        case loading, introduction(ItemID), card(CardKey), summary, failed
+    }
+
+    init(kind: ItemKind, scope: SessionScope = .all, newCards: Bool = true) {
+        _model = State(initialValue: SessionViewModel(kind: kind, scope: scope, newCards: newCards))
     }
 
     var body: some View {
-        @Bindable var model = model
         VStack(spacing: 0) {
             topBar
-            switch model.phase {
-            case .loading:
-                ProgressView("Opening session…")
-                    .frame(maxHeight: .infinity)
-            case let .introduction(item):
-                IntroductionView(item: item, settings: model.settings) {
-                    Task { await model.gotIt() }
-                }
-                .environment(\.autoplaysSessionPronunciation, model.typesAnswers)
-                .disabled(model.isBusy)
-            case let .front(item), let .flipped(item):
-                if model.typesAnswers {
-                    CardFrontView(
-                        item: item, status: model.status, pinyin: $model.pinyin, meaning: $model.meaning,
-                        canCheck: model.canCheck, check: { Task { await model.reveal() } },
-                        skip: { Task { await model.reveal(skipped: true) } }, field: $field
-                    )
-                    .disabled(model.isBusy)
-                } else {
-                    FlipCardView(
-                        item: item, status: model.status, settings: model.settings, isRevealed: model.isFlipped,
-                        intervals: model.intervals, reveal: { Task { await model.reveal() } },
-                        useTyping: model.useTyping, grade: { rating in Task { await model.commit(selfRating: rating) } }
-                    )
-                    .id(item.id)
-                    .disabled(model.isBusy)
-                }
-            case let .back(item, verdict):
-                CardBackView(item: item, settings: model.settings, review: .init(
-                    status: model.status, pinyin: model.pinyin, meaning: model.meaning, verdict: verdict, intervals: model.intervals,
-                    rating: $model.rating, flagged: model.flagged, overrideMeaning: model.overrideMeaning,
-                    flag: { Task { await model.flag() } }, commit: { Task { await model.commit() } }
-                ))
-                .disabled(model.isBusy)
-            case .complete:
-                endScreen
-            case .failed:
-                VStack(spacing: Theme.Space.lg) {
-                    Spacer()
-                    EmptyState(
-                        title: "Couldn’t load the session", message: "Try opening your cards again.",
-                        icon: "exclamationmark.triangle", tint: Theme.error
-                    )
-                    Spacer()
-                    PrimaryButton("Try Again") { Task { await model.load() } }
-                        .keyboardShortcut(.defaultAction)
-                }
-                .padding(Theme.Space.xl)
-            }
+            sessionContent
         }
         // The session card backs, typed and flipped, draw word details here.
         .wordDetailsHost()
@@ -101,6 +58,7 @@ struct SessionView: View {
             guard !Task.isCancelled, frontID != nil else { return }
             field = .pinyin
         }
+        .sensoryFeedback(.success, trigger: completedReviewSession) { _, completed in completed }
         .onChange(of: completedReviewSession) { _, completed in
             if completed { reminder.recordSessionCompletion(using: environment) }
         }
@@ -114,13 +72,97 @@ struct SessionView: View {
         }
     }
 
-    private var cardKey: CardKey? {
+    private var presentation: Presentation {
         switch model.phase {
+        case let .introduction(item): .introduction(item.id)
         case let .front(item), let .flipped(item), let .back(item, _):
-            CardKey(item: item.id, reviewed: model.progress?.reviewed ?? 0)
-        default:
-            nil
+            .card(CardKey(item: item.id, reviewed: model.progress?.reviewed ?? 0))
+        case .loading: .loading
+        case .complete: .summary
+        case .failed: .failed
         }
+    }
+
+    private var sessionContent: some View {
+        let arrival = Motion.cardArrival.resolve(reduceMotion: reduceMotion)
+        let exit = Motion.cardExit.resolve(reduceMotion: reduceMotion)
+        let summary = Motion.summary.resolve(reduceMotion: reduceMotion)
+        return ZStack {
+            switch presentation {
+            case .loading:
+                ProgressView("Opening session…")
+                    .frame(maxHeight: .infinity)
+                    .transition(.identity)
+            case .introduction, .card:
+                cardContent
+                    // Animate the card's position and opacity without animating its internal layout.
+                    .transaction { $0.animation = nil }
+                    .id(presentation)
+                    .transition(.asymmetric(insertion: arrival.transition, removal: exit.transition))
+                    .zIndex(1)
+            case .summary:
+                endScreen
+                    .transition(.asymmetric(insertion: summary.transition, removal: .identity))
+                    .zIndex(1)
+            case .failed:
+                VStack(spacing: Theme.Space.lg) {
+                    Spacer()
+                    EmptyState(
+                        title: "Couldn’t load the session", message: "Try opening your cards again.",
+                        icon: "exclamationmark.triangle", tint: Theme.error
+                    )
+                    Spacer()
+                    PrimaryButton("Try Again") { Task { await model.load() } }
+                        .keyboardShortcut(.defaultAction)
+                }
+                .padding(Theme.Space.xl)
+                .transition(.identity)
+            }
+        }
+        .animation(arrival.animation, value: presentation)
+    }
+
+    @ViewBuilder
+    private var cardContent: some View {
+        @Bindable var model = model
+        switch model.phase {
+        case let .introduction(item):
+            IntroductionView(item: item, settings: model.settings) {
+                Task { await model.gotIt() }
+            }
+            .environment(\.autoplaysSessionPronunciation, model.typesAnswers)
+            .disabled(model.isBusy)
+        case let .front(item), let .flipped(item):
+            if model.typesAnswers {
+                CardFrontView(
+                    item: item, status: model.status, pinyin: $model.pinyin, meaning: $model.meaning,
+                    canCheck: model.canCheck, check: { Task { await model.reveal() } },
+                    skip: { Task { await model.reveal(skipped: true) } }, field: $field
+                )
+                .disabled(model.isBusy)
+            } else {
+                FlipCardView(
+                    item: item, status: model.status, settings: model.settings, isRevealed: model.isFlipped,
+                    intervals: model.intervals, reveal: { Task { await model.reveal() } },
+                    useTyping: model.useTyping, grade: { rating in Task { await model.commit(selfRating: rating) } }
+                )
+                .disabled(model.isBusy)
+            }
+        case let .back(item, verdict):
+            CardBackView(item: item, settings: model.settings, review: .init(
+                status: model.status, pinyin: model.pinyin, meaning: model.meaning, verdict: verdict, intervals: model.intervals,
+                rating: $model.rating, flagged: model.flagged, overrideMeaning: model.overrideMeaning,
+                flag: { Task { await model.flag() } }, commit: { Task { await model.commit() } }
+            ))
+            .disabled(model.isBusy)
+        default:
+            EmptyView()
+        }
+    }
+
+    private var cardKey: CardKey? {
+        if case let .card(key) = presentation { return key }
+        return nil
     }
 
     private var showsPreviousMistake: Bool {
@@ -191,7 +233,8 @@ struct SessionView: View {
     }
 
     private func progressRow(done: Int, total: Int, fraction: Double, percent: String) -> some View {
-        HStack(spacing: Theme.Space.md) {
+        let motion = Motion.progress.resolve(reduceMotion: reduceMotion)
+        return HStack(spacing: Theme.Space.md) {
             Button { dismiss() } label: {
                 Image(systemName: "xmark")
                     .font(Theme.verdictIcon)
@@ -204,16 +247,22 @@ struct SessionView: View {
             .keyboardShortcut(.cancelAction)
 
             GeometryReader { geometry in
+                let fillWidth = geometry.size.width * fraction
                 ZStack(alignment: .leading) {
                     Capsule()
                         .fill(ground == Theme.surface ? Theme.line : Theme.surface)
                         .accessibilityElement(children: .ignore)
                         .accessibilityIdentifier("session-progress-track")
-                    Capsule()
-                        .fill(Theme.accentFill)
-                        .frame(width: geometry.size.width * fraction)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityIdentifier("session-progress-fill")
+                    ZStack(alignment: .leading) {
+                        ProgressFill(
+                            size: CGSize(width: fillWidth, height: geometry.size.height),
+                            animation: motion.effect == .width ? motion.animation : nil
+                        )
+                        .frame(width: fillWidth)
+                        .id(motion.effect == .crossfade ? fraction : nil)
+                        .transition(motion.transition)
+                    }
+                    .animation(motion.effect == .crossfade ? motion.animation : nil, value: fraction)
                 }
             }
             .frame(height: 6)
@@ -269,5 +318,39 @@ struct SessionView: View {
                 .gridColumnAlignment(.trailing)
                 .accessibilityHidden(true)
         }
+    }
+}
+
+private struct ProgressFill: UIViewRepresentable {
+    let size: CGSize
+    let animation: Animation?
+
+    func makeUIView(context: Context) -> FillView {
+        let view = FillView()
+        view.isAccessibilityElement = true
+        view.accessibilityIdentifier = "session-progress-fill"
+        view.capsule.backgroundColor = UIColor(Theme.accentFill)
+        view.capsule.frame.size = size
+        view.capsule.layer.cornerRadius = size.height / 2
+        view.addSubview(view.capsule)
+        return view
+    }
+
+    func updateUIView(_ view: FillView, context: Context) {
+        guard view.capsule.frame.size != size else { return }
+        // The accessible fill view has its final size while its visible capsule animates.
+        let resize = {
+            view.capsule.frame.size = size
+            view.capsule.layer.cornerRadius = size.height / 2
+        }
+        if let animation {
+            UIView.animate(animation, changes: resize)
+        } else {
+            resize()
+        }
+    }
+
+    final class FillView: UIView {
+        let capsule = UIView()
     }
 }

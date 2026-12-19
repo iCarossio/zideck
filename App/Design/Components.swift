@@ -66,13 +66,28 @@ struct GradeButton: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GradePressStyle())
         .accessibilityLabel(title)
         .accessibilityValue(interval ?? "")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private var shape: RoundedRectangle { .rect(cornerRadius: Theme.Radius.field) }
+}
+
+struct GradePressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        let press = Motion.gradePress.resolve(reduceMotion: reduceMotion)
+        let scale: CGFloat
+        if case let .scale(value) = press.effect { scale = value } else { scale = 1 }
+        return configuration.label
+            .scaleEffect(configuration.isPressed ? scale : 1)
+            .opacity(configuration.isPressed && press.effect == .crossfade ? 0.84 : 1)
+            .animation(press.animation, value: configuration.isPressed)
+            .sensoryFeedback(.selection, trigger: configuration.isPressed) { _, isPressed in isPressed }
+    }
 }
 
 /// A status mark for a stored card state; StatusMark draws it.

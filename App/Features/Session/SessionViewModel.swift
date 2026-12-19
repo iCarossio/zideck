@@ -17,6 +17,7 @@ final class SessionViewModel {
 
     private let kind: ItemKind
     private let scope: SessionScope
+    private let newCards: Bool
     private var environment: AppEnvironment?
     private var started = false
     private var prefersTyping = false
@@ -43,9 +44,10 @@ final class SessionViewModel {
         return false
     }
 
-    init(kind: ItemKind, scope: SessionScope) {
+    init(kind: ItemKind, scope: SessionScope, newCards: Bool = true) {
         self.kind = kind
         self.scope = scope
+        self.newCards = newCards
     }
 
     func open(using environment: AppEnvironment) async {
@@ -62,7 +64,7 @@ final class SessionViewModel {
         do {
             if !started {
                 settings = try await environment.progress.loadSettings()
-                try await environment.session.start(kind: kind, scope: scope)
+                try await environment.session.start(kind: kind, scope: scope, newCards: newCards)
                 started = true
             }
             try await advance(in: environment.session)

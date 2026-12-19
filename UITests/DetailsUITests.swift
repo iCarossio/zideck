@@ -113,6 +113,17 @@ final class DetailsUITests: XCTestCase {
             if let previous { XCTAssertFalse(button.frame.intersects(previous), token.text) }
             previous = button.frame
             try assertDetails(for: token, openedFrom: button, reading: readings[token.start], content: content, in: app)
+            if token.text == "谁" {
+                let item = try XCTUnwrap(token.itemID.flatMap { content.item($0) })
+                let reading = try XCTUnwrap(item.standardPronunciations.first { $0.pinyinMarks == readings[token.start] })
+                let key = try XCTUnwrap(reading.audioKey)
+                let playback = element("debug-audio-state", in: app)
+                let expected = "\(key)|file"
+                let autoplay = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", expected), object: playback)
+                XCTAssertEqual(XCTWaiter.wait(for: [autoplay], timeout: 5), .completed)
+                popover(in: app).buttons["Play word"].tap()
+                XCTAssertEqual(playback.value as? String, expected)
+            }
             closePopover(in: app)
         }
         XCTAssertFalse(ruby.buttons["？, show details"].exists)

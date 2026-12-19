@@ -21,8 +21,9 @@ final class TodayViewModel {
             return nil
         }
 
-        func canStart(_ kind: ItemKind) -> Bool {
+        func canStart(_ kind: ItemKind, newCards: Bool = true) -> Bool {
             let deck = summary(kind)
+            if !newCards { return deck.reviewOnly > 0 }
             return deck.hasResumableWork || deck.due > 0 || deck.newAvailable > 0
         }
 

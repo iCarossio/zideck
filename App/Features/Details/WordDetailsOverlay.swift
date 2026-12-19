@@ -8,6 +8,7 @@ struct WordDetailsRequest {
     let anchor: Anchor<CGRect>
     let subject: WordDetailsSubject
     let library: WordDetailsModel.Library?
+    let autoplay: WordDetailsAutoplay
     let close: () -> Void
 }
 
@@ -89,7 +90,8 @@ private struct WordDetailsLayer: View {
         let opensAbove = below < needed && below < above
         let room = max(0, min(WordDetailsPanel.maximumHeight, opensAbove ? above : below))
         let shape = RoundedRectangle(cornerRadius: WordDetailsPanel.cornerRadius)
-        return WordDetailsPopover(subject: request.subject, library: request.library, close: request.close)
+        return WordDetailsPopover(subject: request.subject, library: request.library, autoplay: request.autoplay, close: request.close)
+            .id(request.id)
             .background(Theme.surface, in: shape)
             .overlay(shape.strokeBorder(Theme.line, lineWidth: 1))
             .accessibilityAction(.escape, request.close)

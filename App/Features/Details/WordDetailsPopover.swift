@@ -1,31 +1,46 @@
 import HanziKit
 import SwiftUI
 
+/// Shared by the overlay and sheet for the lifetime of one open presentation.
+@MainActor
+final class WordDetailsAutoplay {
+    private var lastSubject: WordDetailsSubject?
+
+    func claim(_ subject: WordDetailsSubject) -> Bool {
+        guard lastSubject != subject else { return false }
+        lastSubject = subject
+        return true
+    }
+}
+
 struct WordDetailsPopover: View {
     let subject: WordDetailsSubject
     var library: WordDetailsModel.Library?
+    var playback: (any AudioPlaying)?
+    var autoplay: WordDetailsAutoplay?
     let close: () -> Void
 
     @Environment(AppEnvironment.self) private var environment: AppEnvironment?
     @AccessibilityFocusState private var headingFocused: Bool
-    @State private var model: WordDetailsModel?
+    @State private var loadedDetails: (model: WordDetailsModel, reading: Pronunciation?)?
     @State private var loadFailed = false
     @State private var audioUnavailable = false
+    @State private var localAutoplay = WordDetailsAutoplay()
     @State private var detailsHeight: CGFloat?
     @State private var viewportHeight: CGFloat = 0
     @State private var height: CGFloat = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.sm) {
-            if let model {
-                header(model)
+            if let loadedDetails {
+                header(loadedDetails.model, reading: loadedDetails.reading)
                 if audioUnavailable {
                     Text("Audio unavailable")
                         .font(Theme.caption)
                         .foregroundStyle(Theme.error)
                 }
                 ScrollView {
-                    details(model)
+                    details(loadedDetails.model)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
                 }
                 .frame(idealHeight: detailsHeight, maxHeight: detailsHeight)
@@ -45,12 +60,12 @@ struct WordDetailsPopover: View {
         .padding(Theme.Space.lg)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         // The height the details need with nothing scrolled away, whatever room they are given.
-        .preference(key: WordDetailsHeightKey.self, value: height - viewportHeight + (model == nil ? 0 : detailsHeight ?? 0))
+        .preference(key: WordDetailsHeightKey.self, value: height - viewportHeight + (loadedDetails == nil ? 0 : detailsHeight ?? 0))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Word details")
         .accessibilityIdentifier("word-details")
         .task(id: subject) {
-            model = nil
+            loadedDetails = nil
             loadFailed = false
             audioUnavailable = false
             detailsHeight = nil
@@ -59,9 +74,13 @@ struct WordDetailsPopover: View {
                 guard let source else { throw CocoaError(.fileNoSuchFile) }
                 let loaded = try await WordDetailsModel(subject: subject, library: source)
                 if !Task.isCancelled {
-                    model = loaded
+                    let reading = occurrenceReading(loaded, in: source) ?? loaded.reading
+                    loadedDetails = (model: loaded, reading: reading)
                     // VoiceOver moves into the details when they open.
                     headingFocused = true
+                    if let reading, (autoplay ?? localAutoplay).claim(subject) {
+                        await play(reading, text: loaded.text, through: playback ?? source.audio)
+                    }
                 }
             } catch {
                 if !Task.isCancelled { loadFailed = true }
@@ -75,15 +94,46 @@ struct WordDetailsPopover: View {
         }
     }
 
-    private func header(_ model: WordDetailsModel) -> some View {
+    private var player: (any AudioPlaying)? { playback ?? source?.audio }
+
+    private func occurrenceReading(_ model: WordDetailsModel, in source: WordDetailsModel.Library) -> Pronunciation? {
+        let id: ItemID
+        switch subject {
+        case let .card(item, syllables) where syllables != nil:
+            id = item
+        case let .example(word, _):
+            id = ItemID(kind: .word, key: word.word)
+        default:
+            return nil
+        }
+        guard let item = source.content.item(id), let resources = source.bundle.resourceURL else { return nil }
+        let library = AudioLibrary(root: resources.appendingPathComponent("Audio", isDirectory: true))
+        let displayed = Pinyin.normalize(model.syllables.joined(separator: " "))
+        return (item.standardPronunciations + item.variants(Set(Variety.allCases))).first { reading in
+            guard let key = reading.audioKey else { return false }
+            let candidate = Pinyin.normalize(reading.pinyin.isEmpty ? reading.pinyinMarks : reading.pinyin)
+            return candidate.base == displayed.base
+                && candidate.tones.map { $0 ?? 5 } == displayed.tones.map { $0 ?? 5 }
+                && library.url(for: key) != nil
+        }
+    }
+
+    private func play(_ reading: Pronunciation, text: String, through player: any AudioPlaying) async {
+        await player.play(reading, text: text)
+        if !Task.isCancelled, let audio = player as? AudioPlayer {
+            audioUnavailable = audio.lastPlayback == nil || audio.lastPlayback?.source == .missing
+        }
+    }
+
+    private func header(_ model: WordDetailsModel, reading: Pronunciation?) -> some View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .bottom, spacing: Theme.Space.sm) {
                 heading(model).fixedSize()
                 Spacer(minLength: 0)
-                actions(model).fixedSize()
+                actions(model, reading: reading).fixedSize()
             }
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                actions(model).frame(maxWidth: .infinity, alignment: .trailing)
+                actions(model, reading: reading).frame(maxWidth: .infinity, alignment: .trailing)
                 heading(model)
             }
         }
@@ -113,7 +163,7 @@ struct WordDetailsPopover: View {
         return pinyin
     }
 
-    private func actions(_ model: WordDetailsModel) -> some View {
+    private func actions(_ model: WordDetailsModel, reading: Pronunciation?) -> some View {
         HStack(spacing: Theme.Space.xs) {
             if let partOfSpeech = model.partOfSpeech {
                 Text(partOfSpeech)
@@ -123,12 +173,9 @@ struct WordDetailsPopover: View {
                     .padding(.vertical, Theme.Space.xs)
                     .background(Theme.surface, in: .rect(cornerRadius: 6))
             }
-            if let reading = model.reading, let audio = source?.audio {
+            if let reading, let player {
                 button("Play word", icon: "speaker.wave.1", fill: Theme.accentFill, tint: Theme.onAccent) {
-                    Task {
-                        await audio.play(reading, text: model.text)
-                        audioUnavailable = audio.lastPlayback == nil || audio.lastPlayback?.source == .missing
-                    }
+                    Task { await play(reading, text: model.text, through: player) }
                 }
             }
             closeButton
@@ -277,13 +324,17 @@ private struct WordDetailsPresentation: ViewModifier {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AccessibilityFocusState private var wordFocused: Bool
     @State private var id = UUID()
+    @State private var autoplay = WordDetailsAutoplay()
 
     func body(content: Content) -> some View {
         presented(content)
             .accessibilityFocused($wordFocused)
             // VoiceOver returns to the word when its details close.
             .onChange(of: isPresented) { wasPresented, presented in
-                if wasPresented && !presented { wordFocused = true }
+                if wasPresented && !presented {
+                    autoplay = WordDetailsAutoplay()
+                    wordFocused = true
+                }
             }
     }
 
@@ -292,7 +343,7 @@ private struct WordDetailsPresentation: ViewModifier {
         let binding = $isPresented
         if dynamicTypeSize >= .xxLarge {
             content.sheet(isPresented: $isPresented) {
-                WordDetailsPopover(subject: item, library: library) { binding.wrappedValue = false }
+                WordDetailsPopover(subject: item, library: library, autoplay: autoplay) { binding.wrappedValue = false }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .presentationBackground(Theme.background)
             }
@@ -300,7 +351,7 @@ private struct WordDetailsPresentation: ViewModifier {
             // The nearest `wordDetailsHost()` draws the panel next to the word.
             content.anchorPreference(key: WordDetailsRequestKey.self, value: .bounds) { anchor in
                 isPresented ? WordDetailsRequest(
-                    id: id, anchor: anchor, subject: item, library: library,
+                    id: id, anchor: anchor, subject: item, library: library, autoplay: autoplay,
                     close: { binding.wrappedValue = false }
                 ) : nil
             }

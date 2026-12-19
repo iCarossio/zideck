@@ -85,11 +85,9 @@ final class FinalQAUITests: XCTestCase {
         openTab("Words", in: reviewed)
         tap("words-filter-learning", in: reviewed)
         tap("word-\(word.text)", in: reviewed)
-        let nextReview = reviewed.staticTexts["word-next-review"]
+        let nextReview = reviewed.staticTexts["next-review"]
         XCTAssertTrue(nextReview.waitForExistence(timeout: 5))
-        XCTAssertTrue(nextReview.label.hasPrefix("Next review: "), nextReview.label)
-        XCTAssertNotEqual(nextReview.label, "Next review: Due now")
-        XCTAssertNotEqual(nextReview.label, "Next review: Not scheduled")
+        XCTAssertEqual(nextReview.label, "Tue 23 Dec · in 8 days")
     }
 
     private func launch(reset: Bool = true) -> XCUIApplication {

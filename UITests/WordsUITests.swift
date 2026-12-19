@@ -66,10 +66,48 @@ final class WordsUITests: XCTestCase {
         assertActivity("introduced=4;flags=1;overrides=1", app: reviewed)
         filter("Learning", app: reviewed).tap()
         openWord("是的", in: reviewed)
-        let nextReview = reviewed.staticTexts["word-next-review"].label
-        XCTAssertTrue(nextReview.hasPrefix("Next review: "), nextReview)
-        XCTAssertNotEqual(nextReview, "Next review: Due now")
-        XCTAssertNotEqual(nextReview, "Next review: Not scheduled")
+        XCTAssertEqual(reviewed.staticTexts["next-review"].label, "Tue 23 Dec · in 8 days")
+    }
+
+    func testSeededLearningStatus() async throws {
+        let deck = try bundledDeck()
+        let app = launch(["-uiTestingPersistent", "-resetStore"])
+        XCTAssertTrue(app.staticTexts["today-study"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-resetStore" }
+
+        let store = try persistentProgressStore()
+        let now = Date(timeIntervalSince1970: 1_765_800_000)
+        let words = ["我们", "什么", "一个"].map { ItemID(kind: .word, key: $0) }
+        let prerequisites = Set(words.flatMap { deck.characterIDs(ofWord: $0) })
+        for id in prerequisites {
+            try await store.save(state: CardState(item: id, status: .learning, lastReview: now))
+        }
+        try await store.save(state: CardState(
+            item: words[0], status: .review, stability: 6.9, difficulty: 5,
+            due: now.addingTimeInterval(5 * 86_400), lastReview: now, reps: 1
+        ))
+        try await store.save(state: CardState(
+            item: words[1], status: .learned, stability: 30.75, difficulty: 5,
+            due: now, lastReview: now.addingTimeInterval(-30 * 86_400), reps: 2
+        ))
+
+        app.launch()
+        openWords(in: app)
+        let cases: [(word: String, stage: String, progress: String, next: String?, capture: String)] = [
+            ("我们", "Reviewing", "Learned when you remember it for 21 days. Now: 6 days.",
+             "Sat 20 Dec · in 5 days", "reviewing"),
+            ("什么", "Learned", "Learned. Memory: 30 days.", "now", "learned"),
+            ("一个", "New", "Not studied yet.", nil, "new"),
+            ("知道", "New", "Not studied yet.", nil, "locked"),
+        ]
+        for scenario in cases {
+            let item = try XCTUnwrap(deck.item(ItemID(kind: .word, key: scenario.word)))
+            openWord(scenario.word, in: app)
+            assertLearningStatus(scenario.stage, progress: scenario.progress, next: scenario.next, item: item, in: app)
+            attach("word-\(scenario.capture)", app: app)
+            app.buttons["Close details"].tap()
+        }
     }
 
     func testSeededWordLayoutsAndSession() throws {
@@ -135,7 +173,7 @@ final class WordsUITests: XCTestCase {
         app.buttons["Close session"].tap()
         filter("Learning", app: app).tap()
         XCTAssertGreaterThan(try count("Learning", app: app), 0)
-        XCTAssertTrue(row(item.text, app: app).exists)
+        XCTAssertTrue(row(item.text, app: app).waitForExistence(timeout: 5))
     }
 
     func testSeededEnglishOnlyWord() throws {
@@ -252,6 +290,22 @@ final class WordsUITests: XCTestCase {
         let bundle = Bundle(for: WordsUITests.self)
         let url = try XCTUnwrap(bundle.url(forResource: "content", withExtension: "sqlite"))
         return try ContentStore(path: url.path)
+    }
+
+    private func persistentProgressStore() throws -> ProgressStore {
+        // On the simulator, the runner and app have sibling data containers.
+        let containers = URL(fileURLWithPath: NSHomeDirectory()).deletingLastPathComponent()
+        let directories = try FileManager.default.contentsOfDirectory(at: containers, includingPropertiesForKeys: nil)
+        let container = try XCTUnwrap(directories.first { directory in
+            let metadata = directory.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
+            guard let data = try? Data(contentsOf: metadata),
+                  let properties = try? PropertyListSerialization.propertyList(from: data, format: nil)
+                    as? [String: Any] else { return false }
+            return properties["MCMMetadataIdentifier"] as? String == "tech.escape.hanzi"
+        }, "Hanzi simulator data container")
+        let path = container.appendingPathComponent("Library/Application Support/Hanzi/UITesting/progress.sqlite").path
+        XCTAssertTrue(FileManager.default.fileExists(atPath: path), path)
+        return try ProgressStore(path: path)
     }
 
     private func launch(_ arguments: [String]) -> XCUIApplication {

@@ -94,6 +94,155 @@ final class SessionUITests: XCTestCase {
     }
 
     @MainActor
+    func testCardBackShowsMeaningBeforeCommonWords() async throws {
+        try await assertCharacterCardBack("的", opensWordPanel: true)
+    }
+
+    @MainActor
+    func testWrappedCardBackKeepsFirstCommonWordVisible() async throws {
+        for size in ["L", "XL"] {
+            try await assertCharacterCardBack("了", mistonedPinyin: "liao1", contentSize: size)
+        }
+    }
+
+    @MainActor
+    private func assertCharacterCardBack(
+        _ character: String, opensWordPanel: Bool = false, mistonedPinyin: String? = nil, contentSize: String? = nil
+    ) async throws {
+        continueAfterFailure = false
+        let (app, card, glosses) = try await launchCardBack(
+            for: ItemID(kind: .character, key: character), contentSize: contentSize
+        )
+        let study = app.buttons["today-start-characters"]
+        for typeAnswers in [false, true] {
+            XCTAssertTrue(study.waitForExistence(timeout: 10))
+            study.tap()
+            if typeAnswers {
+                let useTyping = app.buttons["Type the answer instead"]
+                XCTAssertTrue(useTyping.waitForExistence(timeout: 10))
+                useTyping.tap()
+            }
+            if typeAnswers, let mistonedPinyin {
+                answer(mistonedPinyin, glosses[1], app: app)
+                let correction = app.descendants(matching: .any)["session-corrected-ruby"]
+                XCTAssertTrue(correction.waitForExistence(timeout: 5))
+                XCTAssertEqual(correction.value as? String, "liǎo")
+            } else {
+                let reveal = app.buttons[typeAnswers ? "session-skip" : "Show answer"]
+                XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+                reveal.tap()
+            }
+
+            let audio = app.buttons["Play pronunciation"]
+            let hanzi = app.descendants(matching: .any)["session-ruby"]
+            let reading = app.staticTexts["session-reading"]
+            let primary = app.staticTexts[glosses[0]]
+            let secondary = app.staticTexts.matching(identifier: glosses[1]).firstMatch
+            let examples = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "Common words")).firstMatch
+            XCTAssertTrue(primary.waitForExistence(timeout: 5))
+            XCTAssertTrue(audio.isHittable)
+            XCTAssertGreaterThanOrEqual(audio.frame.width, 44)
+            XCTAssertGreaterThanOrEqual(audio.frame.height, 44)
+            XCTAssertTrue(reading.isHittable)
+            XCTAssertLessThanOrEqual(hanzi.frame.maxX, reading.frame.minX)
+            XCTAssertLessThanOrEqual(reading.frame.maxX, audio.frame.minX)
+            XCTAssertTrue(hanzi.frame.minY...hanzi.frame.maxY ~= reading.frame.midY)
+            XCTAssertEqual(reading.frame.midY, audio.frame.midY, accuracy: 1)
+            XCTAssertTrue(secondary.isHittable)
+            XCTAssertTrue(examples.exists)
+            XCTAssertLessThan(hanzi.frame.maxY, primary.frame.minY)
+            XCTAssertLessThan(primary.frame.minY, secondary.frame.minY)
+            XCTAssertLessThan(secondary.frame.minY, examples.frame.minY)
+            let example = try XCTUnwrap(card.examples.first)
+            let word = app.buttons["\(example.word), show details"]
+            XCTAssertTrue(word.isHittable)
+            let grading = typeAnswers ? app.buttons["Again"] : app.staticTexts["How well did you know it?"]
+            let scroll = app.scrollViews.firstMatch
+            let row = app.descendants(matching: .any)["session-example-row-\(example.word)"]
+            XCTAssertTrue(row.exists)
+            XCTAssertTrue(scroll.frame.contains(row.frame), "\(row.frame) must fit within \(scroll.frame)")
+            XCTAssertLessThanOrEqual(row.frame.maxY, grading.frame.minY)
+            if typeAnswers { XCTAssertTrue(row.buttons["Play \(example.word)"].isHittable) }
+            if !typeAnswers {
+                XCTAssertTrue(app.buttons["session-ruby"].isHittable)
+            }
+            let filename = typeAnswers ? "typed-card-back" : "flip-card-back"
+            let suffix = contentSize == "XL" ? "-wrapped-xl" : "-wrapped"
+            attach(opensWordPanel ? filename : filename + suffix, app: app)
+
+            if !typeAnswers && opensWordPanel {
+                word.tap()
+                XCTAssertTrue(app.descendants(matching: .any)["word-details-heading"].waitForExistence(timeout: 5))
+                attach("word-panel", app: app)
+                app.descendants(matching: .any)["word-details"].buttons["Close details"].tap()
+            }
+            if !opensWordPanel {
+                let last = try XCTUnwrap(card.examples.last)
+                scroll.swipeUp()
+                let lastWord = app.buttons["\(last.word), show details"]
+                XCTAssertTrue(lastWord.isHittable)
+                XCTAssertTrue(scroll.frame.contains(lastWord.frame))
+                XCTAssertTrue(grading.isHittable)
+            }
+            if !typeAnswers { app.buttons["Close session"].tap() }
+        }
+    }
+
+    @MainActor
+    func testWordCardBackShowsMeaningBeforeToneCorrection() async throws {
+        continueAfterFailure = false
+        let (app, card, glosses) = try await launchCardBack(for: ItemID(kind: .word, key: "一点"))
+        let study = app.buttons["today-start-words"]
+        for typeAnswers in [false, true] {
+            XCTAssertTrue(study.waitForExistence(timeout: 10))
+            study.tap()
+            let reveal = app.buttons[typeAnswers ? "Type the answer instead" : "Show answer"]
+            XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+            reveal.tap()
+            if typeAnswers { answer("yi1dianr5", "a bit", app: app) }
+
+            let ruby = app.descendants(matching: .any)["session-ruby"]
+            let primary = app.staticTexts[glosses[0]]
+            let secondary = app.staticTexts[glosses[1]]
+            XCTAssertTrue(primary.waitForExistence(timeout: 5))
+            XCTAssertEqual(ruby.label, card.text)
+            XCTAssertLessThan(ruby.frame.maxY, primary.frame.minY)
+            XCTAssertLessThan(primary.frame.maxY, secondary.frame.minY)
+            if typeAnswers {
+                let correction = app.descendants(matching: .any)["session-corrected-ruby"]
+                XCTAssertTrue(correction.isHittable)
+                XCTAssertLessThan(secondary.frame.maxY, correction.frame.minY)
+                assertGradesVisible(app)
+            }
+            attach(typeAnswers ? "typed-word-back" : "flip-word-back", app: app)
+            if !typeAnswers { app.buttons["Close session"].tap() }
+        }
+    }
+
+    @MainActor
+    private func launchCardBack(for id: ItemID, contentSize: String? = nil) async throws -> (XCUIApplication, Item, [String]) {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "content", withExtension: "sqlite"))
+        let content = try ContentStore(path: url.path)
+        let card = try XCTUnwrap(content.item(id))
+        let languages: [Lang] = [.fr, .en]
+        let glosses = languages.map { language in
+            card.glosses.filter { $0.lang == language && $0.isPrimary }.map(\.text).joined(separator: ", ")
+        }
+
+        let initial = launch(reset: true)
+        let store = try persistentProgressStore()
+        var settings = try await store.loadSettings()
+        settings.typeAnswers = false
+        settings.displayLangs = languages
+        settings.newCharactersPerDay = 0
+        try await store.save(settings: settings)
+        try await store.save(state: CardState(item: id, status: .review, stability: 2, difficulty: 5, reps: 2))
+        initial.terminate()
+
+        return (launch(reset: false, contentSize: contentSize), card, glosses)
+    }
+
+    @MainActor
     func testFlippedWordKeepsStatusAndHonoursShowPinyin() async throws {
         continueAfterFailure = false
         let initial = launch(reset: true)
@@ -129,7 +278,7 @@ final class SessionUITests: XCTestCase {
     }
 
     @MainActor
-    func testSessionProgressCountsFirstPasses() {
+    func testSessionProgressCountsFirstPassesAndFinalMisses() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
@@ -178,7 +327,7 @@ final class SessionUITests: XCTestCase {
                 grade.tap()
                 app.buttons["Continue"].tap()
 
-                let done = passes ? index : 0
+                let done = index
                 XCTAssertEqual(progress.label, "\(done) of \(total)")
                 XCTAssertEqual(progress.value as? String, "\(100 * done / total)% complete")
                 if done == 0 {
@@ -759,12 +908,15 @@ final class SessionUITests: XCTestCase {
     }
 
     @MainActor
-    private func launch(reset: Bool) -> XCUIApplication {
+    private func launch(reset: Bool, contentSize: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = [
             "-uiTesting", "-uiTestingPersistent", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ]
         if reset { app.launchArguments.append("-resetStore") }
+        if let contentSize {
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(contentSize)"]
+        }
         app.launch()
         XCTAssertTrue(app.staticTexts["today-characters-due"].waitForExistence(timeout: 10))
         return app
