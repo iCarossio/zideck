@@ -10,8 +10,8 @@ final class PlaceholderTests: XCTestCase {
     func testSessionMotionResolvesStandardAndReducedEffects() {
         let cases: [(Motion, Animation, Motion.Resolved.Effect)] = [
             (.gradePress, .easeOut(duration: 0.10), .scale(0.96)),
-            (.cardExit, .easeIn(duration: 0.18), .slide(CGSize(width: -24, height: 0))),
-            (.cardArrival, .smooth(duration: 0.35), .slide(CGSize(width: 24, height: 0))),
+            (.cardExit, .easeInOut(duration: 0.15), .crossfade),
+            (.cardArrival, .easeInOut(duration: 0.15), .crossfade),
             (.flip, .smooth(duration: 0.35), .rotation),
             (.progress, .easeInOut(duration: 0.25), .width),
             (.summary, .easeOut(duration: 0.30), .slide(CGSize(width: 0, height: 12))),

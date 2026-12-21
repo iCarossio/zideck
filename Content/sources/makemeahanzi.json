@@ -14,7 +14,7 @@
   "credit": "dictionary.txt by Shaunak Kishore, derived from Unihan and CJKlib.",
   "role": "Character decompositions, definitions and etymologies for deck and example characters. Content/parts.sqlite stores ordered leaves and their meanings in char_part(char, position, part, meaning) and the characters' own definitions in char_def(char, meaning). The raw dictionary stays in the tools cache.",
   "rebuild_command": "cd tools && uv run python -m hanzi_tools.parts",
-  "extraction_script": "https://github.com/iCarossio/hanzi/blob/main/tools/hanzi_tools/parts.py",
+  "extraction_script": "https://github.com/iCarossio/zideck/blob/main/tools/hanzi_tools/parts.py",
   "shipped": true,
   "non_commercial": false
 }

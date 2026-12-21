@@ -152,7 +152,7 @@ final class SettingsUITests: XCTestCase {
         let links = [
             ("Source", "github.com/skishore/makemeahanzi"),
             ("Licence", "gnu.org/licenses/lgpl-3.0.html"),
-            ("Extraction script", "github.com/iCarossio/hanzi/blob/main/tools/hanzi_tools/parts.py"),
+            ("Extraction script", "github.com/iCarossio/zideck/blob/main/tools/hanzi_tools/parts.py"),
         ]
         // Measure before opening Safari: returning to the app animates its window for a moment.
         for (title, _) in links {

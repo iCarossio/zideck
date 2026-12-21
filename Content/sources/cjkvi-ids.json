@@ -14,7 +14,7 @@
   "credit": "Copyright 2014–2017 CJKVI Database. Based on the CHISE IDS Database.",
   "role": "Fallback decompositions when Make Me a Hanzi has no usable breakdown. Content/parts.sqlite stores ordered leaves and their meanings in char_part(char, position, part, meaning) alongside each character's own definition in char_def(char, meaning). The raw IDS file stays in the tools cache.",
   "rebuild_command": "cd tools && uv run python -m hanzi_tools.parts",
-  "extraction_script": "https://github.com/iCarossio/hanzi/blob/main/tools/hanzi_tools/parts.py",
+  "extraction_script": "https://github.com/iCarossio/zideck/blob/main/tools/hanzi_tools/parts.py",
   "shipped": true,
   "non_commercial": false
 }

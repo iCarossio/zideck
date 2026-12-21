@@ -3,6 +3,9 @@ import SwiftUI
 enum Motion: CaseIterable {
     case gradePress, cardExit, cardArrival, flip, progress, summary
 
+    /// A fade with no movement: the Reduce Motion fallback, and the change from one card to the next.
+    static let crossfade = Resolved(animation: .easeInOut(duration: 0.15), effect: .crossfade)
+
     struct Resolved: Equatable {
         enum Effect: Equatable {
             case crossfade
@@ -23,14 +26,12 @@ enum Motion: CaseIterable {
     }
 
     func resolve(reduceMotion: Bool) -> Resolved {
-        if reduceMotion { return Resolved(animation: .easeInOut(duration: 0.15), effect: .crossfade) }
+        if reduceMotion { return Self.crossfade }
         return switch self {
         case .gradePress:
             Resolved(animation: .easeOut(duration: 0.10), effect: .scale(0.96))
-        case .cardExit:
-            Resolved(animation: .easeIn(duration: 0.18), effect: .slide(CGSize(width: -24, height: 0)))
-        case .cardArrival:
-            Resolved(animation: .smooth(duration: 0.35), effect: .slide(CGSize(width: 24, height: 0)))
+        case .cardExit, .cardArrival:
+            Self.crossfade
         case .flip:
             Resolved(animation: .smooth(duration: 0.35), effect: .rotation)
         case .progress:
