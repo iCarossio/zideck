@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import XCTest
 @testable import HanziKit
@@ -182,6 +183,118 @@ final class AudioTests: XCTestCase {
         }
     }
 
+    /// The chosen speaker plays only exact standard single syllables the pack covers. Neutral
+    /// tones, uncovered syllables, words and variants keep the bundled audio, as does every
+    /// reading once the voice is cleared or its recording does not start. Covered syllables wait
+    /// for a pending restoration of the saved speaker, and play nothing if cancelled meanwhile.
+    @MainActor
+    func testExtraVoicePlaysCoveredStandardSyllablesOnly() async throws {
+        let root = try makeAudioRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let pack = try ExtraVoicePack(contentsOf: makeVoicePack(in: root, recordings: [
+            ("FV1", "ni3"), ("MV1", "ni3"), ("FV1", "xing4"),
+        ]))
+        let backend = FakeAudioPlayback()
+        let player = AudioPlayer(library: AudioLibrary(root: root.appending(path: "bundle")),
+                                 allowSynthesis: false, backend: backend)
+        let bundled: [(Pronunciation, String)] = [
+            (ni, "syl/ni3"),
+            (Pronunciation(variety: .standard, position: 0, pinyin: "de5", pinyinMarks: "de", audioKey: "syl/de5"), "syl/de5"),
+            (Pronunciation(variety: .standard, position: 0, pinyin: "hao3", pinyinMarks: "hǎo", audioKey: "syl/hao3"), "syl/hao3"),
+            (pengyou, "word/朋友"),
+            (Pronunciation(variety: .taiwan, position: 0, pinyin: "xing4", pinyinMarks: "xìng", audioKey: "syl/xing4"), "syl/xing4"),
+            (Pronunciation(variety: .erhua, position: 0, pinyin: "ni3r", pinyinMarks: "nǐr", audioKey: "var/erhua/你"), "var/erhua/你"),
+        ]
+        for (_, key) in bundled {
+            _ = try addFile("bundle/\(key).m4a", to: root)
+        }
+
+        for (speaker, expected) in [("FV1", "voice/FV1/ni3"), ("MV1", "voice/MV1/ni3")] {
+            player.voice = ExtraVoice(pack: pack, speaker: speaker)
+            await player.play(ni, text: "你")
+            XCTAssertEqual(player.lastPlayback?.key, expected)
+            XCTAssertEqual(player.lastPlayback?.source, .file)
+            XCTAssertEqual(backend.files.last, pack.url(pinyin: "ni3", speaker: speaker))
+        }
+        // MV1 recorded no xing4; the Taiwan xing4 is never taken from the pack either.
+        for (pronunciation, key) in bundled.dropFirst() {
+            await player.play(pronunciation, text: "")
+            XCTAssertEqual(player.lastPlayback?.key, key, pronunciation.pinyin)
+            XCTAssertEqual(backend.files.last?.path(percentEncoded: false).hasSuffix("bundle/\(key).m4a"), true, key)
+        }
+        player.voice = ExtraVoice(pack: pack, speaker: "FV1")
+        await player.play(bundled[4].0, text: "")
+        XCTAssertEqual(player.lastPlayback?.key, "syl/xing4")
+
+        let packRecording = try XCTUnwrap(pack.url(pinyin: "ni3", speaker: "FV1"))
+        backend.refusedFiles = [packRecording]
+        await player.play(ni, text: "你")
+        XCTAssertEqual(player.lastPlayback?.key, "syl/ni3")
+        XCTAssertEqual(player.lastPlayback?.source, .file)
+        XCTAssertEqual(backend.files.suffix(2).map(\.lastPathComponent), ["ni3_FV1.mp3", "ni3.m4a"])
+        backend.refusedFiles = []
+
+        player.voice = nil
+        await player.play(ni, text: "你")
+        XCTAssertEqual(player.lastPlayback?.key, "syl/ni3")
+
+        // While the saved speaker is restored, a covered syllable waits for it; a word does not.
+        let (opened, open) = AsyncStream<Void>.makeStream()
+        player.restoreVoice {
+            for await _ in opened { break }
+            player.voice = ExtraVoice(pack: pack, speaker: "MV1")
+        }
+        let waiting = Task { await player.play(ni, text: "你") }
+        for _ in 0..<5 { await Task.yield() }
+        XCTAssertNil(player.lastPlayback)
+        await player.play(pengyou, text: "朋友")
+        XCTAssertEqual(player.lastPlayback?.key, "word/朋友")
+        let waitingAgain = Task { await player.play(ni, text: "你") }
+        for _ in 0..<5 { await Task.yield() }
+        open.yield()
+        await waiting.value
+        await waitingAgain.value
+        XCTAssertEqual(player.lastPlayback?.key, "voice/MV1/ni3")
+
+        // A request cancelled while it waits, as when a popover closes, plays nothing.
+        let (reopened, reopen) = AsyncStream<Void>.makeStream()
+        player.restoreVoice { for await _ in reopened { break } }
+        let played = backend.files.count
+        let dismissed = Task { await player.play(ni, text: "你") }
+        for _ in 0..<5 { await Task.yield() }
+        dismissed.cancel()
+        reopen.yield()
+        await dismissed.value
+        XCTAssertNil(player.lastPlayback)
+        XCTAssertEqual(backend.files.count, played)
+    }
+
+    /// A pack of silent MP3 recordings, one per speaker and syllable, that passes validation.
+    private func makeVoicePack(in root: URL, recordings: [(speaker: String, pinyin: String)]) throws -> URL {
+        let pack = root.appending(path: "pack", directoryHint: .isDirectory)
+        var entries: [[String: Any]] = []
+        for (speaker, pinyin) in recordings {
+            let path = "\(speaker)/\(pinyin)_\(speaker).mp3"
+            let label = Data(SHA256.hash(data: Data(path.utf8)))
+            let frame = Data([0xFF, 0xFB, 0x90, 0xC0]) + Data(repeating: 0, count: 17)
+                + Data((0..<13).flatMap { _ in label }.prefix(417 - 4 - 17))
+            let data = (0..<8).reduce(Data()) { data, _ in data + frame }
+            let file = try addFile(path, to: pack)
+            try data.write(to: file)
+            entries.append(["pinyin": pinyin, "speaker": speaker, "path": path, "bytes": data.count,
+                            "sha256": SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()])
+        }
+        let manifest: [String: Any] = [
+            "format": ExtraVoicePack.format, "version": ExtraVoicePack.version,
+            "source": "Synthetic test recordings", "attribution": "AudioTests",
+            "approved_by": "test", "approved_on": "2026-12-19",
+            "speakers": [["id": "FV1", "label": "Female 1"], ["id": "MV1", "label": "Male 1"]],
+            "recordings": entries,
+        ]
+        try JSONSerialization.data(withJSONObject: manifest).write(to: pack.appending(path: ExtraVoicePack.manifestName))
+        return pack
+    }
+
     private func makeAudioRoot() throws -> URL {
         let repo = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
@@ -203,6 +316,7 @@ final class AudioTests: XCTestCase {
 @MainActor
 private final class FakeAudioPlayback: AudioPlaybackBackend {
     var fileStarts = true
+    var refusedFiles: Set<URL> = []
     var speechStarts = true
     var onSpeak: (() async -> Void)?
     private(set) var files: [URL] = []
@@ -212,7 +326,7 @@ private final class FakeAudioPlayback: AudioPlaybackBackend {
 
     func playFile(at url: URL) -> Bool {
         files.append(url)
-        return fileStarts
+        return fileStarts && !refusedFiles.contains(url)
     }
 
     func speak(_ text: String) async -> Bool {

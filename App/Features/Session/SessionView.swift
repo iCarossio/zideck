@@ -42,6 +42,7 @@ struct SessionView: View {
         .background(ground.ignoresSafeArea())
         .foregroundStyle(Theme.primaryText)
         .interactiveDismissDisabled()
+        .onDisappear { model.close() }
         .task { await model.open(using: environment) }
         .task(id: cardKey) {
             guard let cardKey else { return }
@@ -143,14 +144,14 @@ struct SessionView: View {
             } else {
                 FlipCardView(
                     item: item, status: model.status, settings: model.settings, isRevealed: model.isFlipped,
-                    intervals: model.intervals, reveal: { Task { await model.reveal() } },
-                    useTyping: model.useTyping, grade: { rating in Task { await model.commit(selfRating: rating) } }
+                    reveal: { Task { await model.reveal() } },
+                    grade: { rating in Task { await model.commit(selfRating: rating) } }
                 )
                 .disabled(model.isBusy)
             }
         case let .back(item, verdict):
             CardBackView(item: item, settings: model.settings, review: .init(
-                status: model.status, pinyin: model.pinyin, meaning: model.meaning, verdict: verdict, intervals: model.intervals,
+                status: model.status, pinyin: model.pinyin, meaning: model.meaning, verdict: verdict,
                 rating: $model.rating, flagged: model.flagged, overrideMeaning: model.overrideMeaning,
                 flag: { Task { await model.flag() } }, commit: { Task { await model.commit() } }
             ))
@@ -197,7 +198,7 @@ struct SessionView: View {
         case .front: field == nil ? { field = .pinyin } : nil
         case .back: { Task { await model.commit() } }
         case .flipped: nil
-        case .complete: { dismiss() }
+        case .complete: closeSession
         case .failed: { Task { await model.load() } }
         }
     }
@@ -207,6 +208,11 @@ struct SessionView: View {
         return { rating in
             if !model.isBusy { model.rating = rating }
         }
+    }
+
+    private func closeSession() {
+        model.close()
+        dismiss()
     }
 
     private var topBar: some View {
@@ -235,7 +241,7 @@ struct SessionView: View {
     private func progressRow(done: Int, total: Int, fraction: Double, percent: String) -> some View {
         let motion = Motion.progress.resolve(reduceMotion: reduceMotion)
         return HStack(spacing: Theme.Space.md) {
-            Button { dismiss() } label: {
+            Button(action: closeSession) {
                 Image(systemName: "xmark")
                     .font(Theme.verdictIcon)
                     .foregroundStyle(Theme.secondaryText)
@@ -273,7 +279,33 @@ struct SessionView: View {
                 .monospacedDigit()
                 .accessibilityValue("\(percent) complete")
                 .accessibilityIdentifier("session-progress")
+
+            typingEntry
         }
+    }
+
+    /// Switches the flip front to typing for this card. Its place is kept on every session screen, so the
+    /// progress bar and the card never shift when it shows or hides.
+    @ViewBuilder
+    private var typingEntry: some View {
+        if model.offersTyping {
+            typingButton
+        } else {
+            typingButton.hidden()
+        }
+    }
+
+    private var typingButton: some View {
+        Button { model.useTyping() } label: {
+            Image(systemName: "keyboard")
+                .font(Theme.verdictIcon)
+                .foregroundStyle(Theme.secondaryText)
+                .frame(width: Theme.Size.touchTarget, height: Theme.Size.touchTarget)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Type the answer instead")
+        .accessibilityIdentifier("session-type-instead")
     }
 
     private var endScreen: some View {
@@ -300,7 +332,7 @@ struct SessionView: View {
                 }
                 .padding(.vertical, Theme.Space.xxl)
             }
-            PrimaryButton("Done") { dismiss() }
+            PrimaryButton("Done", action: closeSession)
                 .keyboardShortcut(.defaultAction)
                 .padding(.vertical, Theme.Space.md)
         }

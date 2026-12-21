@@ -58,7 +58,7 @@ targets:
     info:
       path: build/Hanzi-Info.plist
       properties:
-        CFBundleDisplayName: Hanzi
+        CFBundleDisplayName: Zideck
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)

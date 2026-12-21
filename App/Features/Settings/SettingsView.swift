@@ -22,6 +22,7 @@ struct SettingsView: View {
     @State private var showingConfirmation = false
     @State private var export: ProgressExport?
     @State private var notice: Notice?
+    @State private var openExamples: Set<String> = []
 
     var body: some View {
         NavigationStack {
@@ -65,7 +66,7 @@ struct SettingsView: View {
                 pendingImport = url
                 showingConfirmation = true
             case .failure:
-                notice = Notice(title: "Couldn’t open the file", message: "Choose a Hanzi progress backup in JSON format.")
+                notice = Notice(title: "Couldn’t open the file", message: "Choose a Zideck progress backup in JSON format.")
             }
         }
         .alert("Replace progress?", isPresented: $showingConfirmation, presenting: pendingImport) { url in
@@ -108,91 +109,99 @@ struct SettingsView: View {
         let settings = Binding(get: { environment.settings ?? saved }, set: save)
         return Form {
             Section {
-                toggle("Type answers", detail: Text("Off: no keyboard. Flip the card and grade yourself."),
-                       isOn: settings.typeAnswers, identifier: "settings-type-answers")
+                DailyLimitRow("Characters", spokenTitle: "New characters per day", value: settings.newCharactersPerDay,
+                              maximum: 50, identifier: "settings-character-limit")
+                    .settingsRow()
+                DailyLimitRow("Words", spokenTitle: "New words per day", value: settings.newWordsPerDay,
+                              maximum: 100, identifier: "settings-word-limit")
+                    .settingsRow()
             } header: {
-                compactHeader("Study")
+                SettingsHeader("Daily new cards")
             }
             Section {
-                toggle("Show pinyin", detail: Text("Pinyin above each character"),
-                       isOn: settings.showPinyin, identifier: "settings-show-pinyin")
-                toggle("Group words", detail: Text("Characters of one word sit together"),
-                       sample: Text(verbatim: "我\u{00A0}是\u{00A0}学生").foregroundStyle(Theme.primaryText),
-                       isOn: settings.groupWords, identifier: "settings-group-words")
-                toggle("Tone colours", detail: Text("Pinyin colour = tone"), sample: toneKey,
-                       isOn: settings.toneColours, identifier: "settings-tone-colours")
+                exampleRow("Type answers", identifier: "settings-type-answers",
+                           example: Text("Off: flip the card and grade yourself.")) {
+                    toggle("Type answers", isOn: settings.typeAnswers, identifier: "settings-type-answers")
+                }
             } header: {
-                compactHeader("Display")
+                SettingsHeader("Study")
             }
             Section {
+                Toggle("Show pinyin", isOn: settings.showPinyin)
+                    .frame(minHeight: Theme.Size.touchTarget)
+                    .accessibilityIdentifier("settings-show-pinyin")
+                    .settingsRow()
+                exampleRow("Group words", identifier: "settings-group-words",
+                           example: Text(verbatim: "我\u{00A0}是\u{00A0}学生").foregroundStyle(Theme.primaryText)) {
+                    toggle("Group words", isOn: settings.groupWords, identifier: "settings-group-words")
+                }
+                exampleRow("Tone colours", identifier: "settings-tone-colours", example: toneKey) {
+                    toggle("Tone colours", isOn: settings.toneColours, identifier: "settings-tone-colours")
+                }
                 NavigationLink {
                     DisplayLanguagesView(languages: settings.displayLangs)
                 } label: {
-                    LabeledContent("Languages", value: settings.wrappedValue.displayLangs.map(\.settingsName).joined(separator: ", "))
+                    LabeledContent("Meaning languages",
+                                   value: settings.wrappedValue.displayLangs.map(\.settingsName).joined(separator: ", "))
                         .frame(minHeight: Theme.Size.touchTarget)
                 }
                 .accessibilityIdentifier("settings-display-languages")
-                .listRowBackground(rowBackground)
+                .settingsRow()
             } header: {
-                compactHeader("Meaning languages")
-            }
-            Section {
-                DailyLimitRow("New characters per day", value: settings.newCharactersPerDay, maximum: 50,
-                              identifier: "settings-character-limit")
-                    .listRowBackground(rowBackground)
-                DailyLimitRow("New words per day", value: settings.newWordsPerDay, maximum: 100,
-                              identifier: "settings-word-limit")
-                    .listRowBackground(rowBackground)
-            } header: {
-                Text("Daily limits")
-            } footer: {
-                let counts = environment.content.counts
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: Theme.Space.xs) {
-                        Text(counts.characters + counts.wordCards, format: .number)
-                        Text("study cards available offline")
-                    }
-                    Text("\(counts.characters + counts.wordCards, format: .number) study cards available offline")
-                }
-                .foregroundStyle(Theme.secondaryText)
+                SettingsHeader("Display")
             }
             ReminderSection()
-            Section("Pronunciation") {
-                Text("Standard Putonghua is used for automatic playback and the main play button.")
-                    .font(Theme.caption)
-                    .foregroundStyle(Theme.secondaryText)
-                    .listRowBackground(rowBackground)
-                variant("Erhua 儿", detail: "Adds an r sound to the end of a word. 一点 becomes 一点儿.", variety: .erhua, settings: settings)
-                variant("Full tones", detail: "Uses a full tone on a normally neutral syllable. 朋友 péngyou becomes péngyǒu.", variety: .fullTone, settings: settings)
-                variant("Taiwan readings 台", detail: "Shows readings standard in Taiwan. 垃圾 lājī is lèsè in Taiwan.", variety: .taiwan, settings: settings)
-                variant("Southern accent 南", detail: "Uses z, c and s sounds for zh, ch and sh. 是 shì sounds like sì. Listening only.", variety: .southern, settings: settings)
+            Section {
+                exampleRow("Default", identifier: "settings-variant-default",
+                           example: Text("Plays automatically and when you tap a character.")) {
+                    Text("Putonghua")
+                        .foregroundStyle(Theme.secondaryText)
+                }
+                variant("Erhua 儿", example: "Adds an r sound at the end of a word. 一点 becomes 一点儿.",
+                        variety: .erhua, settings: settings)
+                variant("Full tones", example: "Neutral syllables get a full tone. 朋友 péngyou becomes péngyǒu.",
+                        variety: .fullTone, settings: settings)
+                variant("Taiwan readings 台", example: "Taiwan standard readings. 垃圾 lājī is lèsè.",
+                        variety: .taiwan, settings: settings)
+                variant("Southern accent 南", example: "z, c and s for zh, ch and sh. 是 shì sounds like sì. Listening only.",
+                        variety: .southern, settings: settings)
+            } header: {
+                SettingsHeader("Pronunciation")
             }
-            Section("Data") {
+            VoiceSection()
+            Section {
                 Button(action: prepareExport) {
                     Label("Export progress", systemImage: "square.and.arrow.up")
                         .frame(minHeight: Theme.Size.touchTarget)
                 }
-                .listRowBackground(rowBackground)
+                .settingsRow()
                 Button {
                     showingImporter = true
                 } label: {
                     Label("Import progress", systemImage: "square.and.arrow.down")
                         .frame(minHeight: Theme.Size.touchTarget)
                 }
-                .listRowBackground(rowBackground)
+                .settingsRow()
                 if countsFailed {
                     Button("Retry progress counts") { countsRetry += 1 }
                         .frame(minHeight: Theme.Size.touchTarget)
-                        .listRowBackground(rowBackground)
+                        .settingsRow()
                 } else if let counts {
                     LabeledContent("Reviews", value: counts.reviews.formatted())
-                        .listRowBackground(rowBackground)
+                        .frame(minHeight: Theme.Size.touchTarget)
+                        .accessibilityIdentifier("settings-review-count")
+                        .settingsRow()
                     LabeledContent("Flags", value: counts.flags.formatted())
-                        .listRowBackground(rowBackground)
+                        .frame(minHeight: Theme.Size.touchTarget)
+                        .accessibilityIdentifier("settings-flag-count")
+                        .settingsRow()
                 } else {
                     ProgressView("Loading counts…")
-                        .listRowBackground(rowBackground)
+                        .frame(minHeight: Theme.Size.touchTarget)
+                        .settingsRow()
                 }
+            } header: {
+                SettingsHeader("Data")
             }
             SettingsAboutSection(bundle: environment.bundle, meta: environment.content.meta, counts: environment.content.counts)
         }
@@ -201,21 +210,9 @@ struct SettingsView: View {
         .listSectionMargins(.horizontal, Theme.Space.lg)
         .listSectionSpacing(Theme.Space.xs)
         .environment(\.defaultMinListHeaderHeight, 0)
+        .environment(\.defaultMinListRowHeight, Theme.Size.touchTarget)
         .tint(Theme.accent)
         .disabled(busy)
-    }
-
-    private var rowBackground: Color {
-        colorScheme == .dark ? Theme.surface : Theme.background
-    }
-
-    private func compactHeader(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(Theme.smallCaption.weight(.semibold))
-            .textCase(.uppercase)
-            .tracking(0.6)
-            .foregroundStyle(Theme.secondaryText)
-            .padding(.leading, Theme.Space.lg)
     }
 
     /// The tone colour key: each tone number and syllable in its own colour, the neutral tone last.
@@ -230,32 +227,64 @@ struct SettingsView: View {
         Text(verbatim: text).fontWeight(.semibold).foregroundStyle(Theme.tone(tone))
     }
 
-    /// A switch with its title, a subtext, and an optional sample on a line of its own under the subtext.
-    private func toggle(
-        _ title: LocalizedStringKey, detail: Text, sample: Text? = nil, isOn: Binding<Bool>, identifier: String
+    /// A one-line row whose title shows or hides its example underneath. The trailing control stays
+    /// a separate element, so VoiceOver reaches the example and the switch one after the other.
+    private func exampleRow(
+        _ title: String, identifier: String, example: Text, @ViewBuilder trailing: () -> some View
     ) -> some View {
-        Toggle(isOn: isOn) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title)
-                VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                    detail
-                    sample
+        let shown = openExamples.contains(identifier)
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: Theme.Space.sm) {
+                Button {
+                    withAnimation(.snappy) {
+                        if shown { openExamples.remove(identifier) } else { openExamples.insert(identifier) }
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(title)
+                            .foregroundStyle(Theme.primaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Image(systemName: "chevron.down")
+                            .font(Theme.smallCaption.weight(.semibold))
+                            .foregroundStyle(Theme.secondaryText)
+                            .rotationEffect(.degrees(shown ? 180 : 0))
+                    }
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.touchTarget, alignment: .leading)
+                    .contentShape(.rect)
                 }
-                .font(Theme.detail)
-                .foregroundStyle(Theme.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
+                .buttonStyle(.borderless)
+                .accessibilityLabel("\(title) example")
+                .accessibilityValue(shown ? "Shown" : "Hidden")
+                .accessibilityHint(shown ? "Hides the example" : "Shows an example")
+                .accessibilityIdentifier("\(identifier)-example")
+                trailing()
+            }
+            if shown {
+                example
+                    .font(Theme.detail)
+                    .foregroundStyle(Theme.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, Theme.Space.md)
+                    .accessibilityIdentifier("\(identifier)-example-text")
             }
         }
-        .frame(minHeight: Theme.Size.touchTarget)
-        .listRowInsets(.init(top: 14, leading: Theme.Space.lg, bottom: 14, trailing: Theme.Space.lg))
-        .accessibilityLabel(Text(title))
-        .accessibilityHint(sample.map { detail + Text(verbatim: ", ") + $0 } ?? detail)
-        .accessibilityIdentifier(identifier)
-        .listRowBackground(rowBackground)
+        .settingsRow()
+    }
+
+    /// A switch without its visible label. The switch itself is shorter than 44 pt, so taps in the
+    /// 44 pt area around it flip it too, and VoiceOver reads that whole area as the switch.
+    private func toggle(_ title: String, isOn: Binding<Bool>, identifier: String) -> some View {
+        Toggle(title, isOn: isOn)
+            .labelsHidden()
+            .frame(minWidth: Theme.Size.touchTarget, minHeight: Theme.Size.touchTarget)
+            .contentShape(.rect)
+            .onTapGesture { isOn.wrappedValue.toggle() }
+            .accessibilityRepresentation { Toggle(title, isOn: isOn) }
+            .accessibilityIdentifier(identifier)
     }
 
     private func variant(
-        _ title: LocalizedStringKey, detail: LocalizedStringKey, variety: Variety, settings: Binding<UserSettings>
+        _ title: String, example: String, variety: Variety, settings: Binding<UserSettings>
     ) -> some View {
         let enabled = Binding(
             get: { settings.wrappedValue.enabledVarieties.contains(variety) },
@@ -269,7 +298,10 @@ struct SettingsView: View {
                 settings.wrappedValue = changed
             }
         )
-        return toggle(title, detail: Text(detail), isOn: enabled, identifier: "settings-variant-\(variety.rawValue)")
+        let identifier = "settings-variant-\(variety.rawValue)"
+        return exampleRow(title, identifier: identifier, example: Text(example)) {
+            toggle(title, isOn: enabled, identifier: identifier)
+        }
     }
 
     private func save(_ settings: UserSettings) {
@@ -286,7 +318,7 @@ struct SettingsView: View {
     }
 
     private func restore(_ url: URL) {
-        perform(failure: Notice(title: "Couldn’t import progress", message: "Use a valid Hanzi progress backup. Your progress is unchanged.")) {
+        perform(failure: Notice(title: "Couldn’t import progress", message: "Use a valid Zideck progress backup. Your progress is unchanged.")) {
             let data = try await Task.detached {
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
@@ -313,12 +345,14 @@ struct SettingsView: View {
 
 private struct DailyLimitRow: View {
     let title: String
+    let spokenTitle: String
     @Binding var value: Int
     let maximum: Int
     let identifier: String
 
-    init(_ title: String, value: Binding<Int>, maximum: Int, identifier: String) {
+    init(_ title: String, spokenTitle: String, value: Binding<Int>, maximum: Int, identifier: String) {
         self.title = title
+        self.spokenTitle = spokenTitle
         _value = value
         self.maximum = maximum
         self.identifier = identifier
@@ -334,7 +368,7 @@ private struct DailyLimitRow: View {
                     .disabled(value <= 0)
                 Text(value, format: .number)
                     .monospacedDigit()
-                    .accessibilityLabel(title)
+                    .accessibilityLabel(spokenTitle)
                     .accessibilityValue(value.formatted())
                     .accessibilityIdentifier(identifier)
                 step("Increase", symbol: "plus", by: 1)
@@ -342,7 +376,7 @@ private struct DailyLimitRow: View {
             }
             .background(Theme.background, in: .rect(cornerRadius: Theme.Radius.cell))
         }
-        .padding(.vertical, Theme.Space.xs)
+        .frame(minHeight: Theme.Size.touchTarget)
     }
 
     private func step(_ action: String, symbol: String, by amount: Int) -> some View {
@@ -355,7 +389,44 @@ private struct DailyLimitRow: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.borderless)
-        .accessibilityLabel("\(action) \(title.lowercased())")
+        .accessibilityLabel("\(action) \(spokenTitle.lowercased())")
+    }
+}
+
+/// The small uppercase caption above each group of Settings rows.
+struct SettingsHeader: View {
+    private let title: LocalizedStringKey
+
+    init(_ title: LocalizedStringKey) {
+        self.title = title
+    }
+
+    var body: some View {
+        Text(title)
+            .font(Theme.smallCaption.weight(.semibold))
+            .textCase(.uppercase)
+            .tracking(0.6)
+            .foregroundStyle(Theme.secondaryText)
+            .padding(.leading, Theme.Space.lg)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+extension View {
+    /// A compact Settings row: 44 pt controls with little padding around them, on a background that
+    /// contrasts with the screen (white on grey in light mode, raised in dark mode).
+    func settingsRow() -> some View {
+        modifier(SettingsRow())
+    }
+}
+
+private struct SettingsRow: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content
+            .listRowInsets(.init(top: Theme.Space.xs, leading: Theme.Space.lg, bottom: Theme.Space.xs, trailing: Theme.Space.lg))
+            .listRowBackground(colorScheme == .dark ? Theme.surface : Theme.background)
     }
 }
 
@@ -366,7 +437,7 @@ private struct ProgressExport: Identifiable {
     init(data: Data) throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: "Hanzi Backups", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        file = directory.appending(path: "Hanzi Progress.json")
+        file = directory.appending(path: "Zideck Progress.json")
         try data.write(to: file, options: .atomic)
     }
 }

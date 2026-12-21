@@ -8,9 +8,17 @@ H1 and H2 in `PLAN.md` are deferred. Both hold back `testflight-upload`.
 
 H1 is an App Store Connect API key for the Escape team, role App Manager: the key id, the issuer id, and the `.p8` file. Save the file as `~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8`. Export `ASC_KEY_ID` and `ASC_ISSUER_ID` in the shell that runs the script. The script reads the key from that path and passes the path to Apple's tools. It does not copy the key, echo it, or write it into a log.
 
-H2 is the bundle id on the Escape team, then the app record, then the owner's App Store Connect address. Register `tech.escape.hanzi` in Certificates, Identifiers & Profiles. Create the app record on the App Store Connect website with the name Hanzi and that bundle id. Set `ASC_OWNER_EMAIL` to Antoine's App Store Connect user. The script uses the address only to find that one user. It never prints, logs, or commits the address.
+H2 is the bundle id on the Escape team, then the app record, then the owner's App Store Connect address. H2 is done (D-46). `tech.escape.hanzi` is registered in Certificates, Identifiers & Profiles. The app record exists with Apple ID 6848185216 and that bundle id. Every release uses this record. Do not create another app record. Set `ASC_OWNER_EMAIL` to Antoine's App Store Connect user. The script uses the address only to find that one user. It never prints, logs, or commits the address.
 
-The order is fixed. Register the bundle id on the team first. Create the app record second (H2). Use the key third.
+Every release uses the existing app record, Apple ID 6848185216. Use the key (H1) with that record.
+
+## App name
+
+The owner approved **Zideck** as the app's public name. The build shows Zideck on the Home Screen (`CFBundleDisplayName` in `project.yml`), in reminders, and in the in-app text. The suggested backup filename is `Zideck Progress.json`. Import accepts any valid backup whatever its filename, including `Hanzi Progress.json` from earlier builds.
+
+The rename keeps everything that identifies the app and its data. The bundle id stays `tech.escape.hanzi` and the app record stays Apple ID 6848185216. The scheme, product name, module and on-disk paths stay `Hanzi`, so an update keeps the learner's progress and earlier backups.
+
+The existing app record (Apple ID 6848185216, bundle id `tech.escape.hanzi`) still has the store name "Hanzi – Learn Chinese". The approved listing name is Zideck. A public search of the App Store does not show whether Zideck is available as a listing name. The release owner checks that availability in this record's App Information on App Store Connect, then changes its name to Zideck. Do not create a new app record for the rename. Nothing in this repository writes to App Store Connect to rename the app.
 
 ## Can the API create an app record?
 
@@ -18,7 +26,7 @@ No. Apple's App Store Connect API page for Apps says: "Don't use this API to cre
 
 https://developer.apple.com/documentation/appstoreconnectapi/apps
 
-Create the record on the website: https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app
+No app record needs to be created. The release uses the existing record, Apple ID 6848185216, bundle id `tech.escape.hanzi`.
 
 ## Version and build number
 

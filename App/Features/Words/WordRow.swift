@@ -3,7 +3,6 @@ import SwiftUI
 
 struct WordRow: View {
     let entry: ItemListViewModel.Entry
-    let locked: Bool
     let settings: UserSettings
     let open: () -> Void
 
@@ -32,12 +31,6 @@ struct WordRow: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .opacity(locked ? 0.9 : 1)
-                if locked {
-                    Image(systemName: "lock.fill")
-                        .font(Theme.smallCaption)
-                        .foregroundStyle(Theme.secondaryText)
-                }
                 StatusMark(kind: kind)
                     .accessibilityHidden(true)
             }
@@ -61,7 +54,7 @@ struct WordRow: View {
         VStack(alignment: .leading, spacing: Theme.Space.ruby) {
             Text(gloss)
                 .font(Theme.detail)
-                .foregroundStyle(locked ? Theme.secondaryText : Theme.primaryText)
+                .foregroundStyle(Theme.primaryText)
                 .fixedSize(horizontal: false, vertical: true)
             if englishOnly {
                 Text("English only")
@@ -73,7 +66,6 @@ struct WordRow: View {
 
     private func accessibilityStatus(_ kind: StatusKind) -> String {
         var parts = ["Rank \(entry.row.rank.formatted())", kind.title]
-        if locked { parts.append("Locked") }
         if englishOnly { parts.append("English only") }
         return parts.joined(separator: ", ")
     }

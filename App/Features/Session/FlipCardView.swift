@@ -6,84 +6,101 @@ struct FlipCardView: View {
     let status: StatusKind
     let settings: UserSettings
     let isRevealed: Bool
-    let intervals: [Rating: String]
     let reveal: () -> Void
-    let useTyping: () -> Void
     let grade: (Rating) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    /// One card for both faces. The front lays out the answer's rows and the grades with the answer kept
+    /// out of sight, so the headword and the card frame stay where they are when the answer appears.
     var body: some View {
         let flip = Motion.flip.resolve(reduceMotion: reduceMotion)
         return VStack(spacing: 0) {
-            if !isRevealed {
-                Label("No-keyboard mode · grade yourself", systemImage: "rectangle.portrait.and.arrow.right")
-                    .font(Theme.smallCaption.weight(.semibold))
-                    .foregroundStyle(Theme.secondaryText)
-                    .padding(.horizontal, Theme.Space.md)
-                    .padding(.vertical, Theme.Space.xs)
-                    .background(Theme.background, in: .capsule)
-                    .overlay { Capsule().strokeBorder(Theme.line) }
-                    .padding(.top, Theme.Space.sm)
-            }
+            raisedCard { face(flip) }
+                .padding(.vertical, Theme.Space.lg)
 
-            ZStack {
-                if isRevealed {
-                    raisedCard { back }
-                        .transition(faceTransition(from: -180, motion: flip))
-                } else {
-                    raisedCard { front }
-                        .transition(faceTransition(from: 180, motion: flip))
-                }
+            if isRevealed {
+                grading
+            } else {
+                // The grades' room, kept empty, unannounced and untappable until the answer shows.
+                grading.hidden()
             }
-            .animation(flip.animation, value: isRevealed)
-            .padding(.vertical, Theme.Space.lg)
-
-            if isRevealed { grading } else { frontActions }
         }
         .padding(.horizontal, Theme.Space.xl)
         .padding(.bottom, Theme.Space.sm)
-    }
-
-    private var front: some View {
-        GeometryReader { geometry in
-            ScrollView {
-                VStack(spacing: Theme.Space.lg) {
-                    statusLabel
-
-                    Text(item.text)
-                        .font(item.id.kind == .character ? Theme.hanziHero : Theme.hanziWord)
-                        .accessibilityIdentifier("session-prompt")
-
-                    Text("Say the pinyin and the meaning in your head, then flip the card.")
-                        .font(Theme.detail)
-                        .foregroundStyle(Theme.secondaryText)
-                        .frame(maxWidth: 240)
-                }
-                .multilineTextAlignment(.center)
-                .padding(Theme.Space.xl)
-                .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+        // Until the answer shows, the card and everything under it down to the bottom edge flip on a tap,
+        // the place where a grade will appear included. The header above stays separate.
+        .contentShape(.rect)
+        .gesture(TapGesture().onEnded { reveal() }, including: isRevealed ? .subviews : .all)
+        .overlay(alignment: .bottom) {
+            if !isRevealed {
+                // The strip under the content, over the home indicator. Swipes stay with the system.
+                Color.clear
+                    .frame(maxWidth: .infinity, maxHeight: 0)
+                    .ignoresSafeArea(.container, edges: .bottom)
+                    .contentShape(.rect)
+                    .onTapGesture(perform: reveal)
+                    .accessibilityHidden(true)
             }
-            .scrollBounceBehavior(.basedOnSize)
         }
     }
 
-    private var back: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Space.lg) {
+    private func face(_ flip: Motion.Resolved) -> some View {
+        CardScrollView {
+            VStack(spacing: Theme.Space.lg) {
                 statusLabel
-                SessionPronunciation(item: item, flipLayout: true)
-                SessionGlosses(item: item, displayLangs: settings.displayLangs, flipLayout: true)
-                SessionExamples(item: item, settings: settings, flipLayout: true)
-                VariantButtons(item: item, enabledVarieties: settings.enabledVarieties)
+                    .wholeCardRow()
+                SessionPronunciation(item: item, flipLayout: true, revealsAnswer: isRevealed)
+                    .wholeCardRow()
+                if isRevealed {
+                    Group {
+                        SessionGlosses(item: item, displayLangs: settings.displayLangs, flipLayout: true)
+                        VariantButtons(item: item, enabledVarieties: settings.enabledVarieties)
+                            .wholeCardRow()
+                        SessionExamples(item: item, settings: settings, flipLayout: true)
+                    }
+                    .transition(flip.transition)
+                } else {
+                    frontHint
+                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity)
             .padding(Theme.Space.xl)
+            .animation(flip.animation, value: isRevealed)
             .environment(\.autoplaysSessionPronunciation, false)
-            .environment(\.showsWordDetails, true)
+            .environment(\.showsWordDetails, isRevealed)
+            // Like the typed answer, a row the card's edge would cut waits until it can be shown whole.
+            .environment(\.keepsWholeCardRows, true)
         }
         .scrollBounceBehavior(.basedOnSize)
+    }
+
+    /// The empty lines of the main translation and the next language, then the hint where Common words sits.
+    private var frontHint: some View {
+        VStack(spacing: Theme.Space.lg) {
+            if item.id.kind == .character {
+                VStack(spacing: Theme.Space.xs) {
+                    Text(verbatim: " ").font(.largeTitle.weight(.semibold))
+                    Text(verbatim: " ").font(Theme.detail)
+                }
+                .hidden()
+                .accessibilityHidden(true)
+            }
+            Button(action: reveal) {
+                Text("Tap to flip")
+                    .font(Theme.detail.weight(.medium))
+                    .foregroundStyle(Theme.secondaryText)
+                    .padding(.horizontal, Theme.Space.md)
+                    .frame(minWidth: Theme.Size.touchTarget, minHeight: Theme.Size.touchTarget)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Show answer")
+            .accessibilityInputLabels(["Show answer", "Tap to flip"])
+            .accessibilityIdentifier("session-reveal")
+        }
+        .transition(.identity)
     }
 
     /// Both faces show the status stored before this card is graded.
@@ -99,67 +116,13 @@ struct FlipCardView: View {
         .accessibilityIdentifier("session-status")
     }
 
-    private var frontActions: some View {
-        VStack(spacing: Theme.Space.sm) {
-            Button(action: reveal) {
-                Label("Show answer", systemImage: "arrow.triangle.2.circlepath")
-                    .font(Theme.button)
-                    .foregroundStyle(Theme.onAccent)
-                    .padding(.vertical, Theme.Space.sm)
-                    .frame(maxWidth: .infinity, minHeight: 60)
-                    .background(Theme.accentFill, in: .rect(cornerRadius: 18))
-            }
-            .buttonStyle(.plain)
-
-            Button(action: useTyping) {
-                Text("Type the answer instead")
-                    .font(Theme.detail.weight(.medium))
-                    .foregroundStyle(Theme.accent)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.touchTarget)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
     private var grading: some View {
-        VStack(spacing: Theme.Space.sm) {
-            Text("How well did you know it?")
-                .font(Theme.detail.weight(.semibold))
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-            let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Space.sm), count: typeSize >= .xxLarge ? 2 : 4)
-            LazyVGrid(columns: columns, spacing: Theme.Space.sm) {
-                gradeButton(.again, title: "Didn't know", prefix: "again · ")
-                gradeButton(.hard, title: "Hard")
-                gradeButton(.good, title: "Knew it", prefix: "good · ")
-                gradeButton(.easy, title: "Easy")
+        let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Space.sm), count: typeSize >= .xxLarge ? 2 : 4)
+        return LazyVGrid(columns: columns, spacing: Theme.Space.sm) {
+            ForEach(Rating.allCases, id: \.self) { rating in
+                GradeButton(rating: rating) { grade(rating) }
             }
         }
-    }
-
-    private func gradeButton(_ rating: Rating, title: String, prefix: String = "") -> some View {
-        let highlighted = rating == .good
-        let interval = intervals[rating] ?? ""
-        let shape = RoundedRectangle(cornerRadius: Theme.Radius.field)
-        return Button { grade(rating) } label: {
-            VStack(spacing: Theme.Space.ruby) {
-                Text(title)
-                    .font(Theme.smallCaption.weight(.semibold))
-                Text(prefix + interval)
-                    .font(Theme.interval)
-                    .foregroundStyle(highlighted ? Theme.onAccent : Theme.secondaryText)
-            }
-            .multilineTextAlignment(.center)
-            .foregroundStyle(highlighted ? Theme.onAccent : Theme.primaryText)
-            .padding(.vertical, Theme.Space.sm)
-            .frame(maxWidth: .infinity, minHeight: 64)
-            .background(highlighted ? Theme.accentFill : Theme.background, in: shape)
-            .overlay { if !highlighted { shape.strokeBorder(Theme.line) } }
-        }
-        .buttonStyle(GradePressStyle())
-        .accessibilityLabel(title)
-        .accessibilityValue(interval)
     }
 
     private func raisedCard<Content: View>(@ViewBuilder content: () -> Content) -> some View {
@@ -169,25 +132,5 @@ struct FlipCardView: View {
             .background(Theme.background, in: shape)
             .clipShape(shape)
             .shadow(color: .black.opacity(0.08), radius: 12, y: 8)
-    }
-
-    private func faceTransition(from angle: Double, motion: Motion.Resolved) -> AnyTransition {
-        guard motion.effect == .rotation else { return motion.transition }
-        return .modifier(active: FlipRotation(angle: angle), identity: FlipRotation(angle: 0))
-    }
-}
-
-private nonisolated struct FlipRotation: ViewModifier, Animatable {
-    var angle: Double
-    var animatableData: Double {
-        get { angle }
-        set { angle = newValue }
-    }
-
-    func body(content: Content) -> some View {
-        content
-            .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0))
-            // Each face is visible only while its front faces the viewer.
-            .opacity(abs(angle) < 90 ? 1 : 0)
     }
 }

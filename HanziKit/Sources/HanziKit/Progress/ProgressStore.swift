@@ -11,7 +11,7 @@ public struct ProgressStore: Sendable {
     private static let schemaVersion = 1
     private let database: DatabaseQueue
     private let clock: any Clock
-    private let calendar: Calendar
+    let calendar: Calendar
 
     public init(clock: any Clock = SystemClock(), calendar: Calendar = .autoupdatingCurrent) throws {
         try self.init(database: DatabaseQueue(), clock: clock, calendar: calendar)
@@ -93,10 +93,27 @@ public struct ProgressStore: Sendable {
                 )
                 """)
         }
+        migrator.registerMigration("v5") { db in
+            try db.execute(sql: "CREATE INDEX review_log_item_history ON review_log (item_kind, item_key, reviewed_at, id)")
+        }
         try migrator.migrate(database)
         self.database = database
         self.clock = clock
         self.calendar = calendar
+    }
+
+    func ratingHistory(for item: ItemID) throws -> [CalendarReviews.PastRating] {
+        try database.read { db in
+            try Row.fetchAll(db, sql: """
+                SELECT reviewed_at, rating FROM review_log
+                WHERE item_kind = ? AND item_key = ? ORDER BY reviewed_at, id
+                """, arguments: [item.kind, item.key]).map { row in
+                    CalendarReviews.PastRating(
+                        reviewedAt: Date(timeIntervalSinceReferenceDate: try row.decode(forColumn: "reviewed_at")),
+                        rating: try row.decode(forColumn: "rating")
+                    )
+                }
+        }
     }
 
     /// Opens the application's durable, backup-eligible progress database.
@@ -269,7 +286,6 @@ public struct ProgressStore: Sendable {
                 """, arguments: [kind])
             return try SessionProgress(
                 states: Dictionary(uniqueKeysWithValues: cards.map { ($0.state.item, $0.state) }),
-                introducedCharacters: kind == .word ? Self.introducedCharacterIDs(in: db) : [],
                 introducedToday: newCardsIntroduced(kind: kind, on: now, in: db),
                 settings: Self.readSettings(db),
                 checkpoint: Self.sessionCheckpoint(kind: kind, newCards: newCards, in: db)
@@ -347,6 +363,14 @@ public struct ProgressStore: Sendable {
             try db.execute(sql: """
                 INSERT INTO flag (item_kind, item_key, created_at, reason) VALUES (?, ?, ?, ?)
                 """, arguments: [item.kind.rawValue, item.key, createdAt, reason])
+        }
+    }
+
+    public func isFlagged(_ item: ItemID) async throws -> Bool {
+        try await database.read { db in
+            try Bool.fetchOne(db, sql: """
+                SELECT EXISTS (SELECT 1 FROM flag WHERE item_kind = ? AND item_key = ?)
+                """, arguments: [item.kind.rawValue, item.key]) ?? false
         }
     }
 

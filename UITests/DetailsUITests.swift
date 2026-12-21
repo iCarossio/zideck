@@ -200,6 +200,11 @@ final class DetailsUITests: XCTestCase {
         XCTAssertTrue(panel.waitForNonExistence(timeout: 5))
         XCTAssertTrue(characterButton.exists)
         XCTAssertFalse(characterButton.isSelected)
+        // Session answers keep the common words collapsed until asked.
+        let commonWords = app.buttons["session-common-words"]
+        XCTAssertEqual(commonWords.value as? String, "Collapsed")
+        commonWords.tap()
+        XCTAssertEqual(commonWords.value as? String, "Expanded")
         XCTAssertEqual(element("session-example-status-\(example.word)", in: app).label, "New")
         XCTAssertEqual(open(app.buttons["\(example.word), show details"], in: app).label, example.word)
         attach("common-word-popover", app: app)
@@ -255,7 +260,7 @@ final class DetailsUITests: XCTestCase {
         XCTAssertTrue(character.waitForExistence(timeout: 10))
         character.tap()
         app.buttons["I already know this"].tap()
-        XCTAssertTrue(app.buttons["First quiz queued"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["First quiz queued"].waitForExistence(timeout: 5))
         app.buttons["Close details"].tap()
 
         openTab("Today", in: app)
@@ -274,6 +279,7 @@ final class DetailsUITests: XCTestCase {
         XCTAssertTrue((ruby.value as? String ?? "").isEmpty)
         XCTAssertGreaterThanOrEqual(button.frame.width, 44)
         XCTAssertGreaterThanOrEqual(button.frame.height, 44)
+        let plays = app.playCount
         button.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.1)).tap()
 
         let heading = element("word-details-heading", in: app)
@@ -282,8 +288,69 @@ final class DetailsUITests: XCTestCase {
         XCTAssertEqual(heading.value as? String, "yāo")
         XCTAssertTrue(button.isSelected)
         XCTAssertFalse(popover(in: app).frame.intersects(button.frame))
+        let playback = element("debug-audio-state", in: app)
+        app.assertPlayCount(plays + 1)
+        XCTAssertEqual(playback.value as? String, "syl/yao1|file")
+        popover(in: app).buttons["Play word"].tap()
+        app.assertPlayCount(plays + 2)
+        XCTAssertEqual(playback.value as? String, "syl/yao1|file")
         attach("tone-correction-popover", app: app)
         closePopover(in: app)
+    }
+
+    /// The character on a session answer plays once and opens its details next to it, with the other
+    /// readings and the parts; at XXL the details open as a sheet instead. Long meanings stay inside them.
+    func testSessionCharacterOpensPopoverOrSheetAtXXL() throws {
+        let content = try bundledContent()
+        let character = try XCTUnwrap(content.characters(range: 1...1).first.flatMap { content.item($0.id) })
+        let key = try XCTUnwrap(character.standardPronunciations.first?.audioKey)
+        let others = character.standardPronunciations.dropFirst().map(\.pinyinMarks)
+        XCTAssertFalse(others.isEmpty)
+        for size in ["L", "XXL"] {
+            let app = launchApp(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(size)"])
+            openTab("Today", in: app)
+            app.buttons["today-start-characters"].tap()
+            let gotIt = app.buttons["Got it"]
+            XCTAssertTrue(gotIt.waitForExistence(timeout: 10))
+            while gotIt.exists { gotIt.tap() }
+            let skip = app.buttons["session-skip"]
+            XCTAssertTrue(skip.waitForExistence(timeout: 5))
+            skip.tap()
+            let glyph = app.buttons["\(character.text), show details"]
+            XCTAssertTrue(glyph.waitForExistence(timeout: 5))
+            let anchor = glyph.frame
+            let plays = app.playCount
+            let heading = open(glyph, in: app)
+            XCTAssertEqual(heading.label, character.text)
+            let playback = element("debug-audio-state", in: app)
+            let played = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "\(key)|file"), object: playback)
+            XCTAssertEqual(XCTWaiter.wait(for: [played], timeout: 5), .completed)
+            // One play per open, popover or sheet; replay plays the same key once more.
+            app.assertPlayCount(plays + 1)
+            let panel = popover(in: app)
+            let alternates = element("word-details-alternates", in: app)
+            XCTAssertTrue(alternates.exists)
+            for reading in others { XCTAssertTrue(alternates.label.contains(reading), reading) }
+            XCTAssertTrue(element("word-details-status-\(character.text)", in: app).exists)
+            XCTAssertTrue(panel.buttons["Play word"].isHittable)
+            panel.buttons["Play word"].tap()
+            app.assertPlayCount(plays + 2)
+            XCTAssertEqual(playback.value as? String, "\(key)|file")
+            let scroll = app.scrollViews["word-details-scroll"]
+            XCTAssertTrue(app.frame.contains(scroll.frame), "\(scroll.frame) must fit within \(app.frame)")
+            if size == "XXL" {
+                // The sheet covers the card; its close button sits above where the character was.
+                XCTAssertLessThan(panel.buttons["Close details"].frame.minY, anchor.minY)
+            } else {
+                // The anchored panel leaves the character visible.
+                XCTAssertFalse(panel.frame.intersects(anchor))
+            }
+            attach("session-character-details-\(size.lowercased())", app: app)
+            closePopover(in: app)
+            app.assertPlayCount(plays + 2)
+            XCTAssertTrue(app.buttons["Continue"].isHittable)
+            app.terminate()
+        }
     }
 
     func testSentenceWordUsesSheetAtXXL() {
@@ -308,8 +375,10 @@ final class DetailsUITests: XCTestCase {
             + arguments
         app.launch()
         let details = app.buttons["Details"]
-        XCTAssertTrue(details.waitForExistence(timeout: 10))
-        details.tap()
+        XCTAssertTrue(details.wait(for: \.isHittable, toEqual: true, timeout: 10))
+        // Match the gallery's segment taps and avoid XCTest's automatic hit-point calculation.
+        details.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap()
+        XCTAssertTrue(details.isSelected)
         return app
     }
 

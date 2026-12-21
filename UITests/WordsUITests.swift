@@ -3,70 +3,92 @@ import XCTest
 
 @MainActor
 final class WordsUITests: XCTestCase {
-    func testFreshLockDropsAndDetailActionsSurviveRelaunch() throws {
+    func testWordsNeedNoCharactersAndDetailActionsSurviveRelaunch() async throws {
         let deck = try bundledDeck()
+        let word = try XCTUnwrap(deck.item(ItemID(kind: .word, key: "机会")))
         let app = launch(["-uiTestingPersistent", "-resetStore"])
         openWords(in: app)
-        let initiallyLocked = try count("Locked", app: app)
-        XCTAssertEqual(initiallyLocked, deck.counts.wordCards)
-        XCTAssertGreaterThan(initiallyLocked, 0)
-        XCTAssertEqual(try count("New", app: app), 0)
-
-        app.buttons["Study words"].tap()
-        XCTAssertTrue(app.staticTexts["Nothing due"].waitForExistence(timeout: 10))
-        app.buttons["Done"].tap()
-
-        app.tabBars.firstMatch.buttons["Characters"].tap()
-        app.buttons["Study characters"].tap()
-        let gotIt = app.buttons["Got it"]
-        for _ in 0..<2 {
-            XCTAssertTrue(gotIt.waitForExistence(timeout: 5))
-            gotIt.tap()
-        }
-        let introduced = element("session-ruby", app: app)
-        XCTAssertTrue(introduced.waitForExistence(timeout: 5))
-        XCTAssertEqual(introduced.label, "是")
-        app.buttons["Close session"].tap()
-
-        openWords(in: app)
-        let fewerLocked = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "value != %@", initiallyLocked.formatted()), object: filter("Locked", app: app)
-        )
-        XCTAssertEqual(XCTWaiter.wait(for: [fewerLocked], timeout: 10), .completed)
-        XCTAssertLessThan(try count("Locked", app: app), initiallyLocked)
-        XCTAssertGreaterThan(try count("New", app: app), 0)
+        XCTAssertEqual(try count("New", app: app), deck.counts.wordCards)
+        assertActivity("introduced=0;flags=0;overrides=0", app: app)
 
         filter("New", app: app).tap()
-        openWord("是的", in: app)
+        search("jihui", in: app)
+        openWord(word.text, in: app)
+        assertParts(["机": "New", "会": "New"], app: app)
         app.buttons["I already know this"].tap()
-        XCTAssertTrue(app.buttons["First quiz queued"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["First quiz queued"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["I already know this"].exists)
         app.buttons["Flag this card"].tap()
         XCTAssertTrue(app.buttons["Flagged"].waitForExistence(timeout: 5))
+        attach("new-characters-detail", app: app)
         app.terminate()
 
+        // The queued quiz starts while both component characters are still new.
         let reopened = launch(["-uiTestingPersistent"])
         openWords(in: reopened)
-        assertActivity("introduced=3;flags=1;overrides=0", app: reopened)
+        assertActivity("introduced=0;flags=1;overrides=0", app: reopened)
+        XCTAssertEqual(try count("New", app: reopened), deck.counts.wordCards)
+        search("jihui", in: reopened)
+        openWord(word.text, in: reopened)
+        XCTAssertTrue(reopened.staticTexts["First quiz queued"].waitForExistence(timeout: 5))
+        XCTAssertFalse(reopened.buttons["I already know this"].exists)
+        XCTAssertTrue(reopened.buttons["Flagged"].exists)
+        XCTAssertFalse(reopened.buttons["Flagged"].isEnabled)
+        reopened.buttons["Close details"].tap()
         reopened.buttons["Study words"].tap()
         let prompt = reopened.buttons["session-prompt"]
         XCTAssertTrue(prompt.waitForExistence(timeout: 5))
-        XCTAssertEqual(prompt.label, "是的")
-        answer("shide", "xylophone", app: reopened)
+        XCTAssertEqual(prompt.label, word.text)
+        XCTAssertFalse(reopened.buttons["Got it"].exists)
+        answer("jihui", "xylophone", app: reopened)
         let override = reopened.buttons["I was right"]
         XCTAssertTrue(override.waitForExistence(timeout: 5))
         override.tap()
         assertCorrect("meaning", app: reopened)
         reopened.buttons["Easy"].tap()
         reopened.buttons["Continue"].tap()
-        assertActivity("introduced=4;flags=1;overrides=1", app: reopened)
+        // The session moves on to introduce the next new word, which counts as introduced too.
+        XCTAssertTrue(reopened.buttons["Got it"].waitForExistence(timeout: 5))
+        assertActivity("introduced=2;flags=1;overrides=1", app: reopened)
         reopened.terminate()
 
         let reviewed = launch(["-uiTestingPersistent"])
         openWords(in: reviewed)
-        assertActivity("introduced=4;flags=1;overrides=1", app: reviewed)
+        assertActivity("introduced=2;flags=1;overrides=1", app: reviewed)
+        XCTAssertEqual(try count("New", app: reviewed), deck.counts.wordCards - 2)
         filter("Learning", app: reviewed).tap()
-        openWord("是的", in: reviewed)
-        XCTAssertEqual(reviewed.staticTexts["next-review"].label, "Tue 23 Dec · in 8 days")
+        search("jihui", in: reviewed)
+        openWord(word.text, in: reviewed)
+        XCTAssertEqual(reviewed.staticTexts["next-review"].label, "Mon 22 Dec · in 7 days")
+        assertParts(["机": "New", "会": "New"], app: reviewed)
+        reviewed.terminate()
+
+        // Restore a backup in which only 机 is learned. Learning a component character changes
+        // its marker in the word breakdown, not the word's availability or its known quiz.
+        let now = Date(timeIntervalSince1970: 1_765_800_000)
+        let source = try ProgressStore(clock: TestClock(now: now))
+        try await source.save(state: CardState(
+            item: ItemID(kind: .character, key: "机"), status: .learned, stability: 30.75, difficulty: 5,
+            due: now, lastReview: now.addingTimeInterval(-30 * 86_400), reps: 2
+        ))
+        try await persistentProgressStore().replaceProgress(with: source.exportJSON())
+        let restored = launch(["-uiTestingPersistent"])
+        openWords(in: restored)
+        assertActivity("introduced=1;flags=0;overrides=0", app: restored)
+        XCTAssertEqual(try count("New", app: restored), deck.counts.wordCards)
+        filter("New", app: restored).tap()
+        search("jihui", in: restored)
+        openWord(word.text, in: restored)
+        assertParts(["机": "Learned", "会": "New"], app: restored)
+        attach("learned-character-detail", app: restored)
+        restored.buttons["I already know this"].tap()
+        XCTAssertTrue(restored.staticTexts["First quiz queued"].waitForExistence(timeout: 5))
+        restored.buttons["Close details"].tap()
+        restored.buttons["Study words"].tap()
+        let restoredPrompt = restored.buttons["session-prompt"]
+        XCTAssertTrue(restoredPrompt.waitForExistence(timeout: 5))
+        XCTAssertEqual(restoredPrompt.label, word.text)
+        XCTAssertFalse(restored.buttons["Got it"].exists)
     }
 
     func testSeededLearningStatus() async throws {
@@ -79,8 +101,8 @@ final class WordsUITests: XCTestCase {
         let store = try persistentProgressStore()
         let now = Date(timeIntervalSince1970: 1_765_800_000)
         let words = ["我们", "什么", "一个"].map { ItemID(kind: .word, key: $0) }
-        let prerequisites = Set(words.flatMap { deck.characterIDs(ofWord: $0) })
-        for id in prerequisites {
+        let characters = Set(words.flatMap { deck.characterIDs(ofWord: $0) })
+        for id in characters {
             try await store.save(state: CardState(item: id, status: .learning, lastReview: now))
         }
         try await store.save(state: CardState(
@@ -94,17 +116,18 @@ final class WordsUITests: XCTestCase {
 
         app.launch()
         openWords(in: app)
+        // Introduced component characters stay In progress: introduction is not learning.
         let cases: [(word: String, stage: String, progress: String, next: String?, capture: String)] = [
             ("我们", "Reviewing", "Learned when you remember it for 21 days. Now: 6 days.",
              "Sat 20 Dec · in 5 days", "reviewing"),
             ("什么", "Learned", "Learned. Memory: 30 days.", "now", "learned"),
             ("一个", "New", "Not studied yet.", nil, "new"),
-            ("知道", "New", "Not studied yet.", nil, "locked"),
         ]
         for scenario in cases {
             let item = try XCTUnwrap(deck.item(ItemID(kind: .word, key: scenario.word)))
             openWord(scenario.word, in: app)
             assertLearningStatus(scenario.stage, progress: scenario.progress, next: scenario.next, item: item, in: app)
+            assertParts(Dictionary(uniqueKeysWithValues: scenario.word.map { (String($0), "In progress") }), app: app)
             attach("word-\(scenario.capture)", app: app)
             app.buttons["Close details"].tap()
         }
@@ -117,28 +140,17 @@ final class WordsUITests: XCTestCase {
         let app = launch(["-seedProgress"])
         openWords(in: app)
         XCTAssertEqual(try count("All", app: app), deck.counts.wordCards)
-        let locked = try count("Locked", app: app)
-        XCTAssertGreaterThan(locked, 0)
-        XCTAssertLessThan(locked, deck.counts.wordCards)
-        XCTAssertEqual(try count("New", app: app) + locked, deck.counts.wordCards)
+        XCTAssertEqual(try count("New", app: app), deck.counts.wordCards)
+        XCTAssertFalse(filter("Locked", app: app).exists)
         XCTAssertTrue(row("我们", app: app).waitForExistence(timeout: 5))
         attach("all", app: app)
-
-        filter("Locked", app: app).tap()
-        XCTAssertFalse(row("我们", app: app).exists)
-        attach("locked", app: app)
-        openWord("什么", in: app)
-        XCTAssertTrue(app.staticTexts["word-missing-characters"].label.hasSuffix("什"))
-        XCTAssertFalse(app.buttons["I already know this"].isEnabled)
-        XCTAssertTrue(app.buttons["Flag this card"].isHittable)
-        attach("locked-detail", app: app)
-        app.buttons["Close details"].tap()
 
         let longWord = try XCTUnwrap(deck.item(ItemID(kind: .word, key: "不好意思")))
         XCTAssertEqual(longWord.text.count, 4)
         search("buhaoyisi", in: app)
         openWord(longWord.text, in: app)
-        XCTAssertTrue(app.staticTexts["word-missing-characters"].label.hasSuffix("思"))
+        XCTAssertTrue(app.buttons["I already know this"].isEnabled)
+        XCTAssertTrue(app.buttons["Flag this card"].isHittable)
         attach("four-character-word", app: app)
         app.buttons["Close details"].tap()
 
@@ -201,7 +213,7 @@ final class WordsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["English only"].exists)
         XCTAssertFalse(element("session-sentence", app: app).exists)
         app.buttons["I already know this"].tap()
-        XCTAssertTrue(app.buttons["First quiz queued"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["First quiz queued"].waitForExistence(timeout: 5))
         app.buttons["Close details"].tap()
 
         app.buttons["Study words"].tap()
@@ -320,7 +332,7 @@ final class WordsUITests: XCTestCase {
         let tab = app.tabBars.firstMatch.buttons["Words"]
         XCTAssertTrue(tab.waitForExistence(timeout: 10))
         tab.tap()
-        XCTAssertTrue(filter("Locked", app: app).waitForExistence(timeout: 10))
+        XCTAssertTrue(filter("New", app: app).waitForExistence(timeout: 10))
     }
 
     private func openWord(_ word: String, in app: XCUIApplication) {
@@ -329,6 +341,14 @@ final class WordsUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(cell.frame.height, 44)
         cell.tap()
         XCTAssertTrue(app.staticTexts["Word details"].waitForExistence(timeout: 5))
+    }
+
+    private func assertParts(_ expected: [String: String], app: XCUIApplication) {
+        for (character, status) in expected {
+            let mark = element("word-details-status-\(character)", app: app)
+            XCTAssertTrue(mark.waitForExistence(timeout: 5), character)
+            XCTAssertEqual(mark.label, status, character)
+        }
     }
 
     private func filter(_ name: String, app: XCUIApplication) -> XCUIElement {
@@ -396,10 +416,9 @@ final class WordsUITests: XCTestCase {
     }
 
     private func assertActivity(_ value: String, app: XCUIApplication) {
-        let saved = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "value == %@", value), object: element("debug-progress-summary", app: app)
-        )
-        XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 5), .completed)
+        let summary = element("debug-progress-summary", app: app)
+        let saved = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: summary)
+        XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 5), .completed, summary.value as? String ?? "")
     }
 
     private func reveal(_ target: XCUIElement, in app: XCUIApplication) {

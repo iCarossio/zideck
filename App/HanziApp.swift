@@ -25,7 +25,7 @@ struct HanziApp: App {
                 RootView(environment: environment)
             case .failure:
                 ContentUnavailableView {
-                    Label("Couldn’t open Hanzi", systemImage: "exclamationmark.triangle")
+                    Label("Couldn’t open Zideck", systemImage: "exclamationmark.triangle")
                 } description: {
                     Text("Your study library or progress could not be opened.")
                 } actions: {

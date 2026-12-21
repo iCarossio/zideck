@@ -95,7 +95,7 @@ final class SessionEngineTests: XCTestCase {
         try await stores.progress.save(state: CardState(item: lapsed.id, status: .lapsed, due: due))
         try await stores.progress.save(state: CardState(item: learned.id, status: .learned, due: due))
 
-        try await engine.start(kind: .character, scope: .cards([passed.id, missed.id], ignoreLock: false))
+        try await engine.start(kind: .character, scope: .cards([passed.id, missed.id]))
         var reviewed: Set<ItemID> = []
         for _ in 0..<4 {
             if case let .quiz(card)? = try await engine.next() {
@@ -105,7 +105,7 @@ final class SessionEngineTests: XCTestCase {
         }
         XCTAssertEqual(reviewed, [passed.id, missed.id])
 
-        let scope = SessionScope.cards([passed.id, missed.id, untouched.id], ignoreLock: false)
+        let scope = SessionScope.cards([passed.id, missed.id, untouched.id])
         let scoped = try await engine.summary(kind: .character, scope: scope)
         XCTAssertEqual(scoped.total, 3)
         XCTAssertEqual(scoped.learned, 0)
@@ -139,7 +139,7 @@ final class SessionEngineTests: XCTestCase {
             let before = try await stores.progress.newCardsIntroduced(kind: kind, on: now)
             let engine = stores.engine()
             let summary = try await engine.summary(kind: kind)
-            XCTAssertEqual(summary.reviewOnly, 5)
+            XCTAssertEqual(summary.reviewOnly, 3)
             try await engine.start(kind: kind, newCards: false)
             let planned = await engine.sessionProgress()
             XCTAssertEqual(planned.total, summary.reviewOnly)
@@ -147,10 +147,10 @@ final class SessionEngineTests: XCTestCase {
             while let step = try await engine.next() {
                 guard case let .quiz(card) = step else { return XCTFail("Expected a quiz") }
                 presented.append(card.id)
-                try await engine.selfGrade(.again)
+                try await engine.selfGrade(.easy)
                 if presented.count > planned.total { return XCTFail("Repeated a future step") }
             }
-            XCTAssertEqual(Set(presented), Set(ids.prefix(5)))
+            XCTAssertEqual(Set(presented), [ids[0], ids[1], ids[4]])
             let complete = await engine.sessionProgress()
             XCTAssertEqual(complete.done, complete.total)
             XCTAssertEqual(complete.introduced, 0)
@@ -178,7 +178,7 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(first, .quiz(card))
         let reopened = stores.engine()
         try await reopened.start(kind: .character, newCards: false)
-        try await reopened.start(kind: .character, scope: .cards([card.id], ignoreLock: false), newCards: false)
+        try await reopened.start(kind: .character, scope: .cards([card.id]), newCards: false)
         let review = try await drain(reopened)
         XCTAssertEqual(review, [.quiz(card)])
         let completed = await reopened.sessionProgress()
@@ -191,17 +191,17 @@ final class SessionEngineTests: XCTestCase {
         let resumed = await reopened.sessionProgress()
         XCTAssertEqual(resumed.total, plan.total)
         XCTAssertEqual(resumed.introduced, plan.introduced)
-        let introduction = try await reopened.next()
-        XCTAssertEqual(introduction, .introduce(card))
+        // The card passed in Review only is not replayed; its progress is kept.
         let knownQuiz = try await reopened.next()
         XCTAssertEqual(knownQuiz, .quiz(known))
 
-        try await reopened.start(kind: .character, scope: .cards([knownID], ignoreLock: false), newCards: false)
+        try await reopened.start(kind: .character, scope: .cards([knownID]), newCards: false)
         let knownReview = try await drain(reopened)
         XCTAssertEqual(knownReview, [.quiz(known)])
         try await reopened.start(kind: .character)
-        let resumedKnownQuiz = try await reopened.next()
-        XCTAssertEqual(resumedKnownQuiz, .quiz(known))
+        let following = try await reopened.next()
+        guard case let .introduce(fresh)? = following else { return XCTFail("Replayed a passed card") }
+        XCTAssertFalse([card.id, known.id].contains(fresh.id))
     }
 
     func testOverdueReviewsFirstThenRankedIntroductionsAndSpacedQuizzes() async throws {
@@ -315,7 +315,7 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(rank21.rank, 21)
         let intervening = stores.engine()
         try await intervening.markKnown(item: rank21)
-        try await intervening.start(kind: .character, scope: .cards([rank21.id], ignoreLock: false))
+        try await intervening.start(kind: .character, scope: .cards([rank21.id]))
         let empty = try await drain(intervening)
         XCTAssertTrue(empty.isEmpty)
 
@@ -361,8 +361,7 @@ final class SessionEngineTests: XCTestCase {
             (.quiz(due), .easy, 1), (.quiz(known), .good, 2),
             (.introduce(a), nil, 2), (.introduce(b), nil, 2), (.introduce(c), nil, 2),
             (.quiz(a), .again, 2), (.quiz(b), .again, 2), (.quiz(c), .again, 2),
-            (.quiz(a), .good, 3), (.quiz(b), .hard, 4), (.quiz(c), .easy, 5),
-            (.quiz(a), .easy, 5)
+            (.quiz(a), .good, 3), (.quiz(b), .hard, 4), (.quiz(c), .easy, 5)
         ]
         var done = 0
         for (index, (step, rating, expectedDone)) in steps.enumerated() {
@@ -395,31 +394,43 @@ final class SessionEngineTests: XCTestCase {
     }
 
     func testAgainReturnsAtQueueEndAndRepeatedAgainTerminates() async throws {
-        let stores = try stores()
-        let engine = stores.engine()
-        let card = try item(stores, "你")
-        try await engine.start(kind: .character, scope: .cards([card.id], ignoreLock: false))
-        let steps = try await drain(engine, rating: .again)
-        XCTAssertEqual(steps, [.introduce(card), .quiz(card), .quiz(card)])
-        let completed = await engine.sessionProgress()
-        XCTAssertEqual(completed.done, 1)
-        XCTAssertEqual(completed.total, 1)
-        XCTAssertEqual(completed.reviewed, 2)
-        XCTAssertEqual(completed.again, 2)
-        let state = try await stores.progress.state(for: card.id)
-        XCTAssertEqual(state?.status, .learning)
-        XCTAssertEqual(state?.step, 0)
-        XCTAssertEqual(state?.due, stores.clock.now.addingTimeInterval(60))
-        try await engine.start(kind: .character, scope: .cards([card.id], ignoreLock: false))
-        let beforeDue = try await drain(engine)
-        XCTAssertTrue(beforeDue.isEmpty)
-        let empty = await engine.sessionProgress()
-        XCTAssertEqual(empty.total, 0)
-
-        stores.clock.advance(by: 60)
-        try await engine.start(kind: .character, scope: .cards([card.id], ignoreLock: false))
-        let due = try await drain(engine)
-        XCTAssertEqual(due, [.quiz(card)])
+        for newCards in [true, false] {
+            let stores = try stores()
+            var engine = stores.engine()
+            let card = try item(stores, "你")
+            let scope = SessionScope.cards([card.id])
+            if !newCards {
+                try await stores.progress.save(state: CardState(
+                    item: card.id, status: .learning, due: stores.clock.now
+                ))
+            }
+            try await engine.start(kind: .character, scope: scope, newCards: newCards)
+            if newCards {
+                let introduction = try await engine.next()
+                XCTAssertEqual(introduction, .introduce(card))
+            }
+            for _ in 0..<3 {
+                let step = try await engine.next()
+                XCTAssertEqual(step, .quiz(card))
+                try await commit(engine, card, rating: .again)
+                let progress = await engine.sessionProgress()
+                XCTAssertEqual(progress.done, 0)
+            }
+            engine = stores.engine()
+            try await engine.start(kind: .character, scope: scope, newCards: newCards)
+            let retry = try await engine.next()
+            XCTAssertEqual(retry, .quiz(card))
+            try await commit(engine, card, rating: .good)
+            let end = try await engine.next()
+            XCTAssertNil(end)
+            let completed = await engine.sessionProgress()
+            XCTAssertEqual(completed.done, 1)
+            XCTAssertEqual(completed.total, 1)
+            XCTAssertEqual(completed.reviewed, 4)
+            XCTAssertEqual(completed.again, 3)
+            let reviews = try await stores.reviews()
+            XCTAssertEqual(reviews.count, 4)
+        }
     }
 
     func testDailyLimitReachedMidSessionExcludesUnseenCards() async throws {
@@ -459,21 +470,21 @@ final class SessionEngineTests: XCTestCase {
         try await stores.progress.save(settings: UserSettings(newCharactersPerDay: 15))
         try await engine.start(kind: .character)
         var attempts: [Int: Int] = [:]
-        for _ in 0..<34 {
+        for _ in 0..<38 {
             guard let step = try await engine.next() else { return XCTFail("Session ended early") }
             if case let .quiz(card) = step {
                 attempts[card.rank, default: 0] += 1
-                try await commit(engine, card, rating: card.rank <= 4 ? .again : .easy)
+                try await commit(engine, card, rating: card.rank <= 4 && attempts[card.rank, default: 0] <= 2 ? .again : .easy)
             }
         }
         let next = try await engine.next()
         XCTAssertNil(next)
-        XCTAssertEqual((1...15).map { attempts[$0] ?? 0 }, [2, 2, 2, 2] + Array(repeating: 1, count: 11))
+        XCTAssertEqual((1...15).map { attempts[$0] ?? 0 }, [3, 3, 3, 3] + Array(repeating: 1, count: 11))
         let completed = await engine.sessionProgress()
         XCTAssertEqual(completed.done, 15)
         XCTAssertEqual(completed.total, 15)
         XCTAssertEqual(completed.introduced, 15)
-        XCTAssertEqual(completed.reviewed, 19)
+        XCTAssertEqual(completed.reviewed, 23)
         XCTAssertEqual(completed.again, 8)
     }
 
@@ -483,7 +494,7 @@ final class SessionEngineTests: XCTestCase {
             let stores = try stores()
             let engine = stores.engine()
             let card = try item(stores, "你")
-            let scope = SessionScope.cards([card.id], ignoreLock: false)
+            let scope = SessionScope.cards([card.id])
             try await engine.start(kind: .character, scope: scope)
             let introduction = try await engine.next()
             XCTAssertEqual(introduction, .introduce(card))
@@ -496,6 +507,10 @@ final class SessionEngineTests: XCTestCase {
             try await commit(engine, card, rating: rating)
 
             let retry = try await engine.next()
+            guard rating == .again else {
+                XCTAssertNil(retry, "A pass removes the retry")
+                continue
+            }
             XCTAssertEqual(retry, .quiz(card))
             let returning = await engine.isRetryAfterMistake
             XCTAssertEqual(returning, flagged, "\(rating)")
@@ -520,13 +535,15 @@ final class SessionEngineTests: XCTestCase {
         }
     }
 
-    func testOneAndTenMinuteRetriesTakePriorityWhenTheirDelayElapses() async throws {
-        for (rating, delay): (Rating, TimeInterval) in [(.again, 60), (.good, 600)] {
+    func testMissWaitsForOtherReadyWorkAndPassNeverReturns() async throws {
+        for rating in [Rating.again, .good] {
             let stores = try stores()
+            try await stores.progress.save(settings: UserSettings(newCharactersPerDay: 4))
             let engine = stores.engine()
             try await engine.start(kind: .character)
-            let first = try await engine.next()
-            guard case let .introduce(card)? = first else { return XCTFail("Expected introduction") }
+            guard case let .introduce(card)? = try await engine.next() else {
+                return XCTFail("Expected introduction")
+            }
             for _ in 0..<3 {
                 let step = try await engine.next()
                 guard case .introduce? = step else { return XCTFail("Expected intervening introduction") }
@@ -534,20 +551,10 @@ final class SessionEngineTests: XCTestCase {
             let quiz = try await engine.next()
             XCTAssertEqual(quiz, .quiz(card))
             try await commit(engine, card, rating: rating)
-            let state = try await stores.progress.state(for: card.id)
-            XCTAssertEqual(state?.due, stores.clock.now.addingTimeInterval(delay))
-
-            stores.clock.advance(by: delay - 1)
-            guard case let .quiz(other)? = try await engine.next() else {
-                return XCTFail("Expected a spaced quiz")
-            }
-            XCTAssertNotEqual(other.id, card.id)
-            try await commit(engine, other, rating: .easy)
-
-            stores.clock.advance(by: 1)
-            let retry = try await engine.next()
-            XCTAssertEqual(retry, .quiz(card))
-            _ = try await drain(engine)
+            stores.clock.advance(by: 3_600)
+            let rest = try await drain(engine)
+            XCTAssertEqual(rest.count, rating == .again ? 4 : 3)
+            XCTAssertEqual(rest.firstIndex(of: .quiz(card)), rating == .again ? 3 : nil)
         }
     }
 
@@ -571,7 +578,7 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(quiz, .quiz(a))
         try await commit(second, a, rating: .again)
         let scheduled = try await stores.progress.state(for: a.id)
-        XCTAssertGreaterThan(try XCTUnwrap(scheduled?.due), stores.clock.now)
+        XCTAssertEqual(scheduled?.due, stores.clock.now)
 
         let third = stores.engine()
         try await third.start(kind: .character)
@@ -617,7 +624,7 @@ final class SessionEngineTests: XCTestCase {
         let resumedProgress = await resumed.sessionProgress()
         XCTAssertEqual(resumedProgress.done, 1)
         XCTAssertEqual(resumedProgress.total, 4)
-        for (card, rating): (Item, Rating) in [(early, .easy), (again, .again), (middle, .easy), (good, .easy)] {
+        for (card, rating): (Item, Rating) in [(early, .easy), (middle, .easy), (again, .again), (again, .good)] {
             guard case let .quiz(presented)? = try await resumed.next() else { return XCTFail("Expected quiz") }
             guard presented.id == card.id else {
                 return XCTFail("Expected quiz for \(card.id.key), got \(presented.id.key)")
@@ -631,46 +638,87 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(progress.total, 4)
         XCTAssertEqual(progress.reviewed, 6)
         let state = try await stores.progress.state(for: again.id)
-        XCTAssertEqual(state?.due, stores.clock.now.addingTimeInterval(60))
+        XCTAssertEqual(state?.due, try date("2026-12-17T23:00:00Z"))
     }
 
-    func testWordLockSkipsLockedRanksAndEventuallyUnlocksEveryWordCard() async throws {
-        let stores = try stores()
-        let engine = stores.engine()
-        try await stores.progress.save(settings: UserSettings(newWordsPerDay: stores.content.counts.wordCards))
-        let words = stores.content.words(range: 1...Int.max)
-        let later = try XCTUnwrap(words.dropFirst().first { $0.text == "知道" })
-        try await engine.start(kind: .word)
-        let initially = try await drain(engine)
-        XCTAssertTrue(initially.isEmpty)
+    func testWordSessionsFollowFrequencyOrderWhateverTheCharacterHistory() async throws {
+        var reference: [Step]?
+        let categorized = try XCTUnwrap(Bundle.module.url(
+            forResource: "content", withExtension: "sqlite", subdirectory: "Fixtures/categories"
+        ))
+        // No character history with no character allowance, then partial and full history.
+        for (historyCount, characterAllowance) in [(0, 0), (10, 2), (Int.max, 2)] {
+            let stores = try stores(contentURL: categorized)
+            let words = try stores.content.words(range: 1...Int.max).prefix(6).map { try XCTUnwrap(stores.content.item($0.id)) }
+            let foodScope = CategorySession.scope(for: "food", in: stores.content)
+            let food = try stores.content.words(range: 1...Int.max).filter { foodScope.includes($0.id) }
+                .prefix(3).map { try XCTUnwrap(stores.content.item($0.id)) }
+            XCTAssertEqual(food.count, 3)
+            try await stores.progress.save(settings: UserSettings(
+                newCharactersPerDay: characterAllowance, newWordsPerDay: 3
+            ))
+            let start = stores.clock.now
+            stores.clock.now = start.addingTimeInterval(-86_400)
+            for row in stores.content.characters(range: 1...Int.max).prefix(historyCount) {
+                try await stores.progress.save(state: CardState(
+                    item: row.id, status: .review, due: start.addingTimeInterval(30 * 86_400)
+                ))
+            }
+            stores.clock.now = start
 
-        let required = stores.content.characterIDs(ofWord: later.id)
-        let one = try XCTUnwrap(required.first)
-        XCTAssertGreaterThan(required.count, 1)
-        try await stores.progress.save(state: CardState(item: one, status: .learning))
-        try await engine.start(kind: .word)
-        let partiallyUnlocked = try await drain(engine)
-        XCTAssertFalse(introductions(partiallyUnlocked).contains { $0.id == later.id })
+            // Character study never touches word progress or the word allowance.
+            let engine = stores.engine()
+            try await engine.start(kind: .character)
+            try await drain(engine)
+            let wordStates = try await stores.progress.states(kind: .word)
+            XCTAssertTrue(wordStates.isEmpty)
+            let characterStates = try await stores.progress.states(kind: .character)
+            let charactersToday = try await stores.progress.newCardsIntroduced(kind: .character, on: start)
 
-        for id in required.subtracting([one]) {
-            try await stores.progress.save(state: CardState(item: id, status: .learning))
+            let summary = try await engine.summary(kind: .word)
+            XCTAssertFalse(summary.isLocked)
+            XCTAssertEqual(summary.newAvailable, 3)
+            try await engine.start(kind: .word)
+            let first = try await engine.next()
+            XCTAssertEqual(first, .introduce(words[0]))
+
+            // Resume, then quiz a word marked known.
+            let resumed = stores.engine()
+            try await resumed.start(kind: .word)
+            try await resumed.markKnown(item: words[4])
+            var transcript = try await drain(resumed)
+            XCTAssertEqual(transcript.first, .introduce(words[0]))
+            XCTAssertTrue(transcript.contains(.quiz(words[4])))
+            XCTAssertEqual(introductions(transcript).map(\.id), [words[0], words[1]].map(\.id))
+
+            stores.clock.advance(by: 30 * 86_400)
+            try await resumed.start(kind: .word, newCards: false)
+            let reviews = try await drain(resumed)
+            let reviewed = reviews.compactMap { step -> ItemID? in
+                if case let .quiz(item) = step { return item.id }
+                return nil
+            }
+            XCTAssertEqual(reviewed.count, reviews.count)
+            XCTAssertEqual(Set(reviewed), Set([words[0], words[1], words[4]].map(\.id)))
+
+            // A real category session introduces its own most frequent words.
+            try await resumed.start(kind: .word, scope: foodScope)
+            let scoped = try await drain(resumed)
+            XCTAssertEqual(introductions(scoped), food)
+            transcript += reviews + scoped
+
+            // Word study never touches character progress or the character allowance.
+            let charactersAfter = try await stores.progress.states(kind: .character)
+            XCTAssertEqual(charactersAfter, characterStates)
+            let charactersTodayAfter = try await stores.progress.newCardsIntroduced(kind: .character, on: start)
+            XCTAssertEqual(charactersTodayAfter, charactersToday)
+
+            if let reference {
+                XCTAssertEqual(transcript, reference, "history \(historyCount)")
+            } else {
+                reference = transcript
+            }
         }
-        try await engine.start(kind: .word)
-        let unlocked = try await drain(engine)
-        let introducedWords = introductions(unlocked).map(\.id)
-        XCTAssertTrue(introducedWords.contains(later.id))
-        XCTAssertFalse(introducedWords.contains(try XCTUnwrap(words.first?.id)))
-
-        for row in stores.content.characters(range: 1...Int.max) {
-            try await stores.progress.save(state: CardState(item: row.id, status: .learning))
-        }
-        try await engine.start(kind: .word)
-        let allUnlocked = try await drain(engine)
-        let visited = introductions(partiallyUnlocked + unlocked + allUnlocked)
-        XCTAssertEqual(Set(visited.map(\.id)), Set(words.map(\.id)))
-        let summary = try await engine.summary(kind: .word)
-        XCTAssertEqual(summary.total, stores.content.counts.wordCards)
-        XCTAssertEqual(summary.newAvailable, 0)
     }
 
     func testScopedSessionsShareLimitAndPreviouslyIntroducedWordIgnoresLock() async throws {
@@ -679,15 +727,11 @@ final class SessionEngineTests: XCTestCase {
         let first = try item(stores, "我们", kind: .word)
         let second = try item(stores, "什么", kind: .word)
         try await stores.progress.save(settings: UserSettings(newWordsPerDay: 1))
-        try await engine.start(kind: .word, scope: .cards([first.id], ignoreLock: false))
-        let locked = try await drain(engine)
-        XCTAssertTrue(locked.isEmpty)
-
-        try await engine.start(kind: .word, scope: .cards([first.id], ignoreLock: true))
+        try await engine.start(kind: .word, scope: .cards([first.id]))
         let category = try await drain(engine)
         XCTAssertEqual(category, [.introduce(first), .quiz(first)])
 
-        try await engine.start(kind: .word, scope: .cards([second.id], ignoreLock: true))
+        try await engine.start(kind: .word, scope: .cards([second.id]))
         let atLimit = try await drain(engine)
         XCTAssertTrue(atLimit.isEmpty)
         let introduced = try await stores.progress.introducedCharacterIDs()
@@ -695,7 +739,9 @@ final class SessionEngineTests: XCTestCase {
 
         let saved = try await stores.progress.state(for: first.id)
         stores.clock.now = try XCTUnwrap(saved?.due)
-        try await engine.start(kind: .word, scope: .cards([second.id], ignoreLock: false))
+        // Reviews only on the later day, so the second scope has nothing to introduce.
+        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 0))
+        try await engine.start(kind: .word, scope: .cards([second.id]))
         let excluded = try await drain(engine)
         XCTAssertTrue(excluded.isEmpty)
         try await engine.start(kind: .word)
@@ -708,11 +754,12 @@ final class SessionEngineTests: XCTestCase {
         let engine = stores.engine()
         let first = try item(stores, "我们", kind: .word)
         let second = try item(stores, "什么", kind: .word)
-        try await engine.start(kind: .word, scope: .cards([first.id], ignoreLock: true))
+        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 2))
+        try await engine.start(kind: .word, scope: .cards([first.id]))
         let firstStep = try await engine.next()
         XCTAssertEqual(firstStep, .introduce(first))
 
-        try await engine.start(kind: .word, scope: .cards([second.id], ignoreLock: true))
+        try await engine.start(kind: .word, scope: .cards([second.id]))
         let nextScope = try await drain(engine)
         XCTAssertEqual(nextScope, [.introduce(second), .quiz(second)])
         try await engine.start(kind: .word)
@@ -723,7 +770,7 @@ final class SessionEngineTests: XCTestCase {
     func testResumedQuizRejectsStaleAndDuplicateCommits() async throws {
         let stores = try stores()
         let card = try item(stores, "你")
-        let scope = SessionScope.cards([card.id], ignoreLock: false)
+        let scope = SessionScope.cards([card.id])
         let first = stores.engine()
         try await first.start(kind: .character, scope: scope)
         let intro = try await first.next()
@@ -777,11 +824,15 @@ final class SessionEngineTests: XCTestCase {
     }
 
     func testSelfGradesPersistChosenRatingAndScheduleTheCard() async throws {
+        let days: [Rating: TimeInterval] = [.again: 0, .hard: 1, .good: 3, .easy: 7]
+        let dues: [Rating: String] = [
+            .hard: "2026-12-15T23:00:00Z", .good: "2026-12-17T23:00:00Z", .easy: "2026-12-21T23:00:00Z",
+        ]
         for rating in Rating.allCases {
             let stores = try stores()
             let engine = stores.engine()
             let card = try item(stores, "你")
-            let scope = SessionScope.cards([card.id], ignoreLock: false)
+            let scope = SessionScope.cards([card.id])
             try await engine.start(kind: .character, scope: scope)
             let intro = try await engine.next()
             XCTAssertEqual(intro, .introduce(card))
@@ -792,9 +843,12 @@ final class SessionEngineTests: XCTestCase {
             _ = await engine.answer(item: card, pinyin: "ni3", meaning: "you")
             let before = try await stores.progress.state(for: card.id)
             let now = stores.clock.now
-            let expected = LearningSteps().next(state: try XCTUnwrap(before), rating: rating, now: now)
+            var expected = FSRS().next(state: try XCTUnwrap(before), rating: rating, now: now)
+            expected.due = try dues[rating].map { try date($0) } ?? now
+            expected.step = 0
+            if rating == .again { expected.status = .learning }
             let intervals = try await engine.gradeIntervals(for: card)
-            XCTAssertEqual(intervals[rating], expected.due.timeIntervalSince(now), "\(rating)")
+            XCTAssertEqual(intervals[rating], days[rating].map { $0 * 86_400 }, "\(rating)")
             try await engine.selfGrade(rating)
 
             let reviews = try await stores.reviews()
@@ -824,11 +878,15 @@ final class SessionEngineTests: XCTestCase {
         }
     }
 
+    private func date(_ iso: String) throws -> Date {
+        try XCTUnwrap(ISO8601DateFormatter().date(from: iso))
+    }
+
     func testSelfGradeRefusesIntroduction() async throws {
         let stores = try stores()
         let engine = stores.engine()
         let card = try item(stores, "你")
-        try await engine.start(kind: .character, scope: .cards([card.id], ignoreLock: false))
+        try await engine.start(kind: .character, scope: .cards([card.id]))
         let intro = try await engine.next()
         XCTAssertEqual(intro, .introduce(card))
         do {
@@ -847,11 +905,17 @@ final class SessionEngineTests: XCTestCase {
         let path = directory.appendingPathComponent("progress.sqlite").path
         let stores = try stores(path: path)
         let card = try item(stores, "你")
-        let scope = SessionScope.cards([card.id], ignoreLock: false)
+        let scope = SessionScope.cards([card.id])
         try await stores.engine().markKnown(item: card)
         let reopened = try self.stores(path: path)
         let engine = reopened.engine()
+        let queuedBeforeStart = try await engine.isKnownQueued(card.id)
+        XCTAssertTrue(queuedBeforeStart)
+        let flaggedBefore = try await reopened.progress.isFlagged(card.id)
+        XCTAssertFalse(flaggedBefore)
         try await engine.start(kind: .character, scope: scope)
+        let queuedInRun = try await engine.isKnownQueued(card.id)
+        XCTAssertTrue(queuedInRun)
         let quiz = try await engine.next()
         XCTAssertEqual(quiz, .quiz(card))
         let verdict = await engine.answer(item: card, pinyin: "ni3", meaning: "")
@@ -872,7 +936,8 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(log.meaningInput, "")
         XCTAssertEqual(log.meaningVerdict, .wrong)
         XCTAssertEqual(log.elapsedMS, 2_000)
-        let expected = FSRS().next(state: nil, item: card.id, rating: .easy, now: reopened.clock.now)
+        var expected = FSRS().next(state: nil, item: card.id, rating: .good, now: reopened.clock.now)
+        expected.due = try date("2026-12-17T23:00:00Z")
         XCTAssertEqual(log.stateAfter, expected)
         let saved = try await relaunch.progress.state(for: card.id)
         XCTAssertEqual(saved, expected)
@@ -882,6 +947,47 @@ final class SessionEngineTests: XCTestCase {
                                 arguments: [card.id.kind, card.id.key])
         }
         XCTAssertEqual(flags, ["Check gloss"])
+        let flagged = try await relaunch.progress.isFlagged(card.id)
+        XCTAssertTrue(flagged)
+        let queuedAfterQuiz = try await relaunch.engine().isKnownQueued(card.id)
+        XCTAssertFalse(queuedAfterQuiz)
+    }
+
+    func testCheckpointSavedWithWordLockFlagResumesInSameScope() async throws {
+        let directory = try scratchDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let path = directory.appendingPathComponent("progress.sqlite").path
+        let stores = try stores(path: path)
+        let first = try item(stores, "我们", kind: .word)
+        let second = try item(stores, "什么", kind: .word)
+        let scope = SessionScope.cards([first.id, second.id])
+        let engine = stores.engine()
+        try await engine.start(kind: .word, scope: scope)
+        let intro = try await engine.next()
+        XCTAssertEqual(intro, .introduce(first))
+        let before = await engine.sessionProgress()
+
+        // Older builds stored the scope with a word lock flag.
+        let database = try DatabaseQueue(path: path)
+        try await database.write { db in
+            let payload = try XCTUnwrap(Data.fetchOne(
+                db, sql: "SELECT payload FROM session_checkpoint WHERE item_kind = ?", arguments: [ItemKind.word]
+            ))
+            var checkpoint = try XCTUnwrap(JSONSerialization.jsonObject(with: payload) as? [String: Any])
+            var tally = try XCTUnwrap(checkpoint["tally"] as? [String: Any])
+            tally["ignoresWordLock"] = true
+            checkpoint["tally"] = tally
+            try db.execute(sql: "UPDATE session_checkpoint SET payload = ? WHERE item_kind = ?",
+                           arguments: [JSONSerialization.data(withJSONObject: checkpoint), ItemKind.word])
+        }
+
+        let resumed = try self.stores(path: path).engine()
+        try await resumed.start(kind: .word, scope: scope)
+        let progress = await resumed.sessionProgress()
+        XCTAssertEqual(progress.total, before.total)
+        let steps = try await drain(resumed)
+        XCTAssertEqual(steps.first, .introduce(first))
+        XCTAssertEqual(introductions(steps), [first, second])
     }
 
     func testFailedReviewInsertKeepsCardAndQuizCheckpoint() async throws {
@@ -890,7 +996,7 @@ final class SessionEngineTests: XCTestCase {
         let path = directory.appendingPathComponent("progress.sqlite").path
         let stores = try stores(path: path)
         let card = try item(stores, "你")
-        let scope = SessionScope.cards([card.id], ignoreLock: false)
+        let scope = SessionScope.cards([card.id])
         let engine = stores.engine()
         try await engine.start(kind: .character, scope: scope)
         let intro = try await engine.next()
@@ -926,16 +1032,239 @@ final class SessionEngineTests: XCTestCase {
         XCTAssertEqual(reviews.map(\.item), [card.id])
     }
 
+    /// The study zone (Auckland) differs from the device and leaves DST on 2027-04-04.
+    func testPassesFollowStudyCalendarDaysAcrossDSTAndRestart() async throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "Pacific/Auckland"))
+        for (rating, days): (Rating, Int) in [(.hard, 1), (.good, 3), (.easy, 7)] {
+            let directory = try scratchDirectory()
+            defer { try? FileManager.default.removeItem(at: directory) }
+            let path = directory.appendingPathComponent("progress.sqlite").path
+            let clock = TestClock(now: try date("2027-04-02T08:00:00Z"))
+            let content = try stores().content
+            let card = try XCTUnwrap(content.item(ItemID(kind: .character, key: "你")))
+            let scope = SessionScope.cards([card.id])
+            func open() throws -> Stores {
+                Stores(clock: clock, content: content,
+                       progress: try ProgressStore(path: path, clock: clock, calendar: calendar))
+            }
+            func grade(_ rating: Rating) async throws -> CardState {
+                let stores = try open()
+                let engine = stores.engine()
+                try await engine.start(kind: .character, scope: scope)
+                var step = try await engine.next()
+                if case .introduce? = step { step = try await engine.next() }
+                XCTAssertEqual(step, .quiz(card))
+                try await engine.selfGrade(rating)
+                let state = try await stores.progress.state(for: card.id)
+                return try XCTUnwrap(state)
+            }
+            func assertHidden(at iso: String) async throws {
+                clock.now = try date(iso)
+                for newCards in [true, false] {
+                    let engine = try open().engine()
+                    try await engine.start(kind: .character, scope: scope, newCards: newCards)
+                    let step = try await engine.next()
+                    XCTAssertNil(step, iso)
+                }
+            }
+
+            let missed = try await grade(.again)
+            XCTAssertEqual(missed.due, clock.now)
+            try await DatabaseQueue(path: path).write { db in try db.execute(sql: "DELETE FROM session_checkpoint") }
+            let first = try await grade(rating)
+            let midnight = calendar.startOfDay(for: clock.now)
+            let expected = try XCTUnwrap(calendar.date(byAdding: .day, value: days, to: midnight))
+            XCTAssertEqual(first.due, expected, "\(rating)")
+            let backup = try await open().progress.exportJSON()
+            let restoredPath = directory.appendingPathComponent("restored.sqlite").path
+            let restored = try ProgressStore(path: restoredPath, clock: clock, calendar: calendar)
+            _ = try await restored.replaceProgress(with: backup)
+            for candidatePath in [path, restoredPath] {
+                let reopened = try ProgressStore(path: candidatePath, clock: clock, calendar: calendar)
+                let saved = try await reopened.state(for: card.id)
+                XCTAssertEqual(saved?.due, expected)
+                clock.now = try XCTUnwrap(calendar.date(byAdding: .minute, value: -1, to: expected))
+                for newCards in [true, false] {
+                    let engine = Stores(clock: clock, content: content, progress: reopened).engine()
+                    try await engine.start(kind: .character, scope: scope, newCards: newCards)
+                    let hidden = try await engine.next()
+                    XCTAssertNil(hidden, "\(rating) \(newCards)")
+                }
+                clock.now = expected
+                for newCards in [true, false] {
+                    let engine = Stores(clock: clock, content: content, progress: reopened).engine()
+                    try await engine.start(kind: .character, scope: scope, newCards: newCards)
+                    let eligible = try await engine.next()
+                    XCTAssertEqual(eligible, .quiz(card), "\(rating) \(newCards)")
+                }
+            }
+            clock.now = first.due
+            let second = try await grade(.good)
+            XCTAssertGreaterThan(second.stability, first.stability)
+            XCTAssertGreaterThan(second.due, first.due)
+            clock.now = try XCTUnwrap(calendar.date(byAdding: .minute, value: -1, to: second.due))
+            let hiddenTime = clock.now
+            let formatter = ISO8601DateFormatter()
+            try await assertHidden(at: formatter.string(from: hiddenTime))
+        }
+    }
+
+    func testHardHardGoodOnDistinctDaysKeepsMemoryPositiveAndRecoversALapse() async throws {
+        let stores = try stores()
+        let engine = stores.engine()
+        let card = try item(stores, "你")
+        let scope = SessionScope.cards([card.id])
+        var previous: CardState?
+        for rating: Rating in [.hard, .hard, .good, .again, .hard] {
+            try await engine.start(kind: .character, scope: scope)
+            var step = try await engine.next()
+            if case .introduce? = step { step = try await engine.next() }
+            XCTAssertEqual(step, .quiz(card))
+            try await engine.selfGrade(rating)
+            let saved = try await stores.progress.state(for: card.id)
+            let state = try XCTUnwrap(saved)
+            XCTAssertEqual(state.status, rating == .again ? .lapsed : .review, "\(rating)")
+            XCTAssertGreaterThan(state.stability, 0)
+            if rating != .again {
+                XCTAssertGreaterThan(state.due, stores.clock.now)
+                stores.clock.now = state.due
+            }
+            previous = state
+        }
+        XCTAssertEqual(previous?.lapses, 1)
+    }
+
+    /// Older builds queued a minute step after misses and passes alike, without an index on the log.
+    func testLegacyCheckpointKeepsEachMissAsOneRetryAndDropsFuturePasses() async throws {
+        // The mode that saved the checkpoint, then the mode opened after the upgrade.
+        for (savedBy, newCards) in [(true, true), (false, false), (true, false)] {
+            let directory = try scratchDirectory()
+            defer { try? FileManager.default.removeItem(at: directory) }
+            let path = directory.appendingPathComponent("progress.sqlite").path
+            let stores = try stores(path: path)
+            let now = stores.clock.now
+            let cards = [try item(stores, "你"), try item(stores, "有")]
+            let scope = SessionScope.cards(Set(cards.map(\.id)))
+            var states: [CardState] = []
+            for (card, rating) in zip(cards, [Rating.again, .good]) {
+                let before = CardState(item: card.id, status: .learning, due: now)
+                var after = before
+                after.reps = 1
+                after.lastReview = now
+                after.due = now.addingTimeInterval(rating == .again ? 60 : 600)
+                states.append(after)
+                try await stores.progress.save(state: after, log: ReviewLog(
+                    reviewedAt: now, rating: rating, pinyinInput: "", meaningInput: "",
+                    pinyinVerdict: .selfRated, meaningVerdict: .selfRated, overridden: false,
+                    elapsedMS: 0, stateBefore: before, stateAfter: after
+                ))
+            }
+            let followUps: [[String: Any]] = try states.map { state in
+                let id = try JSONSerialization.jsonObject(with: JSONEncoder().encode(state.item))
+                return ["id": id, "timing": ["at": ["_0": state.due.timeIntervalSinceReferenceDate]],
+                        "retriedSteps": [state.step]]
+            }
+            let payload = try JSONSerialization.data(withJSONObject: [
+                "revision": UUID().uuidString, "shown": 2, "followUps": followUps, "known": [Any](),
+            ])
+            try stores.progress.saveSessionCheckpoint(
+                kind: .character, newCards: savedBy, replacing: nil, with: payload, update: nil
+            )
+            let database = try DatabaseQueue(path: path)
+            try await database.write { db in
+                try db.execute(sql: "DROP INDEX review_log_item_history")
+                try db.execute(sql: "DELETE FROM grdb_migrations WHERE identifier = 'v5'")
+            }
+
+            try await stores.progress.flag(cards[0].id, reason: "Legacy flag")
+            let backup = try await stores.progress.exportJSON()
+            let originalReviews = try await stores.reviews()
+            for mode in [true, false] {
+                let restoredPath = directory.appendingPathComponent("restore-\(mode).sqlite").path
+                let fresh = try self.stores(path: restoredPath)
+                _ = try await fresh.progress.replaceProgress(with: backup)
+                let restored = try self.stores(path: restoredPath)
+                for (card, state) in zip(cards, states) {
+                    let saved = try await restored.progress.state(for: card.id)
+                    XCTAssertEqual(saved, state)
+                }
+                let reviews = try await restored.reviews()
+                XCTAssertEqual(reviews, originalReviews)
+                let counts = try await restored.progress.backupCounts()
+                XCTAssertEqual(counts.flags, 1)
+                let engine = restored.engine()
+                try await engine.start(kind: .character, scope: scope, newCards: mode)
+                let steps = try await drain(engine)
+                XCTAssertEqual(steps, [.quiz(cards[0])], "Restored mode \(mode)")
+            }
+
+            let upgraded = try self.stores(path: path)
+            let engine = upgraded.engine()
+            let summary = try await engine.summary(kind: .character, scope: scope)
+            XCTAssertEqual(summary.reviewOnly, 1, "The delayed miss is ready")
+            try await engine.start(kind: .character, scope: scope, newCards: newCards)
+            for (card, state) in zip(cards, states) {
+                let saved = try await upgraded.progress.state(for: card.id)
+                XCTAssertEqual(saved, state, "Upgrade keeps due dates")
+            }
+            let steps = try await drain(engine)
+            XCTAssertEqual(steps, [.quiz(cards[0])], "newCards \(newCards)")
+            let plan = try await DatabaseQueue(path: path).read { db in
+                try Row.fetchAll(db, sql: """
+                    EXPLAIN QUERY PLAN SELECT reviewed_at, rating FROM review_log
+                    WHERE item_kind = 'character' AND item_key = 'x' ORDER BY reviewed_at, id
+                    """).map { String.fromDatabaseValue($0["detail"]) ?? "" }
+            }
+            XCTAssertTrue(plan.contains { $0.contains("review_log_item_history") }, "\(plan)")
+            XCTAssertFalse(plan.contains { $0.contains("TEMP B-TREE") }, "\(plan)")
+        }
+    }
+
+    func testMissRepeatedInReviewOnlyStaysARetryInTheSuspendedSession() async throws {
+        let stores = try stores()
+        let engine = stores.engine()
+        let cards = [try item(stores, "你"), try item(stores, "有")]
+        let scope = SessionScope.cards(Set(cards.map(\.id)))
+        func missNext(newCards: Bool) async throws -> Item {
+            try await engine.start(kind: .character, scope: scope, newCards: newCards)
+            while let step = try await engine.next() {
+                if case let .quiz(card) = step {
+                    try await commit(engine, card, rating: .again)
+                    return card
+                }
+            }
+            return try XCTUnwrap(nil, "Expected a quiz")
+        }
+
+        let missed = try await missNext(newCards: true)
+        stores.clock.now.addTimeInterval(60)
+        let reviewed = try await missNext(newCards: false)
+        XCTAssertEqual(reviewed, missed)
+
+        try await engine.start(kind: .character, scope: scope)
+        var retried = false
+        while !retried, let step = try await engine.next() {
+            guard case let .quiz(card) = step else { continue }
+            if card == missed {
+                retried = await engine.isRetryAfterMistake
+                XCTAssertTrue(retried, "The suspended session still shows the previous mistake")
+            }
+            try await commit(engine, card, rating: .good)
+        }
+        XCTAssertTrue(retried)
+    }
+
     func testTransitionsForEveryStatusAndRating() async throws {
-        let table: [(CardStatus, [(CardStatus, Int)])] = [
-            (.new, [(.learning, 0), (.learning, 0), (.learning, 1), (.review, 0)]),
-            (.learning, [(.learning, 0), (.learning, 0), (.learning, 1), (.review, 0)]),
-            (.review, [(.lapsed, 0), (.review, 0), (.review, 0), (.review, 0)]),
-            (.learned, [(.lapsed, 0), (.learned, 0), (.learned, 0), (.learned, 0)]),
-            (.lapsed, [(.lapsed, 0), (.lapsed, 0), (.lapsed, 1), (.review, 0)]),
+        let table: [(CardStatus, [CardStatus])] = [
+            (.new, [.learning, .review, .review, .review]),
+            (.learning, [.learning, .review, .review, .review]),
+            (.review, [.lapsed, .review, .review, .review]),
+            (.learned, [.lapsed, .learned, .learned, .learned]),
+            (.lapsed, [.lapsed, .review, .review, .review]),
         ]
         for (prior, outcomes) in table {
-            for (rating, (status, step)) in zip(Rating.allCases, outcomes) {
+            for (rating, status) in zip(Rating.allCases, outcomes) {
                 let stores = try stores()
                 let card = try item(stores, "你")
                 let scheduler = FSRS()
@@ -959,7 +1288,7 @@ final class SessionEngineTests: XCTestCase {
                 }
 
                 let engine = stores.engine()
-                try await engine.start(kind: .character, scope: .cards([card.id], ignoreLock: false))
+                try await engine.start(kind: .character, scope: .cards([card.id]))
                 if prior == .new {
                     let intro = try await engine.next()
                     XCTAssertEqual(intro, .introduce(card))
@@ -970,7 +1299,7 @@ final class SessionEngineTests: XCTestCase {
                 let updated = try await stores.progress.state(for: card.id)
                 let context = "\(prior) / \(rating)"
                 XCTAssertEqual(updated?.status, status, context)
-                XCTAssertEqual(updated?.step, step, context)
+                XCTAssertEqual(updated?.step, 0, context)
                 XCTAssertEqual(updated?.reps, state.reps + 1, context)
                 let lapsed = (prior == .review || prior == .learned) && rating == .again
                 XCTAssertEqual(updated?.lapses, state.lapses + (lapsed ? 1 : 0), context)

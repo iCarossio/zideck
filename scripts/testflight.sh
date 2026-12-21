@@ -649,6 +649,19 @@ raise SystemExit(0 if any(needle in text for needle in needles) else 1)
 PY
 }
 
+# Optional voice packs are user-supplied study audio and never ship (ANT-2831).
+audit_voice_pack() {
+  local target="$1"
+  (cd "$ROOT/tools" && timeout -k 10s 300s uv run python -m hanzi_tools.voices audit "$target") \
+    || die "voice pack files found in ${target}"
+}
+
+# A new archive makes the previous release metadata stale. Remove it first, so a
+# rejected build can never be uploaded under the previous build's release.json.
+invalidate_release() {
+  rm -f "$RELEASE_JSON" "$ROOT/build/release-signing.plist"
+}
+
 check_archived_app() {
   local expected="$1"
   [[ -d "$APP" ]] || die "archive: app bundle is missing"
@@ -659,6 +672,7 @@ check_archived_app() {
   if [[ "$bundled_id" != "$expected" || "$bundled_version" != "$VERSION" || "$bundled_build" != "$BUILD_NUMBER" ]]; then
     die "archive: signed bundle does not match ${expected} ${VERSION} ${BUILD_NUMBER}"
   fi
+  audit_voice_pack "$APP"
   ARCHIVED_ID="$bundled_id"
   ARCHIVED_VERSION="$bundled_version"
   ARCHIVED_BUILD="$bundled_build"
@@ -768,6 +782,7 @@ archive_dry_run() {
   build_audio
   generate_project
   mkdir -p "$ROOT/build"
+  invalidate_release
   rm -rf "$ARCHIVE"
   echo "archive: xcodebuild archive (unsigned)"
   # Word-splitting is intentional: each NAME=value is one xcodebuild argument.
@@ -793,6 +808,7 @@ archive_dry_run() {
   fi
   echo "archive: bundled version ${bundled_version} build ${bundled_build}"
   measure_app "$APP"
+  audit_voice_pack "$APP"
 }
 
 archive_automatic() {
@@ -898,6 +914,7 @@ archive_signed() {
   local expected
   expected="$(bundle_id)"
   mkdir -p "$ROOT/build"
+  invalidate_release
   rm -rf "$ARCHIVE" "$ROOT/build/export" "$ROOT/build/DerivedData-archive"
   if [[ "${1:-}" == "--manual" ]]; then
     archive_manual "$expected" --manual
@@ -980,6 +997,10 @@ verify_ipa() {
   name="$(plist_get "$decoded" "Name")"
   describe_signature "$tmp/Payload/Hanzi.app"
   measure_app "$tmp/Payload/Hanzi.app"
+  if ! (audit_voice_pack "$tmp/Payload/Hanzi.app"); then
+    rm -rf "$tmp"
+    die "ipa contains voice pack files"
+  fi
   rm -rf "$tmp"
   if [[ "$bundle" != "$expect_bundle" || "$version" != "$expect_version" || "$build" != "$expect_build" ]]; then
     die "ipa Info.plist does not match the archived app"
@@ -1039,6 +1060,8 @@ cmd_upload() {
   require_export_plist "$export_plist" upload "$style"
   mkdir -p "$ROOT/build"
   rm -rf "$ROOT/build/upload"
+  # The upload re-exports the archive, so audit the archived app it signs.
+  audit_voice_pack "$APP"
   log_mutation "upload bundle=${bundle} version=${version} build=${build} destination=upload team=${TEAM_ID}"
   echo "upload: export archive to App Store Connect"
   if [[ "$style" == "automatic" ]]; then

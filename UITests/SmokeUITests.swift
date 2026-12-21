@@ -38,11 +38,21 @@ final class SmokeUITests: XCTestCase {
             XCTAssertTrue(tab.isSelected)
             XCTAssertTrue(app.staticTexts[title].exists)
             if let count {
-                let expected = app.staticTexts[count.formatted(.number.locale(locale))]
-                // The v2 Settings shows the offline card count under Daily limits, below the first screen.
-                let list = app.collectionViews.firstMatch
-                for _ in 0..<4 where !expected.waitForExistence(timeout: 2) { list.swipeUp() }
-                XCTAssertTrue(expected.waitForExistence(timeout: 5))
+                let expected = count.formatted(.number.locale(locale))
+                if title == "Settings" {
+                    // About exposes the title and count together in the row's accessibility label.
+                    let rowPrefix = "Cards offline, "
+                    let offline = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", rowPrefix)).firstMatch
+                    let list = app.collectionViews.firstMatch
+                    for _ in 0..<8 {
+                        if offline.exists && offline.frame.maxY <= tabBar.frame.minY { break }
+                        list.swipeUp()
+                    }
+                    XCTAssertTrue(offline.exists)
+                    XCTAssertEqual(offline.label, rowPrefix + expected)
+                } else {
+                    XCTAssertTrue(app.staticTexts[expected].waitForExistence(timeout: 5), title)
+                }
             } else {
                 XCTAssertTrue(app.buttons["today-start-characters"].waitForExistence(timeout: 5))
             }

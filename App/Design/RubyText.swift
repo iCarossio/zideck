@@ -45,6 +45,7 @@ struct RubyText: View {
     private var isSentence = false
     private var highlight: Range<Int>?
     private var toneHighlights: Set<Int> = []
+    private var hidesPinyin = false
 
     @Environment(\.rubyPreferences) private var preferences
     @Environment(\.showsWordDetails) private var showsWordDetails
@@ -72,7 +73,7 @@ struct RubyText: View {
 
     init(
         item: Item, pronunciation: Pronunciation? = nil, size: Size? = nil,
-        toneColours: Bool? = nil, toneMismatchSyllables: [Int] = []
+        toneColours: Bool? = nil, toneMismatchSyllables: [Int] = [], hidesPinyin: Bool = false
     ) {
         let reading = pronunciation ?? item.standardPronunciations.first
         let marks = reading?.pinyinMarks.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -89,6 +90,7 @@ struct RubyText: View {
             toneColours: toneColours,
             details: .card(item.id, syllables: pronunciation == nil || shown.isEmpty ? nil : shown)
         )
+        self.hidesPinyin = hidesPinyin
         let syllables = self.units.indices.filter { self.units[$0].pinyin != nil && self.units[$0].pinyin != "r" }
         toneHighlights = Set(toneMismatchSyllables.compactMap { syllables.indices.contains($0) ? syllables[$0] : nil })
     }
@@ -153,7 +155,7 @@ struct RubyText: View {
         let grouped = !isSentence || preferences.groupWords
         let wordGap = grouped && isSentence ? size.spacing * 3 : size.spacing
         let target = Theme.Size.touchTarget
-        let tappable = showsWordDetails && tokens.contains { $0.details != nil && !$0.isPunctuation }
+        let tappable = !hidesPinyin && showsWordDetails && tokens.contains { $0.details != nil && !$0.isPunctuation }
         RubyFlow(items: tokens.indices.map { index in
             let token = tokens[index]
             let previous = index > 0 ? tokens[index - 1] : nil
@@ -177,21 +179,24 @@ struct RubyText: View {
                 }
                 // Size touch targets before wrapping or anchoring a popover.
                 .frame(
-                    minWidth: isButton || (isSentence && !token.isPunctuation) ? target : nil,
-                    minHeight: isButton || isSentence ? target : nil
+                    minWidth: isButton || hidesPinyin || (isSentence && !token.isPunctuation) ? target : nil,
+                    minHeight: isButton || hidesPinyin || isSentence ? target : nil
                 )
                 if isButton, let details = token.details {
                     detailsButton(flow, token: token, details: details)
+                        .transition(.identity)
                 } else {
                     flow.accessibilityHidden(tappable)
+                        .transition(.identity)
                 }
             }
         }
         // With tappable words, each word is its own button inside the text, which keeps its label and value.
         .accessibilityElement(children: tappable ? .contain : .ignore)
         .accessibilityLabel(Text(units.map(\.hanzi).joined()))
-        .accessibilityValue(Text(showsPinyin ? units.compactMap(\.pinyin).joined(separator: " ") : ""))
-        .accessibilityHint(toneHighlights.isEmpty || !showsPinyin ? "" : "Correct tones: \(correctedTones)")
+        .accessibilityValue(Text(showsPinyin && !hidesPinyin ? units.compactMap(\.pinyin).joined(separator: " ") : ""))
+        .accessibilityHint(toneHighlights.isEmpty || !showsPinyin || hidesPinyin ? "" : "Correct tones: \(correctedTones)")
+        .accessibilityAddTraits(hidesPinyin ? .isStaticText : [])
         .preference(key: RubyDetailsPresentedKey.self, value: openToken != nil)
     }
 
@@ -227,7 +232,9 @@ struct RubyText: View {
                     .foregroundStyle(toneMismatch ? Theme.error : pinyinColour(unit.pinyin))
                     .underline(toneMismatch)
                     .fixedSize()
-                    .opacity(unit.pinyin == nil ? 0 : 1)
+                    // Conceal the reading without changing the column width or the glyph's baseline.
+                    .opacity(unit.pinyin == nil || hidesPinyin ? 0 : 1)
+                    .accessibilityHidden(hidesPinyin || unit.pinyin == nil)
             }
             Text(unit.hanzi)
                 .font(size.hanzi)

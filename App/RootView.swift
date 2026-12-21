@@ -163,6 +163,8 @@ private struct UITestState: View {
         VStack(spacing: 0) {
             stateElement("debug-progress-summary", value: progress)
             stateElement("debug-audio-state", value: audioState)
+            // Read with the audio state, which every play request resets, so both update together.
+            stateElement("debug-audio-count", value: "\(environment.audio.debugPlayCount)")
         }
         .allowsHitTesting(false)
         .task {

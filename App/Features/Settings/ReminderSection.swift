@@ -12,7 +12,7 @@ struct ReminderSection: View {
             ))
             .frame(minHeight: Theme.Size.touchTarget)
             .accessibilityIdentifier("settings-daily-reminder")
-            .listRowBackground(Theme.surface)
+            .settingsRow()
             if reminder.isEnabled && !reminder.authorizationDenied {
                 LabeledContent("Reminder time") {
                     DatePicker("Reminder time", selection: time, displayedComponents: .hourAndMinute)
@@ -23,13 +23,13 @@ struct ReminderSection: View {
                         .accessibilityIdentifier("settings-reminder-time")
                 }
                 .frame(minHeight: Theme.Size.touchTarget)
-                .listRowBackground(Theme.surface)
+                .settingsRow()
             }
         } header: {
-            Text("Reminders")
+            SettingsHeader("Reminders")
         } footer: {
             if reminder.isEnabled && reminder.authorizationDenied {
-                Text("To allow reminders, open iOS Settings, then go to Apps, Hanzi, Notifications.")
+                Text("To allow reminders, open iOS Settings, then go to Apps, Zideck, Notifications.")
                     .foregroundStyle(Theme.secondaryText)
             }
         }

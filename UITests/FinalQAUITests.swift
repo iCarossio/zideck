@@ -3,10 +3,11 @@ import XCTest
 
 @MainActor
 final class FinalQAUITests: XCTestCase {
-    func testCompletesUnlockedWordSession() throws {
+    func testCompletesUnlockedWordSession() async throws {
         continueAfterFailure = false
         let app = launch()
-        let word = try unlockOneWord(in: app)
+        let word = try await prepareFirstWordSession(in: app)
+        assertProgress("introduced=0;flags=0;overrides=0", in: app)
         tap("Study words", in: app)
 
         let ruby = app.descendants(matching: .any)["session-ruby"]
@@ -41,6 +42,7 @@ final class FinalQAUITests: XCTestCase {
         XCTAssertTrue(scroll.frame.contains(english.frame), english.label)
         attach("final-qa-word-back", in: app)
 
+        assertGrades(in: app)
         tap("Easy", in: app)
         tap("Continue", in: app)
         XCTAssertTrue(app.staticTexts["Session complete"].waitForExistence(timeout: 10))
@@ -48,23 +50,25 @@ final class FinalQAUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["session-summary-reviewed"].value as? String, "1")
         attach("final-qa-word-end", in: app)
         tap("Done", in: app)
+        try await assertStoredGrade(.easy, for: word)
     }
 
-    func testAlreadyKnownOverrideAndFlagSurviveRelaunch() throws {
+    func testAlreadyKnownOverrideAndFlagSurviveRelaunch() async throws {
         continueAfterFailure = false
         let app = launch()
-        let word = try unlockOneWord(in: app)
+        let word = try await prepareFirstWordSession(in: app)
+        assertProgress("introduced=0;flags=0;overrides=0", in: app)
         tap("words-filter-new", in: app)
         tap("word-\(word.text)", in: app)
         tap("I already know this", in: app)
-        XCTAssertTrue(app.buttons["First quiz queued"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["First quiz queued"].waitForExistence(timeout: 5))
         tap("Flag this card", in: app)
         XCTAssertTrue(app.buttons["Flagged"].waitForExistence(timeout: 5))
         attach("final-qa-known-and-flagged", in: app)
         app.terminate()
 
         let reopened = launch(reset: false)
-        assertProgress("introduced=3;flags=1;overrides=0", in: reopened)
+        assertProgress("introduced=0;flags=1;overrides=0", in: reopened)
         openTab("Words", in: reopened)
         tap("Study words", in: reopened)
         // A persisted known card goes straight to its first quiz after relaunch.
@@ -75,19 +79,21 @@ final class FinalQAUITests: XCTestCase {
         tap("I was right", in: reopened)
         XCTAssertTrue(verdict.label.contains("Correct"), verdict.label)
         attach("final-qa-override", in: reopened)
+        assertGrades(in: reopened)
         tap("Good", in: reopened)
         tap("Continue", in: reopened)
         XCTAssertTrue(reopened.staticTexts["Session complete"].waitForExistence(timeout: 10))
         reopened.terminate()
 
         let reviewed = launch(reset: false)
-        assertProgress("introduced=4;flags=1;overrides=1", in: reviewed)
+        assertProgress("introduced=1;flags=1;overrides=1", in: reviewed)
         openTab("Words", in: reviewed)
         tap("words-filter-learning", in: reviewed)
         tap("word-\(word.text)", in: reviewed)
         let nextReview = reviewed.staticTexts["next-review"]
         XCTAssertTrue(nextReview.waitForExistence(timeout: 5))
-        XCTAssertEqual(nextReview.label, "Tue 23 Dec · in 8 days")
+        XCTAssertEqual(nextReview.label, "Thu 18 Dec · in 3 days")
+        try await assertStoredGrade(.good, for: word)
     }
 
     private func launch(reset: Bool = true) -> XCUIApplication {
@@ -98,32 +104,22 @@ final class FinalQAUITests: XCTestCase {
         return app
     }
 
-    private func unlockOneWord(in app: XCUIApplication) throws -> Item {
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "content", withExtension: "sqlite"))
-        let content = try ContentStore(path: url.path)
-        let prerequisites = content.characters(range: 1...3)
-        let introduced = Set(prerequisites.map(\.id))
-        let unlocked = content.words(range: 1...content.counts.words).filter {
-            content.characterIDs(ofWord: $0.id).isSubset(of: introduced)
+    private func assertGrades(in app: XCUIApplication) {
+        for title in ["Again", "Hard", "Good", "Easy"] {
+            let grade = app.buttons[title]
+            XCTAssertTrue(grade.isHittable, title)
+            XCTAssertEqual(grade.label, title)
+            XCTAssertEqual(grade.value as? String ?? "", "")
         }
-        XCTAssertEqual(unlocked.count, 1)
-        let word = try XCTUnwrap(unlocked.first.flatMap { content.item($0.id) })
+    }
 
-        openTab("Characters", in: app)
-        tap("Study characters", in: app)
-        let ruby = app.descendants(matching: .any)["session-ruby"]
-        for (index, row) in prerequisites.enumerated() {
-            let presented = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", row.text),
-                                                       object: ruby)
-            XCTAssertEqual(XCTWaiter.wait(for: [presented], timeout: 10), .completed)
-            if index < prerequisites.count - 1 { tap("Got it", in: app) }
-        }
-        tap("Close session", in: app)
-        openTab("Words", in: app)
-        let new = app.buttons["words-filter-new"]
-        let available = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: new)
-        XCTAssertEqual(XCTWaiter.wait(for: [available], timeout: 10), .completed)
-        return word
+    private func assertStoredGrade(_ rating: Rating, for word: Item) async throws {
+        let store = try qaProgressStore()
+        let logs = try await qaReviewLog(in: store)
+        XCTAssertEqual(logs.map(\.item), [word.id])
+        XCTAssertEqual(logs.map(\.rating), [rating])
+        let characters = try await store.states(kind: .character)
+        XCTAssertTrue(characters.isEmpty)
     }
 
     private func typeAnswer(for word: Item, meaning: String? = nil, in app: XCUIApplication) throws {
@@ -162,4 +158,27 @@ final class FinalQAUITests: XCTestCase {
         screenshot.lifetime = .keepAlways
         add(screenshot)
     }
+}
+
+/// Give a fresh learner one new word and no new characters so the entire first word session can complete.
+@MainActor
+func prepareFirstWordSession(in app: XCUIApplication) async throws -> Item {
+    let url = try XCTUnwrap(Bundle(for: FinalQAUITests.self).url(forResource: "content", withExtension: "sqlite"))
+    let content = try ContentStore(path: url.path)
+    let first = try XCTUnwrap(content.words(range: 1...content.counts.words).first)
+    let word = try XCTUnwrap(content.item(first.id))
+    XCTAssertTrue(app.staticTexts["today-study"].waitForExistence(timeout: 10))
+    app.terminate()
+    let store = try qaProgressStore()
+    try await store.save(settings: UserSettings(newCharactersPerDay: 0, newWordsPerDay: 1))
+    app.launchArguments.removeAll { $0 == "-resetStore" }
+    app.launch()
+    XCTAssertTrue(app.staticTexts["today-study"].waitForExistence(timeout: 10))
+    XCTAssertEqual(app.staticTexts["today-words-new"].value as? String, "1")
+    XCTAssertFalse(app.buttons["today-start-characters"].isEnabled)
+    app.tabBars.firstMatch.buttons["Words"].tap()
+    let new = app.buttons["words-filter-new"]
+    XCTAssertTrue(new.waitForExistence(timeout: 10))
+    XCTAssertEqual((new.value as? String)?.filter(\.isNumber), String(content.counts.wordCards))
+    return word
 }

@@ -1,20 +1,15 @@
 import Foundation
 
-/// The cards eligible for a session. The word lock only applies to first introductions.
+/// The cards eligible for a session.
 public enum SessionScope: Sendable, Equatable {
     case all
-    case cards(Set<ItemID>, ignoreLock: Bool)
+    case cards(Set<ItemID>)
 
     func includes(_ id: ItemID) -> Bool {
         switch self {
         case .all: true
-        case let .cards(ids, _): ids.contains(id)
+        case let .cards(ids): ids.contains(id)
         }
-    }
-
-    var ignoresWordLock: Bool {
-        if case .cards(_, ignoreLock: true) = self { return true }
-        return false
     }
 }
 
@@ -39,7 +34,6 @@ public enum SessionEngineError: Error, Equatable {
 
 struct SessionProgress {
     let states: [ItemID: CardState]
-    let introducedCharacters: Set<ItemID>
     let introducedToday: Int
     let settings: UserSettings
     let checkpoint: Data?
@@ -84,8 +78,7 @@ struct SessionCheckpoint: Codable {
 
         let id: ItemID
         let timing: Timing
-        var retriedSteps: Set<Int> = []
-        /// Whether the repeat was added after an Again rating, as opposed to a pass still in learning.
+        /// Whether the repeat belongs to a miss made in this session.
         var afterMistake: Bool?
 
         var retryDate: Date? {

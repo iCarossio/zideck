@@ -27,6 +27,7 @@ struct CharacterDetailView: View {
         .wordDetailsHost()
         .background(Theme.background.ignoresSafeArea())
         .foregroundStyle(Theme.primaryText)
+        .task { await loadActionState() }
         .alert("Couldn’t save this change", isPresented: Binding(
             get: { error != nil },
             set: { if !$0 { error = nil } }
@@ -71,10 +72,16 @@ struct CharacterDetailView: View {
         VStack(spacing: Theme.Space.xs) {
             Divider()
             if status == .new {
-                PrimaryButton(queued ? "First quiz queued" : "I already know this") {
-                    Task { await markKnown() }
+                Group {
+                    if queued {
+                        queuedStatus
+                    } else {
+                        PrimaryButton("I already know this") {
+                            Task { await markKnown() }
+                        }
+                        .disabled(saving)
+                    }
                 }
-                .disabled(queued || saving)
                 .padding(.horizontal, Theme.Space.xl)
                 .padding(.top, Theme.Space.sm)
             }
@@ -92,6 +99,34 @@ struct CharacterDetailView: View {
             .disabled(flagged || saving)
         }
         .padding(.bottom, Theme.Space.sm)
+    }
+
+    /// Confirms the queued quiz as readable status text in place of the spent action.
+    private var queuedStatus: some View {
+        Label {
+            Text("First quiz queued")
+                .foregroundStyle(Theme.primaryText)
+        } icon: {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(Theme.accent)
+        }
+        .font(Theme.button)
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, Theme.Space.lg)
+        .padding(.vertical, Theme.Space.sm)
+        .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("First quiz queued")
+        .accessibilityIdentifier("detail-quiz-queued")
+    }
+
+    /// Restores a quiz queued or a flag saved in an earlier visit, so neither action repeats.
+    private func loadActionState() async {
+        let isQueued = status == .new ? (try? await environment.session.isKnownQueued(item.id)) ?? false : false
+        let isFlagged = (try? await environment.progress.isFlagged(item.id)) ?? false
+        queued = queued || isQueued
+        flagged = flagged || isFlagged
     }
 
     private func markKnown() async {

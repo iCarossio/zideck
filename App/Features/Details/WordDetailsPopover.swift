@@ -22,7 +22,7 @@ struct WordDetailsPopover: View {
 
     @Environment(AppEnvironment.self) private var environment: AppEnvironment?
     @AccessibilityFocusState private var headingFocused: Bool
-    @State private var loadedDetails: (model: WordDetailsModel, reading: Pronunciation?)?
+    @State private var loadedDetails: (model: WordDetailsModel, reading: Pronunciation?, alternates: [String])?
     @State private var loadFailed = false
     @State private var audioUnavailable = false
     @State private var localAutoplay = WordDetailsAutoplay()
@@ -34,6 +34,12 @@ struct WordDetailsPopover: View {
         VStack(alignment: .leading, spacing: Theme.Space.sm) {
             if let loadedDetails {
                 header(loadedDetails.model, reading: loadedDetails.reading)
+                if !loadedDetails.alternates.isEmpty {
+                    Text("Also \(loadedDetails.alternates.joined(separator: " · "))")
+                        .font(Theme.caption)
+                        .foregroundStyle(Theme.secondaryText)
+                        .accessibilityIdentifier("word-details-alternates")
+                }
                 if audioUnavailable {
                     Text("Audio unavailable")
                         .font(Theme.caption)
@@ -75,7 +81,7 @@ struct WordDetailsPopover: View {
                 let loaded = try await WordDetailsModel(subject: subject, library: source)
                 if !Task.isCancelled {
                     let reading = occurrenceReading(loaded, in: source) ?? loaded.reading
-                    loadedDetails = (model: loaded, reading: reading)
+                    loadedDetails = (model: loaded, reading: reading, alternates: alternateReadings(loaded, in: source))
                     // VoiceOver moves into the details when they open.
                     headingFocused = true
                     if let reading, (autoplay ?? localAutoplay).claim(subject) {
@@ -115,6 +121,25 @@ struct WordDetailsPopover: View {
             return candidate.base == displayed.base
                 && candidate.tones.map { $0 ?? 5 } == displayed.tones.map { $0 ?? 5 }
                 && library.url(for: key) != nil
+        }
+    }
+
+    /// The other standard readings of the card, such as kuài beside huì for 会.
+    private func alternateReadings(_ model: WordDetailsModel, in source: WordDetailsModel.Library) -> [String] {
+        let id: ItemID = switch subject {
+        case let .card(item, _): item
+        case let .example(word, _): ItemID(kind: .word, key: word.word)
+        }
+        guard let item = source.content.item(id) else { return [] }
+        let shown = Pinyin.normalize(model.syllables.joined(separator: " "))
+        var seen = Set<String>()
+        return item.standardPronunciations.compactMap { reading in
+            let marks = reading.pinyinMarks.isEmpty ? Pinyin.marks(reading.pinyin) : reading.pinyinMarks
+            let candidate = Pinyin.normalize(marks)
+            let isShown = candidate.base == shown.base
+                && candidate.tones.map { $0 ?? 5 } == shown.tones.map { $0 ?? 5 }
+            guard !marks.isEmpty, !isShown, seen.insert(marks).inserted else { return nil }
+            return marks
         }
     }
 

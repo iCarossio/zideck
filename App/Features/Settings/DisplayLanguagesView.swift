@@ -17,7 +17,7 @@ struct DisplayLanguagesView: View {
 
             let available = Lang.allCases.filter { !languages.contains($0) }
             if !available.isEmpty {
-                Section("Available languages") {
+                Section("Available") {
                     ForEach(available, id: \.self) { language in
                         Button {
                             languages.append(language)
@@ -45,7 +45,7 @@ struct DisplayLanguagesView: View {
 /// Edit button; VoiceOver users get Move up and Move down actions instead.
 struct MeaningLanguageRows: View {
     static var footer: Text {
-        Text("Drag to reorder. The first language is shown first on cards and in details. Every language listed is accepted as an answer.")
+        Text("Drag to reorder. Every language listed is accepted as an answer.")
             .foregroundStyle(Theme.secondaryText)
     }
 
@@ -78,8 +78,9 @@ struct MeaningLanguageRows: View {
             .accessibilityLabel(language.settingsName)
             .accessibilityValue("\(number) of \(languages.count)")
             .accessibilityIdentifier("settings-language-\(language.rawValue)")
-            .accessibilityAction(named: "Move up") { move(language, by: -1) }
-            .accessibilityAction(named: "Move down") { move(language, by: 1) }
+            // SwiftUI lists the last action first, so VoiceOver offers Move up, then Move down.
+            .accessibilityAction(named: "Move down") { languages.move(language, by: 1) }
+            .accessibilityAction(named: "Move up") { languages.move(language, by: -1) }
             if removable {
                 Button(role: .destructive) {
                     languages.removeAll { $0 == language }
@@ -99,10 +100,14 @@ struct MeaningLanguageRows: View {
         }
         .frame(minHeight: Theme.Size.touchTarget)
     }
+}
 
-    private func move(_ language: Lang, by offset: Int) {
-        guard let index = languages.firstIndex(of: language), languages.indices.contains(index + offset) else { return }
-        languages.swapAt(index, index + offset)
+extension [Lang] {
+    /// Moves a language one place up (-1) or down (+1), as the VoiceOver Move up and Move down actions
+    /// do. A move past either end leaves the order unchanged.
+    mutating func move(_ language: Lang, by offset: Int) {
+        guard let index = firstIndex(of: language), indices.contains(index + offset) else { return }
+        swapAt(index, index + offset)
     }
 }
 

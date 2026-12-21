@@ -177,8 +177,7 @@ if devices:
 
 run_simulator_tests() {
     local -a statuses
-    # The whole UI suite runs past 20 minutes once every feature has its tests, more under load.
-    timeout -k 10s 40m xcodebuild test -scheme Hanzi \
+    timeout -k 10s -- "${HANZI_UI_TEST_TIMEOUT:-90m}" xcodebuild test -scheme Hanzi \
         -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
         -derivedDataPath build/DerivedData -parallel-testing-enabled NO \
         CODE_SIGNING_ALLOWED=NO "$@" 2>&1 | awk '

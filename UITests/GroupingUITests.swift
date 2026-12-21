@@ -5,12 +5,19 @@ import XCTest
 /// pinyin-on captures show grouped words; the pinyin-off captures have Group words off too.
 @MainActor
 final class GroupingUITests: XCTestCase {
-    func testShowPinyinAppliesToCardBackAfterColdLaunch() throws {
+    func testShowPinyinAppliesToCardBackAfterColdLaunch() async throws {
         let app = launch(["-uiTestingPersistent", "-resetStore"])
+        let word = try await prepareFirstWordSession(in: app)
         assertRuby(shown: true, in: app)
-        let word = try unlockOneWord(in: app)
         try assertStudyBack(of: word, shown: true, in: app)
         tap("Close session", in: app)
+        app.terminate()
+        // A due character tests the disclosure separately from the fresh word session.
+        let store = try qaProgressStore()
+        try await store.save(state: CardState(item: ItemID(kind: .character, key: "学"), status: .review,
+                                              stability: 3, difficulty: 5, reps: 1))
+        app.launch()
+        assertCharacterStudyBack(shown: true, in: app)
 
         openTab("Settings", in: app)
         // Both off is the layout with the least room: every word still keeps its own touch target.
@@ -26,6 +33,8 @@ final class GroupingUITests: XCTestCase {
         let reopened = launch(["-uiTestingPersistent"])
         assertRuby(shown: false, in: reopened)
         try assertStudyBack(of: word, shown: false, in: reopened)
+        tap("Close session", in: reopened)
+        assertCharacterStudyBack(shown: false, in: reopened)
     }
 
     /// Studies the word and answers its meaning wrongly, so the study back shows its ruby and every kept
@@ -65,29 +74,26 @@ final class GroupingUITests: XCTestCase {
         attach("study-back-\(shown ? "pinyin-on" : "pinyin-off")", in: app)
     }
 
-    /// Introduces the first three characters, which unlock exactly one word.
-    private func unlockOneWord(in app: XCUIApplication) throws -> Item {
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "content", withExtension: "sqlite"))
-        let content = try ContentStore(path: url.path)
-        let prerequisites = content.characters(range: 1...3)
-        let introduced = Set(prerequisites.map(\.id))
-        let unlocked = content.words(range: 1...content.counts.words).filter {
-            content.characterIDs(ofWord: $0.id).isSubset(of: introduced)
-        }
-        XCTAssertEqual(unlocked.count, 1)
-        let word = try XCTUnwrap(unlocked.first.flatMap { content.item($0.id) })
-
+    private func assertCharacterStudyBack(shown: Bool, in app: XCUIApplication) {
         openTab("Characters", in: app)
         tap("Study characters", in: app)
-        let ruby = element("session-ruby", in: app)
-        for (index, row) in prerequisites.enumerated() {
-            let presented = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", row.text),
-                                                       object: ruby)
-            XCTAssertEqual(XCTWaiter.wait(for: [presented], timeout: 10), .completed)
-            if index < prerequisites.count - 1 { tap("Got it", in: app) }
+        tap("session-skip", in: app)
+        let disclosure = app.buttons["session-common-words"]
+        XCTAssertTrue(disclosure.waitForExistence(timeout: 5))
+        XCTAssertEqual(disclosure.value as? String, "Collapsed")
+        let examples = app.descendants(matching: .any).matching(identifier: "session-example-word")
+        XCTAssertFalse(examples.firstMatch.exists)
+        attach("character-study-collapsed-\(shown ? "pinyin-on" : "pinyin-off")", in: app)
+        let progress = app.staticTexts["session-progress"].label
+        disclosure.tap()
+        XCTAssertTrue(examples.firstMatch.waitForExistence(timeout: 5))
+        for ruby in examples.allElementsBoundByIndex {
+            XCTAssertEqual((ruby.value as? String ?? "").isEmpty, !shown, ruby.label)
         }
+        XCTAssertEqual(disclosure.value as? String, "Expanded")
+        XCTAssertEqual(app.staticTexts["session-progress"].label, progress)
+        attach("character-study-expanded-\(shown ? "pinyin-on" : "pinyin-off")", in: app)
         tap("Close session", in: app)
-        return word
     }
 
     private func tap(_ name: String, in app: XCUIApplication) {

@@ -18,18 +18,15 @@ struct TodayView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Space.lg) {
-                header
                 if let snapshot = model.snapshot {
-                    progress(snapshot)
-                    Text("Study")
-                        .font(Theme.body.weight(.semibold))
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("today-study")
-                    studyCard(.character, snapshot: snapshot)
-                    studyCard(.word, snapshot: snapshot)
+                    header(streak: snapshot.streak)
+                    deck(.character, snapshot: snapshot)
+                    deck(.word, snapshot: snapshot)
                 } else if model.loadFailed {
+                    title
                     loadError
                 } else {
+                    title
                     ProgressView("Loading Today…")
                         .frame(maxWidth: .infinity)
                 }
@@ -53,33 +50,32 @@ struct TodayView: View {
         }
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.xs) {
-            if let date = model.snapshot?.date {
-                Text(date, format: .dateTime.weekday(.wide).day().month(.wide))
-                    .font(Theme.caption.weight(.medium))
-                    .foregroundStyle(Theme.secondaryText)
+    private var title: some View {
+        Text("Today")
+            .font(Theme.screenTitle)
+            .tracking(-0.5)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    /// Today is the only heading above the decks. The streak counts reviews across both decks,
+    /// so it sits beside the title rather than in either deck.
+    private func header(streak days: Int) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center, spacing: Theme.Space.sm) {
+                loadedTitle.fixedSize()
+                Spacer(minLength: Theme.Space.sm)
+                streak(days).fixedSize()
             }
-            Text("Today")
-                .font(Theme.screenTitle)
-                .tracking(-0.5)
-                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: Theme.Space.sm) {
+                loadedTitle
+                streak(days)
+            }
         }
     }
 
-    private func progress(_ snapshot: TodayViewModel.Snapshot) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Space.md) {
-            HStack(alignment: .center, spacing: Theme.Space.sm) {
-                Text("Progress")
-                    .font(Theme.body.weight(.semibold))
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: Theme.Space.sm)
-                streak(snapshot.streak)
-            }
-            progressRow("Characters", deck: snapshot.characters, id: "today-characters-learned")
-            progressRow("Words", deck: snapshot.words, id: "today-words-learned")
-            StatusKey()
-        }
+    /// The title once the counts have loaded; other screens wait on its identifier.
+    private var loadedTitle: some View {
+        title.accessibilityIdentifier("today-study")
     }
 
     private func streak(_ days: Int) -> some View {
@@ -100,24 +96,116 @@ struct TodayView: View {
         .background(StatusMark.inProgressColor.opacity(0.12), in: .capsule)
     }
 
-    private func progressRow(_ title: String, deck: SessionEngine.Summary, id: String) -> some View {
-        let name = Text(title).fontWeight(.semibold)
-        let count = Text("\(deck.learned) learned · \(deck.inProgress) in progress")
+    private func deck(_ kind: ItemKind, snapshot: TodayViewModel.Snapshot) -> some View {
+        let deck = snapshot.summary(kind)
+        let name = kind == .character ? "characters" : "words"
+        let heading = Text(kind == .character ? "Characters" : "Words")
+            .font(Theme.gloss)
+            .accessibilityAddTraits(.isHeader)
+        let idle = !snapshot.canStart(kind) && !snapshot.canStart(kind, newCards: false)
+        let meta = meta(deck, name: name, idle: idle, minutes: snapshot.estimatedMinutes(kind), today: snapshot.date)
+            .font(Theme.detail)
             .foregroundStyle(Theme.secondaryText)
-            .accessibilityIdentifier(id)
-        return VStack(alignment: .leading, spacing: Theme.Space.sm) {
+        return VStack(alignment: .leading, spacing: Theme.Space.md) {
             ViewThatFits(in: .horizontal) {
-                HStack {
-                    name.fixedSize(horizontal: true, vertical: false)
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Space.sm) {
+                    heading.fixedSize()
                     Spacer(minLength: Theme.Space.sm)
-                    count.fixedSize(horizontal: true, vertical: false)
+                    meta.fixedSize()
                 }
                 VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                    name
-                    count
+                    heading
+                    meta
                 }
             }
-            .font(Theme.detail)
+            if deck.hasResumableWork {
+                Text("Session in progress")
+                    .font(Theme.caption)
+                    .foregroundStyle(Theme.secondaryText)
+                    .accessibilityIdentifier("today-\(name)-resume")
+            }
+            progress(deck, id: "today-\(name)-learned")
+            actions(kind, name: name, deck: deck, snapshot: snapshot)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Theme.Space.lg)
+        .background {
+            RoundedRectangle(cornerRadius: Theme.Radius.card)
+                .strokeBorder(Theme.line)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("today-deck-\(name)")
+    }
+
+    private func counts(_ deck: SessionEngine.Summary, name: String, minutes: Int) -> some View {
+        HStack(spacing: Theme.Space.xs) {
+            count(deck.due, "due", spoken: deck.due == 1 ? "review due" : "reviews due", id: "today-\(name)-due")
+            separator
+            count(deck.newAvailable, "new", spoken: "new", id: "today-\(name)-new")
+            if minutes > 0 {
+                separator
+                Text("\(minutes) min")
+                    .monospacedDigit()
+                    .accessibilityLabel("about \(minutes) minutes")
+            }
+        }
+    }
+
+    private var separator: some View {
+        Text("·").accessibilityHidden(true)
+    }
+
+    private func count(_ value: Int, _ label: String, spoken: String, id: String) -> some View {
+        HStack(spacing: Theme.Space.xs) {
+            Text(value, format: .number)
+                .monospacedDigit()
+                .accessibilityLabel(spoken)
+                .accessibilityValue(value.formatted())
+                .accessibilityIdentifier(id)
+            Text(label)
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// The deck's counts, or for a deck with nothing to study or review, why: nothing is due today,
+    /// or when its next review comes, in local calendar days. The empty state keeps the zero counts
+    /// for VoiceOver.
+    @ViewBuilder
+    private func meta(
+        _ deck: SessionEngine.Summary, name: String, idle: Bool, minutes: Int, today: Date
+    ) -> some View {
+        if idle {
+            Text(idleStatus(deck, today: today))
+                .accessibilityIdentifier("today-\(name)-next-review")
+                .background {
+                    counts(deck, name: name, minutes: 0)
+                        .foregroundStyle(.clear)
+                }
+        } else {
+            counts(deck, name: name, minutes: minutes)
+        }
+    }
+
+    private func idleStatus(_ deck: SessionEngine.Summary, today: Date) -> String {
+        guard let nextDue = deck.nextDue else { return "Nothing due today" }
+        let calendar = Calendar.autoupdatingCurrent
+        let days = calendar.dateComponents(
+            [.day], from: calendar.startOfDay(for: today), to: calendar.startOfDay(for: nextDue)
+        ).day ?? 0
+        switch days {
+        case ...0: return "Nothing due · next review later today"
+        case 1: return "Nothing due · next review tomorrow"
+        default: return "Nothing due · next review in \(days.formatted()) days"
+        }
+    }
+
+    private func progress(_ deck: SessionEngine.Summary, id: String) -> some View {
+        let text = "\(deck.learned.formatted()) learned · \(deck.inProgress.formatted()) learning"
+        return VStack(alignment: .leading, spacing: Theme.Space.xs) {
+            Text(text)
+                .font(Theme.caption)
+                .monospacedDigit()
+                .foregroundStyle(Theme.secondaryText)
             GeometryReader { geometry in
                 let widths = segmentWidths(deck, in: geometry.size.width)
                 HStack(spacing: 0) {
@@ -131,8 +219,11 @@ struct TodayView: View {
                 .clipShape(.capsule)
             }
             .frame(height: Theme.Space.sm)
-            .accessibilityHidden(true)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(text)
+        .accessibilityValue("of \(deck.total.formatted())")
+        .accessibilityIdentifier(id)
     }
 
     /// Bar segment widths in proportion to the deck size. Each segment with at least one card
@@ -151,170 +242,34 @@ struct TodayView: View {
         return (segment(deck.learned), segment(deck.inProgress))
     }
 
-    private func studyCard(_ kind: ItemKind, snapshot: TodayViewModel.Snapshot) -> some View {
-        let deck = snapshot.summary(kind)
-        let isCharacters = kind == .character
-        let name = isCharacters ? "characters" : "words"
-        let minutes = snapshot.estimatedMinutes(kind)
-        return VStack(alignment: .leading, spacing: Theme.Space.sm) {
-            HStack(spacing: Theme.Space.md) {
-                Text(isCharacters ? "字" : "词语")
-                    .font(Theme.hanziRow)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .foregroundStyle(Theme.accent)
-                    .padding(Theme.Space.xs)
-                    .frame(width: Theme.Size.touchTarget, height: Theme.Size.touchTarget)
-                    .background(Theme.accentTint, in: .rect(cornerRadius: Theme.Radius.cell))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Theme.Space.ruby) {
-                    Text(isCharacters ? "Characters" : "Words")
-                        .font(.headline.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    Text(isCharacters ? "One character per card, most frequent first"
-                                      : "Whole words, with an example sentence")
-                        .font(Theme.caption)
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            }
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Theme.Space.lg) {
-                    counts(deck, name: name, minutes: minutes)
-                }
-                .fixedSize()
-                VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                    counts(deck, name: name, minutes: minutes)
-                }
-            }
-            .font(Theme.detail)
-            status(deck, kind: kind)
-            studyButton(kind, deck: deck, enabled: snapshot.canStart(kind))
-                .padding(.top, Theme.Space.xs)
-            reviewOnlyButton(kind, count: deck.reviewOnly, enabled: snapshot.canStart(kind, newCards: false))
+    /// Study and Review only share one row at equal width and height. At large text sizes,
+    /// where the row no longer fits, they stack at full width.
+    private func actions(
+        _ kind: ItemKind, name: String, deck: SessionEngine.Summary, snapshot: TodayViewModel.Snapshot
+    ) -> some View {
+        let resume = deck.hasResumableWork
+        let study = CountButton(
+            resume ? "Resume" : "Study", count: resume ? nil : deck.due + deck.newAvailable,
+            accessibilityTitle: resume ? "Resume" : "Study \(name)"
+        ) { start(kind, true) }
+            .disabled(!snapshot.canStart(kind))
+            .accessibilityIdentifier("today-start-\(name)")
+        let review = CountButton("Review", count: deck.reviewOnly, accessibilityTitle: "Review only") {
+            start(kind, false)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Theme.Space.lg)
-        .background {
-            RoundedRectangle(cornerRadius: Theme.Radius.card)
-                .strokeBorder(Theme.line)
-        }
-    }
-
-    @ViewBuilder
-    private func counts(_ deck: SessionEngine.Summary, name: String, minutes: Int) -> some View {
-        count(deck.due, deck.due == 1 ? "review due" : "reviews due", id: "today-\(name)-due")
-        count(deck.newAvailable, "new", id: "today-\(name)-new")
-        if minutes > 0 {
-            Text("about \(minutes) min")
-                .foregroundStyle(Theme.secondaryText)
-        }
-    }
-
-    private func count(_ value: Int, _ label: String, id: String) -> some View {
-        HStack(spacing: Theme.Space.xs) {
-            Text(value, format: .number)
-                .fontWeight(.bold)
-                .monospacedDigit()
-                .accessibilityLabel(label)
-                .accessibilityValue(value.formatted())
-                .accessibilityIdentifier(id)
-            Text(label)
-                .accessibilityHidden(true)
-        }
-    }
-
-    @ViewBuilder
-    private func status(_ deck: SessionEngine.Summary, kind: ItemKind) -> some View {
-        let name = kind == .character ? "characters" : "words"
-        Group {
-            if deck.hasResumableWork {
-                Text("Session in progress")
-                    .accessibilityIdentifier("today-\(name)-resume")
-            } else if deck.isLocked {
-                Label("Locked until you learn more characters", systemImage: "lock")
-            } else if deck.due == 0 && deck.newAvailable == 0 {
-                if let nextDue = deck.nextDue {
-                    TimelineView(.everyMinute) { _ in
-                        Text("Nothing due. Next review \(relative(nextDue)).")
-                    }
-                    .accessibilityIdentifier("today-\(name)-next-review")
-                } else {
-                    Text("Nothing due.")
-                        .accessibilityIdentifier("today-\(name)-next-review")
-                }
-            } else if let batch = deck.characterBatch {
-                Text("Batch \(batch.number), ranks \(batch.ranks.lowerBound) to \(batch.ranks.upperBound)")
-            }
-        }
-        .font(Theme.caption)
-        .foregroundStyle(Theme.secondaryText)
-    }
-
-    private func relative(_ date: Date) -> String {
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .full
-        return formatter.localizedString(for: date, relativeTo: environment.clock.now)
-    }
-
-    @ViewBuilder
-    private func studyButton(_ kind: ItemKind, deck: SessionEngine.Summary, enabled: Bool) -> some View {
-        let name = kind == .character ? "characters" : "words"
-        let title = deck.hasResumableWork ? "Resume" : "Study \(name)"
-        Group {
-            if kind == .character {
-                PrimaryButton(title) { start(kind, true) }
-            } else {
-                Button { start(kind, true) } label: {
-                    Text(title)
-                        .font(Theme.button)
-                        .foregroundStyle(Theme.accent)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, Theme.Space.lg)
-                        .padding(.vertical, Theme.Space.sm)
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
-                        .background {
-                            RoundedRectangle(cornerRadius: Theme.Radius.button)
-                                .strokeBorder(Theme.accent, lineWidth: 1.5)
-                        }
-                        .contentShape(.rect)
-                        .opacity(enabled ? 1 : 0.5)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .disabled(!enabled)
-        .accessibilityIdentifier("today-start-\(name)")
-    }
-
-    private func reviewOnlyButton(_ kind: ItemKind, count: Int, enabled: Bool) -> some View {
-        let name = kind == .character ? "characters" : "words"
-        let tint = enabled ? Theme.accent : Theme.secondaryText
-        return Button { start(kind, false) } label: {
+            .disabled(!snapshot.canStart(kind, newCards: false))
+            .accessibilityIdentifier("today-review-only-\(name)")
+        return ViewThatFits(in: .horizontal) {
             HStack(spacing: Theme.Space.sm) {
-                Text("Review only")
-                    .font(Theme.button)
-                    .multilineTextAlignment(.center)
-                Text(count, format: .number)
-                    .font(Theme.caption.weight(.semibold))
-                    .monospacedDigit()
-                    .padding(.horizontal, Theme.Space.sm)
-                    .background(enabled ? Theme.accentTint : Theme.surface, in: .capsule)
+                study
+                review
             }
-            .foregroundStyle(tint)
-            .padding(.horizontal, Theme.Space.md)
-            .padding(.vertical, Theme.Space.xs)
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.touchTarget)
-            .background {
-                RoundedRectangle(cornerRadius: Theme.Radius.button)
-                    .strokeBorder(enabled ? Theme.accent : Theme.line)
+            .fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: Theme.Space.sm) {
+                study
+                review
             }
-            .contentShape(.rect)
         }
-        .buttonStyle(.plain)
-        .disabled(!enabled)
-        .accessibilityLabel("Review only")
-        .accessibilityValue(count.formatted())
-        .accessibilityIdentifier("today-review-only-\(name)")
     }
 
     private var loadError: some View {

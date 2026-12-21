@@ -123,7 +123,9 @@ final class ReminderScheduler {
         let existing = Dictionary(uniqueKeysWithValues: pending.map { ($0.identifier, $0) })
         for request in requests {
             let previous = existing[request.identifier]
-            if previous?.trigger != request.trigger || previous?.content.body != request.content.body {
+            // The title is compared too, so reminders queued before a rename are replaced.
+            if previous?.trigger != request.trigger || previous?.content.title != request.content.title
+                || previous?.content.body != request.content.body {
                 try await center.add(request)
             }
         }
@@ -146,7 +148,7 @@ final class ReminderScheduler {
 
     private func request(id: String, text: String, trigger: UNCalendarNotificationTrigger) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
-        content.title = "Hanzi"
+        content.title = "Zideck"
         content.body = text
         content.sound = .default
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)

@@ -21,11 +21,14 @@ final class SessionViewModel {
     private var environment: AppEnvironment?
     private var started = false
     private var prefersTyping = false
+    @ObservationIgnored private var isClosed = false
+    /// The current card's autoplay or replay, cancelled when the session advances or closes so a request
+    /// still waiting for the saved voice never plays over a later card.
+    @ObservationIgnored private var playback: Task<Void, Never>?
 
     private(set) var phase: Phase = .loading
     private(set) var settings = UserSettings()
     private(set) var progress: SessionEngine.Activity?
-    private(set) var intervals: [Rating: String] = [:]
     private(set) var isBusy = false
     private(set) var overridden = false
     private(set) var flagged = false
@@ -86,12 +89,12 @@ final class SessionViewModel {
 
     func reveal(skipped: Bool = false) async {
         guard case let .front(item) = phase, let environment,
-              !isBusy, !typesAnswers || skipped || canCheck else { return }
-        isBusy = true
-        defer { isBusy = false }
+              !isClosed, !isBusy, !typesAnswers || skipped || canCheck else { return }
+        // Release the preparation lock before playback so grading does not wait for audio.
+        let flipped: Bool
         do {
-            let previews = try await environment.session.gradeIntervals(for: item)
-            intervals = previews.mapValues(Self.intervalLabel)
+            isBusy = true
+            defer { isBusy = false }
             if typesAnswers {
                 if skipped {
                     pinyin = ""
@@ -100,15 +103,50 @@ final class SessionViewModel {
                 let verdict = await environment.session.answer(item: item, pinyin: pinyin, meaning: meaning)
                 rating = verdict.rating
                 phase = .back(item, verdict)
+                flipped = false
             } else {
                 phase = .flipped(item)
-                await environment.audio.play(item)
+                flipped = true
             }
-        } catch {
-            operationError = typesAnswers
-                ? "The answer couldn’t be checked. Try again."
-                : "The answer couldn’t be shown. Try again."
         }
+        if flipped, let task = playPronunciation(for: item) {
+            await withTaskCancellationHandler { await task.value } onCancel: { task.cancel() }
+        }
+    }
+
+    @discardableResult
+    func playPronunciation(for item: Item) -> Task<Void, Never>? {
+        guard let environment, !isClosed, !isBusy else { return nil }
+        switch phase {
+        case let .flipped(current), let .back(current, _):
+            guard current.id == item.id else { return nil }
+        default:
+            return nil
+        }
+        cancelPlayback()
+        let task = Task {
+            guard !Task.isCancelled else { return }
+            await environment.audio.play(item)
+        }
+        playback = task
+        return task
+    }
+
+    /// Stops any pending card playback when the learner leaves the session.
+    func close() {
+        isClosed = true
+        cancelPlayback()
+    }
+
+    private func cancelPlayback() {
+        playback?.cancel()
+        playback = nil
+    }
+
+    /// Whether the header offers to type the answer of the card shown instead of flipping it.
+    var offersTyping: Bool {
+        guard case .front = phase else { return false }
+        return !typesAnswers
     }
 
     func useTyping() {
@@ -162,6 +200,7 @@ final class SessionViewModel {
     }
 
     private func advance(in engine: SessionEngine) async throws {
+        cancelPlayback()
         let step = try await engine.next()
         // next() stores a new card as learning before it is quizzed, so the status is read after it.
         var stored: CardStatus?
@@ -174,28 +213,12 @@ final class SessionViewModel {
         meaning = ""
         overridden = false
         flagged = false
+        // Typing chosen for one card stays on that card; every new presentation, retries included, follows the setting.
+        prefersTyping = false
         phase = switch step {
         case let .introduce(item): .introduction(item)
         case let .quiz(item): .front(item)
         case nil: .complete
         }
-    }
-
-    private static func intervalLabel(_ interval: TimeInterval) -> String {
-        let formatter = DateComponentsFormatter()
-        formatter.unitsStyle = .short
-        formatter.maximumUnitCount = 1
-        let unit: TimeInterval
-        if interval >= 86_400 {
-            formatter.allowedUnits = [.day]
-            unit = 86_400
-        } else if interval >= 3_600 {
-            formatter.allowedUnits = [.hour]
-            unit = 3_600
-        } else {
-            formatter.allowedUnits = [.minute]
-            unit = 60
-        }
-        return formatter.string(from: max(1, (interval / unit).rounded()) * unit) ?? ""
     }
 }

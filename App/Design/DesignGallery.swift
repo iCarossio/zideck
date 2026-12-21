@@ -37,7 +37,7 @@ struct DesignGallery: View {
                         if let samples {
                             rubySamples(samples)
                         } else if libraryFailed {
-                            EmptyState(title: "Couldn’t open Hanzi", message: "The study library could not be opened.")
+                            EmptyState(title: "Couldn’t open Zideck", message: "The study library could not be opened.")
                         } else {
                             ProgressView("Opening study library…")
                         }

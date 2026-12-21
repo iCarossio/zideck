@@ -4,7 +4,6 @@ import SwiftUI
 struct WordDetailView: View {
     let item: Item
     let state: CardState?
-    let missing: [String]
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dismiss) private var dismiss
@@ -12,8 +11,6 @@ struct WordDetailView: View {
     @State private var flagged = false
     @State private var saving = false
     @State private var error: String?
-
-    private var locked: Bool { !missing.isEmpty }
 
     private var status: CardStatus { state?.status ?? .new }
 
@@ -30,6 +27,7 @@ struct WordDetailView: View {
         .wordDetailsHost()
         .background(Theme.background.ignoresSafeArea())
         .foregroundStyle(Theme.primaryText)
+        .task { await loadActionState() }
         .alert("Couldn’t save this change", isPresented: Binding(
             get: { error != nil },
             set: { if !$0 { error = nil } }
@@ -62,18 +60,8 @@ struct WordDetailView: View {
 
     private var metadata: some View {
         VStack(alignment: .leading, spacing: Theme.Space.sm) {
-            HStack(spacing: Theme.Space.md) {
-                Text("Rank \(item.rank.formatted())")
-                if locked {
-                    Label("Locked", systemImage: "lock.fill")
-                }
-            }
-            LearningStatus(state: locked ? nil : state, now: environment.clock.now)
-            if locked {
-                Text("Study these characters to unlock: \(missing.joined(separator: "、"))")
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("word-missing-characters")
-            }
+            Text("Rank \(item.rank.formatted())")
+            LearningStatus(state: state, now: environment.clock.now)
         }
         .font(Theme.caption)
         .foregroundStyle(Theme.secondaryText)
@@ -83,28 +71,20 @@ struct WordDetailView: View {
     private var actions: some View {
         VStack(spacing: Theme.Space.xs) {
             Divider()
-            Group {
-                if locked {
-                    Button {} label: {
-                        Text("I already know this")
-                            .font(Theme.button)
-                            .foregroundStyle(Theme.secondaryText)
-                            .multilineTextAlignment(.center)
-                            .padding(Theme.Space.sm)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
-                            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
+            if status == .new {
+                Group {
+                    if queued {
+                        queuedStatus
+                    } else {
+                        PrimaryButton("I already know this") {
+                            Task { await markKnown() }
+                        }
+                        .disabled(saving)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(true)
-                } else if status == .new {
-                    PrimaryButton(queued ? "First quiz queued" : "I already know this") {
-                        Task { await markKnown() }
-                    }
-                    .disabled(queued || saving)
                 }
+                .padding(.horizontal, Theme.Space.xl)
+                .padding(.top, Theme.Space.sm)
             }
-            .padding(.horizontal, Theme.Space.xl)
-            .padding(.top, Theme.Space.sm)
             Button {
                 Task { await flag() }
             } label: {
@@ -121,8 +101,36 @@ struct WordDetailView: View {
         .padding(.bottom, Theme.Space.sm)
     }
 
+    /// Confirms the queued quiz as readable status text in place of the spent action.
+    private var queuedStatus: some View {
+        Label {
+            Text("First quiz queued")
+                .foregroundStyle(Theme.primaryText)
+        } icon: {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(Theme.accent)
+        }
+        .font(Theme.button)
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, Theme.Space.lg)
+        .padding(.vertical, Theme.Space.sm)
+        .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("First quiz queued")
+        .accessibilityIdentifier("detail-quiz-queued")
+    }
+
+    /// Restores a quiz queued or a flag saved in an earlier visit, so neither action repeats.
+    private func loadActionState() async {
+        let isQueued = status == .new ? (try? await environment.session.isKnownQueued(item.id)) ?? false : false
+        let isFlagged = (try? await environment.progress.isFlagged(item.id)) ?? false
+        queued = queued || isQueued
+        flagged = flagged || isFlagged
+    }
+
     private func markKnown() async {
-        guard !locked, !saving, !queued else { return }
+        guard !saving, !queued else { return }
         saving = true
         defer { saving = false }
         do {

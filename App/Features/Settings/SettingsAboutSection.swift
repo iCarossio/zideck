@@ -7,20 +7,16 @@ struct SettingsAboutSection: View {
     let counts: ContentStore.Counts
 
     var body: some View {
-        Section("About") {
+        Section {
             if let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
                let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String {
-                LabeledContent("Version", value: "\(version) (\(build))")
-                    .listRowBackground(Theme.surface)
+                row("Version", value: "\(version) (\(build))")
             }
-            LabeledContent("Content build", value: meta["build_date"] ?? "Unavailable")
-                .listRowBackground(Theme.surface)
-            LabeledContent("Characters", value: count("character_count", fallback: counts.characters))
-                .listRowBackground(Theme.surface)
-            LabeledContent("Words", value: count("word_count", fallback: counts.words))
-                .listRowBackground(Theme.surface)
-            LabeledContent("Word cards", value: count("word_card_count", fallback: counts.wordCards))
-                .listRowBackground(Theme.surface)
+            row("Content build", value: meta["build_date"] ?? "Unavailable")
+            row("Characters", value: count("character_count", fallback: counts.characters))
+            row("Words", value: count("word_count", fallback: counts.words))
+            row("Word cards", value: count("word_card_count", fallback: counts.wordCards))
+            row("Cards offline", value: (counts.characters + counts.wordCards).formatted())
             NavigationLink {
                 AttributionsView(bundle: bundle)
             } label: {
@@ -28,8 +24,16 @@ struct SettingsAboutSection: View {
                     .frame(minHeight: Theme.Size.touchTarget)
             }
             .accessibilityIdentifier("settings-attributions")
-            .listRowBackground(Theme.surface)
+            .settingsRow()
+        } header: {
+            SettingsHeader("About")
         }
+    }
+
+    private func row(_ title: LocalizedStringKey, value: String) -> some View {
+        LabeledContent(title, value: value)
+            .frame(minHeight: Theme.Size.touchTarget)
+            .settingsRow()
     }
 
     private func count(_ key: String, fallback: Int) -> String {
@@ -68,11 +72,15 @@ private struct AttributionsView: View {
 
     private func links(of source: Source) -> some View {
         ForEach(source.links, id: \.title) { link in
-            Link(link.title, destination: link.url)
-                .buttonStyle(.borderless)
-                .font(Theme.detail.weight(.medium))
-                .foregroundStyle(Theme.accent)
-                .frame(minHeight: Theme.Size.touchTarget, alignment: .leading)
+            // The 44 pt frame sits inside the link so the whole area opens it, not only the word.
+            Link(destination: link.url) {
+                Text(link.title)
+                    .frame(minWidth: Theme.Size.touchTarget, minHeight: Theme.Size.touchTarget, alignment: .leading)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.borderless)
+            .font(Theme.detail.weight(.medium))
+            .foregroundStyle(Theme.accent)
         }
     }
 

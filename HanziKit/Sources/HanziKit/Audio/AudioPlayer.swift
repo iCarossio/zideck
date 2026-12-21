@@ -20,12 +20,35 @@ public enum PlaybackSource: Equatable, Sendable {
     case missing
 }
 
+/// A speaker of an imported voice pack, preferred over the bundled audio for the
+/// single standard syllables the pack covers.
+public struct ExtraVoice: Sendable, Equatable {
+    public let pack: ExtraVoicePack
+    public let speaker: String
+
+    public init(pack: ExtraVoicePack, speaker: String) {
+        self.pack = pack
+        self.speaker = speaker
+    }
+
+    /// The pack recording for a standard reading with one syllable and tone 1-4, and the
+    /// key playback reports for it, such as `voice/FV1/ma3`. Every other reading, and a
+    /// syllable the speaker did not record, returns `nil`.
+    func recording(for pronunciation: Pronunciation) -> (url: URL, key: String)? {
+        guard let url = pack.url(for: pronunciation, speaker: speaker),
+              let pinyin = ExtraVoicePack.normalizedPinyin(pronunciation.pinyin) else { return nil }
+        return (url, "voice/\(speaker)/\(pinyin)")
+    }
+}
+
 /// Plays bundled audio, with optional on-device speech for missing recordings.
 @MainActor
 @Observable
 public final class AudioPlayer: AudioPlaying {
     public var allowSynthesis: Bool
     public var onMissingFile: ((String) -> Void)?
+    /// The imported speaker to prefer for covered single syllables; `nil` uses the bundled audio only.
+    public var voice: ExtraVoice?
 
     /// The result of the current request, cleared when a new request begins.
     /// A pronunciation without an audio key reports an empty key.
@@ -34,6 +57,7 @@ public final class AudioPlayer: AudioPlaying {
     private let library: AudioLibrary
     private let backend: any AudioPlaybackBackend
     @ObservationIgnored private var requestID = 0
+    @ObservationIgnored private var voiceRestoration: Task<Void, Never>?
 
     public convenience init(
         library: AudioLibrary,
@@ -56,11 +80,30 @@ public final class AudioPlayer: AudioPlaying {
         self.backend = backend
     }
 
+    /// Runs `restore`, which sets `voice` from the saved choice. Until it finishes, standard
+    /// single syllables wait for it so a saved speaker is never skipped; every other reading
+    /// plays at once. A waiting request that is replaced or cancelled meanwhile plays nothing.
+    public func restoreVoice(_ restore: @escaping @MainActor @Sendable () async -> Void) {
+        voiceRestoration = Task { await restore() }
+    }
+
     public func play(_ p: Pronunciation, text: String) async {
         requestID &+= 1
         let currentRequest = requestID
         lastPlayback = nil
         backend.stop()
+
+        if let restoration = voiceRestoration, p.variety == .standard,
+           ExtraVoicePack.normalizedPinyin(p.pinyin) != nil {
+            await restoration.value
+            guard requestID == currentRequest, !Task.isCancelled else { return }
+        }
+
+        // A pack recording that does not start falls back to the bundled audio.
+        if let recording = voice?.recording(for: p), backend.playFile(at: recording.url) {
+            lastPlayback = (recording.key, .file)
+            return
+        }
 
         let key = p.audioKey ?? ""
         if let url = library.url(for: key) {
@@ -76,6 +119,13 @@ public final class AudioPlayer: AudioPlaying {
         lastPlayback = (key, started ? .synthesis : .missing)
     }
 }
+
+#if DEBUG
+public extension AudioPlayer {
+    /// How many play requests this player has received, for the UI tests' debug state. Read only.
+    var debugPlayCount: Int { requestID }
+}
+#endif
 
 @MainActor
 protocol AudioPlaybackBackend {

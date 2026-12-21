@@ -67,7 +67,7 @@ struct CategoryView: View {
             }
         }
         .sheet(item: $selection) { item in
-            WordDetailView(item: item, state: states[item.id], missing: [])
+            WordDetailView(item: item, state: states[item.id])
                 .rubyPreferences(from: environment.settings)
         }
         .alert("Couldn’t open this card", isPresented: $detailFailed) {
@@ -105,8 +105,7 @@ struct CategoryView: View {
                 LazyVStack(spacing: 0) {
                     ForEach(deck.rows) { row in
                         WordRow(
-                            entry: .init(row: row, status: states[row.id]?.status ?? .new),
-                            locked: false, settings: settings
+                            entry: .init(row: row, status: states[row.id]?.status ?? .new), settings: settings
                         ) {
                             if let item = environment.content.item(row.id) {
                                 selection = item

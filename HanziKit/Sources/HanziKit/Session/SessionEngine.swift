@@ -20,6 +20,7 @@ public actor SessionEngine {
         public let inProgress: Int
         public let total: Int
         public let nextDue: Date?
+        /// Always false: word study no longer waits for character progress. Kept until Today stops reading it.
         public let isLocked: Bool
         public let hasResumableWork: Bool
         public let characterBatch: (number: Int, ranks: ClosedRange<Int>)?
@@ -27,7 +28,6 @@ public actor SessionEngine {
 
     private struct Tally: Codable {
         private let scopeIDs: Set<ItemID>?
-        private let ignoresWordLock: Bool
         private var legacyTotal: Int?
         private var legacyDone: Int?
         private var presented: Set<ItemID>?
@@ -38,24 +38,23 @@ public actor SessionEngine {
         var reviewPlan: Set<ItemID>?
 
         private enum CodingKeys: String, CodingKey {
-            case scopeIDs, ignoresWordLock, legacyDone, presented, reviewed, introduced, again, reviewPlan
+            case scopeIDs, legacyDone, presented, reviewed, introduced, again, reviewPlan
             case legacyTotal = "total"
             case unfinished = "unpassed"
         }
 
         init(scope: SessionScope, planned: Set<ItemID> = []) {
-            if case let .cards(ids, _) = scope {
+            if case let .cards(ids) = scope {
                 scopeIDs = ids
             } else {
                 scopeIDs = nil
             }
-            ignoresWordLock = scope.ignoresWordLock
             presented = []
             unfinished = planned
         }
 
         var scope: SessionScope {
-            scopeIDs.map { .cards($0, ignoreLock: ignoresWordLock) } ?? .all
+            scopeIDs.map { .cards($0) } ?? .all
         }
 
         var activity: Activity {
@@ -160,7 +159,6 @@ public actor SessionEngine {
         let session: Session
         let available: Set<ItemID>
         let characterBatchIDs: Set<ItemID>?
-        let introducedCharacters: Set<ItemID>
         var states: [ItemID: CardState]
         var due: ArraySlice<CardState>
         var new: ArraySlice<ContentRow>
@@ -184,7 +182,6 @@ public actor SessionEngine {
     private var completed = Activity()
     private var inputs: (pinyin: String, meaning: String)?
     private var ranked: [ItemKind: [ContentRow]] = [:]
-    private var wordCharacters: [ItemID: Set<ItemID>] = [:]
 
     public init(
         content: ContentStore,
@@ -210,17 +207,18 @@ public actor SessionEngine {
         let rows = rankedRows(kind: kind, scope: scope)
         let available = Set(rows.map(\.id))
         let limit = Self.remainingDailyLimit(kind: kind, settings: saved.settings, introduced: saved.introducedToday)
-        let stored = try restoredCheckpoint(kind: kind, scope: scope, saved: saved, available: available)
+        let stored = try restoredCheckpoint(
+            kind: kind, scope: scope, saved: saved, available: available, now: now
+        )
         let checkpoint = stored.session
         let new = pickNewCards(
             rows: rows, progress: saved, scope: scope, limit: limit, characterBatch: checkpoint.characterBatch
         )
         let hasResumableWork = checkpoint.current != nil || stored.deferredIntroduction != nil
             || checkpoint.followUps.contains { available.contains($0.id) }
-            || checkpoint.known.contains { available.contains($0) && saved.states[$0]?.status == .learning }
+            || checkpoint.known.contains { available.contains($0) && saved.states[$0]?.status == .learning && (saved.states[$0]?.due ?? .distantFuture) <= now }
         let scheduled = saved.states.values.filter { $0.status != .new && available.contains($0.item) }
-        let isLocked = kind == .word && !rows.isEmpty && scheduled.isEmpty && new.isEmpty
-            && (limit > 0 || pickNewCards(rows: rows, progress: saved, scope: scope, limit: 1).isEmpty)
+        let ready = try readyIDs(states: saved.states, available: available, now: now)
         var characterBatch: (number: Int, ranks: ClosedRange<Int>)?
         if kind == .character, let first = new.first, let last = ranked[kind]?.last {
             let batch = Self.characterBatch(for: first)
@@ -229,14 +227,14 @@ public actor SessionEngine {
         }
         let learned = scheduled.count { $0.status == .learned }
         return Summary(
-            due: scheduled.count { $0.due <= now },
-            reviewOnly: Self.reviewEligibleIDs(states: saved.states, available: available, now: now).count,
+            due: ready.count,
+            reviewOnly: ready.count,
             newAvailable: new.count,
             learned: learned,
             inProgress: scheduled.count - learned,
             total: rows.count,
             nextDue: scheduled.lazy.map(\.due).filter { $0 > now }.min(),
-            isLocked: isLocked,
+            isLocked: false,
             hasResumableWork: hasResumableWork,
             characterBatch: characterBatch
         )
@@ -248,10 +246,10 @@ public actor SessionEngine {
         let saved = try progress.sessionProgress(kind: kind, now: now, newCards: newCards)
         let rows = rankedRows(kind: kind, scope: scope)
         let available = Set(rows.map(\.id))
-        let eligibleReviews = newCards ? []
-            : Self.reviewEligibleIDs(states: saved.states, available: available, now: now)
+        let ready = try readyIDs(states: saved.states, available: available, now: now)
+        let eligibleReviews = newCards ? [] : ready
         let storedCheckpoint = try restoredCheckpoint(
-            kind: kind, scope: scope, saved: saved, available: newCards ? available : eligibleReviews
+            kind: kind, scope: scope, saved: saved, available: newCards ? available : eligibleReviews, now: now
         )
         var checkpoint = storedCheckpoint.session
         let resumedTally = storedCheckpoint.tally.flatMap { $0.scope == scope ? $0 : nil }
@@ -259,7 +257,6 @@ public actor SessionEngine {
             // Pending reviews carry over to a new session, but a miss belongs to the session it was made in.
             for index in checkpoint.followUps.indices { checkpoint.followUps[index].afterMistake = nil }
             checkpoint.current?.isRetryAfterMistake = nil
-            if !newCards { checkpoint.followUps.removeAll() }
         }
 
         let pending = Set(checkpoint.followUps.map(\.id) + checkpoint.known)
@@ -270,9 +267,7 @@ public actor SessionEngine {
         }
         let due = pickDueCards(
             states: saved.states,
-            available: (newCards ? available : tally.remaining).subtracting(pending),
-            now: now,
-            newCards: newCards
+            available: (newCards ? ready : tally.remaining.intersection(ready)).subtracting(pending)
         ).filter { $0.item != checkpoint.current?.id }
         let limit = newCards
             ? Self.remainingDailyLimit(kind: kind, settings: saved.settings, introduced: saved.introducedToday)
@@ -293,7 +288,6 @@ public actor SessionEngine {
             session: session,
             available: newCards ? available : eligibleReviews,
             characterBatchIDs: characterBatchIDs,
-            introducedCharacters: saved.introducedCharacters,
             states: saved.states,
             due: due[...],
             new: new[...],
@@ -340,21 +334,25 @@ public actor SessionEngine {
     }
 
     private func restoredCheckpoint(
-        kind: ItemKind, scope: SessionScope, saved: SessionProgress, available: Set<ItemID>
+        kind: ItemKind, scope: SessionScope, saved: SessionProgress, available: Set<ItemID>, now: Date
     ) throws -> StoredCheckpoint {
         var stored = try StoredCheckpoint(payload: saved.checkpoint)
-        stored.deferredIntroduction = restoredFirstPresentation(
-            stored.deferredIntroduction, saved: saved, available: available
+        stored.deferredIntroduction = try restoredFirstPresentation(
+            stored.deferredIntroduction, saved: saved, available: available, now: now
         )
         if let current = stored.session.current, current.kind != .quiz {
-            stored.session.current = restoredFirstPresentation(current, saved: saved, available: available)
+            stored.session.current = try restoredFirstPresentation(
+                current, saved: saved, available: available, now: now
+            )
         }
         let pendingIntroductions = Set([stored.session.current, stored.deferredIntroduction]
             .compactMap { $0?.kind == .introduction ? $0?.id : nil })
-        stored.session.followUps.removeAll { followUp in
+        try stored.session.followUps.removeAll { followUp in
             guard let state = saved.states[followUp.id] else { return true }
-            if let due = followUp.retryDate {
-                return (state.status != .learning && state.status != .lapsed) || state.due != due
+            if followUp.retryDate != nil {
+                // Only misses are retried, including one repeated by the other study mode since it was
+                // queued. Older builds also queued minute steps after a pass.
+                return try !isOutstandingMiss(state)
             }
             return !pendingIntroductions.contains(followUp.id) && (state.status != .learning || state.reps != 0)
         }
@@ -363,9 +361,13 @@ public actor SessionEngine {
             return state.status != .new && (state.status != .learning || state.reps != 0)
         }
         if let current = stored.session.current {
-            if !available.contains(current.id) || saved.states[current.id] != current.state {
+            if try !available.contains(current.id) || saved.states[current.id] != current.state
+                || isFuturePass(current.state, now: now) {
                 stored.session.current = nil
-            } else if kind == .word, scope.ignoresWordLock, current.kind == .introduction {
+            } else if kind == .word, current.kind == .introduction,
+                      scope != .all || (stored.tally?.scope ?? .all) != scope {
+                // A word introduction reopened in a scoped session, or in another scope than the one
+                // it was left open in, waits until the due reviews in this scope are done.
                 stored.deferredIntroduction = current
                 stored.session.current = nil
             }
@@ -374,13 +376,25 @@ public actor SessionEngine {
     }
 
     private func restoredFirstPresentation(
-        _ presentation: SessionCheckpoint.Presentation?, saved: SessionProgress, available: Set<ItemID>
-    ) -> SessionCheckpoint.Presentation? {
+        _ presentation: SessionCheckpoint.Presentation?, saved: SessionProgress, available: Set<ItemID>, now: Date
+    ) throws -> SessionCheckpoint.Presentation? {
         guard var presentation, available.contains(presentation.id),
-              let state = saved.states[presentation.id], state.status != .new else { return nil }
+              let state = saved.states[presentation.id], state.status != .new,
+              try !isFuturePass(state, now: now) else { return nil }
         // Review only can grade the card while Study still has its introduction or known quiz open.
         presentation.state = state
         return presentation
+    }
+
+    /// A card whose latest rating is Again. It stays ready even if an older build delayed it by minutes.
+    private func isOutstandingMiss(_ state: CardState) throws -> Bool {
+        guard state.status == .learning || state.status == .lapsed else { return false }
+        return try progress.ratingHistory(for: state.item).last?.rating == .again
+    }
+
+    /// A card passed until a later date, which no saved presentation may bring back early.
+    private func isFuturePass(_ state: CardState, now: Date) throws -> Bool {
+        try state.reps > 0 && state.due > now && !isOutstandingMiss(state)
     }
 
     /// The introduction advances on the next call. A quiz stays current until committed.
@@ -397,7 +411,7 @@ public actor SessionEngine {
         }
 
         let now = clock.now
-        while let (id, kind) = selectNext(in: &run, now: now) {
+        while let (id, kind) = selectNext(in: &run) {
             let item = try loadItem(id)
             let previous = run.states[id]
             let isNew = previous == nil || previous?.status == .new
@@ -446,10 +460,8 @@ public actor SessionEngine {
             return current.step(for: item)
         }
 
-        if !run.session.newCards {
-            run.checkpoint.followUps.removeAll()
-        } else if run.session.scope == .all
-                    || run.checkpoint.characterBatchScope?.isSubset(of: run.available) == true {
+        if run.session.newCards, run.session.scope == .all
+            || run.checkpoint.characterBatchScope?.isSubset(of: run.available) == true {
             // Only a scope that covers the batch's original scope can finish it.
             run.checkpoint.characterBatch = nil
             run.checkpoint.characterBatchScope = nil
@@ -474,11 +486,15 @@ public actor SessionEngine {
         active?.tally.activity ?? completed
     }
 
+    /// Whole study days until each rating's due date, in seconds. A miss is 0.
     public func gradeIntervals(for item: Item) throws -> [Rating: TimeInterval] {
         let current = try presentedQuiz(for: item.id)
         let now = clock.now
+        let history = try progress.ratingHistory(for: item.id)
+        let calendar = CalendarReviews(calendar: progress.calendar)
         return Dictionary(uniqueKeysWithValues: Rating.allCases.map { rating in
-            (rating, nextState(for: current, rating: rating, now: now).due.timeIntervalSince(now))
+            let due = nextState(for: current, rating: rating, now: now, history: history).due
+            return (rating, TimeInterval(calendar.scheduledDays(from: now, to: due)) * 86_400)
         })
     }
 
@@ -533,8 +549,8 @@ public actor SessionEngine {
         let current = try presentedQuiz(for: id)
         let now = clock.now
         let before = current.state
-        let isKnownQuiz = current.kind == .knownQuiz
-        let after = nextState(for: current, rating: rating, now: now)
+        let history = try progress.ratingHistory(for: id)
+        let after = nextState(for: current, rating: rating, now: now, history: history)
 
         let log = ReviewLog(
             reviewedAt: now,
@@ -549,20 +565,12 @@ public actor SessionEngine {
             stateAfter: after
         )
 
-        let oldFollowUp = run.checkpoint.followUps.first { $0.id == id }
         run.checkpoint.followUps.removeAll { $0.id == id }
         run.checkpoint.known.removeAll { $0 == id }
-        // Each short step may prompt one repeat per session. A further failure at
-        // that step leaves it due at its scheduled time in a future session.
-        var willRepeat = false
-        if !isKnownQuiz, after.status == .learning || after.status == .lapsed {
-            var retried = oldFollowUp?.retriedSteps ?? []
-            if retried.insert(after.step).inserted {
-                run.checkpoint.followUps.append(.init(
-                    id: id, timing: .at(after.due), retriedSteps: retried, afterMistake: rating == .again ? true : nil
-                ))
-                willRepeat = true
-            }
+        if rating == .again {
+            run.checkpoint.followUps.append(.init(
+                id: id, timing: .at(after.due), afterMistake: true
+            ))
         }
         run.checkpoint.current = nil
         run.states[id] = after
@@ -570,7 +578,7 @@ public actor SessionEngine {
         if rating == .again {
             run.tally.again += 1
         }
-        if rating != .again || !willRepeat {
+        if rating != .again {
             run.tally.finish(id)
         }
         try persist(&run, update: .init(previous: before, state: after, log: log))
@@ -586,16 +594,23 @@ public actor SessionEngine {
     }
 
     private func nextState(
-        for current: SessionCheckpoint.Presentation, rating: Rating, now: Date
+        for current: SessionCheckpoint.Presentation, rating: Rating, now: Date,
+        history: [CalendarReviews.PastRating]
     ) -> CardState {
-        if current.kind == .knownQuiz && rating == .good {
-            return fsrs.next(state: current.state, rating: .easy, now: now)
+        var state = fsrs.next(state: current.state, rating: rating, now: now)
+        state.due = CalendarReviews(calendar: progress.calendar).schedule(
+            rating: rating, now: now, previous: current.state, history: history
+        ).due
+        state.step = 0
+        if rating == .again {
+            let prior = current.state.status
+            state.status = prior == .review || prior == .learned || prior == .lapsed ? .lapsed : .learning
         }
-        return LearningSteps(fsrs: fsrs).next(state: current.state, rating: rating, now: now)
+        return state
     }
 
     /// Queues a first quiz without displaying the answer. Starting a session
-    /// applies its scope, the character batch or word lock, and the daily allowance.
+    /// applies its scope, the character batch, and the daily allowance.
     public func markKnown(item: Item) throws {
         let kind = item.id.kind
         let saved = try progress.sessionProgress(kind: kind, now: clock.now)
@@ -615,24 +630,29 @@ public actor SessionEngine {
         }
     }
 
-    private static func reviewEligibleIDs(
+    /// Whether a new card waits in the study queue for the first quiz that markKnown queued.
+    public func isKnownQueued(_ id: ItemID) throws -> Bool {
+        let saved = try progress.sessionProgress(kind: id.kind, now: clock.now)
+        guard (saved.states[id]?.status ?? .new) == .new else { return false }
+        if let run = active, run.kind == id.kind, run.session.newCards {
+            return run.checkpoint.known.contains(id)
+        }
+        return try StoredCheckpoint(payload: saved.checkpoint).session.known.contains(id)
+    }
+
+    /// Introduced cards that are due, plus outstanding misses.
+    private func readyIDs(
         states: [ItemID: CardState], available: Set<ItemID>, now: Date
-    ) -> Set<ItemID> {
-        Set(states.values.lazy.filter { state in
-            guard available.contains(state.item) else { return false }
-            switch state.status {
-            case .learning, .lapsed: return true
-            case .review, .learned: return state.due <= now
-            case .new: return false
-            }
+    ) throws -> Set<ItemID> {
+        Set(try states.values.filter { state in
+            guard available.contains(state.item), state.status != .new else { return false }
+            return try state.due <= now || isOutstandingMiss(state)
         }.map(\.item))
     }
 
-    private func pickDueCards(
-        states: [ItemID: CardState], available: Set<ItemID>, now: Date, newCards: Bool
-    ) -> [CardState] {
+    private func pickDueCards(states: [ItemID: CardState], available: Set<ItemID>) -> [CardState] {
         states.values
-            .filter { available.contains($0.item) && (!newCards || ($0.status != .new && $0.due <= now)) }
+            .filter { available.contains($0.item) }
             .sorted { ($0.due, $0.item.key) < ($1.due, $1.item.key) }
     }
 
@@ -654,7 +674,6 @@ public actor SessionEngine {
                 if rowBatch > activeBatch { break }
                 batch = activeBatch
             }
-            guard isUnlocked(row.id, scope: scope, introduced: progress.introducedCharacters) else { continue }
             cards.append(row)
             if cards.count == limit { break }
         }
@@ -672,20 +691,13 @@ public actor SessionEngine {
     }
 
     private func selectNext(
-        in run: inout Run,
-        now: Date
+        in run: inout Run
     ) -> (ItemID, SessionCheckpoint.Presentation.Kind)? {
         let followUps = run.checkpoint.followUps.filter { run.available.contains($0.id) }
-        let readyRetry = followUps.lazy.compactMap { followUp -> (id: ItemID, due: Date)? in
-            guard let due = followUp.retryDate, due <= now else { return nil }
-            return (followUp.id, due)
-        }.min { ($0.due, $0.id.key) < ($1.due, $1.id.key) }
-        if let retry = readyRetry,
-           run.due.first.map({ (retry.due, retry.id.key) < ($0.due, $0.item.key) }) ?? true {
-            return (retry.id, .quiz)
-        }
+        // A miss is due at once but waits for other ready work.
+        let retry = followUps.first { $0.retryDate != nil }
         if let due = run.due.popFirst() { return (due.item, .quiz) }
-        guard run.session.newCards else { return nil }
+        guard run.session.newCards else { return retry.map { ($0.id, .quiz) } }
 
         if let introduction = run.deferredIntroduction { return (introduction.id, .introduction) }
 
@@ -703,15 +715,14 @@ public actor SessionEngine {
                 }
             }
         }
-        return (spaced ?? followUps.first).map { ($0.id, .quiz) }
+        return (spaced ?? followUps.first { $0.retryDate == nil } ?? retry).map { ($0.id, .quiz) }
     }
 
     private func isEligibleKnown(_ id: ItemID, in run: Run) -> Bool {
         guard run.available.contains(id) else { return false }
-        if run.states[id]?.status == .learning { return true }
+        if let state = run.states[id], state.status == .learning { return state.due <= clock.now }
         guard run.characterBatchIDs?.contains(id) ?? true else { return false }
         return !run.dailyLimitReached && (run.states[id]?.status ?? .new) == .new
-            && isUnlocked(id, scope: run.session.scope, introduced: run.introducedCharacters)
     }
 
     private func rankedRows(kind: ItemKind, scope: SessionScope) -> [ContentRow] {
@@ -721,13 +732,6 @@ public actor SessionEngine {
                 : content.words(range: 1...Int.max)
         }
         return (ranked[kind] ?? []).filter { scope.includes($0.id) }
-    }
-
-    private func isUnlocked(_ id: ItemID, scope: SessionScope, introduced: Set<ItemID>) -> Bool {
-        guard id.kind == .word, !scope.ignoresWordLock else { return true }
-        let required = wordCharacters[id] ?? content.characterIDs(ofWord: id)
-        wordCharacters[id] = required
-        return required.isSubset(of: introduced)
     }
 
     private func loadItem(_ id: ItemID) throws -> Item {

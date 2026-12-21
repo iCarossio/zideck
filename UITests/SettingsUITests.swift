@@ -1,12 +1,15 @@
 import HanziKit
+import SQLite3
 import XCTest
 
 @MainActor
 final class SettingsUITests: XCTestCase {
-    func testDefaultsAndDailyLimitRefreshToday() {
+    func testDefaultsAndDailyLimitRefreshToday() throws {
         let app = launch()
         let newCharacters = app.staticTexts["today-characters-new"]
+        let newWords = app.staticTexts["today-words-new"]
         waitForValue("10", in: newCharacters)
+        waitForValue("20", in: newWords)
         openSettings(app)
 
         assertFirstSettingsViewport(in: app, languages: [.fr, .en])
@@ -14,33 +17,211 @@ final class SettingsUITests: XCTestCase {
             XCTAssertEqual(app.switches[identifier].value as? String, "1", identifier)
         }
 
-        let decrement = app.buttons["Decrease new characters per day"]
-        let limit = app.staticTexts["settings-character-limit"]
-        reveal(decrement, in: app)
-        for value in (5...9).reversed() {
-            decrement.tap()
-            waitForValue(String(value), in: limit)
+        // Every control, top to bottom, offers at least a 44 by 44 pt target.
+        let steppers = ["characters", "words"].flatMap { deck in
+            ["Decrease", "Increase"].map { app.buttons["\($0) new \(deck) per day"] }
+        }
+        let switches = (Self.displayToggles + ["settings-daily-reminder"] + Self.variantToggles).map { app.switches[$0] }
+        let rows = ["settings-display-languages", "settings-attributions"].map {
+            app.descendants(matching: .any)[$0].firstMatch
+        }
+        let targets = steppers + switches.prefix(4) + [rows[0]] + switches.dropFirst(4)
+            + [app.buttons["Export progress"], app.buttons["Import progress"], rows[1]]
+        for target in targets {
+            reveal(target, in: app)
+            // Frames come back in fractional points, such as 43.99999999999997 for 44.
+            XCTAssertGreaterThanOrEqual(target.frame.height.rounded(), 44, target.debugDescription)
+            XCTAssertGreaterThanOrEqual(target.frame.width.rounded(), 44, target.debugDescription)
+        }
+        // A tap near the top of the 44 pt area, above the drawn switch, still flips it once.
+        let typeAnswers = app.switches["settings-type-answers"]
+        for expected in ["0", "1"] {
+            reveal(typeAnswers, in: app, movingDown: false)
+            typeAnswers.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
+            waitForValue(expected, in: typeAnswers)
         }
 
-        for variety in [Variety.erhua, .fullTone, .taiwan, .southern] {
-            let toggle = app.switches["settings-variant-\(variety.rawValue)"]
-            reveal(toggle, in: app)
-            XCTAssertEqual(toggle.value as? String, "0")
+        // Each daily limit stops at its own bounds, 0–50 characters and 0–100 words, without
+        // changing the other one.
+        let limits = [("characters", "settings-character-limit", 10, 50), ("words", "settings-word-limit", 20, 100)]
+        for (deck, identifier, start, maximum) in limits {
+            let decrease = app.buttons["Decrease new \(deck) per day"]
+            let increase = app.buttons["Increase new \(deck) per day"]
+            let limit = app.staticTexts[identifier]
+            reveal(decrease, in: app, movingDown: false)
+            for _ in 0..<start { decrease.tap() }
+            waitForValue("0", in: limit)
+            XCTAssertFalse(decrease.isEnabled, deck)
+            for _ in 0..<maximum { increase.tap() }
+            waitForValue(String(maximum), in: limit)
+            XCTAssertFalse(increase.isEnabled, deck)
         }
+        for _ in 0..<45 { app.buttons["Decrease new characters per day"].tap() }
+        waitForValue("5", in: app.staticTexts["settings-character-limit"])
+        waitForValue("100", in: app.staticTexts["settings-word-limit"])
+
+        try walkLanguages(in: app)
+
+        for identifier in Self.variantToggles {
+            let toggle = app.switches[identifier]
+            reveal(toggle, in: app)
+            XCTAssertEqual(toggle.value as? String, "0", identifier)
+        }
+
+        // Examples stay hidden until their title is tapped; every control keeps a 44 pt target.
+        let examples = Self.exampleRows
+        for identifier in examples {
+            let disclosure = app.buttons["\(identifier)-example"]
+            reveal(disclosure, in: app, movingDown: identifier != examples[0])
+            XCTAssertGreaterThanOrEqual(disclosure.frame.height.rounded(), 44, identifier)
+            XCTAssertGreaterThanOrEqual(disclosure.frame.width.rounded(), 44, identifier)
+            let text = app.staticTexts["\(identifier)-example-text"]
+            XCTAssertFalse(text.exists, identifier)
+            disclosure.tap()
+            XCTAssertTrue(text.waitForExistence(timeout: 5), identifier)
+            if identifier == "settings-variant-default" {
+                XCTAssertEqual(text.label, "Plays automatically and when you tap a character.")
+            }
+            disclosure.tap()
+            XCTAssertTrue(text.waitForNonExistence(timeout: 5), identifier)
+        }
+        let attributions = app.descendants(matching: .any)["settings-attributions"].firstMatch
+        reveal(attributions, in: app)
+        XCTAssertTrue(app.staticTexts["Cards offline"].exists)
+        attributions.tap()
+        assertAttributionLinks(in: app)
+        app.navigationBars["Attributions"].buttons.firstMatch.tap()
         app.tabBars.firstMatch.buttons["Today"].tap()
         waitForValue("5", in: newCharacters)
+        waitForValue("100", in: newWords)
     }
 
-    func testExportProgressProducesJSONFile() {
+    /// Removes French down to the last language, whose Remove button is then disabled, and adds it
+    /// back. VoiceOver reads each language with its place and its Move up and Move down actions.
+    private func walkLanguages(in app: XCUIApplication) throws {
+        let row = app.descendants(matching: .any)["settings-display-languages"].firstMatch
+        reveal(row, in: app, movingDown: false)
+        row.tap()
+        let english = app.descendants(matching: .any)["settings-language-en"]
+        let french = app.descendants(matching: .any)["settings-language-fr"]
+        XCTAssertTrue(english.waitForExistence(timeout: 10))
+        if #available(iOS 27, *) {
+            let voiceOver = XCUIDevice.shared.voiceOverService
+            addTeardownBlock { @MainActor in
+                if voiceOver.isEnabled { _ = try? voiceOver.disable() }
+            }
+            try voiceOver.enable()
+            var spoken: [String] = []
+            for _ in 0..<16 {
+                let utterance = try voiceOver.moveForward().utterance
+                spoken.append(utterance)
+                if utterance.hasPrefix("Add Spanish") { break }
+            }
+            try voiceOver.disable()
+            let attachment = XCTAttachment(string: spoken.joined(separator: "\n"))
+            attachment.name = "meaning-languages-voiceover"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            let rows = spoken.drop { !$0.hasPrefix("French") }.prefix(4)
+            XCTAssertEqual(Array(rows), ["French 1 of 2 Actions available", "Remove French Button",
+                                         "English 2 of 2 Actions available", "Remove English Button"], spoken.description)
+        }
+        let removeFrench = app.buttons["Remove French"]
+        let removeEnglish = app.buttons["Remove English"]
+        for target in [removeFrench, removeEnglish, app.buttons["Add Spanish"]] {
+            XCTAssertGreaterThanOrEqual(target.frame.height.rounded(), 44, target.debugDescription)
+            XCTAssertGreaterThanOrEqual(target.frame.width.rounded(), 44, target.debugDescription)
+        }
+        removeFrench.tap()
+        waitForValue("1 of 1", in: english)
+        XCTAssertFalse(french.exists)
+        XCTAssertFalse(removeEnglish.isEnabled)
+        app.buttons["Add French"].tap()
+        waitForValue("2 of 2", in: french)
+        XCTAssertTrue(removeEnglish.isEnabled)
+        app.navigationBars["Meaning languages"].buttons.firstMatch.tap()
+        assertLanguagesRow([.en, .fr], in: app)
+    }
+
+    /// Opens each link of one source, as listed in `Content/sources/makemeahanzi.json`, and reads the
+    /// address Safari shows. Every link offers a 44 by 44 pt target.
+    private func assertAttributionLinks(in app: XCUIApplication) {
+        XCTAssertTrue(app.staticTexts["audio-cmn"].waitForExistence(timeout: 10))
+        let source = app.cells.containing(.staticText, identifier: "Make Me a Hanzi").firstMatch
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        let links = [
+            ("Source", "github.com/skishore/makemeahanzi"),
+            ("Licence", "gnu.org/licenses/lgpl-3.0.html"),
+            ("Extraction script", "github.com/iCarossio/hanzi/blob/main/tools/hanzi_tools/parts.py"),
+        ]
+        // Measure before opening Safari: returning to the app animates its window for a moment.
+        for (title, _) in links {
+            let link = source.links[title]
+            reveal(link, in: app)
+            XCTAssertGreaterThanOrEqual(link.frame.height.rounded(), 44, link.debugDescription)
+            XCTAssertGreaterThanOrEqual(link.frame.width.rounded(), 44, link.debugDescription)
+        }
+        for (title, address) in links {
+            let link = source.links[title]
+            reveal(link, in: app)
+            link.tap()
+            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15), title)
+            // The address bar shows the host; editing it shows the whole address.
+            let bar = safari.textFields["TabBarItemTitle"]
+            XCTAssertTrue(bar.waitForExistence(timeout: 15), safari.debugDescription)
+            let host = String(address.prefix { $0 != "/" })
+            let shown = NSPredicate(format: "value CONTAINS %@", host)
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: shown, object: bar)], timeout: 15),
+                           .completed, bar.debugDescription)
+            bar.tap()
+            let field = safari.textFields.matching(NSPredicate(format: "value CONTAINS %@", address)).firstMatch
+            XCTAssertTrue(field.waitForExistence(timeout: 10), safari.debugDescription)
+            safari.terminate()
+            app.activate()
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        }
+    }
+
+    func testExportProgressProducesJSONFile() throws {
         let app = launch()
         openSettings(app)
+        // The current state differs from the backup below: Erhua on, a limit of 10, no reviews or flags.
+        let erhua = app.switches["settings-variant-erhua"]
+        reveal(erhua, in: app)
+        erhua.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        waitForValue("1", in: erhua)
         let export = app.buttons["Export progress"]
         reveal(export, in: app)
         export.tap()
+        _ = saveExport(in: app)
 
-        let backup = saveExport(in: app)
-        let confirm = chooseBackup(backup, in: app)
-        confirm.buttons["Cancel"].tap()
+        // A backup exported by the pre-rename build, under the name that build suggested:
+        // a limit of 7, no variants, one review, one flag and three characters due.
+        let folder = try placeLocalFixture("Hanzi Progress.json")
+        chooseBackup("Hanzi Progress", in: app, folder: folder).buttons["Cancel"].tap()
+        assertProgress(limit: "10", erhua: "1", reviews: "0", flags: "0", in: app)
+
+        restoreExport("Hanzi Progress", in: app, folder: folder)
+        assertProgress(limit: "7", erhua: "0", reviews: "1", flags: "1", in: app)
+        app.tabBars.firstMatch.buttons["Today"].tap()
+        waitForValue("3", in: app.staticTexts["today-characters-due"])
+    }
+
+    private func assertProgress(limit: String, erhua: String, reviews: String, flags: String, in app: XCUIApplication) {
+        let counts = [("settings-review-count", reviews), ("settings-flag-count", flags)]
+        for (identifier, value) in counts {
+            let row = app.descendants(matching: .any)[identifier].firstMatch
+            reveal(row, in: app)
+            let shown = NSPredicate(format: "value == %@ OR label ENDSWITH %@", value, " \(value)")
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: shown, object: row)], timeout: 10),
+                           .completed, row.debugDescription)
+        }
+        let variant = app.switches["settings-variant-erhua"]
+        reveal(variant, in: app, movingDown: false)
+        waitForValue(erhua, in: variant)
+        let characters = app.staticTexts["settings-character-limit"]
+        reveal(characters, in: app, movingDown: false)
+        waitForValue(limit, in: characters)
     }
 
     func testReplaceProgressRestoresReviewsFlagsAndSettings() async throws {
@@ -117,7 +298,7 @@ final class SettingsUITests: XCTestCase {
         export.tap()
         XCTAssertTrue(app.buttons["Share backup"].waitForExistence(timeout: 10))
         attach("export", app)
-        let backup = saveExport(in: app)
+        let backup = saveExport(in: app, capture: true)
         restoreExport(backup, in: app, capture: true)
 
         let languages = app.descendants(matching: .any)["settings-display-languages"].firstMatch
@@ -178,6 +359,13 @@ final class SettingsUITests: XCTestCase {
             toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
             waitForValue("0", in: toggle)
         }
+        for identifier in Self.variantToggles {
+            let toggle = app.switches[identifier]
+            reveal(toggle, in: app)
+            XCTAssertEqual(toggle.value as? String, "0", identifier)
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            waitForValue("1", in: toggle)
+        }
         app.terminate()
 
         let reopened = launch(["-uiTestingPersistent"])
@@ -186,6 +374,11 @@ final class SettingsUITests: XCTestCase {
             let toggle = reopened.switches[identifier]
             reveal(toggle, in: reopened)
             XCTAssertEqual(toggle.value as? String, "0", identifier)
+        }
+        for identifier in Self.variantToggles {
+            let toggle = reopened.switches[identifier]
+            reveal(toggle, in: reopened)
+            XCTAssertEqual(toggle.value as? String, "1", identifier)
         }
         let reopenedLanguages = reopened.descendants(matching: .any)["settings-display-languages"].firstMatch
         reveal(reopenedLanguages, in: reopened, movingDown: false)
@@ -210,6 +403,12 @@ final class SettingsUITests: XCTestCase {
     private static let displayToggles = [
         "settings-type-answers", "settings-show-pinyin", "settings-group-words", "settings-tone-colours"
     ]
+
+    private static let variantToggles = [Variety.erhua, .fullTone, .taiwan, .southern]
+        .map { "settings-variant-\($0.rawValue)" }
+
+    private static let exampleRows = ["settings-type-answers", "settings-group-words", "settings-tone-colours",
+                                      "settings-variant-default"] + variantToggles
 
     /// The display switches and the Languages row fit the first screen. The main screen has no study
     /// button and no draggable language rows: the order is set on the languages screen only.
@@ -274,6 +473,38 @@ final class SettingsUITests: XCTestCase {
         XCTAssertLessThan(texts[0].frame.minY, texts[1].frame.minY)
     }
 
+    /// Captures Settings top to bottom with every example closed, then with every example open.
+    func testCaptureSettingsLayout() throws {
+        try requireCaptureConfiguration()
+        let app = launch()
+        openSettings(app)
+        XCTAssertTrue(app.switches["settings-type-answers"].waitForExistence(timeout: 10))
+        attach("layout-closed-1", app)
+        let attributions = app.descendants(matching: .any)["settings-attributions"].firstMatch
+        captureScroll(to: attributions, section: "layout-closed", firstPage: 2, in: app)
+
+        for identifier in Self.exampleRows {
+            let disclosure = app.buttons["\(identifier)-example"]
+            reveal(disclosure, in: app, movingDown: identifier != Self.exampleRows[0])
+            disclosure.tap()
+            XCTAssertTrue(app.staticTexts["\(identifier)-example-text"].waitForExistence(timeout: 5), identifier)
+        }
+        reveal(app.buttons["\(Self.exampleRows[0])-example"], in: app, movingDown: false)
+        app.collectionViews.firstMatch.swipeDown()
+        attach("layout-open-1", app)
+        captureScroll(to: attributions, section: "layout-open", firstPage: 2, in: app)
+
+        attributions.tap()
+        XCTAssertTrue(app.staticTexts["audio-cmn"].waitForExistence(timeout: 10))
+        attach("layout-attributions", app)
+        app.navigationBars["Attributions"].buttons.firstMatch.tap()
+        let languages = app.descendants(matching: .any)["settings-display-languages"].firstMatch
+        reveal(languages, in: app, movingDown: false)
+        languages.tap()
+        XCTAssertTrue(app.buttons["Add Spanish"].waitForExistence(timeout: 10))
+        attach("layout-languages", app)
+    }
+
     func testCaptureCharacterPartsAttributions() throws {
         try requireCaptureConfiguration()
         let app = launch()
@@ -326,6 +557,8 @@ final class SettingsUITests: XCTestCase {
         let export = app.buttons["Export progress"]
         reveal(export, in: app)
         export.tap()
+        XCTAssertTrue(app.buttons["Share backup"].waitForExistence(timeout: 10))
+        attach("export", app)
         let backup = saveExport(in: app)
 
         let decrement = app.buttons["Decrease new characters per day"]
@@ -333,7 +566,7 @@ final class SettingsUITests: XCTestCase {
         decrement.tap()
         waitForValue("9", in: app.staticTexts["settings-character-limit"])
 
-        restoreExport(backup, in: app)
+        restoreExport(backup, in: app, capture: true)
         app.tabBars.firstMatch.buttons["Today"].tap()
         waitForValue("10", in: app.staticTexts["today-characters-new"])
     }
@@ -374,9 +607,164 @@ final class SettingsUITests: XCTestCase {
         let failure = app.alerts["Couldn’t import progress"]
         XCTAssertTrue(failure.waitForExistence(timeout: 10), app.debugDescription)
         attach("import-error", app)
+        auditAccessibility("import-error", app)
         failure.buttons["OK"].tap()
+        assertProgress(limit: "10", erhua: "0", reviews: "0", flags: "0", in: app)
+
+        // After the error, a valid backup still imports: export at 10, lower the limit, restore.
+        reveal(export, in: app)
+        export.tap()
+        let valid = saveExport(in: app)
+        let decrement = app.buttons["Decrease new characters per day"]
+        reveal(decrement, in: app, movingDown: false)
+        decrement.tap()
+        waitForValue("9", in: app.staticTexts["settings-character-limit"])
+        restoreExport(valid, in: app)
+        attach("import-after-error", app)
+        assertProgress(limit: "10", erhua: "0", reviews: "0", flags: "0", in: app)
         app.tabBars.firstMatch.buttons["Today"].tap()
         waitForValue("10", in: app.staticTexts["today-characters-new"])
+    }
+
+    /// Turning the reminder on asks iOS once. Allowed, the 44 pt time picker appears and a new time
+    /// survives a relaunch; denied, the iOS guidance shows instead. Which one depends on the
+    /// simulator's earlier answer for the app.
+    func testReminderShowsTimePickerOrDenialGuidance() {
+        var app = launch()
+        openSettings(app)
+        let toggle = app.switches["settings-daily-reminder"]
+        reveal(toggle, in: app)
+        let flip = toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+        if toggle.value as? String == "1" { flip.tap() }
+        flip.tap()
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
+
+        let picker = app.descendants(matching: .any)["settings-reminder-time"].firstMatch
+        let guidance = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'To allow reminders'")).firstMatch
+        let shown = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in picker.exists || guidance.exists }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [shown], timeout: 10), .completed, app.debugDescription)
+        if picker.exists {
+            XCTAssertFalse(guidance.exists)
+            reveal(picker, in: app)
+            let time = picker.buttons["Time Picker"]
+            XCTAssertGreaterThanOrEqual(time.frame.height.rounded(), 44, time.debugDescription)
+            XCTAssertGreaterThanOrEqual(time.frame.width.rounded(), 44, time.debugDescription)
+            attach("reminder-time", app)
+            // Move the hour by one, close the wheels and check the new time after a relaunch.
+            let before = time.value as? String ?? ""
+            time.tap()
+            let hour = app.pickerWheels.firstMatch
+            XCTAssertTrue(hour.waitForExistence(timeout: 10), app.debugDescription)
+            let target = (hour.value as? String)?.hasPrefix("7 ") == true ? "8" : "7"
+            hour.adjust(toPickerWheelValue: target)
+            // Close the wheels outside every row, so the tap cannot reach a control underneath.
+            let dismiss = app.otherElements["PopoverDismissRegion"]
+            if dismiss.exists { dismiss.tap() } else { app.navigationBars.firstMatch.tap() }
+            XCTAssertTrue(hour.waitForNonExistence(timeout: 10), app.debugDescription)
+            let after = time.value as? String ?? ""
+            XCTAssertTrue(after.hasPrefix("\(target):"), after)
+            XCTAssertNotEqual(after, before)
+            app.terminate()
+            app = launch()
+            openSettings(app)
+            let reopened = app.descendants(matching: .any)["settings-reminder-time"].firstMatch.buttons["Time Picker"]
+            reveal(reopened, in: app)
+            waitForValue(after, in: reopened)
+        } else {
+            XCTAssertEqual(guidance.label, "To allow reminders, open iOS Settings, then go to Apps, Zideck, Notifications.")
+        }
+        let reminder = app.switches["settings-daily-reminder"]
+        reveal(reminder, in: app, movingDown: false)
+        reminder.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        waitForValue("0", in: reminder)
+        XCTAssertTrue(app.descendants(matching: .any)["settings-reminder-time"].firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(guidance.exists)
+    }
+
+    /// The reviews and flags counts offer a retry when they cannot be read. The test hides the flag
+    /// table of the app's test database while the app is closed, then restores it before Retry.
+    func testProgressCountsRetryAfterLoadFailure() throws {
+        let app = launch(["-uiTestingPersistent", "-resetStore"])
+        openSettings(app)
+        let reviews = app.descendants(matching: .any)["settings-review-count"].firstMatch
+        reveal(reviews, in: app)
+        app.terminate()
+
+        let database = try appTestDatabase()
+        try execute("ALTER TABLE flag RENAME TO flag_hidden", in: database)
+        addTeardownBlock { try? self.execute("ALTER TABLE flag_hidden RENAME TO flag", in: database) }
+        let reopened = launch(["-uiTestingPersistent"])
+        openSettings(reopened)
+        let retry = reopened.buttons["Retry progress counts"]
+        reveal(retry, in: reopened)
+        XCTAssertFalse(reopened.descendants(matching: .any)["settings-review-count"].exists)
+        let size = retry.frame.size
+        XCTAssertGreaterThanOrEqual(size.width.rounded(), 44, retry.debugDescription)
+        XCTAssertGreaterThanOrEqual(size.height.rounded(), 44, retry.debugDescription)
+        let measured = XCTAttachment(string: "Retry progress counts: \(Int(size.width.rounded())) x \(Int(size.height.rounded())) pt")
+        measured.name = "retry-hit-area"
+        measured.lifetime = .keepAlways
+        add(measured)
+        attach("progress-counts-retry", reopened)
+
+        try execute("ALTER TABLE flag_hidden RENAME TO flag", in: database)
+        retry.tap()
+        XCTAssertTrue(retry.waitForNonExistence(timeout: 10))
+        reveal(reopened.descendants(matching: .any)["settings-flag-count"].firstMatch, in: reopened)
+        attach("progress-counts-recovered", reopened)
+        assertProgress(limit: "10", erhua: "0", reviews: "0", flags: "0", in: reopened)
+    }
+
+    /// The persistent UI test database inside the app's data container. On the simulator, the
+    /// runner's container sits beside the app's.
+    private func appTestDatabase() throws -> String {
+        let containers = URL(fileURLWithPath: NSHomeDirectory()).deletingLastPathComponent()
+        let directories = try FileManager.default.contentsOfDirectory(at: containers, includingPropertiesForKeys: nil)
+        let app = try XCTUnwrap(directories.first { directory in
+            let metadata = directory.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
+            guard let data = try? Data(contentsOf: metadata),
+                  let properties = try? PropertyListSerialization.propertyList(from: data, format: nil)
+                    as? [String: Any] else { return false }
+            return properties["MCMMetadataIdentifier"] as? String == "tech.escape.hanzi"
+        }, "app data container")
+        let path = app.appendingPathComponent("Library/Application Support/Hanzi/UITesting/progress.sqlite").path
+        XCTAssertTrue(FileManager.default.fileExists(atPath: path), path)
+        return path
+    }
+
+    private nonisolated func execute(_ sql: String, in path: String) throws {
+        var database: OpaquePointer?
+        defer { sqlite3_close(database) }
+        guard sqlite3_open(path, &database) == SQLITE_OK,
+              sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK else {
+            throw NSError(domain: "SQLite", code: 1, userInfo: [NSLocalizedDescriptionKey: String(cString: sqlite3_errmsg(database))])
+        }
+    }
+
+    /// Captures the Reminders footer shown after notifications are denied. Only a simulator where
+    /// the app has never asked for notifications shows the permission alert, so others skip.
+    func testCaptureReminderDenied() throws {
+        try requireCaptureConfiguration()
+        let app = launch()
+        openSettings(app)
+        let toggle = app.switches["settings-daily-reminder"]
+        reveal(toggle, in: app)
+        let flip = toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+        if toggle.value as? String == "1" { flip.tap() }
+        flip.tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let deny = springboard.alerts.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
+        if deny.waitForExistence(timeout: 10) { deny.tap() }
+        let footer = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'To allow reminders'")).firstMatch
+        try XCTSkipUnless(footer.waitForExistence(timeout: 10), "Notifications are not denied for the app.")
+        reveal(footer, in: app)
+        XCTAssertEqual(footer.label, "To allow reminders, open iOS Settings, then go to Apps, Zideck, Notifications.")
+        attach("reminder-denied", app)
+        auditAccessibility("reminder-denied", app)
+        reveal(toggle, in: app, movingDown: false)
+        flip.tap()
+        waitForValue("0", in: toggle)
     }
 
     private func waitForBackground(_ app: XCUIApplication) {
@@ -386,13 +774,14 @@ final class SettingsUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [backgrounded], timeout: 10), .completed)
     }
 
-    private func saveExport(in app: XCUIApplication) -> String {
+    private func saveExport(in app: XCUIApplication, capture: Bool = false) -> String {
         let share = app.buttons["Share backup"]
         XCTAssertTrue(share.waitForExistence(timeout: 10))
         share.tap()
         let file = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@", "Hanzi Progress.json")).firstMatch
+            .matching(NSPredicate(format: "label CONTAINS %@", "Zideck Progress.json")).firstMatch
         XCTAssertTrue(file.waitForExistence(timeout: 10), app.debugDescription)
+        if capture { attach("share", app) }
         let saveToFiles = app.cells.matching(NSPredicate(format: "label == %@", "Save to Files")).firstMatch
         XCTAssertTrue(saveToFiles.waitForExistence(timeout: 10))
         saveToFiles.tap()
@@ -417,8 +806,8 @@ final class SettingsUITests: XCTestCase {
         return name
     }
 
-    private func restoreExport(_ name: String, in app: XCUIApplication, capture: Bool = false) {
-        let confirm = chooseBackup(name, in: app, capture: capture)
+    private func restoreExport(_ name: String, in app: XCUIApplication, folder: String? = nil, capture: Bool = false) {
+        let confirm = chooseBackup(name, in: app, folder: folder, capture: capture)
         if capture { attach("import-confirmation", app) }
         confirm.buttons["Replace progress"].tap()
 
@@ -428,13 +817,23 @@ final class SettingsUITests: XCTestCase {
         restored.buttons["OK"].tap()
     }
 
-    private func chooseBackup(_ name: String, in app: XCUIApplication, capture: Bool = false) -> XCUIElement {
+    private func chooseBackup(
+        _ name: String, in app: XCUIApplication, folder: String? = nil, capture: Bool = false
+    ) -> XCUIElement {
         let importer = app.buttons["Import progress"]
         reveal(importer, in: app)
         importer.tap()
         let browse = app.buttons["Browse"].firstMatch
         XCTAssertTrue(browse.waitForExistence(timeout: 10))
         browse.tap()
+        // The picker reopens in the folder it last showed, so open the folder only when the file is not listed.
+        let listed = app.collectionViews["File View"].firstMatch.cells
+            .matching(NSPredicate(format: "label BEGINSWITH[c] %@", name)).firstMatch
+        if let folder, !listed.waitForExistence(timeout: 3) {
+            let cell = findBackup(folder, in: app)
+            cell.tap()
+            XCTAssertTrue(cell.waitForNonExistence(timeout: 10), app.debugDescription)
+        }
         let backup = findBackup(name, in: app)
         if capture { attach("import", app) }
         backup.tap()
@@ -474,6 +873,30 @@ final class SettingsUITests: XCTestCase {
         return backup
     }
 
+    /// Copies a test fixture into a new folder in On My iPhone and returns the folder's name.
+    /// The folder belongs to this test, so files the learner saved there are never touched.
+    private func placeLocalFixture(_ name: String) throws -> String {
+        let fixture = try XCTUnwrap(Bundle(for: SettingsUITests.self).url(forResource: name, withExtension: nil))
+        // On the simulator, the runner's data container sits beside the shared app group containers.
+        let groups = URL(fileURLWithPath: NSHomeDirectory())
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Shared/AppGroup")
+        let directories = try FileManager.default.contentsOfDirectory(at: groups, includingPropertiesForKeys: nil)
+        let storage = try XCTUnwrap(directories.first { directory in
+            let metadata = directory.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
+            guard let data = try? Data(contentsOf: metadata),
+                  let properties = try? PropertyListSerialization.propertyList(from: data, format: nil)
+                    as? [String: Any] else { return false }
+            return properties["MCMMetadataIdentifier"] as? String == "group.com.apple.FileProvider.LocalStorage"
+        }, "On My iPhone storage")
+        let folder = "UI Test " + UUID().uuidString.prefix(8)
+        let directory = storage.appendingPathComponent("File Provider Storage").appendingPathComponent(folder)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        try FileManager.default.copyItem(at: fixture, to: directory.appendingPathComponent(name))
+        return folder
+    }
+
     /// `isHittable` fails the test, instead of returning false, when a Files cell has no valid
     /// activation point yet (the picker is still laying out). Check the frame instead.
     private func onScreen(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
@@ -511,18 +934,39 @@ final class SettingsUITests: XCTestCase {
     }
 
     private func reveal(_ element: XCUIElement, in app: XCUIApplication, movingDown: Bool = true) {
+        var attempts: [String] = []
         for _ in 0..<12 {
             if isClearOfBars(element, in: app) { return }
-            // A loaded row's position decides the direction; the default only applies to rows not loaded yet.
+            // A target above or below the clear bounds overrides the caller's direction.
             var down = movingDown
+            let position: String
             if element.exists {
                 let midY = element.frame.midY
-                if midY > app.tabBars.firstMatch.frame.minY - 8 { down = true }
-                if midY < app.navigationBars.firstMatch.frame.maxY + 8 { down = false }
+                let bottom = app.tabBars.firstMatch.frame.minY - 8
+                let top = app.navigationBars.firstMatch.frame.maxY + 8
+                position = "Target midY=\(midY), clear bounds=\(top) to \(bottom)"
+                if midY >= top && midY <= bottom {
+                    // Activation can complete before the window is ready for hit testing.
+                    let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                        self.isClearOfBars(element, in: app)
+                    }, object: nil)
+                    if XCTWaiter.wait(for: [ready], timeout: 5) == .completed { return }
+                    attempts.append("\(position). Target did not become hittable clear of the bars within 5 seconds.")
+                    break
+                }
+                if midY > bottom { down = true }
+                if midY < top { down = false }
+            } else {
+                position = "Target missing from the accessibility tree"
             }
+            attempts.append("\(position). Scrolled \(down ? "down" : "up").")
             scroll(in: app, movingDown: down)
         }
-        XCTAssertTrue(isClearOfBars(element, in: app), element.debugDescription)
+        XCTAssertTrue(isClearOfBars(element, in: app), """
+            Could not reveal the target clear of the bars. Application state: \(app.state)
+            \(attempts.joined(separator: "\n"))
+            \(element.debugDescription)
+            """)
     }
 
     private func captureScroll(to lastElement: XCUIElement, section: String, firstPage: Int, in app: XCUIApplication) {
@@ -555,6 +999,26 @@ final class SettingsUITests: XCTestCase {
         } else {
             upper.press(forDuration: 0.05, thenDragTo: lower)
         }
+    }
+
+    /// Attaches the accessibility audit and the order VoiceOver walks the elements on screen.
+    /// Issues are recorded for review, not failed, so a capture run always finishes.
+    private func auditAccessibility(_ name: String, _ app: XCUIApplication) {
+        var issues: [String] = []
+        try? app.performAccessibilityAudit(for: [.dynamicType, .textClipped, .hitRegion, .sufficientElementDescription]) { issue in
+            let element = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' id '\($0.identifier)' \($0.frame)" } ?? "none"
+            issues.append("\(issue.auditType): \(issue.compactDescription) [\(element)]")
+            return true
+        }
+        let elements = app.descendants(matching: .any).allElementsBoundByIndex
+            .filter { $0.exists && !$0.label.isEmpty && app.frame.intersects($0.frame) }
+            .map { "\($0.elementType.rawValue) \($0.label)\($0.value.map { " = \($0)" } ?? "")" }
+        let text = (["Audit issues: \(issues.count)"] + issues + ["", "Elements in order:"] + elements)
+            .joined(separator: "\n")
+        let attachment = XCTAttachment(string: text)
+        attachment.name = "\(name)-accessibility"
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func attach(_ name: String, _ app: XCUIApplication) {

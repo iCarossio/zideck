@@ -40,8 +40,10 @@ final class VariantsUITests: XCTestCase {
             assertVariants([variety], in: app)
             waitForPlayback(try XCTUnwrap(word.standardPronunciations.first?.audioKey), in: app)
             let pinyin = variety == .erhua ? "yī kuàir" : reading.pinyinMarks
+            let plays = app.playCount
             assertVariant(reading, label: label, pinyin: pinyin, in: app).tap()
             waitForPlayback(try XCTUnwrap(reading.audioKey), in: app)
+            app.assertPlayCount(plays + 1)
             try assertMainPlayback(of: word, in: app)
             closeBack(in: app)
         }
@@ -49,7 +51,8 @@ final class VariantsUITests: XCTestCase {
 
     private func assertMainPlayback(of item: Item, afterPlayingSentence: Bool = false, in app: XCUIApplication) throws {
         let key = try XCTUnwrap(item.standardPronunciations.first?.audioKey)
-        let main = app.buttons["Play pronunciation"]
+        // The word or character itself plays its standard reading as it opens its details.
+        let main = element("session-ruby", in: app).buttons["\(item.text), show details"]
         if afterPlayingSentence {
             waitForPlayback(key, in: app)
             let sentence = app.buttons["Play sentence"]
@@ -58,8 +61,15 @@ final class VariantsUITests: XCTestCase {
             waitForPlayback("sent/\(item.text)", in: app)
             reveal(main, in: app.scrollViews.firstMatch, movingUp: false)
         }
+        let plays = app.playCount
         main.tap()
+        let panel = element("word-details", in: app)
+        XCTAssertTrue(panel.waitForExistence(timeout: 5))
         waitForPlayback(key, in: app)
+        app.assertPlayCount(plays + 1)
+        panel.buttons["Close details"].tap()
+        XCTAssertTrue(panel.waitForNonExistence(timeout: 5))
+        app.assertPlayCount(plays + 1)
     }
 
     func testCharacterBackAndIntroduction() throws {

@@ -250,7 +250,7 @@ final class CategoryTests: XCTestCase {
     func testCategorySessionScopeMatchesCategoryCardsWithIgnoreLock() throws {
         let stores = try stores()
         let food = try XCTUnwrap(stores.content.categories().first { $0.id == "food" })
-        let expected = SessionScope.cards(Set(stores.content.wordCards(inCategory: "food")), ignoreLock: true)
+        let expected = SessionScope.cards(Set(stores.content.wordCards(inCategory: "food")))
 
         XCTAssertEqual(CategorySession.scope(for: "food", in: stores.content), expected)
         XCTAssertEqual(CategorySession.scope(for: food, in: stores.content), expected)
@@ -306,10 +306,12 @@ final class CategoryTests: XCTestCase {
         let introducedBefore = try await stores.progress.introducedCharacterIDs()
         XCTAssertTrue(introducedBefore.isEmpty)
 
-        // Ordinary word session is empty while no characters are introduced.
+        // The ordinary word session starts with the most frequent word while no characters are introduced.
         try await engine.start(kind: .word)
         let ordinary = try await drain(engine)
-        XCTAssertTrue(ordinary.isEmpty)
+        let first = try word(stores, "我们")
+        XCTAssertEqual(ordinary, [.introduce(first), .quiz(first)])
+        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 2))
 
         let scope = CategorySession.scope(for: "food", in: stores.content)
         try await engine.start(kind: .word, scope: scope)
@@ -344,6 +346,8 @@ final class CategoryTests: XCTestCase {
         // Characters remain unintroduced, yet the card returns as an ordinary due review.
         let introducedCharacters = try await stores.progress.introducedCharacterIDs()
         XCTAssertTrue(introducedCharacters.isEmpty)
+        // Reviews only on the later day.
+        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 0))
 
         let ordinaryEngine = stores.engine()
         let summary = try await ordinaryEngine.summary(kind: .word)
@@ -359,15 +363,12 @@ final class CategoryTests: XCTestCase {
         let stores = try stores()
         let ordinaryEngine = stores.engine()
         let categoryEngine = stores.engine()
-        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 3))
-
-        // Unlock exactly two grammar words for the ordinary session.
-        try await unlockWord(stores, "我们")
-        try await unlockWord(stores, "什么")
-
+        // The ordinary session introduces two words, then the allowance is raised to three.
+        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 2))
         try await ordinaryEngine.start(kind: .word)
         let ordinary = try await drain(ordinaryEngine)
         XCTAssertEqual(introductions(ordinary).map(\.text), ["我们", "什么"])
+        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 3))
 
         let foodScope = CategorySession.scope(for: "food", in: stores.content)
         try await categoryEngine.start(kind: .word, scope: foodScope)
@@ -457,7 +458,7 @@ final class CategoryTests: XCTestCase {
         // Leave an unfinished introduction follow-up pending in another category.
         let otherCard = try word(stores, "哥哥")
         let peopleScope = CategorySession.scope(for: "people", in: stores.content)
-        try await engine.start(kind: .word, scope: .cards([otherCard.id], ignoreLock: true))
+        try await engine.start(kind: .word, scope: .cards([otherCard.id]))
         let pendingIntro = try await engine.next()
         XCTAssertEqual(pendingIntro, .introduce(otherCard))
 
@@ -486,40 +487,46 @@ final class CategoryTests: XCTestCase {
     }
 
     func testCategorySessionReviewsDueCardsBeforeReplayingOrdinaryIntroduction() async throws {
-        let stores = try stores()
-        let engine = stores.engine()
-        let now = stores.clock.now
-        let coffee = try word(stores, "咖啡")
-        let banana = try word(stores, "香蕉")
-        let apple = try word(stores, "苹果")
-        try await stores.progress.save(settings: UserSettings(newWordsPerDay: 1))
+        // The apple introduction is left open in the ordinary session, then in the food category itself.
+        for openedInCategory in [false, true] {
+            let stores = try stores()
+            let engine = stores.engine()
+            let now = stores.clock.now
+            let coffee = try word(stores, "咖啡")
+            let banana = try word(stores, "香蕉")
+            let apple = try word(stores, "苹果")
+            let scope = CategorySession.scope(for: "food", in: stores.content)
+            try await stores.progress.save(settings: UserSettings(newWordsPerDay: 1))
 
-        stores.clock.now = now.addingTimeInterval(-86_400)
-        for (card, delay) in [(coffee, 30.0), (banana, 60.0)] {
-            var state = FSRS().next(state: nil, item: card.id, rating: .easy, now: stores.clock.now)
-            state.due = now.addingTimeInterval(delay)
-            try await stores.progress.save(state: state)
+            stores.clock.now = now.addingTimeInterval(-86_400)
+            for (card, delay) in [(coffee, 30.0), (banana, 60.0)] {
+                var state = FSRS().next(state: nil, item: card.id, rating: .easy, now: stores.clock.now)
+                state.due = now.addingTimeInterval(delay)
+                try await stores.progress.save(state: state)
+            }
+            // Every word ranked before the apple was introduced earlier, so the ordinary session introduces it next.
+            for row in stores.content.words(range: 1...Int.max) where row.rank < apple.rank && row.id != coffee.id {
+                try await stores.progress.save(state: CardState(item: row.id, status: .review, due: now.addingTimeInterval(864_000)))
+            }
+            stores.clock.now = now
+            try await engine.start(kind: .word, scope: openedInCategory ? scope : .all)
+            let introduction = try await engine.next()
+            XCTAssertEqual(introduction, .introduce(apple))
+
+            stores.clock.advance(by: 60)
+            try await engine.start(kind: .word, scope: scope)
+            let first = try await engine.next()
+            XCTAssertEqual(first, .quiz(coffee))
+
+            let resumed = stores.engine()
+            try await resumed.start(kind: .word, scope: scope)
+            let activity = await resumed.sessionProgress()
+            XCTAssertEqual(activity.total, 3)
+            let steps = try await drain(resumed)
+            XCTAssertEqual(steps, [.quiz(coffee), .quiz(banana), .introduce(apple), .quiz(apple)])
+            let introducedToday = try await stores.progress.newCardsIntroduced(kind: .word, on: stores.clock.now)
+            XCTAssertEqual(introducedToday, 1)
         }
-        stores.clock.now = now
-        try await unlockWord(stores, apple.text)
-        try await engine.start(kind: .word)
-        let introduction = try await engine.next()
-        XCTAssertEqual(introduction, .introduce(apple))
-
-        stores.clock.advance(by: 60)
-        let scope = CategorySession.scope(for: "food", in: stores.content)
-        try await engine.start(kind: .word, scope: scope)
-        let first = try await engine.next()
-        XCTAssertEqual(first, .quiz(coffee))
-
-        let resumed = stores.engine()
-        try await resumed.start(kind: .word, scope: scope)
-        let activity = await resumed.sessionProgress()
-        XCTAssertEqual(activity.total, 3)
-        let steps = try await drain(resumed)
-        XCTAssertEqual(steps, [.quiz(coffee), .quiz(banana), .introduce(apple), .quiz(apple)])
-        let introducedToday = try await stores.progress.newCardsIntroduced(kind: .word, on: stores.clock.now)
-        XCTAssertEqual(introducedToday, 1)
     }
 
     func testEmptyCategoryYieldsEmptySessionAndZeroCounts() async throws {
@@ -559,7 +566,7 @@ final class CategoryTests: XCTestCase {
         )
 
         let emptyScope = CategorySession.scope(for: "animals", in: stores.content)
-        XCTAssertEqual(emptyScope, .cards([], ignoreLock: true))
+        XCTAssertEqual(emptyScope, .cards([]))
         let summary = try await engine.summary(kind: .word, scope: emptyScope)
         XCTAssertEqual(summary.due, 0)
         XCTAssertEqual(summary.newAvailable, 0)
@@ -572,7 +579,7 @@ final class CategoryTests: XCTestCase {
 
         // An unknown category ID also yields an empty session.
         let unknownScope = CategorySession.scope(for: "nonexistent", in: stores.content)
-        XCTAssertEqual(unknownScope, .cards([], ignoreLock: true))
+        XCTAssertEqual(unknownScope, .cards([]))
         try await engine.start(kind: .word, scope: unknownScope)
         let unknownSteps = try await drain(engine)
         XCTAssertTrue(unknownSteps.isEmpty)

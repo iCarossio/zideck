@@ -27,6 +27,54 @@ struct PrimaryButton: View {
     }
 }
 
+/// One of a pair of equal actions, such as Study and Review only on a Today deck. The count
+/// badge stays visible at zero, so a disabled action still shows why it is unavailable.
+struct CountButton: View {
+    private let title: String
+    private let count: Int?
+    private let accessibilityTitle: String?
+    private let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
+
+    init(_ title: String, count: Int?, accessibilityTitle: String? = nil, action: @escaping () -> Void) {
+        self.title = title
+        self.count = count
+        self.accessibilityTitle = accessibilityTitle
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Theme.Space.sm) {
+                Text(title)
+                    .font(Theme.button)
+                    .multilineTextAlignment(.center)
+                if let count {
+                    Text(count, format: .number)
+                        .font(Theme.caption.weight(.semibold))
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .foregroundStyle(isEnabled ? Theme.onAccent : Theme.secondaryText)
+                        .padding(.horizontal, isEnabled ? Theme.Space.sm : 0)
+                        .padding(.vertical, Theme.Space.ruby)
+                        .frame(minWidth: Theme.Space.xl + Theme.Space.ruby)
+                        .background(isEnabled ? Theme.accentFill : .clear, in: .capsule)
+                }
+            }
+            .foregroundStyle(isEnabled ? Theme.accent : Theme.secondaryText)
+            .padding(.horizontal, Theme.Space.sm)
+            .padding(.vertical, Theme.Space.sm)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.button, maxHeight: .infinity)
+            .background(isEnabled ? Theme.accentTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accessibilityTitle ?? title)
+        .accessibilityValue(count.map { $0.formatted() } ?? "")
+        .accessibilityInputLabels([accessibilityTitle ?? title, title])
+    }
+}
+
 struct GradeButton: View {
     let rating: Rating
     var interval: String? = nil

@@ -9,8 +9,6 @@ struct WordsView: View {
     @State private var query = ""
     @State private var deck: [ItemListViewModel.Entry] = []
     @State private var entriesByFilter: [Filter: [ItemListViewModel.Entry]] = [:]
-    @State private var requirements: [ItemID: Set<ItemID>]?
-    @State private var missing: [ItemID: Set<ItemID>] = [:]
     @State private var searchResults: [ContentRow] = []
     @State private var completedSearch: ItemListViewModel.SearchRequest?
     @State private var hasLoaded = false
@@ -24,7 +22,6 @@ struct WordsView: View {
         case learned = "Learned"
         case learning = "Learning"
         case new = "New"
-        case locked = "Locked"
 
         var id: Self { self }
 
@@ -41,7 +38,6 @@ struct WordsView: View {
     private struct Selection: Identifiable {
         let item: Item
         let state: CardState?
-        let missing: [String]
 
         var id: ItemID { item.id }
     }
@@ -99,7 +95,7 @@ struct WordsView: View {
         .task(id: environment.progressRevision) { await load() }
         .task(id: searchRequest) { await search(searchRequest) }
         .sheet(item: $selection) { selection in
-            WordDetailView(item: selection.item, state: selection.state, missing: selection.missing)
+            WordDetailView(item: selection.item, state: selection.state)
                 .rubyPreferences(from: environment.settings)
         }
         .alert("Couldn’t open this card", isPresented: $detailFailed) {
@@ -162,26 +158,13 @@ struct WordsView: View {
 
     private var wrappedFilters: some View {
         Grid(horizontalSpacing: Theme.Space.xs, verticalSpacing: Theme.Space.xs) {
-            if typeSize.isAccessibilitySize {
-                GridRow {
-                    segment(.all)
-                    segment(.learned)
-                }
-                GridRow {
-                    segment(.learning)
-                    segment(.new)
-                }
-                GridRow { segment(.locked) }
-            } else {
-                GridRow {
-                    segment(.all)
-                    segment(.learned)
-                    segment(.learning)
-                }
-                GridRow {
-                    segment(.new)
-                    segment(.locked)
-                }
+            GridRow {
+                segment(.all)
+                segment(.learned)
+            }
+            GridRow {
+                segment(.learning)
+                segment(.new)
             }
         }
     }
@@ -240,9 +223,7 @@ struct WordsView: View {
                 let settings = environment.settings ?? UserSettings()
                 LazyVStack(spacing: 0) {
                     ForEach(entries) { entry in
-                        WordRow(
-                            entry: entry, locked: missing[entry.id] != nil, settings: settings
-                        ) { open(entry.id) }
+                        WordRow(entry: entry, settings: settings) { open(entry.id) }
                         Divider()
                     }
                 }
@@ -260,8 +241,7 @@ struct WordsView: View {
         case .all: EmptyState(title: "No words", message: "The word deck is empty.")
         case .learned: EmptyState(title: "No learned words yet", message: "Words you learn will appear here.")
         case .learning: EmptyState(title: "No words in learning yet", message: "Study a word to see it here.")
-        case .new: EmptyState(title: "No new words available", message: "Study more characters to unlock words.")
-        case .locked: EmptyState(title: "No locked words", message: "Every word in this deck is unlocked.")
+        case .new: EmptyState(title: "No new words", message: "You’ve started every word in this deck.")
         }
     }
 
@@ -280,30 +260,10 @@ struct WordsView: View {
 
         do {
             try await environment.loadSettings()
-            let introduced = try await environment.progress.introducedCharacterIDs()
-            let entries = model.entries
-
-            if requirements == nil {
-                let content = environment.content
-                let keys = entries.map(\.id)
-                let lookup = await Task.detached(priority: .userInitiated) {
-                    Dictionary(uniqueKeysWithValues: keys.map { ($0, content.characterIDs(ofWord: $0)) })
-                }.value
-                guard !Task.isCancelled else { return }
-                requirements = lookup
-            }
-
             guard !Task.isCancelled else { return }
-            var locked: [ItemID: Set<ItemID>] = [:]
-            for entry in entries where entry.status == .new {
-                let unmet = (requirements?[entry.id] ?? []).subtracting(introduced)
-                if !unmet.isEmpty { locked[entry.id] = unmet }
-            }
-            missing = locked
+            let entries = model.entries
             deck = entries
-            entriesByFilter = Dictionary(grouping: entries) {
-                missing[$0.id] == nil ? Filter(status: $0.status) : .locked
-            }
+            entriesByFilter = Dictionary(grouping: entries) { Filter(status: $0.status) }
             hasLoaded = true
         } catch {
             if !Task.isCancelled { loadFailed = true }
@@ -328,11 +288,6 @@ struct WordsView: View {
             detailFailed = true
             return
         }
-        let unmet = missing[id, default: []]
-        var seen: Set<String> = []
-        let characters = item.text.map(String.init).filter {
-            unmet.contains(ItemID(kind: .character, key: $0)) && seen.insert($0).inserted
-        }
-        selection = Selection(item: item, state: model.state(for: id), missing: characters)
+        selection = Selection(item: item, state: model.state(for: id))
     }
 }

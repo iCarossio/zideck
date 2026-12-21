@@ -10,6 +10,7 @@ final class AppEnvironment {
     let progress: ProgressStore
     let session: SessionEngine
     let audio: AudioPlayer
+    let voices: VoiceSettings
     let clock: any Clock
     private(set) var progressRevision = 0
     private(set) var settings: UserSettings?
@@ -19,7 +20,7 @@ final class AppEnvironment {
     private let seededProgress: Task<Void, any Error>?
     #endif
 
-    init(bundle: Bundle = .main) throws {
+    init(bundle: Bundle = .main, arguments: [String] = ProcessInfo.processInfo.arguments) throws {
         guard let contentURL = bundle.url(forResource: "content", withExtension: "sqlite"),
               let resources = bundle.resourceURL else {
             throw CocoaError(.fileNoSuchFile)
@@ -29,7 +30,6 @@ final class AppEnvironment {
         content = try ContentStore(path: contentURL.path)
 
         #if DEBUG
-        let arguments = ProcessInfo.processInfo.arguments
         let persistent = arguments.contains("-uiTestingPersistent")
         let seed = arguments.contains("-seedProgress")
         isUITesting = seed || persistent || arguments.contains("-uiTesting")
@@ -45,10 +45,18 @@ final class AppEnvironment {
             try await Self.seedCharacterProgress(content: content, progress: progress, now: clock.now)
         } : nil
         let allowSynthesis = !arguments.contains("-noSynthesis")
+        let voiceDirectory = try Self.testVoiceDirectory(persistent: persistent && !seed, uiTesting: isUITesting)
+            ?? Self.voiceDirectory()
+        let voiceSource = isUITesting
+            ? arguments.firstIndex(of: "-voicePackSource").flatMap { index in
+                arguments.indices.contains(index + 1) ? URL(fileURLWithPath: arguments[index + 1]) : nil
+            }
+            : nil
         #else
         clock = SystemClock()
         progress = try ProgressStore.applicationStore(clock: clock)
         let allowSynthesis = true
+        let voiceDirectory = try Self.voiceDirectory()
         #endif
 
         let lexicon: any LexiconProviding
@@ -67,6 +75,18 @@ final class AppEnvironment {
             library: AudioLibrary(root: resources.appendingPathComponent("Audio", isDirectory: true)),
             allowSynthesis: allowSynthesis
         )
+        #if DEBUG
+        voices = VoiceSettings(directory: voiceDirectory, audio: audio, testImportSource: voiceSource)
+        #else
+        voices = VoiceSettings(directory: voiceDirectory, audio: audio)
+        #endif
+        audio.restoreVoice { [voices] in await voices.load() }
+    }
+
+    /// The imported voice pack and speaker choice, beside the progress database in Application Support.
+    private static func voiceDirectory() throws -> URL {
+        try ProgressStore.applicationDatabaseURL().deletingLastPathComponent()
+            .appendingPathComponent("Voices", isDirectory: true)
     }
 
     func studyDidDismiss() {
@@ -113,6 +133,19 @@ final class AppEnvironment {
             )
             try await progress.save(state: state)
         }
+    }
+
+    /// UI tests keep voices apart from the learner's: beside the persistent test store, which
+    /// `-resetStore` clears, or in a folder emptied at every launch. Other launches use `nil`.
+    private static func testVoiceDirectory(persistent: Bool, uiTesting: Bool) throws -> URL? {
+        guard uiTesting else { return nil }
+        if persistent {
+            return try ProgressStore.applicationDatabaseURL().deletingLastPathComponent()
+                .appendingPathComponent("UITesting/Voices", isDirectory: true)
+        }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("UITestingVoices", isDirectory: true)
+        try? FileManager.default.removeItem(at: directory)
+        return directory
     }
 
     private static func persistentTestStore(clock: any Clock, reset: Bool) throws -> ProgressStore {
