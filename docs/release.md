@@ -7,7 +7,7 @@ Zideck is built and released from this repository, for the Escape Technologies t
 
 ## Deployment variables
 
-This repository is public. Settings that anyone may see are kept in it. The App Store Connect key, its IDs, personal e-mail addresses, and phone numbers are not. They stay in `~/.appstoreconnect/` on the release Mac, and both scripts read them from there. A value set in the shell wins over the file. Never commit, print, or log the private values.
+This repository is public. Settings that anyone may see are kept in it. The App Store Connect key, its IDs, personal e-mail addresses, and phone numbers are not. The key stays on the release Mac. The other private values are in `release.env` of the private repository `iCarossio/zideck-private`, called the private repository below. Both scripts read that file with `gh` each time they run, so a change there applies to the next run. A value set in the shell wins. Never commit the private values here, and never print or log them.
 
 | Variable | Where it is set | What it is for |
 | --- | --- | --- |
@@ -17,13 +17,15 @@ This repository is public. Settings that anyone may see are kept in it. The App 
 | `APP_ID`, `VERSION_STRING` | `scripts/appstore.py` | The app record and the App Store version that the listing commands may change. |
 | Price, countries, categories, age rating | `docs/appstore/app.json` | App Store listing. |
 | Store texts, notes for App Review | `docs/appstore/en-US/` | App Store listing. |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID` | `~/.appstoreconnect/hanzi.env` | Every command that talks to Apple. |
-| `ASC_OWNER_EMAIL` | `~/.appstoreconnect/hanzi.env` | `testflight.sh auth` and `--bootstrap-owner`. |
-| `ASC_REVIEW_FIRST_NAME`, `ASC_REVIEW_LAST_NAME`, `ASC_REVIEW_PHONE`, `ASC_REVIEW_EMAIL` | `~/.appstoreconnect/hanzi.env` | The contact given to App Review. |
-| `ASC_EXTRA_TESTER_EMAILS` | `~/.appstoreconnect/hanzi-testers.env` | `testflight.sh --bootstrap-owner` only. Addresses are separated by commas. |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID` | Private repository | Every command that talks to Apple. |
+| `ASC_OWNER_EMAIL` | Private repository | `testflight.sh auth` and `--bootstrap-owner`. |
+| `ASC_REVIEW_FIRST_NAME`, `ASC_REVIEW_LAST_NAME`, `ASC_REVIEW_PHONE`, `ASC_REVIEW_EMAIL` | Private repository | The contact given to App Review. |
+| `ASC_EXTRA_TESTER_EMAILS` | Private repository | `testflight.sh --bootstrap-owner` only. Addresses are separated by commas. |
 | API key, role App Manager | `~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8` | Signs the requests to Apple. |
 
-The two `.env` files hold one `NAME=value` per line.
+`release.env` holds one `NAME=value` per line. Without access to the private repository, the scripts say so and use `hanzi.env` and `hanzi-testers.env` in `~/.appstoreconnect/` instead. Set `ZIDECK_PRIVATE_REPO` to read from another repository.
+
+To release from another Mac, log in with `gh auth login`, copy the key file to the path above, and install what `archive --manual` signs with: the Apple Distribution certificate with its private key, and the `tech.escape.hanzi App Store` profile.
 
 ## Version and build number
 

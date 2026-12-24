@@ -517,8 +517,10 @@ class TestFlightGateTests(unittest.TestCase):
             },
         )
 
-    def run_functions(self, snippet, project=None, home=None, env=None, commits=0):
-        """Load the real script without its last line, which runs a command, then run a snippet."""
+    def run_functions(self, snippet, project=None, home=None, env=None, commits=0, gh="exit 1"):
+        """Load the real script without its last line, which runs a command, then run a snippet.
+
+        `gh` is the body of a stand-in for the GitHub command, so no test contacts GitHub."""
         functions, main = SCRIPT.read_text().rsplit('\nmain "$@"', 1)
         self.assertEqual(main.strip(), "")
         with tempfile.TemporaryDirectory() as folder:
@@ -533,7 +535,12 @@ class TestFlightGateTests(unittest.TestCase):
                 subprocess.run([*git, *commit], check=True)
             script = root / "scripts" / "testflight.sh"
             script.write_text(functions + "\n" + snippet + "\n")
-            clean = {"PATH": os.environ["PATH"], "HOME": str(home or folder), **(env or {})}
+            stub = Path(folder) / "bin" / "gh"
+            stub.parent.mkdir()
+            stub.write_text(f"#!/bin/sh\n{gh}\n")
+            stub.chmod(0o755)
+            path = f"{stub.parent}:{os.environ['PATH']}"
+            clean = {"PATH": path, "HOME": str(home or folder), **(env or {})}
             return subprocess.run(["bash", str(script)], env=clean, capture_output=True, text=True, check=False)
 
     def test_version_and_build_number_come_from_this_repository(self):
@@ -550,7 +557,23 @@ class TestFlightGateTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("VERSION exactly once", result.stderr)
 
-    def test_private_variables_come_from_the_home_folder(self):
+    def test_private_variables_come_from_the_private_repository(self):
+        show = 'asc_require_key; asc_require_testers; echo "$ASC_KEY_ID|$ASC_ISSUER_ID|$ASC_OWNER_EMAIL|$ASC_EXTRA_TESTER_EMAILS|${ASC_REVIEW_PHONE:-unset}"'
+        call = "api repos/iCarossio/zideck-private/contents/release.env -H Accept: application/vnd.github.raw"
+        values = f"# comment\nASC_KEY_ID={KEY_ID}\nASC_ISSUER_ID={ISSUER}\nASC_OWNER_EMAIL={OWNER}\nASC_EXTRA_TESTER_EMAILS={EXTRA}\nASC_REVIEW_PHONE=+000"
+        gh = f'[ "$*" = "{call}" ] || exit 9\ncat <<\'END\'\n{values}\nEND'
+        with tempfile.TemporaryDirectory() as home:
+            folder = Path(home) / ".appstoreconnect"
+            (folder / "private_keys").mkdir(parents=True)
+            (folder / "private_keys" / f"AuthKey_{KEY_ID}.p8").write_text("placeholder")
+            (folder / "hanzi.env").write_text(f"ASC_KEY_ID=OLDKEY\nASC_OWNER_EMAIL={STRANGER}\n")
+            fetched = self.run_functions(show, home=home, gh=gh)
+            self.assertEqual(fetched.stdout, f"{KEY_ID}|{ISSUER}|{OWNER}|{EXTRA}|unset\n", fetched.stderr)
+            self.assertEqual(fetched.stderr, "")
+            shell_wins = self.run_functions(show, home=home, gh=gh, env={"ASC_OWNER_EMAIL": OTHER})
+            self.assertEqual(shell_wins.stdout, f"{KEY_ID}|{ISSUER}|{OTHER}|{EXTRA}|unset\n", shell_wins.stderr)
+
+    def test_private_variables_fall_back_to_the_home_folder(self):
         show = 'asc_require_key; asc_require_testers; echo "$ASC_KEY_ID|$ASC_ISSUER_ID|$ASC_OWNER_EMAIL|$ASC_EXTRA_TESTER_EMAILS|${ASC_REVIEW_PHONE:-unset}"'
         with tempfile.TemporaryDirectory() as home:
             folder = Path(home) / ".appstoreconnect"
@@ -566,6 +589,7 @@ class TestFlightGateTests(unittest.TestCase):
             (folder / "hanzi-testers.env").write_text(f"ASC_EXTRA_TESTER_EMAILS={EXTRA}, {OTHER}")
             loaded = self.run_functions(show, home=home)
             self.assertEqual(loaded.stdout, f"{KEY_ID}|{ISSUER}|{OWNER}|{EXTRA}, {OTHER}|unset\n", loaded.stderr)
+            self.assertIn("no access to iCarossio/zideck-private", loaded.stderr)
             shell_wins = self.run_functions(show, home=home, env={"ASC_OWNER_EMAIL": STRANGER})
             self.assertEqual(shell_wins.stdout, f"{KEY_ID}|{ISSUER}|{STRANGER}|{EXTRA}, {OTHER}|unset\n", shell_wins.stderr)
         absent = self.run_functions("asc_require_key")

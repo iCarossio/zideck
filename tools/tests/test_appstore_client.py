@@ -62,6 +62,42 @@ def make_client(tmp_path, monkeypatch):
     return build
 
 
+def test_private_variables_come_from_the_private_repository_then_the_local_file(tmp_path, monkeypatch, capsys):
+    calls = []
+
+    def answer(code, out):
+        def run(command, **_):
+            calls.append(command)
+            return appstore.subprocess.CompletedProcess(command, code, stdout=out, stderr="")
+
+        return run
+
+    for name in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_REVIEW_PHONE"):
+        monkeypatch.delenv(name, raising=False)
+    local = tmp_path / "hanzi.env"
+    local.write_text("ASC_KEY_ID=LOCALKEY\nASC_ISSUER_ID='local'\n")
+    monkeypatch.setattr(appstore, "ENV_FILE", local)
+
+    monkeypatch.setattr(appstore.subprocess, "run", answer(0, f'# comment\nASC_KEY_ID=REPOKEY\nASC_REVIEW_PHONE="{PHONE}"\n'))
+    env = appstore.Client().env
+    assert (env["ASC_KEY_ID"], env["ASC_REVIEW_PHONE"], env.get("ASC_ISSUER_ID")) == ("REPOKEY", PHONE, None)
+    assert calls[0][:3] == ["gh", "api", "repos/iCarossio/zideck-private/contents/release.env"]
+    assert capsys.readouterr() == ("", "")
+    monkeypatch.setenv("ASC_KEY_ID", "SHELLKEY")
+    assert appstore.Client().env["ASC_KEY_ID"] == "SHELLKEY"
+    monkeypatch.delenv("ASC_KEY_ID")
+
+    def missing(*_, **__):
+        raise FileNotFoundError("gh")
+
+    for unavailable in (answer(1, '{"message": "Not Found"}'), missing):
+        monkeypatch.setattr(appstore.subprocess, "run", unavailable)
+        env = appstore.Client().env
+        assert (env["ASC_KEY_ID"], env["ASC_ISSUER_ID"]) == ("LOCALKEY", "local")
+        out, err = capsys.readouterr()
+        assert out == "" and "no access to iCarossio/zideck-private" in err and "LOCALKEY" not in err
+
+
 def test_get_all_follows_next_links_with_bearer_only_to_apple(make_client):
     page2 = "https://api.appstoreconnect.apple.com/v1/territories?cursor=2"
     client, api = make_client(

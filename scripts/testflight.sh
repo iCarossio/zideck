@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build, check, and (for the later upload ticket) ship a TestFlight archive.
 # The App Store Connect key is read only from ~/.appstoreconnect/private_keys/.
-# Its IDs and the tester addresses are read from the environment or ~/.appstoreconnect/*.env.
+# Its IDs and the tester addresses come from the environment or a private repository.
 # This script never enables shell tracing and never prints the key or a signed token.
 set -euo pipefail
 
@@ -17,6 +17,8 @@ MUTATION_LOG="$ROOT/build/release-mutations.log"
 # Builds up to 1.0.1 (204) were numbered by the commit count of an earlier repository.
 # This one has fewer commits, so its count starts here to stay above them.
 BUILD_NUMBER_BASE=200
+# This repository is public. Private variables are in release.env of this private one.
+PRIVATE_REPO="${ZIDECK_PRIVATE_REPO:-iCarossio/zideck-private}"
 
 usage() {
   cat >&2 <<'EOF'
@@ -150,26 +152,40 @@ run_logged() {
   fi
 }
 
-# This repository is public, so the private variables stay in ~/.appstoreconnect/.
-# Each line there is NAME=value. A value already set in the environment wins. Prints nothing.
+# The NAME=value lines of release.env in PRIVATE_REPO. Without access to it, for example offline,
+# the files in ~/.appstoreconnect/. Only load_private_env reads this: never print it.
+private_env_text() {
+  local text file
+  if text="$(timeout -k 5s 20s gh api "repos/${PRIVATE_REPO}/contents/release.env" \
+    -H "Accept: application/vnd.github.raw" 2>/dev/null)"; then
+    printf '%s\n' "$text"
+    return
+  fi
+  echo "private variables: no access to ${PRIVATE_REPO}, using ~/.appstoreconnect" >&2
+  for file in "${HOME}/.appstoreconnect/hanzi.env" "${HOME}/.appstoreconnect/hanzi-testers.env"; do
+    if [[ -f "$file" ]]; then
+      cat "$file"
+      echo
+    fi
+  done
+}
+
+# A value already set in the environment wins. Prints no value.
 load_private_env() {
   local pattern='^[[:space:]]*(export[[:space:]]+)?(ASC_KEY_ID|ASC_ISSUER_ID|ASC_OWNER_EMAIL|ASC_EXTRA_TESTER_EMAILS)=(.*)$'
-  local file line name value
-  for file in "${HOME}/.appstoreconnect/hanzi.env" "${HOME}/.appstoreconnect/hanzi-testers.env"; do
-    [[ -f "$file" ]] || continue
-    while IFS= read -r line || [[ -n "$line" ]]; do
-      [[ "$line" =~ $pattern ]] || continue
-      name="${BASH_REMATCH[2]}"
-      value="${BASH_REMATCH[3]}"
-      value="${value%"${value##*[![:space:]]}"}"
-      case "$value" in
-        \"*\" | \'*\') value="${value:1:${#value}-2}" ;;
-      esac
-      if [[ -z "${!name:-}" ]]; then
-        printf -v "$name" '%s' "$value"
-      fi
-    done <"$file"
-  done
+  local line name value
+  while IFS= read -r line; do
+    [[ "$line" =~ $pattern ]] || continue
+    name="${BASH_REMATCH[2]}"
+    value="${BASH_REMATCH[3]}"
+    value="${value%"${value##*[![:space:]]}"}"
+    case "$value" in
+      \"*\" | \'*\') value="${value:1:${#value}-2}" ;;
+    esac
+    if [[ -z "${!name:-}" ]]; then
+      printf -v "$name" '%s' "$value"
+    fi
+  done < <(private_env_text)
 }
 
 # Reads the key path into ASC_KEY_PATH. Does not print the path or the key.
@@ -179,7 +195,7 @@ asc_require_key() {
   local id="${ASC_KEY_ID:-}"
   local issuer="${ASC_ISSUER_ID:-}"
   if [[ -z "$id" || -z "$issuer" ]]; then
-    die "ASC_KEY_ID and ASC_ISSUER_ID are required: set them in ~/.appstoreconnect/hanzi.env"
+    die "ASC_KEY_ID and ASC_ISSUER_ID are required: set them in release.env of ${PRIVATE_REPO}"
   fi
   if [[ ! "$id" =~ ^[A-Za-z0-9]+$ ]]; then
     die "ASC_KEY_ID is not a key id"

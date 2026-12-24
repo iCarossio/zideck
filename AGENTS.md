@@ -62,7 +62,7 @@ Run `scripts/build_audio.sh` after rebuilding content. The script uses the curre
 
 ## Releases
 
-Develop and release Zideck from this repository only. It is public: keep App Store Connect IDs, personal e-mail addresses, and phone numbers out of it, along with the key. Keep the key out of repositories, worktrees, app bundles, and logs. These private values live in `~/.appstoreconnect/` on the release Mac, and the scripts read them from there.
+Develop and release Zideck from this repository only. It is public: keep App Store Connect IDs, personal e-mail addresses, and phone numbers out of it, along with the key. Keep the key out of repositories, worktrees, app bundles, and logs. The key stays in `~/.appstoreconnect/private_keys/` on the release Mac. The other private values are in `release.env` of the private repository `iCarossio/zideck-private`, and the scripts read them from there.
 
 `scripts/testflight.sh archive --dry-run` builds and checks an unsigned archive locally. To ship a TestFlight build, use `scripts/testflight.sh archive --manual`, `upload`, `status --wait`, and `distribute`. The app uses bundle ID `tech.escape.hanzi` and team `RV5QWCVRL2`. The version is `VERSION` in `project.yml`, and the build number is 200 plus the commit count. Set `VERSION` or `BUILD_NUMBER` in the shell to override them. The archive records the exact build in `build/release.json`.
 

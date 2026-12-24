@@ -38,6 +38,9 @@ VERSION_STRING = "1.0.0"
 PLATFORM = "IOS"
 SCREENSHOT_TYPE = "APP_IPHONE_67"
 ROOT = Path(__file__).resolve().parent.parent
+# This repository is public. Private variables are in release.env of this private one.
+PRIVATE_REPO = os.environ.get("ZIDECK_PRIVATE_REPO") or "iCarossio/zideck-private"
+# Used without access to PRIVATE_REPO, for example offline.
 ENV_FILE = Path.home() / ".appstoreconnect" / "hanzi.env"
 # Commands later tickets add as modules. Until a module exists the command prints "not installed".
 PLANNED_COMMANDS = ("push", "shots", "attach", "submit")
@@ -67,13 +70,9 @@ class AscError(Exception):
         self.status = status
 
 
-def parse_env_file(path: Path) -> dict[str, str]:
+def parse_env(text: str) -> dict[str, str]:
     values: dict[str, str] = {}
-    try:
-        lines = path.read_text(encoding="utf-8").splitlines()
-    except OSError:
-        return values
-    for line in lines:
+    for line in text.splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -83,6 +82,28 @@ def parse_env_file(path: Path) -> dict[str, str]:
         if sep:
             values[name.strip()] = value.strip().strip("'\"")
     return values
+
+
+def private_env() -> dict[str, str]:
+    """The variables in release.env of PRIVATE_REPO, or in ENV_FILE without access to it."""
+    path = f"repos/{PRIVATE_REPO}/contents/release.env"
+    try:
+        fetched = subprocess.run(
+            ["gh", "api", path, "-H", "Accept: application/vnd.github.raw"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        if fetched.returncode == 0:
+            return parse_env(fetched.stdout)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    print(f"private variables: no access to {PRIVATE_REPO}, using ~/.appstoreconnect", file=sys.stderr)
+    try:
+        return parse_env(ENV_FILE.read_text(encoding="utf-8"))
+    except OSError:
+        return {}
 
 
 def b64url(data: bytes) -> str:
@@ -111,9 +132,8 @@ class Client:
     """Authenticated App Store Connect client scoped to one app."""
 
     def __init__(self, env: dict[str, str] | None = None, mutation_log: Path | None = None):
-        merged = parse_env_file(ENV_FILE)
-        merged.update(os.environ if env is None else env)
-        self.env = merged
+        # A value set in the shell wins over the private repository.
+        self.env = {**private_env(), **os.environ} if env is None else dict(env)
         self.mutation_log = mutation_log or ROOT / "build" / "appstore-mutations.log"
         self.key_path = ""
         self._token = ("", 0.0)
