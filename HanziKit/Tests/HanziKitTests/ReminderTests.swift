@@ -72,6 +72,23 @@ final class ReminderTests: XCTestCase {
         XCTAssertTrue(planner.plans(hour: 20, minute: 0, dueDates: [], studiedToday: false, limit: 2).isEmpty)
     }
 
+    func testNewCardsAreCountedEveryDayUntilTheyAreStudied() throws {
+        let clock = TestClock(now: try date(month: 12, day: 15, hour: 18))
+        let planner = ReminderPlanner(now: clock.now, calendar: calendar)
+        let evenings = try (15...17).map { try date(month: 12, day: $0, hour: 20) }
+
+        let fresh = planner.plans(hour: 20, minute: 0, dueDates: [], newToday: 5, newPerDay: 10,
+                                  studiedToday: false, limit: 3)
+        XCTAssertEqual(fresh.map(\.date), evenings)
+        XCTAssertEqual(fresh.map(\.count), [5, 10, 10])
+
+        // Nothing is left today, and a review joins the new cards from tomorrow on.
+        let finished = planner.plans(hour: 20, minute: 0, dueDates: [try date(month: 12, day: 16, hour: 9)],
+                                     newToday: 0, newPerDay: 10, studiedToday: false, limit: 3)
+        XCTAssertEqual(finished.map(\.date), Array(evenings.dropFirst()))
+        XCTAssertEqual(finished.map(\.text), ["11 cards are waiting", "11 cards are waiting"])
+    }
+
     func testStudyingTodayOrReachingTheChosenTimeMovesTheReminderToTomorrow() throws {
         let clock = TestClock(now: try date(month: 12, day: 15, hour: 19))
         let tomorrow = try date(month: 12, day: 16, hour: 20)

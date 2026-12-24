@@ -34,7 +34,8 @@ public enum SessionEngineError: Error, Equatable {
 
 struct SessionProgress {
     let states: [ItemID: CardState]
-    let introducedToday: Int
+    /// New cards still allowed today.
+    let remainingNewCards: Int
     let settings: UserSettings
     let checkpoint: Data?
 }

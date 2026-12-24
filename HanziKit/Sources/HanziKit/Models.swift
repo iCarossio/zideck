@@ -429,6 +429,11 @@ public struct UserSettings: Sendable, Codable, Hashable {
         self.groupWords = groupWords
     }
 
+    /// The daily number of new cards in one deck.
+    public func newCardsPerDay(_ kind: ItemKind) -> Int {
+        kind == .character ? newCharactersPerDay : newWordsPerDay
+    }
+
     private enum CodingKeys: String, CodingKey {
         case newCharactersPerDay, newWordsPerDay, displayLangs, toneColours, enabledVarieties, desiredRetention
         case typeAnswers, showPinyin, groupWords

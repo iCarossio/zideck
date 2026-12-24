@@ -43,7 +43,7 @@ final class SessionUITests: XCTestCase {
             }
             if done.exists { break }
             XCTAssertTrue(show.exists || show.waitForExistence(timeout: 5))
-            XCTAssertEqual(progress.label, "\(passed.count) of 5")
+            XCTAssertEqual(progress.label, "\(passed.count + 1) of 5")
             XCTAssertEqual(app.keyboards.count, 0)
             XCTAssertFalse(app.textFields["session-pinyin"].exists)
             XCTAssertFalse(app.textFields["session-meaning"].exists)
@@ -76,6 +76,9 @@ final class SessionUITests: XCTestCase {
             let rating = index < firstGrades.count ? firstGrades[index] : .easy
             let grade = app.buttons[try XCTUnwrap(gradeLabels[rating])]
             XCTAssertTrue(grade.exists || grade.waitForExistence(timeout: 5))
+            // Good is highlighted, or Hard once the card was missed.
+            let missed = presentations.contains { $0.item == item }
+            XCTAssertEqual(gradeLabels.values.filter { app.buttons[$0].isSelected }, [missed ? "Hard" : "Good"])
             assertFlipAutoplay(of: cardItem, after: plays, in: app)
             let logs = try await reviewLogs(in: store)
             XCTAssertEqual(logs.count, presentations.count)
@@ -653,7 +656,7 @@ final class SessionUITests: XCTestCase {
             start.tap()
 
             XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 10))
-            XCTAssertEqual(progress.label, "0 of \(total)")
+            XCTAssertEqual(progress.label, "1 of \(total)")
             XCTAssertEqual(progress.value as? String, "0% complete")
             advanceIntroductions(app)
             XCTAssertGreaterThan(track.frame.width, 0)
@@ -685,7 +688,7 @@ final class SessionUITests: XCTestCase {
                 app.buttons["Continue"].tap()
 
                 let done = passes ? index : index == 2 ? 1 : 0
-                XCTAssertEqual(progress.label, "\(done) of \(total)")
+                XCTAssertEqual(progress.label, "\(min(done + 1, total)) of \(total)")
                 XCTAssertEqual(progress.value as? String, "\(100 * done / total)% complete")
                 if done == 0 {
                     XCTAssertEqual(fill.frame.width, openingFillWidth)
@@ -934,7 +937,7 @@ final class SessionUITests: XCTestCase {
         pressReturn(in: app)
         XCTAssertTrue(app.buttons["today-start-words"].waitForExistence(timeout: 5))
         XCTAssertTrue(start.waitForExistence(timeout: 5))
-        expectation(for: NSPredicate(format: "isEnabled == false"), evaluatedWith: start)
+        expectation(for: NSPredicate(format: "label == 'Learn 10 more characters'"), evaluatedWith: start)
         waitForExpectations(timeout: 5)
     }
 
@@ -1086,7 +1089,7 @@ final class SessionUITests: XCTestCase {
         attach("end", app: app)
         done.tap()
         XCTAssertTrue(app.buttons["today-start-words"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["today-start-characters"].isEnabled)
+        XCTAssertEqual(app.buttons["today-start-characters"].label, "Learn 10 more characters")
         app.terminate()
 
         let reopened = launch(reset: false)

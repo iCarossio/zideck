@@ -286,7 +286,7 @@ public struct ProgressStore: Sendable {
                 """, arguments: [kind])
             return try SessionProgress(
                 states: Dictionary(uniqueKeysWithValues: cards.map { ($0.state.item, $0.state) }),
-                introducedToday: newCardsIntroduced(kind: kind, on: now, in: db),
+                remainingNewCards: remainingNewCards(kind: kind, on: now, in: db),
                 settings: Self.readSettings(db),
                 checkpoint: Self.sessionCheckpoint(kind: kind, newCards: newCards, in: db)
             )
@@ -313,9 +313,7 @@ public struct ProgressStore: Sendable {
                     throw SessionEngineError.sessionChanged
                 }
                 if let date = update.introducedAt, stored?.introducedAt == nil {
-                    let settings = try Self.readSettings(db)
-                    let introduced = try newCardsIntroduced(kind: kind, on: date, in: db)
-                    guard SessionEngine.remainingDailyLimit(kind: kind, settings: settings, introduced: introduced) > 0 else {
+                    guard try remainingNewCards(kind: kind, on: date, in: db) > 0 else {
                         throw SessionEngineError.dailyLimitReached
                     }
                 }
@@ -357,6 +355,32 @@ public struct ProgressStore: Sendable {
             ]) ?? 0
     }
 
+    /// A limit on new cards that replaces the lower daily setting on the local day of `day`.
+    private struct RaisedLimit: Codable {
+        let day: Date
+        let limit: Int
+
+        static func key(_ kind: ItemKind) -> String { "raisedLimit.\(kind.rawValue)" }
+    }
+
+    /// Allows `count` more new cards on the local day of `now` than were introduced so far.
+    /// The daily setting is unchanged and applies again the next day.
+    func allowMoreNewCards(_ count: Int, kind: ItemKind, on now: Date) throws {
+        try database.write { db in
+            let limit = try newCardsIntroduced(kind: kind, on: now, in: db) + count
+            try Self.writeSetting(RaisedLimit(day: now, limit: limit), key: RaisedLimit.key(kind), to: db)
+        }
+    }
+
+    private func remainingNewCards(kind: ItemKind, on now: Date, in db: Database) throws -> Int {
+        var limit = try Self.readSettings(db).newCardsPerDay(kind)
+        if let raised = try Self.readSetting(RaisedLimit.self, key: RaisedLimit.key(kind), in: db),
+           calendar.isDate(raised.day, inSameDayAs: now) {
+            limit = max(limit, raised.limit)
+        }
+        return max(0, limit - (try newCardsIntroduced(kind: kind, on: now, in: db)))
+    }
+
     public func flag(_ item: ItemID, reason: String) async throws {
         let createdAt = clock.now.timeIntervalSinceReferenceDate
         try await database.write { db in
@@ -383,16 +407,24 @@ public struct ProgressStore: Sendable {
     }
 
     private static func readSettings(_ db: Database) throws -> UserSettings {
-        let json = try String.fetchOne(db, sql: "SELECT value FROM setting WHERE key = 'user'")
-        return try json.map { try JSONDecoder().decode(UserSettings.self, from: Data($0.utf8)) } ?? UserSettings()
+        try readSetting(UserSettings.self, key: "user", in: db) ?? UserSettings()
     }
 
     private static func writeSettings(_ settings: UserSettings, to db: Database) throws {
-        let json = String(decoding: try JSONEncoder().encode(settings), as: UTF8.self)
+        try writeSetting(settings, key: "user", to: db)
+    }
+
+    private static func readSetting<Value: Decodable>(_ type: Value.Type, key: String, in db: Database) throws -> Value? {
+        let json = try String.fetchOne(db, sql: "SELECT value FROM setting WHERE key = ?", arguments: [key])
+        return try json.map { try JSONDecoder().decode(type, from: Data($0.utf8)) }
+    }
+
+    private static func writeSetting(_ value: some Encodable, key: String, to db: Database) throws {
+        let json = String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
         try db.execute(sql: """
-            INSERT INTO setting (key, value) VALUES ('user', ?)
+            INSERT INTO setting (key, value) VALUES (?, ?)
             ON CONFLICT (key) DO UPDATE SET value = excluded.value
-            """, arguments: [json])
+            """, arguments: [key, json])
     }
 
     public func exportJSON() async throws -> Data {

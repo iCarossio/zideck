@@ -243,16 +243,20 @@ struct TodayView: View {
     }
 
     /// Study and Review only share one row at equal width and height. At large text sizes,
-    /// where the row no longer fits, they stack at full width.
+    /// where the row no longer fits, they stack at full width. Once nothing is left for today,
+    /// the Study button offers another day's worth of new cards.
     private func actions(
         _ kind: ItemKind, name: String, deck: SessionEngine.Summary, snapshot: TodayViewModel.Snapshot
     ) -> some View {
         let resume = deck.hasResumableWork
+        let more = snapshot.canStart(kind) ? 0 : deck.moreAvailable
+        let title = more > 0 ? "Learn \(more.formatted()) more" : resume ? "Resume" : "Study"
+        let noun = more == 1 ? kind.rawValue : name
         let study = CountButton(
-            resume ? "Resume" : "Study", count: resume ? nil : deck.due + deck.newAvailable,
-            accessibilityTitle: resume ? "Resume" : "Study \(name)"
-        ) { start(kind, true) }
-            .disabled(!snapshot.canStart(kind))
+            title, count: resume || more > 0 ? nil : deck.due + deck.newAvailable,
+            accessibilityTitle: resume ? title : "\(title) \(noun)"
+        ) { more > 0 ? learnMore(kind) : start(kind, true) }
+            .disabled(more == 0 && !snapshot.canStart(kind))
             .accessibilityIdentifier("today-start-\(name)")
         let review = CountButton("Review", count: deck.reviewOnly, accessibilityTitle: "Review only") {
             start(kind, false)
@@ -269,6 +273,14 @@ struct TodayView: View {
                 study
                 review
             }
+        }
+    }
+
+    private func learnMore(_ kind: ItemKind) {
+        Task {
+            // If the store cannot be written, the session cannot start either and shows its own error.
+            try? await environment.session.learnMore(kind: kind)
+            start(kind, true)
         }
     }
 

@@ -224,11 +224,11 @@ final class CharactersUITests: XCTestCase {
         openCharacters(in: app)
 
         let cases: [(index: Int, filter: String, stage: String, progress: String, next: String?)] = [
-            (24, "Learning", "Reviewing", "Learned when you remember it for 21 days. Now: 5 days.",
+            (24, "Learning", "Reviewing", learnedRule(days: 5),
              "Sat 20 Dec · in 5 days"),
-            (20, "Learning", "Learning", "Learned when you remember it for 21 days. Now: 0 days.",
+            (20, "Learning", "Learning", learnedRule(days: 0),
              "Next: in 10 min"),
-            (27, "Learning", "Relearning", "Learned when you remember it for 21 days. Now: 2 days.",
+            (27, "Learning", "Relearning", learnedRule(days: 2),
              "today"),
             (0, "Learned", "Learned", "Learned. Memory: 30 days.", "Wed 14 Jan · in 30 days"),
             (30, "New", "New", "Not studied yet.", nil),
@@ -356,6 +356,12 @@ final class CharactersUITests: XCTestCase {
         attachment.lifetime = .keepAlways
         add(attachment)
     }
+}
+
+/// The text of a card that is not learned yet.
+func learnedRule(days: Int) -> String {
+    "Learned when the app expects you to remember it for 21 days, "
+        + "usually after 3 or 4 Good answers in a row. Now: \(days) days."
 }
 
 @MainActor

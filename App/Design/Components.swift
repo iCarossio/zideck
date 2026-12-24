@@ -78,10 +78,8 @@ struct CountButton: View {
 struct GradeButton: View {
     let rating: Rating
     var interval: String? = nil
-    var isSelected: Bool? = nil
+    let isSelected: Bool
     let action: () -> Void
-
-    private var selected: Bool { isSelected ?? (rating == .good) }
 
     private var title: String {
         switch rating {
@@ -100,16 +98,16 @@ struct GradeButton: View {
                 if let interval {
                     Text(interval)
                         .font(Theme.interval)
-                        .foregroundStyle(selected ? Theme.onAccent : Theme.secondaryText)
+                        .foregroundStyle(isSelected ? Theme.onAccent : Theme.secondaryText)
                 }
             }
-            .foregroundStyle(selected ? Theme.onAccent : Theme.primaryText)
+            .foregroundStyle(isSelected ? Theme.onAccent : Theme.primaryText)
             .multilineTextAlignment(.center)
             .padding(.vertical, Theme.Space.sm)
             .frame(minWidth: Theme.Size.touchTarget, maxWidth: .infinity, minHeight: Theme.Size.button)
-            .background(selected ? Theme.accentFill : Theme.background, in: shape)
+            .background(isSelected ? Theme.accentFill : Theme.background, in: shape)
             .overlay {
-                if !selected {
+                if !isSelected {
                     shape.strokeBorder(Theme.line)
                 }
             }
@@ -117,7 +115,7 @@ struct GradeButton: View {
         .buttonStyle(GradePressStyle())
         .accessibilityLabel(title)
         .accessibilityValue(interval ?? "")
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private var shape: RoundedRectangle { .rect(cornerRadius: Theme.Radius.field) }

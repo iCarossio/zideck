@@ -287,7 +287,7 @@ final class ScreenshotUITests: XCTestCase {
         for (index, item) in [first, second, first].enumerated() {
             XCTAssertTrue(show.waitForExistence(timeout: 5))
             XCTAssertEqual(prompt.label, item.text)
-            XCTAssertEqual(progress.label, "0 of 2")
+            XCTAssertEqual(progress.label, "1 of 2")
             XCTAssertEqual(mistake.exists, index == 2)
             show.tap()
             XCTAssertTrue(app.buttons["Again"].waitForExistence(timeout: 5))
@@ -306,7 +306,7 @@ final class ScreenshotUITests: XCTestCase {
                 attachTree("common-word-details-tree", in: app)
                 app.descendants(matching: .any)["word-details"].buttons["Close details"].tap()
                 XCTAssertTrue(heading.waitForNonExistence(timeout: 5))
-                XCTAssertEqual(progress.label, "0 of 2")
+                XCTAssertEqual(progress.label, "1 of 2")
                 assertGrades(in: app)
             }
             app.buttons["Again"].tap()
@@ -314,7 +314,7 @@ final class ScreenshotUITests: XCTestCase {
         XCTAssertTrue(show.waitForExistence(timeout: 5))
         XCTAssertTrue(mistake.exists)
         XCTAssertEqual(prompt.label, second.text)
-        XCTAssertEqual(progress.label, "0 of 2")
+        XCTAssertEqual(progress.label, "1 of 2")
         let reviews = try await qaReviewLog(in: store)
         XCTAssertEqual(reviews.map(\.item), [first.id, second.id, first.id])
         XCTAssertEqual(reviews.map(\.rating), [.again, .again, .again])
@@ -351,7 +351,7 @@ final class ScreenshotUITests: XCTestCase {
             XCTAssertTrue(front.waitForExistence(timeout: 10))
             XCTAssertTrue(mistake.waitForExistence(timeout: 5))
             XCTAssertEqual(prompt.label, item.text)
-            XCTAssertEqual(progress.label, "0 of 1")
+            XCTAssertEqual(progress.label, "1 of 1")
             XCTAssertFalse(complete.exists)
         }
 

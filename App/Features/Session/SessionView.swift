@@ -144,6 +144,7 @@ struct SessionView: View {
             } else {
                 FlipCardView(
                     item: item, status: model.status, settings: model.settings, isRevealed: model.isFlipped,
+                    suggestedRating: model.suggestedRating,
                     reveal: { Task { await model.reveal() } },
                     grade: { rating in Task { await model.commit(selfRating: rating) } }
                 )
@@ -273,7 +274,8 @@ struct SessionView: View {
             }
             .frame(height: 6)
 
-            Text("\(done) of \(total)")
+            // The next card to finish, so a session opens on "1 of 5" while the bar is still empty.
+            Text("\(min(done + 1, total)) of \(total)")
                 .font(Theme.caption.weight(.medium))
                 .foregroundStyle(Theme.secondaryText)
                 .monospacedDigit()

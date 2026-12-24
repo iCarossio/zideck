@@ -3,7 +3,12 @@ import Foundation
 public struct ReminderPlanner {
     public struct Plan: Equatable {
         public let date: Date
-        public let text: String
+        /// Cards waiting at `date`: the reminder's text and the app icon badge.
+        public let count: Int
+
+        public var text: String {
+            count == 1 ? "1 card is waiting" : "\(count.formatted()) cards are waiting"
+        }
     }
 
     private let now: Date
@@ -28,18 +33,24 @@ public struct ReminderPlanner {
         guard dueCount > 0, let date = nextDate(hour: hour, minute: minute, studiedToday: studiedToday) else {
             return nil
         }
-        return makePlan(date: date, dueCount: dueCount)
+        return Plan(date: date, count: dueCount)
     }
 
     public func triggerDateComponents(for date: Date) -> DateComponents {
         calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
     }
 
-    public func plans(hour: Int, minute: Int, dueDates: [Date], studiedToday: Bool, limit: Int) -> [Plan] {
-        guard limit > 0, let firstDue = dueDates.min(),
+    /// One reminder per day with cards waiting, for up to `limit` days. New cards wait every day until they are
+    /// studied: `newToday` are left today, and each later day brings `newPerDay`.
+    public func plans(
+        hour: Int, minute: Int, dueDates: [Date], newToday: Int = 0, newPerDay: Int = 0,
+        studiedToday: Bool, limit: Int
+    ) -> [Plan] {
+        let bringsNewCards = newToday > 0 || newPerDay > 0
+        guard limit > 0, bringsNewCards || !dueDates.isEmpty,
               var date = nextDate(hour: hour, minute: minute, studiedToday: studiedToday) else { return [] }
 
-        if firstDue > date {
+        if !bringsNewCards, let firstDue = dueDates.min(), firstDue > date {
             guard let day = calendar.dateInterval(of: .day, for: firstDue),
                   let sameDay = time(hour: hour, minute: minute, on: day.start),
                   let eligible = sameDay >= firstDue ? sameDay : time(hour: hour, minute: minute, on: day.end)
@@ -53,17 +64,14 @@ public struct ReminderPlanner {
             while let due = upcoming.first, due <= date {
                 upcoming.removeFirst()
             }
-            plans.append(makePlan(date: date, dueCount: dueDates.count - upcoming.count))
+            let new = calendar.isDate(date, inSameDayAs: now) ? newToday : newPerDay
+            let count = dueDates.count - upcoming.count + new
+            if count > 0 { plans.append(Plan(date: date, count: count)) }
             guard let day = calendar.dateInterval(of: .day, for: date),
                   let following = time(hour: hour, minute: minute, on: day.end), following > date else { break }
             date = following
         }
         return plans
-    }
-
-    private func makePlan(date: Date, dueCount: Int) -> Plan {
-        let text = dueCount == 1 ? "1 card is waiting" : "\(dueCount.formatted()) cards are waiting"
-        return Plan(date: date, text: text)
     }
 
     private func time(hour: Int, minute: Int, on day: Date) -> Date? {

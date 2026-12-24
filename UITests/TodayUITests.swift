@@ -253,7 +253,8 @@ final class TodayUITests: XCTestCase {
         attach("today-words-zero", in: app)
 
         try await relaunch(app, newWords: 1, store: progress)
-        XCTAssertFalse(startCharacters.isEnabled)
+        XCTAssertEqual(startCharacters.label, "Learn 10 more characters")
+        XCTAssertTrue(startCharacters.isEnabled)
         XCTAssertEqual(startWords.label, "Study words")
         assertNextReview("characters", in: app)
         let wordsNew = metric("words-new", in: app)
@@ -276,12 +277,17 @@ final class TodayUITests: XCTestCase {
             assertNextReview(deck, in: app)
         }
         assertMetric("streak", 1, in: app)
-        XCTAssertFalse(startCharacters.isEnabled)
-        XCTAssertFalse(startWords.isEnabled)
+        XCTAssertEqual(startCharacters.label, "Learn 10 more characters")
+        XCTAssertEqual(startWords.label, "Learn 1 more word")
         assertHeader(in: app)
         assertDecks(in: app)
         XCTAssertLessThan(startWords.frame.maxY, app.tabBars.firstMatch.frame.minY, "Both study buttons clear the tab bar")
         attach("today-done", in: app)
+
+        // Going past the daily limit starts a session of its own.
+        startCharacters.tap()
+        assertSessionSize(10, in: app)
+        XCTAssertTrue(app.buttons["Got it"].exists)
     }
 
     /// The UI testing clock, which Today counts local days from.
@@ -322,7 +328,7 @@ final class TodayUITests: XCTestCase {
     private func assertSessionSize(_ count: Int, in app: XCUIApplication) {
         let size = app.staticTexts["session-progress"]
         XCTAssertTrue(size.waitForExistence(timeout: 10))
-        XCTAssertEqual(size.label, "0 of \(count.formatted())")
+        XCTAssertEqual(size.label, "1 of \(count.formatted())")
     }
 
     private func typeAnswer(for item: Item, in app: XCUIApplication, keyboardCapture: String? = nil) throws {

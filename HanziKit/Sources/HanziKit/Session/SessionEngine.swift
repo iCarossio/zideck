@@ -16,6 +16,8 @@ public actor SessionEngine {
         public let due: Int
         public let reviewOnly: Int
         public let newAvailable: Int
+        /// New cards `learnMore` can add once today's are used up, at most another day's worth.
+        public let moreAvailable: Int
         public let learned: Int
         public let inProgress: Int
         public let total: Int
@@ -28,8 +30,10 @@ public actor SessionEngine {
 
     private struct Tally: Codable {
         private let scopeIDs: Set<ItemID>?
-        private var legacyTotal: Int?
-        private var legacyDone: Int?
+        /// Missing in checkpoints saved by older builds, whose count is not continued.
+        private let startedAt: Date?
+        /// Planned cards that left the queue without being shown here.
+        private var retained: Int?
         private var presented: Set<ItemID>?
         private var unfinished: Set<ItemID>
         var reviewed = 0
@@ -38,19 +42,19 @@ public actor SessionEngine {
         var reviewPlan: Set<ItemID>?
 
         private enum CodingKeys: String, CodingKey {
-            case scopeIDs, legacyDone, presented, reviewed, introduced, again, reviewPlan
-            case legacyTotal = "total"
+            case scopeIDs, startedAt, retained, presented, reviewed, introduced, again, reviewPlan
             case unfinished = "unpassed"
         }
 
-        init(scope: SessionScope, planned: Set<ItemID> = []) {
+        init(scope: SessionScope, startedAt: Date) {
             if case let .cards(ids) = scope {
                 scopeIDs = ids
             } else {
                 scopeIDs = nil
             }
+            self.startedAt = startedAt
             presented = []
-            unfinished = planned
+            unfinished = []
         }
 
         var scope: SessionScope {
@@ -58,29 +62,21 @@ public actor SessionEngine {
         }
 
         var activity: Activity {
-            let done = (presented?.subtracting(unfinished).count ?? 0) + (legacyDone ?? 0)
+            let done = (presented?.subtracting(unfinished).count ?? 0) + (retained ?? 0)
             return Activity(done: done, total: done + unfinished.count, reviewed: reviewed,
                             introduced: introduced, again: again)
         }
 
         var remaining: Set<ItemID> { unfinished }
 
-        mutating func resume(planned: Set<ItemID>, from stored: StoredCheckpoint, states: [ItemID: CardState]) {
-            if let legacyTotal {
-                // Older checkpoints only identified unfinished cards and pending presentations.
-                var previous = Set(stored.session.followUps.map(\.id))
-                if let id = stored.session.current?.id { previous.insert(id) }
-                if let id = stored.deferredIntroduction?.id { previous.insert(id) }
-                previous.formIntersection(planned)
-                // A terminal Again in an older checkpoint could leave a scheduled card unfinished.
-                previous.formUnion(unfinished.subtracting(planned).filter { id in
-                    guard let state = states[id] else { return false }
-                    return (state.status == .learning || state.status == .lapsed) && state.lastReview != nil
-                })
-                legacyDone = max(0, legacyTotal - unfinished.union(previous).count)
-                presented = previous
-                self.legacyTotal = nil
-            }
+        /// Whether a session opened at `now` goes on with this count. A new study day starts its own.
+        func continues(in scope: SessionScope, at now: Date, calendar: Calendar) -> Bool {
+            guard let startedAt else { return false }
+            return self.scope == scope && calendar.isDate(startedAt, inSameDayAs: now)
+        }
+
+        /// Queues the cards planned for Study. Those already finished in this count stay finished.
+        mutating func planStudy(_ planned: Set<ItemID>) {
             unfinished = planned.subtracting(presented?.subtracting(unfinished) ?? [])
         }
 
@@ -110,8 +106,7 @@ public actor SessionEngine {
             // Total is derived from presented cards. A card that leaves the eligible
             // set is no longer queued, but it stays in the total.
             let queued = (presented ?? []).union(unfinished)
-            let retained = planned.subtracting(queued).count
-            legacyDone = retained > 0 ? retained : nil
+            retained = planned.subtracting(queued).count
         }
     }
 
@@ -135,6 +130,16 @@ public actor SessionEngine {
         init(payload: Data?) throws {
             self = try payload.map { try JSONDecoder().decode(Self.self, from: $0) }
                 ?? Self(session: SessionCheckpoint())
+        }
+
+        /// Whether the session was left with a card open or waiting to come back.
+        func hasWork(available: Set<ItemID>, states: [ItemID: CardState], now: Date) -> Bool {
+            session.current != nil || deferredIntroduction != nil
+                || session.followUps.contains { available.contains($0.id) }
+                || session.known.contains { id in
+                    guard available.contains(id), let state = states[id] else { return false }
+                    return state.status == .learning && state.due <= now
+                }
         }
 
         init(from decoder: any Decoder) throws {
@@ -206,17 +211,18 @@ public actor SessionEngine {
         let saved = try progress.sessionProgress(kind: kind, now: now)
         let rows = rankedRows(kind: kind, scope: scope)
         let available = Set(rows.map(\.id))
-        let limit = Self.remainingDailyLimit(kind: kind, settings: saved.settings, introduced: saved.introducedToday)
         let stored = try restoredCheckpoint(
             kind: kind, scope: scope, saved: saved, available: available, now: now
         )
         let checkpoint = stored.session
         let new = pickNewCards(
-            rows: rows, progress: saved, scope: scope, limit: limit, characterBatch: checkpoint.characterBatch
+            rows: rows, progress: saved, scope: scope, limit: saved.remainingNewCards,
+            characterBatch: checkpoint.characterBatch
         )
-        let hasResumableWork = checkpoint.current != nil || stored.deferredIntroduction != nil
-            || checkpoint.followUps.contains { available.contains($0.id) }
-            || checkpoint.known.contains { available.contains($0) && saved.states[$0]?.status == .learning && (saved.states[$0]?.due ?? .distantFuture) <= now }
+        let more = saved.remainingNewCards > 0 ? [] : pickNewCards(
+            rows: rows, progress: saved, scope: scope, limit: saved.settings.newCardsPerDay(kind),
+            characterBatch: checkpoint.characterBatch
+        )
         let scheduled = saved.states.values.filter { $0.status != .new && available.contains($0.item) }
         let ready = try readyIDs(states: saved.states, available: available, now: now)
         var characterBatch: (number: Int, ranks: ClosedRange<Int>)?
@@ -230,14 +236,22 @@ public actor SessionEngine {
             due: ready.count,
             reviewOnly: ready.count,
             newAvailable: new.count,
+            moreAvailable: more.count,
             learned: learned,
             inProgress: scheduled.count - learned,
             total: rows.count,
             nextDue: scheduled.lazy.map(\.due).filter { $0 > now }.min(),
             isLocked: false,
-            hasResumableWork: hasResumableWork,
+            hasResumableWork: stored.hasWork(available: available, states: saved.states, now: now),
             characterBatch: characterBatch
         )
+    }
+
+    /// Lets the learner go past the daily limit: adds the summary's `moreAvailable` new cards to today's.
+    /// Does nothing while today's new cards are not used up.
+    public func learnMore(kind: ItemKind) throws {
+        let count = try summary(kind: kind).moreAvailable
+        if count > 0 { try progress.allowMoreNewCards(count, kind: kind, on: clock.now) }
     }
 
     @discardableResult
@@ -252,7 +266,10 @@ public actor SessionEngine {
             kind: kind, scope: scope, saved: saved, available: newCards ? available : eligibleReviews, now: now
         )
         var checkpoint = storedCheckpoint.session
-        let resumedTally = storedCheckpoint.tally.flatMap { $0.scope == scope ? $0 : nil }
+        // The count goes on only while there is a session to resume. Otherwise it starts from the first card.
+        let resumedTally = storedCheckpoint.hasWork(available: available, states: saved.states, now: now)
+            ? storedCheckpoint.tally.flatMap { $0.continues(in: scope, at: now, calendar: progress.calendar) ? $0 : nil }
+            : nil
         if resumedTally == nil {
             // Pending reviews carry over to a new session, but a miss belongs to the session it was made in.
             for index in checkpoint.followUps.indices { checkpoint.followUps[index].afterMistake = nil }
@@ -260,7 +277,7 @@ public actor SessionEngine {
         }
 
         let pending = Set(checkpoint.followUps.map(\.id) + checkpoint.known)
-        var tally = resumedTally ?? Tally(scope: scope)
+        var tally = resumedTally ?? Tally(scope: scope, startedAt: now)
         if !newCards {
             tally.planReviews(eligibleReviews)
             if let current = checkpoint.current { tally.present(current.id) }
@@ -269,9 +286,7 @@ public actor SessionEngine {
             states: saved.states,
             available: (newCards ? ready : tally.remaining.intersection(ready)).subtracting(pending)
         ).filter { $0.item != checkpoint.current?.id }
-        let limit = newCards
-            ? Self.remainingDailyLimit(kind: kind, settings: saved.settings, introduced: saved.introducedToday)
-            : 0
+        let limit = newCards ? saved.remainingNewCards : 0
         let new = pickNewCards(
             rows: rows, progress: saved, scope: scope, limit: limit, characterBatch: checkpoint.characterBatch
         )
@@ -297,23 +312,11 @@ public actor SessionEngine {
             replayIntroduction: checkpoint.current?.kind == .introduction,
             tally: tally
         )
-        if newCards { planStudy(in: &run, resuming: resumedTally, from: storedCheckpoint, limit: limit) }
+        if newCards { run.tally.planStudy(plannedCards(in: run, limit: limit)) }
         try persist(&run)
         active = run
         inputs = nil
         return session
-    }
-
-    private func planStudy(
-        in run: inout Run, resuming: Tally?, from stored: StoredCheckpoint, limit: Int
-    ) {
-        let planned = plannedCards(in: run, limit: limit)
-        if var tally = resuming {
-            tally.resume(planned: planned, from: stored, states: run.states)
-            run.tally = tally
-        } else {
-            run.tally = Tally(scope: run.session.scope, planned: planned)
-        }
     }
 
     private func plannedCards(in run: Run, limit: Int) -> Set<ItemID> {
@@ -496,6 +499,15 @@ public actor SessionEngine {
             let due = nextState(for: current, rating: rating, now: now, history: history).due
             return (rating, TimeInterval(calendar.scheduledDays(from: now, to: due)) * 86_400)
         })
+    }
+
+    /// The grade offered first when learners rate themselves: Hard for a card missed the last time it was
+    /// answered, Easy for one that a Good answer now makes learned, otherwise Good.
+    public func suggestedRating(for item: Item) throws -> Rating {
+        let state = try presentedQuiz(for: item.id).state
+        if try isOutstandingMiss(state) { return .hard }
+        let passed = fsrs.next(state: state, rating: .good, now: clock.now)
+        return state.status != .learned && passed.status == .learned ? .easy : .good
     }
 
     public func answer(item: Item, pinyin: String, meaning: String) -> AnswerVerdict {
@@ -682,12 +694,6 @@ public actor SessionEngine {
 
     private static func characterBatch(for row: ContentRow) -> Int {
         (row.rank - 1) / characterBatchSize
-    }
-
-    static func remainingDailyLimit(kind: ItemKind, settings: UserSettings, introduced: Int) -> Int {
-        let limit = kind == .character ? settings.newCharactersPerDay : settings.newWordsPerDay
-        guard limit > introduced else { return 0 }
-        return limit - introduced
     }
 
     private func selectNext(

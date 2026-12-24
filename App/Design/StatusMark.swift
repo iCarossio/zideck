@@ -177,7 +177,8 @@ struct LearningStatus: View {
         case .learned: return "Learned. Memory: \(days) days."
         default:
             let target = learnedStabilityDays.formatted()
-            return "Learned when you remember it for \(target) days. Now: \(days) days."
+            return "Learned when the app expects you to remember it for \(target) days, "
+                + "usually after 3 or 4 Good answers in a row. Now: \(days) days."
         }
     }
 

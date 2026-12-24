@@ -33,7 +33,7 @@ final class ReminderScheduler {
         guard enabled != isEnabled else { return }
         isEnabled = enabled
         defaults.set(enabled, forKey: Self.enabledKey)
-        reschedule(using: environment, requestPermission: enabled)
+        reschedule(using: environment)
     }
 
     func setTime(_ minutes: Int, using environment: AppEnvironment) {
@@ -48,9 +48,7 @@ final class ReminderScheduler {
         if isEnabled { reschedule(using: environment) }
     }
 
-    func reschedule(
-        using environment: AppEnvironment, requestPermission: Bool = false, inBackground: Bool = false
-    ) {
+    func reschedule(using environment: AppEnvironment, inBackground: Bool = false) {
         // Serialize updates so a previous add cannot overwrite a newer time or turn-off.
         let previous = refresh
         var backgroundTask = UIBackgroundTaskIdentifier.invalid
@@ -68,7 +66,7 @@ final class ReminderScheduler {
             defer { finishBackgroundTask() }
             await previous?.value
             do {
-                try await update(using: environment, requestPermission: requestPermission)
+                try await update(using: environment, asksPermission: !inBackground)
             } catch {
                 await removePending(Self.identifiers)
                 Self.logger.error("Could not schedule study reminder: \(error.localizedDescription, privacy: .public)")
@@ -76,28 +74,35 @@ final class ReminderScheduler {
         }
     }
 
-    private func update(using environment: AppEnvironment, requestPermission: Bool) async throws {
+    private func update(using environment: AppEnvironment, asksPermission: Bool) async throws {
         guard isEnabled else {
-            await removePending(Self.identifiers)
+            await clear()
             return
         }
-        var status = await center.notificationSettings().authorizationStatus
-        if isEnabled && requestPermission && status == .notDetermined {
-            _ = try await center.requestAuthorization(options: [.alert, .sound])
-            status = await center.notificationSettings().authorizationStatus
+        var settings = await center.notificationSettings()
+        // iOS prompts only while the learner has not decided. Reminders allowed before the app had a badge
+        // gain it from a second request, without a prompt.
+        let undecided = settings.authorizationStatus == .notDetermined
+        let lacksBadge = settings.authorizationStatus == .authorized && settings.badgeSetting == .notSupported
+        if asksPermission, undecided || lacksBadge {
+            _ = try? await center.requestAuthorization(options: [.alert, .badge, .sound])
+            settings = await center.notificationSettings()
         }
-        authorizationDenied = status == .denied
-        guard isEnabled, [.authorized, .provisional, .ephemeral].contains(status) else {
-            await removePending(Self.identifiers)
+        authorizationDenied = settings.authorizationStatus == .denied
+        guard isEnabled, [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else {
+            await clear()
             return
         }
 
         let dueDates = try await reviewDueDates(using: environment)
+        let new = try await newCards(using: environment)
         guard isEnabled else {
-            await removePending(Self.identifiers)
+            await clear()
             return
         }
         let now = environment.clock.now
+        // The same count as Today's Study buttons. It stays on the icon until those cards are studied.
+        await setBadge(dueDates.count { $0 <= now } + new.today)
         let calendar = Calendar.current
         let planner = ReminderPlanner(now: now, calendar: calendar)
         let hour = minutesSinceMidnight / 60
@@ -105,6 +110,7 @@ final class ReminderScheduler {
         let lastCompletion = defaults.object(forKey: Self.completionKey) as? Date
         let studiedToday = lastCompletion.map { $0 <= now && calendar.isDate($0, inSameDayAs: now) } ?? false
         let plans = planner.plans(hour: hour, minute: minute, dueDates: dueDates,
+                                  newToday: new.today, newPerDay: new.perDay,
                                   studiedToday: studiedToday, limit: Self.pendingLimit)
         guard !plans.isEmpty else {
             await removePending(Self.identifiers)
@@ -115,7 +121,7 @@ final class ReminderScheduler {
         let requests = zip(Self.identifiers, plans).map { id, plan in
             let components = planner.triggerDateComponents(for: plan.date)
             let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
-            return request(id: id, text: plan.text, trigger: trigger)
+            return request(id: id, plan: plan, trigger: trigger)
         }
 
         let pending = await center.pendingNotificationRequests()
@@ -123,9 +129,10 @@ final class ReminderScheduler {
         let existing = Dictionary(uniqueKeysWithValues: pending.map { ($0.identifier, $0) })
         for request in requests {
             let previous = existing[request.identifier]
-            // The title is compared too, so reminders queued before a rename are replaced.
+            // The title and badge are compared too, so reminders queued by older builds are replaced.
             if previous?.trigger != request.trigger || previous?.content.title != request.content.title
-                || previous?.content.body != request.content.body {
+                || previous?.content.body != request.content.body
+                || previous?.content.badge != request.content.badge {
                 try await center.add(request)
             }
         }
@@ -146,12 +153,39 @@ final class ReminderScheduler {
         return scheduled.compactMap { availableIDs.contains($0.item) ? $0.due : nil }
     }
 
-    private func request(id: String, text: String, trigger: UNCalendarNotificationTrigger) -> UNNotificationRequest {
+    /// New cards left to study today, and those every later day brings.
+    private func newCards(using environment: AppEnvironment) async throws -> (today: Int, perDay: Int) {
+        let settings = try await environment.progress.loadSettings()
+        var today = 0
+        var perDay = 0
+        for kind in ItemKind.allCases {
+            let deck = try await environment.session.summary(kind: kind)
+            today += deck.newAvailable
+            perDay += min(settings.newCardsPerDay(kind), deck.total - deck.learned - deck.inProgress)
+        }
+        return (today, perDay)
+    }
+
+    private func request(
+        id: String, plan: ReminderPlanner.Plan, trigger: UNCalendarNotificationTrigger
+    ) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
         content.title = "Zideck"
-        content.body = text
+        content.body = plan.text
+        content.badge = plan.count as NSNumber
         content.sound = .default
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
+    }
+
+    /// Cancels the queued reminders and takes the badge off the icon.
+    private func clear() async {
+        await removePending(Self.identifiers)
+        await setBadge(0)
+    }
+
+    /// A badge that iOS refuses must not cancel the reminders, so its error is ignored.
+    private func setBadge(_ count: Int) async {
+        try? await center.setBadgeCount(count)
     }
 
     private func removePending(_ identifiers: [String]) async {

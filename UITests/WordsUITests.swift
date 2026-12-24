@@ -118,7 +118,7 @@ final class WordsUITests: XCTestCase {
         openWords(in: app)
         // Introduced component characters stay In progress: introduction is not learning.
         let cases: [(word: String, stage: String, progress: String, next: String?, capture: String)] = [
-            ("我们", "Reviewing", "Learned when you remember it for 21 days. Now: 6 days.",
+            ("我们", "Reviewing", learnedRule(days: 6),
              "Sat 20 Dec · in 5 days", "reviewing"),
             ("什么", "Learned", "Learned. Memory: 30 days.", "now", "learned"),
             ("一个", "New", "Not studied yet.", nil, "new"),

@@ -6,6 +6,7 @@ struct FlipCardView: View {
     let status: StatusKind
     let settings: UserSettings
     let isRevealed: Bool
+    let suggestedRating: Rating
     let reveal: () -> Void
     let grade: (Rating) -> Void
 
@@ -120,7 +121,7 @@ struct FlipCardView: View {
         let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Space.sm), count: typeSize >= .xxLarge ? 2 : 4)
         return LazyVGrid(columns: columns, spacing: Theme.Space.sm) {
             ForEach(Rating.allCases, id: \.self) { rating in
-                GradeButton(rating: rating) { grade(rating) }
+                GradeButton(rating: rating, isSelected: rating == suggestedRating) { grade(rating) }
             }
         }
     }

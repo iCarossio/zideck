@@ -34,6 +34,8 @@ final class SessionViewModel {
     private(set) var flagged = false
     /// The stored status of the current card, read when the card is shown and kept until the session advances.
     private(set) var status: StatusKind = .new
+    /// The grade highlighted when the learner flips the card and rates themselves.
+    private(set) var suggestedRating: Rating = .good
     var pinyin = ""
     var meaning = ""
     var rating: Rating = .good
@@ -204,11 +206,14 @@ final class SessionViewModel {
         let step = try await engine.next()
         // next() stores a new card as learning before it is quizzed, so the status is read after it.
         var stored: CardStatus?
+        var suggested = Rating.good
         if case let .quiz(item) = step, let environment {
             stored = try await environment.progress.state(for: item.id)?.status
+            suggested = try await engine.suggestedRating(for: item)
         }
         progress = await engine.sessionProgress()
         status = StatusKind(stored)
+        suggestedRating = suggested
         pinyin = ""
         meaning = ""
         overridden = false
