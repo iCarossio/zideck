@@ -2,6 +2,8 @@
 
 import json
 import os
+import subprocess
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from io import BytesIO, StringIO
@@ -514,6 +516,61 @@ class TestFlightGateTests(unittest.TestCase):
                 }
             },
         )
+
+    def run_functions(self, snippet, project=None, home=None, env=None, commits=0):
+        """Load the real script without its last line, which runs a command, then run a snippet."""
+        functions, main = SCRIPT.read_text().rsplit('\nmain "$@"', 1)
+        self.assertEqual(main.strip(), "")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "repo"
+            (root / "scripts").mkdir(parents=True)
+            (root / "project.yml").write_text(project if project is not None else PROJECT.read_text())
+            git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+            if commits:
+                subprocess.run([*git, "init", "-q"], check=True)
+            for number in range(commits):
+                commit = ["-c", "commit.gpgsign=false", "commit", "-q", "--no-verify", "--allow-empty", "-m", str(number)]
+                subprocess.run([*git, *commit], check=True)
+            script = root / "scripts" / "testflight.sh"
+            script.write_text(functions + "\n" + snippet + "\n")
+            clean = {"PATH": os.environ["PATH"], "HOME": str(home or folder), **(env or {})}
+            return subprocess.run(["bash", str(script)], env=clean, capture_output=True, text=True, check=False)
+
+    def test_version_and_build_number_come_from_this_repository(self):
+        project = PROJECT.read_text()
+        current = self.run_functions("project_version")
+        self.assertRegex(current.stdout, r"^\d+\.\d+\.\d+\n$", current.stderr)
+        renumbered = project.replace(f'VERSION: "{current.stdout.strip()}"', 'VERSION: "9.8.7"')
+        self.assertNotEqual(renumbered, project)
+        result = self.run_functions("resolve_version", project=renumbered, commits=3)
+        self.assertEqual(result.stdout, "archive: version 9.8.7 build 203\n", result.stderr)
+        result = self.run_functions("resolve_version", env={"VERSION": "1.2.3", "BUILD_NUMBER": "42"})
+        self.assertEqual(result.stdout, "archive: version 1.2.3 build 42\n", result.stderr)
+        result = self.run_functions("resolve_version", project="name: Hanzi\n")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("VERSION exactly once", result.stderr)
+
+    def test_private_variables_come_from_the_home_folder(self):
+        show = 'asc_require_key; asc_require_testers; echo "$ASC_KEY_ID|$ASC_ISSUER_ID|$ASC_OWNER_EMAIL|$ASC_EXTRA_TESTER_EMAILS|${ASC_REVIEW_PHONE:-unset}"'
+        with tempfile.TemporaryDirectory() as home:
+            folder = Path(home) / ".appstoreconnect"
+            (folder / "private_keys").mkdir(parents=True)
+            (folder / "private_keys" / f"AuthKey_{KEY_ID}.p8").write_text("placeholder")
+            (folder / "hanzi.env").write_text(
+                f'# comment\nASC_KEY_ID={KEY_ID}\nexport ASC_ISSUER_ID="{ISSUER}"  \n'
+                f"ASC_OWNER_EMAIL='{OWNER}'\nASC_REVIEW_PHONE=+000\nPATH=/nowhere\n"
+            )
+            missing = self.run_functions(show, home=home)
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn("ASC_EXTRA_TESTER_EMAILS is required", missing.stderr)
+            (folder / "hanzi-testers.env").write_text(f"ASC_EXTRA_TESTER_EMAILS={EXTRA}, {OTHER}")
+            loaded = self.run_functions(show, home=home)
+            self.assertEqual(loaded.stdout, f"{KEY_ID}|{ISSUER}|{OWNER}|{EXTRA}, {OTHER}|unset\n", loaded.stderr)
+            shell_wins = self.run_functions(show, home=home, env={"ASC_OWNER_EMAIL": STRANGER})
+            self.assertEqual(shell_wins.stdout, f"{KEY_ID}|{ISSUER}|{STRANGER}|{EXTRA}, {OTHER}|unset\n", shell_wins.stderr)
+        absent = self.run_functions("asc_require_key")
+        self.assertNotEqual(absent.returncode, 0)
+        self.assertIn("ASC_KEY_ID and ASC_ISSUER_ID are required", absent.stderr)
 
     def test_release_script_contract(self):
         text = SCRIPT.read_text()

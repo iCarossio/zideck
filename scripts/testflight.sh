@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build, check, and (for the later upload ticket) ship a TestFlight archive.
 # The App Store Connect key is read only from ~/.appstoreconnect/private_keys/.
+# Its IDs and the tester addresses are read from the environment or ~/.appstoreconnect/*.env.
 # This script never enables shell tracing and never prints the key or a signed token.
 set -euo pipefail
 
@@ -13,6 +14,9 @@ APP="$ARCHIVE/Products/Applications/Hanzi.app"
 EXPORT_PLIST="$ROOT/scripts/ExportOptions.plist"
 RELEASE_JSON="$ROOT/build/release.json"
 MUTATION_LOG="$ROOT/build/release-mutations.log"
+# Builds up to 1.0.1 (204) were numbered by the commit count of an earlier repository.
+# This one has fewer commits, so its count starts here to stay above them.
+BUILD_NUMBER_BASE=200
 
 usage() {
   cat >&2 <<'EOF'
@@ -57,10 +61,24 @@ plist_get() {
   /usr/libexec/PlistBuddy -c "Print $2" "$1"
 }
 
+project_version() {
+  python3 -c '
+import pathlib, re, sys
+found = re.findall(r"^\s*VERSION:\s*\"?([^\"\s]+)\"?\s*$", pathlib.Path(sys.argv[1]).read_text(), re.M)
+if len(found) != 1:
+    raise SystemExit("project.yml must set VERSION exactly once")
+print(found[0])
+' "$ROOT/project.yml"
+}
+
 resolve_version() {
-  VERSION="${VERSION:-0.1.0}"
+  if [[ -z "${VERSION:-}" ]]; then
+    VERSION="$(project_version)"
+  fi
   if [[ -z "${BUILD_NUMBER:-}" ]]; then
-    BUILD_NUMBER="$(git rev-list --count HEAD)"
+    local commits
+    commits="$(git rev-list --count HEAD)"
+    BUILD_NUMBER="$((BUILD_NUMBER_BASE + commits))"
   fi
   if [[ ! "$VERSION" =~ ^[0-9A-Za-z.][0-9A-Za-z.+_-]*$ ]]; then
     die "VERSION is not a marketing version"
@@ -132,13 +150,36 @@ run_logged() {
   fi
 }
 
+# This repository is public, so the private variables stay in ~/.appstoreconnect/.
+# Each line there is NAME=value. A value already set in the environment wins. Prints nothing.
+load_private_env() {
+  local pattern='^[[:space:]]*(export[[:space:]]+)?(ASC_KEY_ID|ASC_ISSUER_ID|ASC_OWNER_EMAIL|ASC_EXTRA_TESTER_EMAILS)=(.*)$'
+  local file line name value
+  for file in "${HOME}/.appstoreconnect/hanzi.env" "${HOME}/.appstoreconnect/hanzi-testers.env"; do
+    [[ -f "$file" ]] || continue
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      [[ "$line" =~ $pattern ]] || continue
+      name="${BASH_REMATCH[2]}"
+      value="${BASH_REMATCH[3]}"
+      value="${value%"${value##*[![:space:]]}"}"
+      case "$value" in
+        \"*\" | \'*\') value="${value:1:${#value}-2}" ;;
+      esac
+      if [[ -z "${!name:-}" ]]; then
+        printf -v "$name" '%s' "$value"
+      fi
+    done <"$file"
+  done
+}
+
 # Reads the key path into ASC_KEY_PATH. Does not print the path or the key.
 # archive --dry-run returns before this function is called.
 asc_require_key() {
+  load_private_env
   local id="${ASC_KEY_ID:-}"
   local issuer="${ASC_ISSUER_ID:-}"
   if [[ -z "$id" || -z "$issuer" ]]; then
-    die "ASC_KEY_ID and ASC_ISSUER_ID are required"
+    die "ASC_KEY_ID and ASC_ISSUER_ID are required: set them in ~/.appstoreconnect/hanzi.env"
   fi
   if [[ ! "$id" =~ ^[A-Za-z0-9]+$ ]]; then
     die "ASC_KEY_ID is not a key id"

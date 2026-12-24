@@ -1,0 +1,8 @@
+# One caption per App Store screenshot, keyed by the capture name.
+# Captions say what the app does. Never a price, "free", ads or a false count.
+today: Learn Chinese characters and words every day.
+flip-front: Recall each character from memory.
+flip-back: Check pinyin, meanings and example words.
+word-back-closed: See pinyin, meanings and example sentences.
+characters: Browse every character and track your progress.
+words: Browse words and study by category.

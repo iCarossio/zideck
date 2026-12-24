@@ -1,0 +1,1 @@
+mandarin,hanzi,pinyin,srs,spaced,repetition,offline,vocabulary,tones,hsk,simplified,putonghua,study

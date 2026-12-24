@@ -1,0 +1,20 @@
+Zideck is a focused, offline flashcard app for learning simplified Mandarin Chinese characters and words on iPhone.
+
+Built on real frequency data:
+• 3,800 simplified Chinese characters (99.58% of written text in the Jun Da corpus), each with standard readings, pinyin, English, French, and Spanish meanings, character component breakdowns, and example words where available.
+• 9,500 ranked words (95.25% of spoken word tokens in SUBTLEX-CH), delivered as 7,639 multi-character word cards across 24 topical categories (single-character words are studied in the character deck).
+• 2,135 core word cards (word ranks 1 to 3,000) include English, French, and Spanish translations plus an example sentence with tappable word breakdowns. The remaining 5,504 word cards ship with English glosses.
+
+Quiet, effective study:
+• Study Characters and Words independently, with separate daily new-card limits and dedicated Study and Review-only sessions.
+• Type pinyin (with tone marks, tone numbers, or without tones) and a meaning (in English, French, or Spanish for characters and the 2,135 translated word cards; in English for the remaining 5,504 word cards), with tone-level feedback and lenient synonym matching — or switch to no-keyboard flip-and-grade mode in Settings.
+• Adaptive calendar-day spaced repetition schedules your reviews: Again retries a card in the current session, while Hard, Good, and Easy space future study days further apart as your recall grows.
+• Ruby pinyin with optional tone colors sits cleanly above characters, and tapping any character or word opens its readings, component breakdown, common words, and part of speech when available.
+• Offline standard Putonghua audio plays bundled clips for characters, words, and example sentences, falling back to on-device speech synthesis when a bundled clip is unavailable, with optional regional pronunciation toggles (Taiwan, erhua, full-tone, southern) and optional import of your own local offline voice-pack folders.
+• Export and import your study history as local JSON and optionally set a daily local reminder.
+
+Zideck is free forever, with no ads, no tracking, no account, and no in-app purchases. Everything runs locally on your iPhone.
+
+Open source under the MIT license: https://github.com/iCarossio/zideck
+
+Data sources: CC-CEDICT (CC BY-SA 4.0), CFDICT (CC BY-SA 3.0 Unported), Unicode Unihan (Unicode License V3), Make Me a Hanzi (LGPL-3.0-or-later), CJKVI IDS / CHISE IDS (GPL-2.0), jieba (MIT), wordfreq (CC BY-SA 4.0 / Apache-2.0), SUBTLEX-CH (Cai & Brysbaert, 2010; freely available data used for ranking), audio-cmn (CC BY-SA 4.0) and Shtooka (CC BY-SA 3.0 US), Kokoro-82M v1.1-zh (Apache 2.0), Open English WordNet (CC BY 4.0), OMW English / Princeton WordNet 3.0, WOLF (CeCILL-C 1.0), and Spanish MCR (CC BY 3.0). Full credits and licenses are available in Settings > Attributions.

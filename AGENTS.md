@@ -15,8 +15,8 @@ hanzi/
     Sources/HanziKit/    Models, Content, Progress, Scheduler, Matching, Session, Audio
   tools/                 Python data build, run with uv: rankings, readings, variants, glosses, audio, verification
   Content/               content.sqlite and gloss data (committed); audio is built into a cache, not committed
-  scripts/               check.sh (fast / full / offline), build_audio.sh, testflight.sh
-  docs/                  coverage report, notes per ticket, attributions
+  scripts/               check.sh (fast / full / offline), build_audio.sh, testflight.sh, appstore.py
+  docs/                  release runbook, App Store listing, coverage report, notes per ticket, attributions
 ```
 
 ## Building and testing
@@ -60,11 +60,13 @@ Run `scripts/build_audio.sh` after rebuilding content. The script uses the curre
 
 `scripts/build_audio.sh --print-audio-root` locates the cache for the current pins. Run `scripts/check.sh kpi-audio` to verify the built bundle and report the speech recognition results. See [recorded audio](docs/notes/ANT-2517.md) and [generated audio](docs/notes/ANT-2538.md).
 
-## TestFlight release
+## Releases
 
-`scripts/testflight.sh archive --dry-run` builds and checks an unsigned archive locally. The signed release is owned by `testflight-upload`. After the release prerequisites in [the release runbook](docs/release.md) are met, use `scripts/testflight.sh archive`, `upload`, `status`, and `distribute`. The app uses bundle ID `tech.escape.hanzi` and team `RV5QWCVRL2`. Set `VERSION` or `BUILD_NUMBER` when needed. The archive records the exact build in `build/release.json`.
+Develop and release Zideck from this repository only. It is public: keep App Store Connect IDs, personal e-mail addresses, and phone numbers out of it, along with the key. Keep the key out of repositories, worktrees, app bundles, and logs. These private values live in `~/.appstoreconnect/` on the release Mac, and the scripts read them from there.
 
-The script reads the App Store Connect key from `~/.appstoreconnect/private_keys/`. Keep the key out of repositories, worktrees, app bundles, and logs. See [release configuration](docs/notes/ANT-2543.md).
+`scripts/testflight.sh archive --dry-run` builds and checks an unsigned archive locally. To ship a TestFlight build, use `scripts/testflight.sh archive --manual`, `upload`, `status --wait`, and `distribute`. The app uses bundle ID `tech.escape.hanzi` and team `RV5QWCVRL2`. The version is `VERSION` in `project.yml`, and the build number is 200 plus the commit count. Set `VERSION` or `BUILD_NUMBER` in the shell to override them. The archive records the exact build in `build/release.json`.
+
+`scripts/appstore.py` ships the App Store version from `docs/appstore/`. See [the release runbook](docs/release.md) for every deployment variable and the steps.
 
 ## Notes for other tickets
 

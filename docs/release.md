@@ -1,79 +1,140 @@
 # Release
 
-Ship a TestFlight build of Hanzi for the Escape Technologies team `RV5QWCVRL2`, bundle id `tech.escape.hanzi`. Signing is automatic. `scripts/testflight.sh` is the only entry point. This document describes the commands. The signed archive, the upload, and distribution belong to `testflight-upload` and run only after H1 and H2 exist.
+Zideck is built and released from this repository, for the Escape Technologies team `RV5QWCVRL2`. The bundle id is `tech.escape.hanzi` and the app record is Apple ID 6848185216. Every release uses that record.
 
-## What the owner provides
+- `scripts/testflight.sh` ships TestFlight builds.
+- `scripts/appstore.py` ships the App Store version.
 
-H1 and H2 in `PLAN.md` are deferred. Both hold back `testflight-upload`.
+## Deployment variables
 
-H1 is an App Store Connect API key for the Escape team, role App Manager: the key id, the issuer id, and the `.p8` file. Save the file as `~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8`. Export `ASC_KEY_ID` and `ASC_ISSUER_ID` in the shell that runs the script. The script reads the key from that path and passes the path to Apple's tools. It does not copy the key, echo it, or write it into a log.
+This repository is public. Settings that anyone may see are kept in it. The App Store Connect key, its IDs, personal e-mail addresses, and phone numbers are not. They stay in `~/.appstoreconnect/` on the release Mac, and both scripts read them from there. A value set in the shell wins over the file. Never commit, print, or log the private values.
 
-H2 is the bundle id on the Escape team, then the app record, then the owner's App Store Connect address. H2 is done (D-46). `tech.escape.hanzi` is registered in Certificates, Identifiers & Profiles. The app record exists with Apple ID 6848185216 and that bundle id. Every release uses this record. Do not create another app record. Set `ASC_OWNER_EMAIL` to Antoine's App Store Connect user. The script uses the address only to find that one user. It never prints, logs, or commits the address.
+| Variable | Where it is set | What it is for |
+| --- | --- | --- |
+| `VERSION` | `project.yml` | Marketing version of the next build. Apple refuses a version that is not higher than the last one approved for the App Store. |
+| `BUILD_NUMBER` | Computed by `scripts/testflight.sh` | 200 plus the commit count. Builds up to 1.0.1 (204) were numbered in an earlier repository, so this count starts above them. |
+| Bundle id, team, signing profile | `project.yml` | App identity and signing. |
+| `APP_ID`, `VERSION_STRING` | `scripts/appstore.py` | The app record and the App Store version that the listing commands may change. |
+| Price, countries, categories, age rating | `docs/appstore/app.json` | App Store listing. |
+| Store texts, notes for App Review | `docs/appstore/en-US/` | App Store listing. |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID` | `~/.appstoreconnect/hanzi.env` | Every command that talks to Apple. |
+| `ASC_OWNER_EMAIL` | `~/.appstoreconnect/hanzi.env` | `testflight.sh auth` and `--bootstrap-owner`. |
+| `ASC_REVIEW_FIRST_NAME`, `ASC_REVIEW_LAST_NAME`, `ASC_REVIEW_PHONE`, `ASC_REVIEW_EMAIL` | `~/.appstoreconnect/hanzi.env` | The contact given to App Review. |
+| `ASC_EXTRA_TESTER_EMAILS` | `~/.appstoreconnect/hanzi-testers.env` | `testflight.sh --bootstrap-owner` only. Addresses are separated by commas. |
+| API key, role App Manager | `~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8` | Signs the requests to Apple. |
 
-Every release uses the existing app record, Apple ID 6848185216. Use the key (H1) with that record.
-
-## App name
-
-The owner approved **Zideck** as the app's public name. The build shows Zideck on the Home Screen (`CFBundleDisplayName` in `project.yml`), in reminders, and in the in-app text. The suggested backup filename is `Zideck Progress.json`. Import accepts any valid backup whatever its filename, including `Hanzi Progress.json` from earlier builds.
-
-The rename keeps everything that identifies the app and its data. The bundle id stays `tech.escape.hanzi` and the app record stays Apple ID 6848185216. The scheme, product name, module and on-disk paths stay `Hanzi`, so an update keeps the learner's progress and earlier backups.
-
-The existing app record (Apple ID 6848185216, bundle id `tech.escape.hanzi`) still has the store name "Hanzi – Learn Chinese". The approved listing name is Zideck. A public search of the App Store does not show whether Zideck is available as a listing name. The release owner checks that availability in this record's App Information on App Store Connect, then changes its name to Zideck. Do not create a new app record for the rename. Nothing in this repository writes to App Store Connect to rename the app.
-
-## Can the API create an app record?
-
-No. Apple's App Store Connect API page for Apps says: "Don't use this API to create new apps; instead, create new apps on the App Store Connect website."
-
-https://developer.apple.com/documentation/appstoreconnectapi/apps
-
-No app record needs to be created. The release uses the existing record, Apple ID 6848185216, bundle id `tech.escape.hanzi`.
+The two `.env` files hold one `NAME=value` per line.
 
 ## Version and build number
 
-`VERSION` is the marketing version. It defaults to `0.1.0`. `BUILD_NUMBER` is the build number. For `archive`, it defaults to `git rev-list --count HEAD` when the environment has not set it. `project.yml` keeps a project default of `1` so ordinary `xcodegen generate` builds stay stable. The archive passes `VERSION`, `BUILD_NUMBER`, `MARKETING_VERSION`, and `CURRENT_PROJECT_VERSION` to `xcodebuild`. `scripts/ExportOptions.plist` sets `manageAppVersionAndBuildNumber` to false, so App Store Connect does not replace those numbers.
+`project.yml` keeps a default of `1` for `BUILD_NUMBER`, so ordinary `xcodegen generate` builds stay stable. The archive passes `VERSION`, `BUILD_NUMBER`, `MARKETING_VERSION`, and `CURRENT_PROJECT_VERSION` to `xcodebuild`. `scripts/ExportOptions.plist` sets `manageAppVersionAndBuildNumber` to false, so App Store Connect does not replace those numbers.
 
-## Commands
+When you raise `VERSION`, also raise the version that `testAboutShowsFreeForeverLinksAndVersion` expects in `UITests/SettingsUITests.swift`. In a shallow clone the commit count is too low, so set `BUILD_NUMBER` by hand there.
 
-`scripts/testflight.sh archive --dry-run`
+## Ship a TestFlight build
 
-Builds audio with `scripts/build_audio.sh`, runs `xcodegen generate`, and archives with `xcodebuild archive -scheme Hanzi -destination generic/platform=iOS` into `build/Hanzi.xcarchive`. The configuration is Release. `CODE_SIGNING_ALLOWED` is `NO`. The dry-run does not look up `ASC_KEY_ID`, `ASC_ISSUER_ID`, or `ASC_OWNER_EMAIL`. It does not pass `-allowProvisioningUpdates` or an authentication key. It does not export an IPA and it does not call App Store Connect. It then checks the archived `.app`: Audio holds real files, the bundled `sources` folder matches `Content/sources` byte for byte, and the bundle contains no Jun Da file, no SUBTLEX-CH file, no private key, no `.p8`, and no `tools/.cache` content. A `Content/sources` file with `shipped: true` and `non_commercial: true` fails the check. The command prints the measured size.
+Commit first, because the build number comes from the commit count. Then run:
 
-`scripts/testflight.sh archive`
+```sh
+scripts/testflight.sh archive --manual
+scripts/testflight.sh upload
+scripts/testflight.sh status --wait
+scripts/testflight.sh distribute
+scripts/testflight.sh status
+```
 
-Same archive, signed by team `RV5QWCVRL2`. Requires `ASC_KEY_ID` and `ASC_ISSUER_ID`. The key path is an argument to `xcodebuild` only. After the archive, the script copies `scripts/ExportOptions.plist`, sets `destination` to `export` on that copy, and runs `xcodebuild -exportArchive` into `build/export`. It checks that the IPA team is `RV5QWCVRL2`, that the bundle id matches `project.yml`, and that a provisioning profile is present. It writes `build/release.json` with `bundleId`, `version`, and `buildNumber` read from the archived app. Do not run this until H1 is in place. This ticket did not run it.
+`archive --dry-run` checks the same build without signing it. It builds audio with `scripts/build_audio.sh`, runs `xcodegen generate`, and archives with `xcodebuild archive -scheme Hanzi -destination generic/platform=iOS` into `build/Hanzi.xcarchive`. The configuration is Release and `CODE_SIGNING_ALLOWED` is `NO`. It reads no private variable, exports no IPA, and does not call App Store Connect. It then checks the archived `.app`: Audio holds real files, the bundled `sources` folder matches `Content/sources` byte for byte, and the bundle contains no Jun Da file, no SUBTLEX-CH file, no private key, no `.p8`, and no `tools/.cache` content. A `Content/sources` file with `shipped: true` and `non_commercial: true` fails the check. The command prints the measured size. It deletes `build/release.json`.
 
-`scripts/testflight.sh upload`
+`archive --manual` makes the same archive, signed with the installed profile `tech.escape.hanzi App Store` and the Apple Distribution identity in the keychain. It does not contact Apple. `archive` without an option lets Xcode create or download signing assets with the API key, and uses the installed identity if Apple refuses. Both export an IPA into `build/export`, check its team, bundle id, and profile, and write `build/release.json` with `bundleId`, `version`, and `buildNumber` read from the archived app.
 
-Requires `build/release.json` from the signed archive. Exports that archive again with the committed plist (`method` `app-store-connect`, `destination` `upload`, `signingStyle` `automatic`, team `RV5QWCVRL2`) and uploads that exact build. It does not upload "the latest" build.
+`upload` sends that exact build. It does not upload "the latest" build.
 
-`scripts/testflight.sh auth`
+`status` reports the build in `build/release.json`: its processing state, whether it is assigned to Owner and to Friends & Family, and its beta review state. It exits 1 until the build is processed and assigned to both. `status --wait` only waits for processing, for up to 60 minutes. To look up another build, put its `bundleId`, `version`, and `buildNumber` in `build/release.json`.
 
-Read-only. Lists the team's apps. Reports whether `tech.escape.hanzi` is registered as a bundle id and whether an app record exists. Resolves exactly one user from `ASC_OWNER_EMAIL` and checks that the user can be an internal tester and can see the app. Internal-tester roles accepted by the check are `ACCOUNT_HOLDER`, `ADMIN`, `APP_MANAGER`, `DEVELOPER`, and `MARKETING`. `allAppsVisible` counts as access to this app. The command changes nothing.
+`distribute` needs a build in processing state `VALID`. It sets the export compliance answer if it is missing, assigns the build to the existing groups Owner and Friends & Family, and submits it for TestFlight beta review if Apple requires one. Owner is an internal group and does not wait for that review. If another build is in review, the submission stays pending: run `distribute` again once that review ends. The command never creates a group and never adds a tester.
 
-`scripts/testflight.sh distribute`
+`distribute --bootstrap-owner` sets up internal testing. It finds or creates the internal group Owner, adds the testers in `ASC_OWNER_EMAIL` and `ASC_EXTRA_TESTER_EMAILS` to it, and assigns the build. `status --bootstrap-owner` checks the result.
 
-Uses the build named in `build/release.json`. Finds the internal group named Owner, or creates it. Resolves the owner's beta tester with `GET /v1/betaTesters?filter[email]` for `ASC_OWNER_EMAIL` ([Beta Testers](https://developer.apple.com/documentation/appstoreconnectapi/beta-testers)). That address is not printed. When no beta tester exists, the script creates one with `POST /v1/betaTesters`, using the first and last name on the App Store Connect user, and assigns only the Owner group. A beta tester must be assigned to a group, a build, or an app when created. Membership checks and the group relationship use that beta tester id. They do not use the id from `/v1/users`. The script adds the tester when that id is not already in the group, then reads the membership back. It assigns that exact build when it is not already assigned. A `409` on the group, the tester, the membership, or the assignment is treated as already present, then the script reads the current record back. The build must be in processing state `VALID`.
-
-`scripts/testflight.sh status`
-
-Prints the processing state of the build in `build/release.json`. It matches `CFBundleVersion` and the marketing version. It does not report the latest build on the app. `status --wait` polls for up to 60 minutes.
+`auth` is read-only. It lists the team's apps, reports whether the bundle id and the app record exist, and checks that the user in `ASC_OWNER_EMAIL` can be an internal tester and can see the app.
 
 ## Credentials and writes
 
-There is no `set -x`. A signed token stays in memory and is never printed. API errors print only `HTTP` and the status code, after the email, key id, issuer id, and key path are redacted.
+`scripts/testflight.sh` never uses `set -x`. A signed token stays in memory and is never printed. API errors print only `HTTP` and the status code, after the addresses, key id, issuer id, and key path are redacted.
 
 Every Apple write is appended, redacted, to `build/release-mutations.log`. The script refuses any write other than these:
 
 - signing resources for this bundle id
-- the Hanzi upload
-- the internal group Owner
-- the owner's beta tester, created only for the address in `ASC_OWNER_EMAIL` and only in the Owner group
-- the owner's membership in that group
-- the assignment of the `build/release.json` build to that group
+- the upload
+- the export compliance answer of the `build/release.json` build
+- the assignment of that build to Owner and Friends & Family
+- the TestFlight beta review submission of that build
+- with `--bootstrap-owner`: the internal group Owner, and testers from the two address variables in that group
+
+## App name and app record
+
+The app's public name is **Zideck**. The build shows it on the Home Screen (`CFBundleDisplayName` in `project.yml`), in reminders, and in the in-app text. The App Store and TestFlight show "Zideck - Chinese Flashcards". The suggested backup filename is `Zideck Progress.json`. Import accepts any valid backup whatever its filename, including `Hanzi Progress.json` from earlier builds.
+
+The scheme, product name, module, and on-disk paths stay `Hanzi`, and the bundle id stays `tech.escape.hanzi`, so an update keeps the learner's progress and earlier backups.
+
+Do not create another app record. Apple's API cannot create one either: "Don't use this API to create new apps; instead, create new apps on the App Store Connect website." (https://developer.apple.com/documentation/appstoreconnectapi/apps)
+
+## Ship an App Store version
+
+`scripts/appstore.py` is the App Store Connect client for the listing at https://apps.apple.com/app/id6848185216. It uses the standard library only and signs its token with `openssl`, as `scripts/testflight.sh` does. The token goes only to `api.appstoreconnect.apple.com`. Screenshot uploads use the headers Apple returns and never the token.
+
+It never prints, logs, or writes the key, the token, request bodies, signed upload URLs, or the `ASC_REVIEW_*` values. Errors print the operation name, HTTP status, and Apple error codes only. Writes are refused unless they target the app or a resource found under it. Every write appends the operation name, resource IDs, and HTTP status to `build/appstore-mutations.log`.
+
+| Command | What it does |
+| --- | --- |
+| `check` | Read-only. Compares the listing with `docs/appstore`, the approved screenshots, and `build/release.json`. Prints one line per difference and exits 1 when there is any. |
+| `status` | Read-only. Prints the state of the version, its review submissions, and any country that is missing, unexpected, or restricted. Exits 0 only when the version is live everywhere it should be. |
+| `push` | Creates or updates the version, texts, categories, content rights, age rating, and review contact. The version is released automatically after approval. |
+| `push-distribution` | Sets the Free price and the countries: every App Store country, minus `excluded_territories`, and minus the 27 EU countries while `eu_trader_verified` is false. |
+| `shots <dir>` | Checks the six 6.9-inch screenshots against `<dir>/manifest.sha256`, uploads them, sets their order, then deletes the old ones. |
+| `attach` | Attaches the build in `build/release.json` to the version. |
+| `submit` | Checks everything again, then submits the version for App Review. This cannot be undone. |
+
+`scripts/appstore_screenshots.sh` makes the screenshots. The approved set is read from `HANZI_SCREENSHOT_DIR`, or from `.maxxfactory/artifacts/appstore-screenshots`, which is not in git.
+
+### Before the next version
+
+The App Store commands were written for 1.0.0 and need two changes before they can ship an update:
+
+- `VERSION_STRING` in `scripts/appstore.py` is `1.0.0`, and creating any other version is refused. Change it, with the tests in `tools/tests/test_appstore_*.py`.
+- `push` does not send release notes. Apple requires them for an update. Write them in `docs/appstore/en-US/release_notes.txt` and send them as `whatsNew`.
+
+Then ship the build to TestFlight as above, and run `push`, `push-distribution`, `shots` if the screens changed, `attach`, `check`, and `submit`. Follow it with `status`.
+
+### Only on the App Store Connect website
+
+- **App Privacy**: the answer is "Data Not Collected". Apple has no API for it. If the app ever collects data or uses a new required-reason API, update `App/PrivacyInfo.xcprivacy` before archiving, then these answers.
+- **Business, Agreements, Compliance**: the EU trader status must stay Active while `eu_trader_verified` is true in `docs/appstore/app.json`.
+- **Pricing and Availability**: availability on Apple silicon Mac and Apple Vision Pro.
+
+The privacy and support pages linked from the listing and the app are `docs/privacy.md` and `docs/support.md`. GitHub Pages publishes them from `main`. App Review needs both to stay online.
+
+### Resources and fields
+
+Confirmed on 2026-12-21 against the real record with read-only calls, and against the App Store Connect API reference ([documentation](https://developer.apple.com/documentation/appstoreconnectapi)). Paths are under `https://api.appstoreconnect.apple.com`.
+
+| Item | Call | Fields used |
+| --- | --- | --- |
+| Version | `GET /v1/apps/{app}/appStoreVersions?filter[versionString]={version}&filter[platform]=IOS` | `versionString`, `platform`, `appVersionState` (not the deprecated `appStoreState`), `copyright`, `releaseType` |
+| Version text | `GET /v1/appStoreVersions/{id}/appStoreVersionLocalizations` | `locale`, `description`, `keywords`, `promotionalText`, `supportUrl`, `marketingUrl` |
+| Name, subtitle, privacy URL | `GET /v1/apps/{app}/appInfos`, then `GET /v1/appInfos/{id}/appInfoLocalizations` | `locale`, `name`, `subtitle`, `privacyPolicyUrl` |
+| Categories | `GET /v1/appInfos/{id}?include=primaryCategory,secondaryCategory` | relationships `primaryCategory`, `secondaryCategory` (IDs such as `EDUCATION`) |
+| Content rights | `GET /v1/apps/{app}` | `contentRightsDeclaration` |
+| Age rating | `GET /v1/appInfos/{id}/ageRatingDeclaration` | the declaration attributes, such as `gambling` and `profanityOrCrudeHumor` |
+| Price | `GET /v1/apps/{app}/appPriceSchedule`, then `GET /v1/appPriceSchedules/{id}/manualPrices?include=appPricePoint` | `appPricePoints.customerPrice` (`0.0` is Free). HTTP 404 on manual prices means no price is set |
+| Territories | `GET /v1/territories`, `GET /v1/apps/{app}/appAvailabilityV2`, then `GET /v2/appAvailabilities/{id}/territoryAvailabilities?include=territory` | `available`, `contentStatuses`, relationship `territory` (ID is the alpha-3 code). HTTP 404 on `appAvailabilityV2` means none is set |
+| Review contact and notes | `GET /v1/appStoreVersions/{id}/appStoreReviewDetail` | `contactFirstName`, `contactLastName`, `contactPhone`, `contactEmail`, `notes`. Contact values are checked for presence and never printed |
+| Screenshots | `GET /v1/appStoreVersionLocalizations/{id}/appScreenshotSets?filter[screenshotDisplayType]=APP_IPHONE_67`, then `GET /v1/appScreenshotSets/{id}/appScreenshots` | `fileName`, `fileSize`, `assetDeliveryState.state` (`COMPLETE`). Apple returns no SHA-256 |
+| Attached build | `GET /v1/appStoreVersions/{id}/build` | `version` (the build number in `build/release.json`) |
+| Review submission | `GET /v1/apps/{app}/reviewSubmissions` | `state` |
 
 ## Bundle size
 
-Measured on the unsigned dry-run archive. That run recorded marketing version `0.1.0` and build `78` (`git rev-list --count HEAD` at the time). The build number changes when the commit count changes. `testflight-upload` (ANT-2545) measures the signed archive. Audio bytes count every bundled `.mp3` and `.m4a` file. A word key in `generated`, or any word key whose `entries` source is not `audio-cmn`, counts as a generated word. Other `word/` files count as recorded words.
+Measured on the unsigned dry-run archive. That run recorded marketing version `0.1.0` and build `78` (`git rev-list --count HEAD` at the time). The build number changes when the commit count changes. Audio bytes count every bundled `.mp3` and `.m4a` file. A word key in `generated`, or any word key whose `entries` source is not `audio-cmn`, counts as a generated word. Other `word/` files count as recorded words.
 
 | Part | Bytes | Files |
 | --- | ---: | ---: |
@@ -88,6 +149,6 @@ Measured on the unsigned dry-run archive. That run recorded marketing version `0
 
 `entries` coverage was 5605/5605. Those keys are the human `.mp3` files. `generated` coverage was 5661/5661. Those keys are the Kokoro `.m4a` files: 17 syllables, 3118 words, 2134 sentences, and 392 variants. The manifest lists 249 `asr_failed` clips, and those files are not in the bundle. Nothing was removed.
 
-The planning estimate was 125 to 135 MB. This archive is 143825196 bytes, under the 200 MiB over-the-air warning line, so the script did not estimate a lower bitrate.
+This archive is 143825196 bytes, under the 200 MiB over-the-air warning line, so the script did not estimate a lower bitrate.
 
 An app without on-demand resources can be uploaded up to 4 GiB (4294967296 bytes). The measured app is under that limit. Apple's build page warns at 200 MB for over-the-air install: https://developer.apple.com/help/app-store-connect/manage-builds/view-builds-and-metadata. The script compares the uncompressed app with 200 MiB (209715200 bytes) and printed `under`. The on-demand resources size page is https://developer.apple.com/help/app-store-connect/reference/on-demand-resources-size-limits. The compressed download is smaller than the uncompressed `.app`.

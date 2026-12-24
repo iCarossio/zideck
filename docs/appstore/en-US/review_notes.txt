@@ -1,0 +1,10 @@
+Zideck is a fully offline Chinese flashcard app. No account, login, network connection, or demo account is required.
+
+How to study:
+1. Open the Today tab and tap Study on either Characters or Words (both decks are available immediately with no prerequisites).
+2. New cards are shown once as an introduction, then quizzed.
+3. On a quiz card, type the pinyin (tone numbers such as "ni3", tone marks such as "nǐ", or toneless pinyin such as "ni" are all accepted) and a meaning (English, French, or Spanish for characters and the 2,135 translated word cards; English only for the remaining 5,504 word cards), then tap Check. You can also turn off typed answers in Settings to use the flip-and-grade mode.
+4. On the card back, grade recall with Again, Hard, Good, or Easy. Again queues a retry in the same session; Hard, Good, and Easy schedule future study days.
+
+Audio and optional voice packs:
+Standard Mandarin audio is bundled inside the app for offline playback, and the app falls back to on-device iOS speech synthesis for the small number of clips omitted from the bundle. In Settings, tap "Import voice pack…" and select a local voice-pack folder from the iOS Files picker to optionally use your own recordings; the app never downloads voice packs or any other files from the network.
