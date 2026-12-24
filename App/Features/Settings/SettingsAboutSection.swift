@@ -2,15 +2,31 @@ import HanziKit
 import SwiftUI
 
 struct SettingsAboutSection: View {
+    private static let freeForeverCopy =
+        "Free forever. No ads, no tracking, no account, no in-app purchases."
+    private static let privacyPolicyURL = URL(string: "https://icarossio.github.io/zideck/privacy/")!
+    private static let supportURL = URL(string: "https://icarossio.github.io/zideck/support/")!
+
     let bundle: Bundle
     let meta: [String: String]
     let counts: ContentStore.Counts
 
     var body: some View {
         Section {
-            if let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
-               let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String {
-                row("Version", value: "\(version) (\(build))")
+            Text(Self.freeForeverCopy)
+                .font(Theme.detail)
+                .foregroundStyle(Theme.secondaryText)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, Theme.Space.sm)
+                .accessibilityIdentifier("settings-about-free")
+                .settingsRow()
+            linkRow("Privacy Policy", destination: Self.privacyPolicyURL, identifier: "settings-privacy-policy")
+            linkRow("Support", destination: Self.supportURL, identifier: "settings-support")
+            if let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+                let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String
+                row("Version", value: build.map { "\(version) (\($0))" } ?? version)
+                    .accessibilityIdentifier("settings-version")
             }
             row("Content build", value: meta["build_date"] ?? "Unavailable")
             row("Characters", value: count("character_count", fallback: counts.characters))
@@ -28,6 +44,25 @@ struct SettingsAboutSection: View {
         } header: {
             SettingsHeader("About")
         }
+    }
+
+    private func linkRow(_ title: LocalizedStringKey, destination: URL, identifier: String) -> some View {
+        Link(destination: destination) {
+            HStack(spacing: Theme.Space.sm) {
+                Text(title)
+                    .foregroundStyle(Theme.accent)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: Theme.Space.sm)
+                Image(systemName: "arrow.up.right")
+                    .font(Theme.smallCaption.weight(.semibold))
+                    .foregroundStyle(Theme.secondaryText)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.touchTarget, alignment: .leading)
+            .contentShape(.rect)
+        }
+        .accessibilityIdentifier(identifier)
+        .settingsRow()
     }
 
     private func row(_ title: LocalizedStringKey, value: String) -> some View {

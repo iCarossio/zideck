@@ -148,7 +148,6 @@ final class SettingsUITests: XCTestCase {
     private func assertAttributionLinks(in app: XCUIApplication) {
         XCTAssertTrue(app.staticTexts["audio-cmn"].waitForExistence(timeout: 10))
         let source = app.cells.containing(.staticText, identifier: "Make Me a Hanzi").firstMatch
-        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         let links = [
             ("Source", "github.com/skishore/makemeahanzi"),
             ("Licence", "gnu.org/licenses/lgpl-3.0.html"),
@@ -164,22 +163,80 @@ final class SettingsUITests: XCTestCase {
         for (title, address) in links {
             let link = source.links[title]
             reveal(link, in: app)
-            link.tap()
-            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15), title)
-            // The address bar shows the host; editing it shows the whole address.
-            let bar = safari.textFields["TabBarItemTitle"]
-            XCTAssertTrue(bar.waitForExistence(timeout: 15), safari.debugDescription)
-            let host = String(address.prefix { $0 != "/" })
-            let shown = NSPredicate(format: "value CONTAINS %@", host)
-            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: shown, object: bar)], timeout: 15),
-                           .completed, bar.debugDescription)
-            bar.tap()
-            let field = safari.textFields.matching(NSPredicate(format: "value CONTAINS %@", address)).firstMatch
-            XCTAssertTrue(field.waitForExistence(timeout: 10), safari.debugDescription)
-            safari.terminate()
-            app.activate()
-            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+            assertLinkOpens(link, title: title, expectedAddress: address, exact: false, in: app)
         }
+    }
+
+    func testAboutShowsFreeForeverLinksAndVersion() {
+        let app = launch()
+        openSettings(app)
+
+        let paragraph = app.staticTexts["settings-about-free"]
+        let privacy = app.links["settings-privacy-policy"]
+        let support = app.links["settings-support"]
+        let version = app.descendants(matching: .any)["settings-version"].firstMatch
+        let attributions = app.descendants(matching: .any)["settings-attributions"].firstMatch
+
+        reveal(paragraph, in: app)
+        XCTAssertEqual(paragraph.label, "Free forever. No ads, no tracking, no account, no in-app purchases.")
+
+        let links: [(element: XCUIElement, title: String, url: String)] = [
+            (privacy, "Privacy Policy", "https://icarossio.github.io/zideck/privacy/"),
+            (support, "Support", "https://icarossio.github.io/zideck/support/"),
+        ]
+        for (element, title, _) in links {
+            reveal(element, in: app)
+            XCTAssertEqual(element.label, title, element.debugDescription)
+            XCTAssertGreaterThanOrEqual(element.frame.height.rounded(), 44, element.debugDescription)
+            XCTAssertGreaterThanOrEqual(element.frame.width.rounded(), 44, element.debugDescription)
+        }
+
+        reveal(version, in: app)
+        let versionShown = NSPredicate(
+            format: "value == '1.0.1' OR value BEGINSWITH '1.0.1 (' OR label CONTAINS '1.0.1 (' OR label ENDSWITH ' 1.0.1'"
+        )
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: versionShown, object: version)], timeout: 5),
+            .completed,
+            version.debugDescription
+        )
+
+        XCTAssertLessThan(paragraph.frame.minY, privacy.frame.minY)
+        XCTAssertLessThan(privacy.frame.minY, support.frame.minY)
+        XCTAssertLessThan(support.frame.minY, version.frame.minY)
+        attach("about-section", app)
+
+        reveal(attributions, in: app)
+        XCTAssertTrue(attributions.isHittable)
+
+        for (element, title, url) in links {
+            reveal(element, in: app, movingDown: false)
+            assertLinkOpens(element, title: title, expectedAddress: url, exact: true, in: app)
+        }
+    }
+
+    private func assertLinkOpens(
+        _ link: XCUIElement, title: String, expectedAddress: String, exact: Bool, in app: XCUIApplication
+    ) {
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        link.tap()
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15), title)
+        // The address bar shows the host; editing it shows the whole address.
+        let bar = safari.textFields["TabBarItemTitle"]
+        XCTAssertTrue(bar.waitForExistence(timeout: 15), safari.debugDescription)
+        let host = URL(string: expectedAddress)?.host ?? String(expectedAddress.prefix { $0 != "/" })
+        let shown = NSPredicate(format: "value CONTAINS %@", host)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: shown, object: bar)], timeout: 15),
+                       .completed, bar.debugDescription)
+        bar.tap()
+        let predicate = exact
+            ? NSPredicate(format: "value == %@", expectedAddress)
+            : NSPredicate(format: "value CONTAINS %@", expectedAddress)
+        let field = safari.textFields.matching(predicate).firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10), safari.debugDescription)
+        safari.terminate()
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
     }
 
     func testExportProgressProducesJSONFile() throws {

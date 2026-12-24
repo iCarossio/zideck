@@ -85,6 +85,7 @@ final class ScreenshotUITests: XCTestCase {
         app.tabBars.firstMatch.buttons["Words"].tap()
         XCTAssertTrue(app.buttons["word-我们"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["words-filter-locked"].exists)
+        try await frameWordsList(in: app)
         attach("words", app.screenshot())
         attachTree("words-tree", in: app)
         app.tabBars.firstMatch.buttons["Settings"].tap()
@@ -97,6 +98,10 @@ final class ScreenshotUITests: XCTestCase {
         let typedPinyin = focusPinyin(for: typed, in: app)
         let typedReading = try XCTUnwrap(typed.standardPronunciations.first)
         let keyboard = app.keyboards.firstMatch
+        let swipeOnboarding = app.otherElements["UIContinuousPathIntroductionView"].buttons["Continue"]
+        if swipeOnboarding.waitForExistence(timeout: 1) && swipeOnboarding.isHittable {
+            swipeOnboarding.tap()
+        }
         let letters = typedReading.pinyin.filter(\.isLetter)
         let visible = NSPredicate { _, _ in
             keyboard.frame.height > 100 && app.frame.contains(keyboard.frame)
@@ -458,6 +463,46 @@ final class ScreenshotUITests: XCTestCase {
         let focus = XCTNSPredicateExpectation(predicate: ready, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [focus], timeout: 5), .completed)
         return pinyin
+    }
+
+    private func frameWordsList(in app: XCUIApplication) async throws {
+        let list = app.scrollViews["words-results"]
+        let study = app.buttons["Study words"]
+        guard list.waitForExistence(timeout: 5), study.exists else { return }
+
+        let viewportTop = list.frame.minY
+        // studyButton sits in a safe-area inset with 8 pt vertical padding above the button.
+        let viewportBottom = study.frame.minY - 8
+        let rows = list.buttons.allElementsBoundByIndex
+        guard let first = rows.first(where: { $0.frame.maxY > viewportTop }),
+              let last = rows.last(where: { $0.frame.minY < viewportBottom }),
+              let firstTextTop = first.staticTexts.allElementsBoundByIndex.map(\.frame.minY).min(),
+              let lastTextBottom = last.staticTexts.allElementsBoundByIndex.map(\.frame.maxY).max()
+        else { return }
+
+        // Only nudge when the clipped bottom row fits inside the vertical padding budget.
+        let topPadding = max(0, firstTextTop - viewportTop)
+        let bottomOverflow = lastTextBottom - viewportBottom
+        guard bottomOverflow > 0, bottomOverflow <= topPadding + 8 else { return }
+
+        // PingFangSC leaves ~5.5 pt of descender space below hanzi strokes, and pinyin leaves ~1.5 pt above.
+        let targetShift = min(topPadding + 1.5, max(0, bottomOverflow - 5.5))
+        let targetMinY = first.frame.minY - targetShift
+        var scrolled = false
+        for _ in 0..<4 {
+            let remaining = first.frame.minY - targetMinY
+            if remaining <= 1 { break }
+            let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+            // Account for UIScrollView's ~10 pt pan recognition threshold; hold to stop inertia.
+            let drag = remaining + 10
+            let end = start.withOffset(CGVector(dx: 0, dy: -drag))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.25)
+            scrolled = true
+        }
+        if scrolled {
+            // Let the scroll indicator fade out before capturing the screenshot.
+            try await Task.sleep(for: .seconds(1))
+        }
     }
 
     private func reveal(_ element: XCUIElement, in scroll: XCUIElement) {
