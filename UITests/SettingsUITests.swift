@@ -195,11 +195,8 @@ final class SettingsUITests: XCTestCase {
         let versionShown = NSPredicate(
             format: "value == '1.0.1' OR value BEGINSWITH '1.0.1 (' OR label CONTAINS '1.0.1 (' OR label ENDSWITH ' 1.0.1'"
         )
-        XCTAssertEqual(
-            XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: versionShown, object: version)], timeout: 5),
-            .completed,
-            version.debugDescription
-        )
+        // This text never changes, so check it once. On a busy Mac each lookup takes seconds and a timed wait fails.
+        XCTAssertTrue(versionShown.evaluate(with: version), version.debugDescription)
 
         XCTAssertLessThan(paragraph.frame.minY, privacy.frame.minY)
         XCTAssertLessThan(privacy.frame.minY, support.frame.minY)
