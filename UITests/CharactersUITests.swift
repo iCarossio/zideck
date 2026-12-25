@@ -10,7 +10,11 @@ final class CharactersUITests: XCTestCase {
         let app = launch(["-seedProgress"])
         openCharacters(in: app)
 
-        assertCount(allCount, in: "All", app: app)
+        XCTAssertFalse(filter("All", app: app).exists)
+        XCTAssertTrue(app.staticTexts[allCount].exists)
+        for name in ["New", "Learning", "Learned"] {
+            XCTAssertFalse(filter(name, app: app).isSelected, name)
+        }
         assertCount("100", in: "Learned", app: app)
         assertCount("50", in: "Learning", app: app)
         assertCount((database.counts.characters - 150).formatted(.number.locale(Locale(identifier: "en_US"))),
@@ -25,6 +29,8 @@ final class CharactersUITests: XCTestCase {
         attach("learned", app: app)
 
         filter("Learning", app: app).tap()
+        XCTAssertTrue(filter("Learning", app: app).isSelected)
+        XCTAssertFalse(filter("Learned", app: app).isSelected)
         XCTAssertFalse(cell(rows[0].text, app: app).exists)
         // Learning, review and lapsed cards all show In progress.
         for index in [20, 24, 27] {
@@ -47,7 +53,12 @@ final class CharactersUITests: XCTestCase {
         attach("new-card", app: app)
         app.buttons["Close details"].tap()
 
-        filter("All", app: app).tap()
+        // Tapping the filter that is on turns it off and shows every character again.
+        filter("New", app: app).tap()
+        XCTAssertFalse(filter("New", app: app).isSelected)
+        XCTAssertTrue(cell(rows[0].text, app: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(cell(rows[20].text, app: app).exists)
+        attach("filter-off", app: app)
         let search = app.searchFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
@@ -334,7 +345,7 @@ final class CharactersUITests: XCTestCase {
         let tab = app.tabBars.firstMatch.buttons["Characters"]
         XCTAssertTrue(tab.waitForExistence(timeout: 10))
         tab.tap()
-        XCTAssertTrue(filter("All", app: app).waitForExistence(timeout: 10))
+        XCTAssertTrue(filter("New", app: app).waitForExistence(timeout: 10))
     }
 
     private func filter(_ name: String, app: XCUIApplication) -> XCUIElement {

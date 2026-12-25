@@ -50,15 +50,6 @@ struct CharactersView: View {
             title
                 .background(Theme.background)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if model.hasLoaded && model.searchTerm.isEmpty && !model.loadFailed {
-                StatusKey()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Theme.Space.xl)
-                    .padding(.vertical, Theme.Space.sm)
-                    .background(Theme.background)
-            }
-        }
         .task(id: environment.progressRevision) { await model.load(using: environment) }
         .task(id: model.searchRequest) { await model.search(in: environment.content) }
         .sheet(item: $selection) { selection in
@@ -109,50 +100,40 @@ struct CharactersView: View {
         }
     }
 
-    private static let filterOrder: [ItemListViewModel.Filter] = [.all, .new, .learning, .learned]
+    private static let filterOrder: [StatusKind] = [.new, .inProgress, .learned]
 
     private var filters: some View {
-        FilterFlow(spacing: Theme.Space.xs + Theme.Space.ruby) {
-            ForEach(Self.filterOrder, content: segment)
+        FilterFlow(spacing: Theme.Space.xs) {
+            ForEach(Self.filterOrder, id: \.self, content: filterButton)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func title(_ filter: ItemListViewModel.Filter) -> String {
-        switch filter {
-        case .all: "All"
-        case .new: StatusKind.new.title
-        case .learning: StatusKind.inProgress.title
-        case .learned: StatusKind.learned.title
-        }
-    }
-
-    private func kind(_ filter: ItemListViewModel.Filter) -> StatusKind? {
-        switch filter {
-        case .all: nil
+    private func filter(for kind: StatusKind) -> ItemListViewModel.Filter {
+        switch kind {
         case .new: .new
-        case .learning: .inProgress
+        case .inProgress: .learning
         case .learned: .learned
         }
     }
 
-    private func segment(_ filter: ItemListViewModel.Filter) -> some View {
+    /// At most one filter is on. Tapping it again shows every character.
+    private func filterButton(_ kind: StatusKind) -> some View {
+        let filter = filter(for: kind)
         let selected = model.filter == filter
         return Button {
-            model.filter = filter
+            model.filter = selected ? .all : filter
         } label: {
-            HStack(spacing: Theme.Space.xs + Theme.Space.ruby) {
-                if let kind = kind(filter) {
-                    StatusMark(kind: kind, size: Theme.Size.statusDot - 2)
-                        .accessibilityHidden(true)
-                }
-                Text("\(title(filter)) \(model.count(filter).formatted())")
+            HStack(spacing: Theme.Space.xs) {
+                StatusMark(kind: kind, size: Theme.Size.statusDot - 2)
+                    .accessibilityHidden(true)
+                Text("\(kind.title) \(model.count(filter).formatted())")
                     .font(Theme.caption.weight(selected ? .semibold : .medium))
                     .monospacedDigit()
             }
             .foregroundStyle(selected ? Theme.background : Theme.primaryText)
             .multilineTextAlignment(.center)
-            .padding(.horizontal, filter == .all ? Theme.Space.md : Theme.Space.sm + Theme.Space.ruby)
+            .padding(.horizontal, Theme.Space.sm)
             .padding(.vertical, Theme.Space.xs)
             .frame(minWidth: Theme.Size.touchTarget, minHeight: 34)
             .background(selected ? Theme.primaryText : Theme.background, in: .capsule)
@@ -165,8 +146,9 @@ struct CharactersView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(title(filter))
+        .accessibilityLabel(kind.title)
         .accessibilityValue(model.count(filter).formatted())
+        .accessibilityHint(selected ? "Shows all characters" : "Shows only these characters")
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("characters-filter-\(filter.rawValue.lowercased())")
     }

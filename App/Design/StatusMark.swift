@@ -59,28 +59,6 @@ struct StatusMark: View {
     }
 }
 
-/// The three marks with their words in one row.
-struct StatusKey: View {
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Theme.Space.lg) { entries }
-                .fixedSize()
-            VStack(alignment: .leading, spacing: Theme.Space.xs) { entries }
-        }
-    }
-
-    private var entries: some View {
-        ForEach(StatusKind.allCases, id: \.self) { kind in
-            HStack(spacing: Theme.Space.xs + Theme.Space.ruby) {
-                StatusMark(kind: kind).accessibilityHidden(true)
-                Text(kind.title)
-                    .font(Theme.smallCaption)
-                    .foregroundStyle(Theme.secondaryText)
-            }
-        }
-    }
-}
-
 struct LearningStatus: View {
     let state: CardState?
     let now: Date

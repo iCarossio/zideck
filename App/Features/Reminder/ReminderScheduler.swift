@@ -11,6 +11,7 @@ final class ReminderScheduler {
     private static let identifiers = [identifier] + (1..<pendingLimit).map { "\(identifier).\($0)" }
     private static let enabledKey = "reminder.enabled"
     private static let timeKey = "reminder.minutesSinceMidnight"
+    private static let badgeKey = "reminder.showsBadge"
     private static let completionKey = "reminder.lastSessionCompletion"
     private static let logger = Logger(subsystem: "tech.escape.hanzi", category: "Reminder")
 
@@ -20,11 +21,14 @@ final class ReminderScheduler {
     private var availableIDs: Set<ItemID>?
     private(set) var isEnabled: Bool
     private(set) var minutesSinceMidnight: Int
+    /// Whether the app icon shows how many cards are waiting.
+    private(set) var showsBadge: Bool
     private(set) var authorizationDenied = false
 
     init() {
         let defaults = UserDefaults.standard
         isEnabled = defaults.bool(forKey: Self.enabledKey)
+        showsBadge = defaults.object(forKey: Self.badgeKey) as? Bool ?? true
         let savedTime = defaults.object(forKey: Self.timeKey) as? Int
         minutesSinceMidnight = savedTime.flatMap { (0..<1_440).contains($0) ? $0 : nil } ?? 20 * 60
     }
@@ -40,6 +44,13 @@ final class ReminderScheduler {
         guard minutes != minutesSinceMidnight else { return }
         minutesSinceMidnight = minutes
         defaults.set(minutes, forKey: Self.timeKey)
+        reschedule(using: environment)
+    }
+
+    func setShowsBadge(_ shows: Bool, using environment: AppEnvironment) {
+        guard shows != showsBadge else { return }
+        showsBadge = shows
+        defaults.set(shows, forKey: Self.badgeKey)
         reschedule(using: environment)
     }
 
@@ -102,7 +113,7 @@ final class ReminderScheduler {
         }
         let now = environment.clock.now
         // The same count as Today's Study buttons. It stays on the icon until those cards are studied.
-        await setBadge(dueDates.count { $0 <= now } + new.today)
+        await setBadge(showsBadge ? dueDates.count { $0 <= now } + new.today : 0)
         let calendar = Calendar.current
         let planner = ReminderPlanner(now: now, calendar: calendar)
         let hour = minutesSinceMidnight / 60
@@ -172,7 +183,7 @@ final class ReminderScheduler {
         let content = UNMutableNotificationContent()
         content.title = "Zideck"
         content.body = plan.text
-        content.badge = plan.count as NSNumber
+        if showsBadge { content.badge = plan.count as NSNumber }
         content.sound = .default
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }

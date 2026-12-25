@@ -24,12 +24,22 @@ struct ReminderSection: View {
                 }
                 .frame(minHeight: Theme.Size.touchTarget)
                 .settingsRow()
+                Toggle("Number on app icon", isOn: Binding(
+                    get: { reminder.showsBadge },
+                    set: { reminder.setShowsBadge($0, using: environment) }
+                ))
+                .frame(minHeight: Theme.Size.touchTarget)
+                .accessibilityIdentifier("settings-icon-badge")
+                .settingsRow()
             }
         } header: {
             SettingsHeader("Reminders")
         } footer: {
             if reminder.isEnabled && reminder.authorizationDenied {
                 Text("To allow reminders, open iOS Settings, then go to Apps, Zideck, Notifications.")
+                    .foregroundStyle(Theme.secondaryText)
+            } else if reminder.isEnabled && reminder.showsBadge {
+                Text("The red number counts the cards waiting. It goes away once you have studied them all.")
                     .foregroundStyle(Theme.secondaryText)
             }
         }

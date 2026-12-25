@@ -705,6 +705,22 @@ final class SettingsUITests: XCTestCase {
             XCTAssertGreaterThanOrEqual(time.frame.height.rounded(), 44, time.debugDescription)
             XCTAssertGreaterThanOrEqual(time.frame.width.rounded(), 44, time.debugDescription)
             attach("reminder-time", app)
+            // The number on the app icon is on by default and can be turned off by itself.
+            let badge = app.switches["settings-icon-badge"]
+            reveal(badge, in: app)
+            let badgeFlip = badge.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+            if badge.value as? String == "0" { badgeFlip.tap() }
+            waitForValue("1", in: badge)
+            XCTAssertGreaterThanOrEqual(badge.frame.height.rounded(), 44, badge.debugDescription)
+            attach("icon-badge-on", app)
+            waitForIconBadge(true)
+            app.activate()
+            badgeFlip.tap()
+            waitForValue("0", in: badge)
+            attach("icon-badge-off", app)
+            waitForIconBadge(false)
+            app.activate()
+            reveal(picker, in: app, movingDown: false)
             // Move the hour by one, close the wheels and check the new time after a relaunch.
             let before = time.value as? String ?? ""
             time.tap()
@@ -725,6 +741,11 @@ final class SettingsUITests: XCTestCase {
             let reopened = app.descendants(matching: .any)["settings-reminder-time"].firstMatch.buttons["Time Picker"]
             reveal(reopened, in: app)
             waitForValue(after, in: reopened)
+            let savedBadge = app.switches["settings-icon-badge"]
+            reveal(savedBadge, in: app)
+            waitForValue("0", in: savedBadge)
+            savedBadge.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            waitForValue("1", in: savedBadge)
         } else {
             XCTAssertEqual(guidance.label, "To allow reminders, open iOS Settings, then go to Apps, Zideck, Notifications.")
         }
@@ -734,6 +755,20 @@ final class SettingsUITests: XCTestCase {
         waitForValue("0", in: reminder)
         XCTAssertTrue(app.descendants(matching: .any)["settings-reminder-time"].firstMatch.waitForNonExistence(timeout: 5))
         XCTAssertFalse(guidance.exists)
+    }
+
+    /// Goes to the Home Screen, where an icon with a badge has the count as its value.
+    private func waitForIconBadge(_ shown: Bool) {
+        XCUIDevice.shared.press(.home)
+        let icon = XCUIApplication(bundleIdentifier: "com.apple.springboard").icons["Zideck"].firstMatch
+        let updated = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            icon.exists && (icon.value as? String ?? "").isEmpty != shown
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 15), .completed, icon.debugDescription)
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = shown ? "home-badge-on" : "home-badge-off"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 
     /// The reviews and flags counts offer a retry when they cannot be read. The test hides the flag
