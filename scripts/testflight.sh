@@ -1122,7 +1122,7 @@ cmd_upload() {
   log_mutation "upload bundle=${bundle} version=${version} build=${build} destination=upload team=${TEAM_ID}"
   echo "upload: export archive to App Store Connect"
   if [[ "$style" == "automatic" ]]; then
-    run_logged upload-export 30m \
+    run_logged upload-export "${HANZI_UPLOAD_TIMEOUT:-120m}" \
       xcodebuild -exportArchive \
       -archivePath "$ARCHIVE" \
       -exportPath "$ROOT/build/upload" \
@@ -1132,7 +1132,7 @@ cmd_upload() {
       -authenticationKeyID "$ASC_KEY_ID" \
       -authenticationKeyIssuerID "$ASC_ISSUER_ID"
   else
-    run_logged upload-export 30m \
+    run_logged upload-export "${HANZI_UPLOAD_TIMEOUT:-120m}" \
       xcodebuild -exportArchive \
       -archivePath "$ARCHIVE" \
       -exportPath "$ROOT/build/upload" \
