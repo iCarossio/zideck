@@ -3,7 +3,6 @@ import SwiftUI
 
 struct WordsView: View {
     @Environment(AppEnvironment.self) private var environment
-    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var model = ItemListViewModel(kind: .word)
     @State private var filter = Filter.all
     @State private var query = ""
@@ -17,23 +16,7 @@ struct WordsView: View {
     @State private var selection: Selection?
     @State private var mode = WordsBrowseMode.allWords
 
-    private enum Filter: String, CaseIterable, Identifiable {
-        case all = "All"
-        case learned = "Learned"
-        case learning = "Learning"
-        case new = "New"
-
-        var id: Self { self }
-
-        init(status: CardStatus) {
-            switch ItemListViewModel.Filter(status: status) {
-            case .learned: self = .learned
-            case .learning: self = .learning
-            case .new: self = .new
-            case .all: self = .all
-            }
-        }
-    }
+    private typealias Filter = ItemListViewModel.Filter
 
     private struct Selection: Identifiable {
         let item: Item
@@ -67,7 +50,7 @@ struct WordsView: View {
                 WordsBrowseControl(mode: $mode)
                     .padding(.horizontal, Theme.Space.xl)
                 if hasLoaded {
-                    filters
+                    StatusFilters(kind: .word, selection: $filter, count: count)
                         .padding(.horizontal, Theme.Space.xl)
                         .padding(.top, Theme.Space.sm)
                         .padding(.bottom, Theme.Space.lg)
@@ -137,67 +120,6 @@ struct WordsView: View {
         .font(Theme.caption)
         .foregroundStyle(Theme.secondaryText)
         .accessibilityElement(children: .contain)
-    }
-
-    private var filters: some View {
-        Group {
-            if typeSize >= .xxLarge {
-                wrappedFilters
-            } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: Theme.Space.xs) {
-                        ForEach(Filter.allCases) { segment($0) }
-                    }
-                    wrappedFilters
-                }
-            }
-        }
-        .padding(3)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
-    }
-
-    private var wrappedFilters: some View {
-        Grid(horizontalSpacing: Theme.Space.xs, verticalSpacing: Theme.Space.xs) {
-            GridRow {
-                segment(.all)
-                segment(.learned)
-            }
-            GridRow {
-                segment(.learning)
-                segment(.new)
-            }
-        }
-    }
-
-    private func segment(_ option: Filter) -> some View {
-        let selected = filter == option
-        return Button {
-            filter = option
-        } label: {
-            VStack(spacing: Theme.Space.ruby) {
-                Text(option.rawValue)
-                    .font(Theme.caption.weight(.semibold))
-                Text(count(option), format: .number)
-                    .font(Theme.smallCaption.monospacedDigit())
-            }
-            .fixedSize()
-            .foregroundStyle(selected ? Theme.primaryText : Theme.secondaryText)
-            .padding(.vertical, Theme.Space.xs)
-            .frame(minWidth: Theme.Size.touchTarget, maxWidth: .infinity, minHeight: Theme.Size.touchTarget)
-            .background {
-                if selected {
-                    RoundedRectangle(cornerRadius: Theme.Radius.cell)
-                        .fill(Theme.background)
-                        .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
-                }
-            }
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(option.rawValue)
-        .accessibilityValue(count(option).formatted())
-        .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityIdentifier("words-filter-\(option.rawValue.lowercased())")
     }
 
     @ViewBuilder private var results: some View {

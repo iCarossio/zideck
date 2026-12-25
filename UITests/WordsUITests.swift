@@ -139,11 +139,25 @@ final class WordsUITests: XCTestCase {
         let sentence = try XCTUnwrap(item.sentence)
         let app = launch(["-seedProgress"])
         openWords(in: app)
-        XCTAssertEqual(try count("All", app: app), deck.counts.wordCards)
+        XCTAssertFalse(filter("All", app: app).exists)
         XCTAssertEqual(try count("New", app: app), deck.counts.wordCards)
         XCTAssertFalse(filter("Locked", app: app).exists)
         XCTAssertTrue(row("我们", app: app).waitForExistence(timeout: 5))
         attach("all", app: app)
+
+        // One filter at a time; tapping the one that is on shows every word again.
+        filter("Learned", app: app).tap()
+        XCTAssertTrue(filter("Learned", app: app).isSelected)
+        XCTAssertTrue(app.staticTexts["No learned words yet"].waitForExistence(timeout: 5))
+        filter("New", app: app).tap()
+        XCTAssertTrue(filter("New", app: app).isSelected)
+        XCTAssertFalse(filter("Learned", app: app).isSelected)
+        filter("Learned", app: app).tap()
+        filter("Learned", app: app).tap()
+        for name in ["New", "Learning", "Learned"] {
+            XCTAssertFalse(filter(name, app: app).isSelected, name)
+        }
+        XCTAssertTrue(row("我们", app: app).waitForExistence(timeout: 5))
 
         let longWord = try XCTUnwrap(deck.item(ItemID(kind: .word, key: "不好意思")))
         XCTAssertEqual(longWord.text.count, 4)
@@ -154,7 +168,6 @@ final class WordsUITests: XCTestCase {
         attach("four-character-word", app: app)
         app.buttons["Close details"].tap()
 
-        filter("All", app: app).tap()
         search("women", replacing: "buhaoyisi", in: app)
         openWord(item.text, in: app)
         assertSentence(sentence, app: app)
