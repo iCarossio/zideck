@@ -31,6 +31,11 @@ struct ReminderSection: View {
                 .frame(minHeight: Theme.Size.touchTarget)
                 .accessibilityIdentifier("settings-icon-badge")
                 .settingsRow()
+                Button("Clear notifications now") { reminder.clearNotifications(using: environment) }
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.touchTarget, alignment: .leading)
+                    .disabled(reminder.isCleared)
+                    .accessibilityIdentifier("settings-clear-notifications")
+                    .settingsRow()
             }
         } header: {
             SettingsHeader("Reminders")
@@ -38,8 +43,11 @@ struct ReminderSection: View {
             if reminder.isEnabled && reminder.authorizationDenied {
                 Text("To allow reminders, open iOS Settings, then go to Apps, Zideck, Notifications.")
                     .foregroundStyle(Theme.secondaryText)
+            } else if reminder.isEnabled && reminder.isCleared {
+                Text("Cleared until your next reminder.")
+                    .foregroundStyle(Theme.secondaryText)
             } else if reminder.isEnabled && reminder.showsBadge {
-                Text("The red number counts the cards waiting. It goes away once you have studied them all.")
+                Text("The red number counts the cards waiting. It goes away once you have studied them all, or when you clear it.")
                     .foregroundStyle(Theme.secondaryText)
             }
         }

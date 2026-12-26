@@ -12,6 +12,7 @@ final class ReminderScheduler {
     private static let enabledKey = "reminder.enabled"
     private static let timeKey = "reminder.minutesSinceMidnight"
     private static let badgeKey = "reminder.showsBadge"
+    private static let clearedKey = "reminder.notificationsCleared"
     private static let completionKey = "reminder.lastSessionCompletion"
     private static let logger = Logger(subsystem: "tech.escape.hanzi", category: "Reminder")
 
@@ -23,12 +24,15 @@ final class ReminderScheduler {
     private(set) var minutesSinceMidnight: Int
     /// Whether the app icon shows how many cards are waiting.
     private(set) var showsBadge: Bool
+    /// Whether the learner cleared the number and notifications, and no reminder was due since.
+    private(set) var isCleared: Bool
     private(set) var authorizationDenied = false
 
     init() {
         let defaults = UserDefaults.standard
         isEnabled = defaults.bool(forKey: Self.enabledKey)
         showsBadge = defaults.object(forKey: Self.badgeKey) as? Bool ?? true
+        isCleared = defaults.object(forKey: Self.clearedKey) != nil
         let savedTime = defaults.object(forKey: Self.timeKey) as? Int
         minutesSinceMidnight = savedTime.flatMap { (0..<1_440).contains($0) ? $0 : nil } ?? 20 * 60
     }
@@ -37,6 +41,7 @@ final class ReminderScheduler {
         guard enabled != isEnabled else { return }
         isEnabled = enabled
         defaults.set(enabled, forKey: Self.enabledKey)
+        forgetClearing()
         reschedule(using: environment)
     }
 
@@ -51,7 +56,28 @@ final class ReminderScheduler {
         guard shows != showsBadge else { return }
         showsBadge = shows
         defaults.set(shows, forKey: Self.badgeKey)
+        if shows { forgetClearing() }
         reschedule(using: environment)
+    }
+
+    /// Takes the number off the icon and the reminders out of Notification Center until the next reminder time.
+    func clearNotifications(using environment: AppEnvironment) {
+        defaults.set(environment.clock.now, forKey: Self.clearedKey)
+        isCleared = true
+        reschedule(using: environment)
+    }
+
+    private func forgetClearing() {
+        defaults.removeObject(forKey: Self.clearedKey)
+        isCleared = false
+    }
+
+    /// Ends a clearing once the reminder time after it has passed.
+    private func refreshClearing(now: Date) {
+        guard let cleared = defaults.object(forKey: Self.clearedKey) as? Date else { return }
+        let time = DateComponents(hour: minutesSinceMidnight / 60, minute: minutesSinceMidnight % 60)
+        let next = Calendar.current.nextDate(after: cleared, matching: time, matchingPolicy: .nextTime)
+        if now < cleared || next.map({ now >= $0 }) ?? true { forgetClearing() }
     }
 
     func recordSessionCompletion(using environment: AppEnvironment) {
@@ -112,8 +138,11 @@ final class ReminderScheduler {
             return
         }
         let now = environment.clock.now
-        // The same count as Today's Study buttons. It stays on the icon until those cards are studied.
-        await setBadge(showsBadge ? dueDates.count { $0 <= now } + new.today : 0)
+        refreshClearing(now: now)
+        if isCleared { await removeDelivered() }
+        // The same count as Today's Study buttons. It stays on the icon until those cards are studied
+        // or the learner clears it.
+        await setBadge(showsBadge && !isCleared ? dueDates.count { $0 <= now } + new.today : 0)
         let calendar = Calendar.current
         let planner = ReminderPlanner(now: now, calendar: calendar)
         let hour = minutesSinceMidnight / 60
@@ -197,6 +226,16 @@ final class ReminderScheduler {
     /// A badge that iOS refuses must not cancel the reminders, so its error is ignored.
     private func setBadge(_ count: Int) async {
         try? await center.setBadgeCount(count)
+    }
+
+    /// Awaited off the main actor for the same reason as `removePending`.
+    private func removeDelivered() async {
+        await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .utility).async {
+                UNUserNotificationCenter.current().removeAllDeliveredNotifications()
+                continuation.resume()
+            }
+        }
     }
 
     private func removePending(_ identifiers: [String]) async {
